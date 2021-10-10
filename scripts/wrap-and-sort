@@ -192,9 +192,12 @@ def remove_trailing_whitespaces(filename, args):
 
 
 def sort_list(unsorted_list):
-    packages = [x for x in unsorted_list if re.match("[a-z0-9]", x)]
-    special = [x for x in unsorted_list if not re.match("[a-z0-9]", x)]
-    return sorted(packages) + sorted(special)
+    return sorted(unsorted_list, key=_sort_packages_key)
+
+
+def _sort_packages_key(package):
+    # Sort dependencies starting with a "real" package name before ones starting with a substvar
+    return 0 if re.match("[a-z0-9]", package) else 1, package
 
 
 def wrap_and_sort(args):
