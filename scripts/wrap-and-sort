@@ -22,7 +22,15 @@ import os
 import re
 import sys
 
-from devscripts.control import Control
+from devscripts.logger import Logger
+
+from devscripts.control import Control, HAS_RTS_PARSER
+
+try:
+    from debian._deb822_repro import LIST_COMMA_SEPARATED_INTERPRETATION
+except ImportError:
+    LIST_COMMA_SEPARATED_INTERPRETATION = object()
+
 
 CONTROL_LIST_FIELDS = (
     "Breaks",
@@ -79,7 +87,7 @@ def erase_and_write(file_ob, data):
 
 class WrapAndSortControl(Control):
     def __init__(self, filename, args):
-        super().__init__(filename)
+        super().__init__(filename, use_rts_parser=args.rts_parser)
         self.args = args
 
     def wrap_and_sort(self):
@@ -104,12 +112,35 @@ class WrapAndSortControl(Control):
             self.paragraphs = first + sorted(sortable, key=sort_key)
 
     def _wrap_field(self, control, entry, sort):
+        if self.is_roundtrip_safe:
+            self._wrap_field_rts(control, entry, sort)
+        else:
+            self._wrap_field_deb822(control, entry, sort)
+
+    @staticmethod
+    def _wrap_field_rts(control, entry, sort):
+        view = control.as_interpreted_dict_view(LIST_COMMA_SEPARATED_INTERPRETATION)
+        with view[entry] as field_content:
+            seen = set()
+            for package_ref in field_content.iter_value_references():
+                value = package_ref.value
+                new_value = " | ".join(x.strip() for x in value.split("|"))
+                if not sort or new_value not in seen:
+                    package_ref.value = new_value
+                    seen.add(new_value)
+                else:
+                    package_ref.remove()
+            if sort:
+                field_content.sort(key=_sort_packages_key)
+                field_content.reformat_when_finished()
+
+    def _wrap_field_deb822(self, control, entry, sort):
         # An empty element is not explicitly disallowed by Policy but known to
         # break QA tools, so remove any
         packages = [x.strip() for x in control[entry].split(",") if x.strip()]
 
         # Sanitize alternative packages. E.g. "a|b  |c" -> "a | b | c"
-        packages = [" | ".join([x.strip() for x in p.split("|")])
+        packages = [" | ".join(x.strip() for x in p.split("|"))
                     for p in packages]
 
         if sort:
@@ -135,7 +166,7 @@ class WrapAndSortControl(Control):
 
     def check_changed(self):
         """Checks if the content has changed in the control file"""
-        content = "\n".join([x.dump() for x in self.paragraphs])
+        content = self.dump()
         with open(self.filename, "r", encoding="utf8") as control_file:
             if content != control_file.read():
                 return True
@@ -208,7 +239,7 @@ def wrap_and_sort(args):
             print(control_file)
         control = WrapAndSortControl(control_file, args)
         if args.cleanup:
-            control.strip_trailing_spaces()
+            control.strip_trailing_whitespace_on_save = True
         control.wrap_and_sort()
         if control.check_changed():
             if not args.dry_run:
@@ -289,8 +320,33 @@ def main():
                         default=False,
                         help="do not modify any file, instead only "
                              "print the files that would be modified")
+    parser.add_argument("--experimental-rts-parser", dest="rts_parser", action="store_true",
+                        default=False,
+                        help="Use the round-safe parser, which can preserve most comments."
+                             "The option is here to opt-in to using while the feature matures."
+                             "Some options are not available with this feature."
+                             "Note this option will eventually be removed. Please do not"
+                             "include it in scripts / functionality that requires backwards"
+                             " compatibility"
+                        )
 
     args = parser.parse_args()
+
+    if args.rts_parser:
+        if not HAS_RTS_PARSER:
+            parser.error("The --experimental-rts-parser parser requires python-debian 0.1.43"
+                         " or later")
+        if args.short_indent:
+            parser.error("The --experimental-rts-parser do not support -s/--short-indent at"
+                         " the moment.")
+        if not args.wrap_always:
+            parser.error("The --experimental-rts-parser can only support -a/--wrap-always at"
+                         " the moment.")
+        if not args.trailing_comma:
+            parser.error("The --experimental-rts-parser can only support with"
+                         " -t/--trailing-comma at the moment.")
+        Logger.warn("The --experimental-rts-parser feature is work in progress and may be"
+                    " removed without notice when the test phase is complete")
 
     if not os.path.isdir(args.debian_directory):
         parser.error('Debian directory not found, expecting "%s".' %
