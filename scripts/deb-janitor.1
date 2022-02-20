@@ -21,6 +21,8 @@ deb-janitor \- interact with the Debian Janitor service
 .B deb-janitor diff SOURCE SUITE
 .TP
 .B deb-janitor schedule SOURCE SUITE
+.TP
+.B deb-janitor review SOURCE SUITE rejected|approved|reschedule COMMENT?
 
 .SH DESCRIPTION
 .B deb-janitor
@@ -63,6 +65,10 @@ $ deb-janitor diff fontmake lintian-fixes
 +Bug-Submit: https://github.com/googlei18n/fontmake/issues/new
 +Repository: https://github.com/googlei18n/fontmake.git
 +Repository-Browse: https://github.com/googlei18n/fontmake
+
+# Leave a review for a package
+$ deb-janitor review fontmake lintian-fixes rejected "Some fonts are no longer installed"
+
 .EE
 
 .SH AUTHORS
