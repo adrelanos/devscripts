@@ -1,6 +1,8 @@
 devscripts (2.22.2) UNRELEASED; urgency=medium
 
-  * WIP.
+  [ James McCoy ]
+  * who-permits-upload:
+    + Fix fingerprint lookup, so it actually finds the user id
 
  -- Mattia Rizzolo <mattia@debian.org>  Sun, 23 Jan 2022 18:04:17 +0100
 
