@@ -52,6 +52,11 @@ devscripts (2.22.1) unstable; urgency=medium
       the currently used one that contains only data for Debian testing), so
       that there are chances for this to work in Debian stable as well. MR: !245
 
+  [ Lance Lin ]
+  * who-uploads:
+    + Prefer displaying a debian.org address, if one exists. Closes: #1003497;
+      MR: !260
+
  -- Mattia Rizzolo <mattia@debian.org>  Sun, 23 Jan 2022 17:52:39 +0100
 
 devscripts (2.21.7) unstable; urgency=medium
