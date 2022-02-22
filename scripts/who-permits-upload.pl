@@ -261,7 +261,7 @@ sub lookup_fingerprint {
                 $uid = $id;
             }
             if ($id =~ /debian\.org/) {
-                $uid = $id; 
+                $uid = $id;
  # Consume the rest of the output to avoid a potential SIGPIPE when closing CMD
                 my @junk = <CMD>;
                 last;
