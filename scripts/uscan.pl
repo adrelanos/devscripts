@@ -1261,7 +1261,7 @@ the redirector with the watch file:
 
   version=4
   https://pypi.python.org/packages/source/<initial>/<project>/ \
-      <tar-name>-@@ANY_VERSION@@ARCHIVE_EXT@
+      <tar-name>-@ANY_VERSION@@ARCHIVE_EXT@
 
 For B<cfn-sphere>, set the watch file as:
 
