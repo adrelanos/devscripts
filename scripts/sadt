@@ -463,6 +463,9 @@ def main():
                         action='store_true', help='verbose output')
     parser.add_argument('-b', '--built-source-tree', action='store_true',
                         help='assume built source tree')
+    parser.add_argument('--run-autodep8', action='store_true', help="Run autodep8 (default)")
+    parser.add_argument('--no-run-autodep8', action='store_false', help="Don't run autodep8")
+    parser.set_defaults(run_autodep8=True)
     parser.add_argument('--ignore-restrictions', metavar='<restr>[,<restr>...]',
                         help='ignore specified restrictions', default='')
     parser.add_argument('tests', metavar='<test-name>',
@@ -499,7 +502,12 @@ def main():
                 binary_packages.add(para['Package'])
     test_groups = []
     try:
-        file = open('debian/tests/control', encoding='UTF-8')
+        if options.run_autodep8:
+            proc = ipc.Popen(["autodep8"], stdout=ipc.PIPE)
+            proc.wait()
+            file = proc.stdout
+        else:
+            file = open('debian/tests/control', encoding='UTF-8')
     except IOError as exc:
         if exc.errno == errno.ENOENT:
             print('sadt: error: cannot find debian/tests/control', file=sys.stderr)
