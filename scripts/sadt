@@ -502,7 +502,15 @@ def main():
                 binary_packages.add(para['Package'])
     test_groups = []
     try:
-        if options.run_autodep8:
+        ipc.check_call(
+            ["which", "autodep8"],
+            stdout=ipc.DEVNULL
+        )
+        autodep8_available = True
+    except ipc.CalledProcessError:
+        autodep8_available = False
+    try:
+        if options.run_autodep8 and autodep8_available:
             file = tempfile.TemporaryFile("w+")
             ipc.check_call(["autodep8"], stdout=file)
             file.seek(0)
