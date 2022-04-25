@@ -503,9 +503,9 @@ def main():
     test_groups = []
     try:
         if options.run_autodep8:
-            with ipc.Popen(["autodep8"], stdout=ipc.PIPE) as proc:
-                proc.wait()
-                file = proc.stdout
+            proc = ipc.Popen(["autodep8"], stdout=ipc.PIPE)
+            proc.wait()
+            file = proc.stdout
         else:
             file = open('debian/tests/control', encoding='UTF-8')
     except IOError as exc:
