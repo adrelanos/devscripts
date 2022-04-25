@@ -5,6 +5,7 @@ Maintainer: Devscripts Maintainers <devscripts@packages.debian.org>
 Uploaders:
  Mattia Rizzolo <mattia@debian.org>,
 Build-Depends:
+ autodep8,
  bash-completion,
  debhelper-compat (= 13),
  dh-sequence-python3,
