@@ -8,6 +8,19 @@ devscripts (2.22.2) UNRELEASED; urgency=medium
   * debsnap:
     + Add a -l option as the short version of --list.  Closes: #1006904
 
+  [ Antonio Terceiro ]
+  * sadt:
+    + Run autodep8 when looking for autopkgtests to run.
+  * deprepro:
+    + Add new options, to make it easier to debrepro against arbitrary source
+      directories (i.e. not Debian packages):
+      - -B, --build-command: specify custom build command
+      - -a, --artifact-pattern: specify custom artifacts to be compared
+        across builds
+      - --no-copy: run commands against the source tree directly, i.e. don't
+        copy it to a temporary build directory.
+
+
  -- Mattia Rizzolo <mattia@debian.org>  Sun, 23 Jan 2022 18:04:17 +0100
 
 devscripts (2.22.1) unstable; urgency=medium
