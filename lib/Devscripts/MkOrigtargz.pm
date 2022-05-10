@@ -130,7 +130,10 @@ sub make_orig_targz {
             compress_archive($destfiletar, $destfile,
                 $self->config->compression);
         };
-        return $self->status(1) if ($@);
+        if ($@) {
+            ds_die($@);
+            return $self->status(1);
+        }
 
         # rename means the user did not want this file to exist afterwards
         if ($self->config->mode eq "rename") {
@@ -187,7 +190,10 @@ sub make_orig_targz {
               = map { { glob => $_, used => 0, regex => glob_to_regex($_) } }
               @{ $self->exclude_globs };
         };
-        return $self->status(1) if ($@);
+        if ($@) {
+            ds_die($@);
+            return $self->status(1);
+        }
         for my $filename (sort @files) {
             my $last_match;
             for my $info (@exclude_info) {
@@ -264,7 +270,10 @@ sub make_orig_targz {
         }
         if ($self->config->upstream_comp) {
             eval { decompress_archive($upstream_tar, $destfiletar) };
-            return $self->status(1) if ($@);
+            if ($@) {
+                ds_die($@);
+                return $self->status(1);
+            }
         } else {
             copy $upstream_tar, $destfiletar;
         }
