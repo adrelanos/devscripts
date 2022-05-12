@@ -25,8 +25,8 @@ And now, in alphabetical order, the scripts:
 - annotate-output: run a command and prepend time and stream (O for stdout,
   E for stderr) for every line of output.
 
-- archpath: Prints arch (tla/Bazaar) package names. Also supports
-  calculating the package names for other branches. [tla | bazaar]
+- archpath: Prints arch (tla/Bazaar 1.x) package names. Also supports
+  calculating the package names for other branches. [tla]
 
 - bts: A command-line tool for accessing the Debian Bug Tracking System, both
   to send mails to control@bts.debian.org and to access the web pages and

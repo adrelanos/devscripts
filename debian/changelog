@@ -37,6 +37,10 @@ devscripts (2.22.2) UNRELEASED; urgency=medium
       python-debian >= 0.1.43.  This will let wrap-and-sort retain comments.
       This feature is opt-in with a new flag.  MR: !237
 
+  [ Jelmer Vernooĳ ]
+  * Drop reference to 'bazaar' (1.x) package that has long been removed
+    from Debian.
+
  -- Mattia Rizzolo <mattia@debian.org>  Sun, 23 Jan 2022 18:04:17 +0100
 
 devscripts (2.22.1) unstable; urgency=medium
