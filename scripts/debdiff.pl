@@ -97,7 +97,7 @@ Valid options are:
    --apply-patches        If either old or new package is in 3.0 (quilt)
                           format, apply the patch series and remove .pc
                           before comparison
-   --no-unpack-tarballs   Do not do so (default)
+   --no-apply-patches     Do not do so (default)
 
 Default settings modified by devscripts configuration files:
 $modified_conf_msg
