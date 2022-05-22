@@ -15,7 +15,7 @@
 # OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 """This module implements facilities to deal with Debian control."""
-
+import contextlib
 import os
 import sys
 
@@ -174,11 +174,20 @@ def _insert_after(paragraph, item_before, new_item, new_value):
         paragraph[new_item] = new_value
 
 
+@contextlib.contextmanager
+def _open(filename, fd=None, encoding="utf-8", **kwargs):
+    if fd is None:
+        with open(filename, encoding=encoding, **kwargs) as fileobj:
+            yield fileobj
+    else:
+        yield fd
+
+
 class Control:
     """Represents a debian/control file"""
 
-    def __init__(self, filename, use_rts_parser=None):
-        assert os.path.isfile(filename), "%s does not exist." % (filename)
+    def __init__(self, filename, fd=None, use_rts_parser=None):
+        assert fd is not None or os.path.isfile(filename), "%s does not exist." % (filename)
         self.filename = filename
         self._is_roundtrip_safe = use_rts_parser
         self.strip_trailing_whitespace_on_save = False
@@ -191,13 +200,13 @@ class Control:
             if not HAS_RTS_PARSER:
                 raise ValueError("The use_rts_parser option requires python-debian 0.1.43"
                                  " or later")
-            with open(filename, encoding="utf8") as sequence:
+            with _open(filename, fd=fd, encoding="utf8") as sequence:
                 self._deb822_file = parse_deb822_file(sequence)
             self.paragraphs = list(self._deb822_file)
         else:
             self._deb822_file = None
             self.paragraphs = []
-            with open(filename, encoding="utf8") as sequence:
+            with _open(filename, fd=fd, encoding="utf8") as sequence:
                 for paragraph in debian.deb822.Deb822.iter_paragraphs(sequence):
                     self.paragraphs.append(paragraph)
 
