@@ -23,6 +23,8 @@ devscripts (2.22.2) UNRELEASED; urgency=medium
   [ Mattia Rizzolo ]
   * mk-origtargz:
     + Apply patch from Vasyl Gello to make Files-Included-<component> work.
+  * Include the updated Portuguese translation.  Closes: #1011316
+    Thanks to Américo Monteiro <a_monteiro@gmx.com>.
 
   [ Yadd ]
   * mk-origtargz:
