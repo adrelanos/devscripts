@@ -44,7 +44,7 @@ my $verify_sigs          = 1;
 my $use_default_keyrings = 1;
 my $verbose              = 0;
 my $havegpg = first { !system('sh', '-c', "command -v $_ >/dev/null 2>&1") }
-qw(gpg2 gpg);
+  qw(gpg2 gpg);
 
 sub usage {
     print <<"EOF";

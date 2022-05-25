@@ -981,9 +981,9 @@ if ($show_moved and $type ne 'deb') {
         for my $funny (@funny) {
             print $$funny[0], "\n";    # filename and details
             print "From package", (@{ $$funny[1] } > 1 ? "s" : ""), ": ";
-            print join(", ", @{ $$funny[1] }), "\n";
-            print "To package", (@{ $$funny[2] } > 1 ? "s" : ""), ": ";
-            print join(", ", @{ $$funny[2] }), "\n";
+            print join(", ", @{ $$funny[1] }),                      "\n";
+            print "To package", (@{ $$funny[2] } > 1 ? "s" : ""),   ": ";
+            print join(", ", @{ $$funny[2] }),                      "\n";
         }
         $changed = 1;
     }

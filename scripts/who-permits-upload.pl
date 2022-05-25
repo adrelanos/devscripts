@@ -36,7 +36,7 @@ our $KEYRING
   = "/usr/share/keyrings/debian-keyring.gpg:/usr/share/keyrings/debian-maintainers.gpg";
 our $TYPE = "package";
 our $GPG  = first { !system('sh', '-c', "command -v $_ >/dev/null 2>&1") }
-qw(gpg2 gpg);
+  qw(gpg2 gpg);
 our ($HELP, @ARGUMENTS, @DM_DATA, %GPG_CACHE);
 
 binmode STDIN,  ':encoding(console_in)';

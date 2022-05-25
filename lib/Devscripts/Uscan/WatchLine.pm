@@ -1634,7 +1634,7 @@ sub mkorigtargz {
           if $self->component;
         push @ARGV, "--compression",
           $Devscripts::MkOrigtargz::found_comp || $self->compression;
-        push @ARGV, "--directory",      $self->config->destdir;
+        push @ARGV, "--directory", $self->config->destdir;
         push @ARGV, "--copyright-file", "debian/copyright"
           if ($self->config->exclusion && -e "debian/copyright");
         push @ARGV, "--copyright-file", $self->config->copyright_file

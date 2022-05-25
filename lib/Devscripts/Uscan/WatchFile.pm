@@ -116,7 +116,7 @@ has config      => (is => 'rw', required => 1);
 has package     => (is => 'ro', required => 1);    # Debian package
 has pkg_dir     => (is => 'ro', required => 1);
 has pkg_version => (is => 'ro', required => 1);
-has bare        => (
+has bare => (
     is      => 'rw',
     lazy    => 1,
     default => sub { $_[0]->config->bare });
