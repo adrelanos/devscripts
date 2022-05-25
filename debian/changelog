@@ -40,6 +40,8 @@ devscripts (2.22.2) UNRELEASED; urgency=medium
   [ Jelmer Vernooĳ ]
   * deb-janitor:
     + Add a new 'review' subcommand.  MR: !261
+  * README: Drop reference to 'bazaar' (1.x) package that has long been
+    removed from Debian.  MR: !264
 
  -- Mattia Rizzolo <mattia@debian.org>  Sun, 23 Jan 2022 18:04:17 +0100
 
