@@ -23,6 +23,7 @@ See https://janitor.debian.net/
 import argparse
 import json
 import sys
+from urllib.parse import urlencode
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 
@@ -97,6 +98,27 @@ def diff(source, suite, api_url=DEFAULT_API_URL):
         return data
 
 
+def review(source, suite, verdict, comment=None, api_url=DEFAULT_API_URL):
+    """Submit a review of a package.
+
+    Args:
+      source: the source package name
+      suite: applicable suite
+      verdict: a verdict ("approved", "abstained", "rejected", "reschedule")
+      comment: optional comment explaining the verdict
+    """
+    url = '%s%s/pkg/%s' % (api_url, suite, source)
+    print(url)
+    headers = {'User-Agent': USER_AGENT, 'Accept': 'text/plain'}
+    data = {'review-status': verdict}
+    if comment:
+        data['review-comment'] = comment
+    req = Request(
+        url, headers=headers, method='POST', data=urlencode(data).encode())
+    with urlopen(req) as resp:
+        resp.read()
+
+
 def main(argv):
     """Handle command-line arguments."""
     parser = argparse.ArgumentParser('janitor')
@@ -111,6 +133,14 @@ def main(argv):
     diff_parser = subparsers.add_parser('diff')
     diff_parser.add_argument('source', help='Source package name')
     diff_parser.add_argument('suite')
+    review_parser = subparsers.add_parser('review')
+    review_parser.add_argument('source', help='Source package name')
+    review_parser.add_argument('suite')
+    review_parser.add_argument(
+        'verdict', help='Verdict',
+        choices=['approved', 'rejected', 'abstained', 'reschedule'], type=str)
+    review_parser.add_argument(
+        'comment', help='Comment explaining review', nargs='?')
     args = parser.parse_args(argv)
     if args.subcommand == 'schedule':
         try:
@@ -134,6 +164,9 @@ def main(argv):
             return 1
         else:
             return 0
+    if args.subcommand == 'review':
+        review(args.source, args.suite, args.verdict, args.comment,
+               api_url=args.api_url)
     parser.print_usage()
     return 1
 
