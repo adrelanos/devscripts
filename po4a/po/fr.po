@@ -22121,10 +22121,10 @@ msgstr ""
 #: ../scripts/salsa.pl:625
 #, no-wrap
 msgid ""
-"  salsa update_safe --ci-config-path debian/.gitlab-ci.yml debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
 "\n"
 msgstr ""
-"  salsa update_safe --ci-config-path debian/.gitlab-ci.yml debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
 "\n"
 
 #. type: textblock
