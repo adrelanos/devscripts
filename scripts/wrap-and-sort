@@ -22,9 +22,10 @@ import os
 import re
 import sys
 
+from devscripts.control import (Control, wrap_and_sort_formatter,
+                                HAS_FULL_RTS_FORMATTING, HAS_RTS_PARSER,
+                                )
 from devscripts.logger import Logger
-
-from devscripts.control import Control, HAS_RTS_PARSER
 
 try:
     from debian._deb822_repro import LIST_COMMA_SEPARATED_INTERPRETATION
@@ -87,8 +88,20 @@ def erase_and_write(file_ob, data):
 
 class WrapAndSortControl(Control):
     def __init__(self, filename, args):
+        # The Control module supports the RTS parser with python-debian 0.1.43.  However, the
+        # `wrap_and_sort_formatter` requires 0.1.44.  The command line option check handles
+        # the compatibility check for now.
         super().__init__(filename, use_rts_parser=args.rts_parser)
         self.args = args
+        self._formatter = None
+        if args.rts_parser and HAS_FULL_RTS_FORMATTING:
+            max_line_length = args.max_line_length
+            self._formatter = wrap_and_sort_formatter(
+                1 if args.short_indent else "FIELD_NAME_LENGTH",
+                trailing_separator=args.trailing_comma,
+                immediate_empty_line=args.short_indent,
+                max_line_length_one_liner=0 if args.wrap_always else max_line_length
+            )
 
     def wrap_and_sort(self):
         for paragraph in self.paragraphs:
@@ -117,8 +130,7 @@ class WrapAndSortControl(Control):
         else:
             self._wrap_field_deb822(control, entry, sort)
 
-    @staticmethod
-    def _wrap_field_rts(control, entry, sort):
+    def _wrap_field_rts(self, control, entry, sort):
         view = control.as_interpreted_dict_view(LIST_COMMA_SEPARATED_INTERPRETATION)
         with view[entry] as field_content:
             seen = set()
@@ -132,6 +144,8 @@ class WrapAndSortControl(Control):
                     package_ref.remove()
             if sort:
                 field_content.sort(key=_sort_packages_key)
+                if self._formatter:
+                    field_content.value_formatter(self._formatter)
                 field_content.reformat_when_finished()
 
     def _wrap_field_deb822(self, control, entry, sort):
@@ -336,17 +350,17 @@ def main():
         if not HAS_RTS_PARSER:
             parser.error("The --experimental-rts-parser parser requires python-debian 0.1.43"
                          " or later")
-        if args.short_indent:
-            parser.error("The --experimental-rts-parser do not support -s/--short-indent at"
-                         " the moment.")
-        if not args.wrap_always:
-            parser.error("The --experimental-rts-parser can only support -a/--wrap-always at"
-                         " the moment.")
-        if not args.trailing_comma:
-            parser.error("The --experimental-rts-parser can only support with"
-                         " -t/--trailing-comma at the moment.")
-        Logger.warn("The --experimental-rts-parser feature is work in progress and may be"
-                    " removed without notice when the test phase is complete")
+        if args.short_indent and not HAS_FULL_RTS_FORMATTING:
+            parser.error("The --experimental-rts-parser with -s/--short-indent requires"
+                         " python-debian (>= 0.1.44~).")
+        if not args.wrap_always and not HAS_FULL_RTS_FORMATTING:
+            parser.error("The --experimental-rts-parser without -a/--wrap-always requires"
+                         " python-debian (>= 0.1.44~).")
+        if not args.trailing_comma and not HAS_FULL_RTS_FORMATTING:
+            parser.error("The --experimental-rts-parser without -t/--trailing-comma requires"
+                         " python-debian (>= 0.1.44~).")
+        Logger.warn("The --experimental-rts-parser feature is work in progress and the option"
+                    " may be removed without notice when the test phase is complete")
 
     if not os.path.isdir(args.debian_directory):
         parser.error('Debian directory not found, expecting "%s".' %

@@ -36,6 +36,8 @@ devscripts (2.22.2) UNRELEASED; urgency=medium
     + Introduce an experimental mode using the RTS parser available with
       python-debian >= 0.1.43.  This will let wrap-and-sort retain comments.
       This feature is opt-in with a new flag.  MR: !237
+    + Futher improvements to the RTS mode, now also supporting short indent
+      (-s) among others.  MR: !263
 
   [ Jelmer Vernooĳ ]
   * deb-janitor:
