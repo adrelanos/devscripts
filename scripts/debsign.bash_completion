@@ -6,12 +6,11 @@ shopt -s progcomp
 
 _have _debsign_completion &&
 _debsign_completion () {
-    local cur prev options
-
     COMPREPLY=()
-    cur="${COMP_WORDS[COMP_CWORD]}"
-    prev="${COMP_WORDS[COMP_CWORD-1]}"
-    options='-r -p -m -e -k -S -a -t --multi -h --help -version \
+
+    local cur="${COMP_WORDS[COMP_CWORD]}"
+    local prev="${COMP_WORDS[COMP_CWORD-1]}"
+    local options='-r -p -m -e -k -S -a -t --multi -h --help -version \
              --re-sign --no-re-sign --debs-dir --no-conf --noconf'
 
     case "$prev" in
