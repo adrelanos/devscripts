@@ -2,8 +2,8 @@
 # Bash command completion for ‘debsign(1)’.
 # Documentation: ‘bash(1)’, section “Programmable Completion”.
 
-_debsign()
-{
+_have _debsign_completion &&
+_debsign_completion () {
     local cur prev options
 
     COMPREPLY=()
@@ -30,8 +30,7 @@ _debsign()
 
     return 0
 
-}
-complete -F _debsign -o filenames debsign
+} && complete -F _debsign_completion -o filenames debsign
 
 
 # Local variables:
