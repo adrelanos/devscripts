@@ -16,9 +16,16 @@ _debsign_completion () {
 
     case "$prev" in
         -k)
-            keyid_options=$(gpg --fixed-list-mode --with-colons --fingerprint -K | awk -F: '/^sec/{print $5}')
-            COMPREPLY=( $( compgen -W "$keyid_options" | grep "^${cur:-.}" ) )
+            # Provide completions for GnuPG secret key IDs.
+            keyid_options=$(
+                gpg --fixed-list-mode --with-colons --fingerprint \
+                    --list-secret-keys \
+                    | awk -F':' '/^sec/{print $5}' )
+            COMPREPLY=( $(
+                    compgen -W "$keyid_options" | grep "^${cur:-.}"
+                ) )
             ;;
+
         *)
             COMPREPLY=( $(
                     compgen -f -X "!*.changes"   -- "$cur"
