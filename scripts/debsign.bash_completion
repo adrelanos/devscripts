@@ -2,6 +2,8 @@
 # Bash command completion for ‘debsign(1)’.
 # Documentation: ‘bash(1)’, section “Programmable Completion”.
 
+shopt -s progcomp
+
 _have _debsign_completion &&
 _debsign_completion () {
     local cur prev options
