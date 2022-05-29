@@ -7,12 +7,12 @@ _debsign_completion () {
     local cur prev options
 
     COMPREPLY=()
-    cur=${COMP_WORDS[COMP_CWORD]}
-    prev=${COMP_WORDS[COMP_CWORD-1]}
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD-1]}"
     options='-r -p -m -e -k -S -a -t --multi -h --help -version \
              --re-sign --no-re-sign --debs-dir --no-conf --noconf'
 
-    case $prev in
+    case "$prev" in
         -k)
             keyid_options=$(gpg --fixed-list-mode --with-colons --fingerprint -K | awk -F: '/^sec/{print $5}')
             COMPREPLY=( $( compgen -W "$keyid_options" | grep "^${cur:-.}" ) )
