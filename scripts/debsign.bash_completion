@@ -49,6 +49,12 @@ _debsign_completion () {
                 ) )
             ;;
 
+        -a)
+            # Provide completions for system architecture identifiers.
+            local arch_options=$(dpkg-architecture --list-known)
+            COMPREPLY=( $(compgen -W "$arch_options" -- "$cur") )
+            ;;
+
         -p)
             # Provide completions for available commands.
             COMPREPLY=( $(compgen -A command -- "$cur") )
