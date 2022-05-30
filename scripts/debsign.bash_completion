@@ -22,6 +22,14 @@ _debsign_completion () {
     )
 
     case "$prev" in
+        -r)
+            # The option requires a non-option argument here, but we
+            # have no feasible way to generate auto-completion matches
+            # for ‘username@remotehost’. Use an empty set.
+            local host_options=""
+            COMPREPLY=( $(compgen -W "$host_options" -- "$cur") )
+            ;;
+
         -k)
             # Provide completions for GnuPG secret key IDs.
             local keyid_options=$(
