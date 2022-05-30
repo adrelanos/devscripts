@@ -55,6 +55,14 @@ _debsign_completion () {
             COMPREPLY=( $(compgen -W "$arch_options" -- "$cur") )
             ;;
 
+        -t)
+            # The previous option requires an argument, but we
+            # have no feasible way to generate auto-completion matches
+            # for a GNU system type identifier. Use an empty set.
+            local type_options=""
+            COMPREPLY=( $(compgen -W "$type_options" -- "$cur") )
+            ;;
+
         -p)
             # Provide completions for available commands.
             COMPREPLY=( $(compgen -A command -- "$cur") )
