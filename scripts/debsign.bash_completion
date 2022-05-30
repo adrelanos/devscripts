@@ -10,8 +10,16 @@ _debsign_completion () {
 
     local cur="${COMP_WORDS[COMP_CWORD]}"
     local prev="${COMP_WORDS[COMP_CWORD-1]}"
-    local options='-r -p -m -e -k -S -a -t --multi -h --help -version \
-             --re-sign --no-re-sign --debs-dir --no-conf --noconf'
+
+    local options=(
+        -h --help -version
+        -r -m -e -k
+        -a -t --multi
+        -p --debs-dir
+        -S
+        --re-sign --no-re-sign
+        --no-conf --noconf
+    )
 
     case "$prev" in
         -k)
@@ -31,7 +39,7 @@ _debsign_completion () {
                     compgen -f -X "!*.buildinfo" -- "$cur"
                     compgen -f -X "!*.dsc"       -- "$cur"
                     compgen -f -X "!*.commands"  -- "$cur"
-                    compgen -W "$options" -- "$cur"
+                    compgen -W "${options[*]}" -- "$cur"
                 ) )
             ;;
     esac
