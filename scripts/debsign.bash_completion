@@ -17,7 +17,7 @@ _debsign_completion () {
     case "$prev" in
         -k)
             # Provide completions for GnuPG secret key IDs.
-            keyid_options=$(
+            local keyid_options=$(
                 gpg --fixed-list-mode --with-colons --fingerprint \
                     --list-secret-keys \
                     | awk -F':' '/^sec/{print $5}' )
