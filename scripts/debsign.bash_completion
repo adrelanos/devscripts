@@ -31,7 +31,7 @@ _debsign_completion () {
                     compgen -f -X "!*.buildinfo" -- "$cur"
                     compgen -f -X "!*.dsc"       -- "$cur"
                     compgen -f -X "!*.commands"  -- "$cur"
-                    compgen -W "$options" | grep "^$cur"
+                    compgen -W "$options" -- "$cur"
                 ) )
             ;;
     esac
