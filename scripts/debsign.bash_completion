@@ -41,12 +41,14 @@ _debsign_completion () {
                     compgen -G "${cur}*.commands"
                     compgen -W "${options[*]}" -- "$cur"
                 ) )
+            compopt -o filenames
+            compopt -o plusdirs
             ;;
     esac
 
     return 0
 
-} && complete -F _debsign_completion -o filenames debsign
+} && complete -F _debsign_completion debsign
 
 
 # Local variables:

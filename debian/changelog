@@ -45,7 +45,12 @@ devscripts (2.22.2) UNRELEASED; urgency=medium
   * README: Drop reference to 'bazaar' (1.x) package that has long been
     removed from Debian.  MR: !264
 
- -- Mattia Rizzolo <mattia@debian.org>  Sun, 23 Jan 2022 18:04:17 +0100
+  [ Ben Finney ]
+  * debsign:
+    + Correct use of Bash command completion to match file paths.
+      Closes: bug#1012156.
+
+ --
 
 devscripts (2.22.1) unstable; urgency=medium
 
