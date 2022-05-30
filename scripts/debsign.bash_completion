@@ -30,6 +30,14 @@ _debsign_completion () {
             COMPREPLY=( $(compgen -W "$host_options" -- "$cur") )
             ;;
 
+        -m|-e)
+            # The previous option requires an argument, but we
+            # have no feasible way to generate auto-completion matches
+            # for a maintainer identifier. Use an empty set.
+            local maintainer_options=""
+            COMPREPLY=( $(compgen -W "$maintainer_options" -- "$cur") )
+            ;;
+
         -k)
             # Provide completions for GnuPG secret key IDs.
             local keyid_options=$(
