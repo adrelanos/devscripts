@@ -33,6 +33,11 @@ _debsign_completion () {
                 ) )
             ;;
 
+        -p)
+            # Provide completions for available commands.
+            COMPREPLY=( $(compgen -A command -- "$cur") )
+            ;;
+
         --debs-dir)
             # Provide completions for existing directory paths.
             COMPREPLY=( $(compgen -o dirnames -A directory -- "$cur") )
