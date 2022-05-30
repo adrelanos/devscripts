@@ -12,7 +12,7 @@ _debsign_completion () {
     local prev="${COMP_WORDS[COMP_CWORD-1]}"
 
     local options=(
-        -h --help -version
+        -h --help --version
         -r -m -e -k
         -a -t --multi
         -p --debs-dir

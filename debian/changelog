@@ -49,6 +49,8 @@ devscripts (2.22.2) UNRELEASED; urgency=medium
   * debsign:
     + Correct use of Bash command completion to match file paths.
       Closes: bug#1012156.
+    + Correct Bash completion handling of ‘--version’ option.
+      Closes: bug#1012086.
 
  --
 
