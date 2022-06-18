@@ -1,6 +1,10 @@
 devscripts (2.22.3) UNRELEASED; urgency=medium
 
-  * WIP.
+  [ Mattia Rizzolo ]
+  * list-unreleased:
+    + Use find(1)'s -regex filter isntead of piping through grep(1).
+      Thanks to Akbarkhon Variskhanov <akbarkhon.variskhanov@gmail.com>
+      for the patch!  Closes: #1012657
 
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
