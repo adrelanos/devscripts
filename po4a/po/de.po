@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2022-01-10 19:19+0100\n"
+"POT-Creation-Date: 2022-06-18 12:21+0200\n"
 "PO-Revision-Date: 2020-04-25 23:04+0200\n"
 "Last-Translator: Chris Leick <c.leick@vollbio.de>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -249,7 +249,7 @@ msgstr ""
 #: ../scripts/debdiff-apply.1:62 ../scripts/debsnap.1:73 ../scripts/dget.pl:679
 #: ../scripts/dpkg-depcheck.1:96 ../scripts/getbuildlog.1:25
 #: ../scripts/mk-build-deps.pl:111 ../scripts/rmadison.pl:302
-#: ../scripts/sadt.pod:59 ../doc/suspicious-source.1:35 ../doc/what-patch.1:17
+#: ../scripts/sadt.pod:64 ../doc/suspicious-source.1:35 ../doc/what-patch.1:17
 #: ../doc/wrap-and-sort.1:36
 #, no-wrap
 msgid "B<-h>, B<--help>"
@@ -347,7 +347,7 @@ msgstr ""
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
 #: ../scripts/debcommit.pl:949 ../scripts/debdiff.1:251
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:132
-#: ../scripts/debrepro.pod:152 ../scripts/debrelease.1:132
+#: ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132
 #: ../scripts/deb-reversion.dbk:247 ../scripts/deb-why-removed.pl:247
 #: ../scripts/debrsign.1:66 ../scripts/debsign.1:132 ../scripts/debsnap.1:138
 #: ../scripts/debuild.1:447 ../scripts/dep3changelog.1:28
@@ -359,7 +359,7 @@ msgstr ""
 #: ../scripts/mk-origtargz.pl:210 ../scripts/nmudiff.1:121
 #: ../scripts/origtargz.pl:162 ../scripts/plotchangelog.1:124
 #: ../scripts/pts-subscribe.1:51 ../scripts/rc-alert.1:121
-#: ../scripts/rmadison.pl:399 ../scripts/sadt.pod:69 ../scripts/salsa.pl:869
+#: ../scripts/rmadison.pl:399 ../scripts/sadt.pod:74 ../scripts/salsa.pl:869
 #: ../scripts/tagpending.pl:149 ../scripts/uscan.pl:2094
 #: ../scripts/uupdate.1:189 ../doc/what-patch.1:35
 #: ../scripts/who-permits-upload.pl:167 ../scripts/wnpp-alert.1:29
@@ -399,7 +399,7 @@ msgstr ""
 #: ../scripts/debchange.1:488 ../scripts/debcheckout.pl:236
 #: ../scripts/debclean.1:113 ../scripts/debcommit.pl:945
 #: ../scripts/debdiff.1:259 ../scripts/debi.1:135 ../scripts/debpkg.1:23
-#: ../scripts/debrepro.pod:156 ../scripts/debrelease.1:136
+#: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136
 #: ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70
 #: ../scripts/debsign.1:144 ../scripts/debuild.1:459
 #: ../scripts/desktop2menu.pl:52 ../scripts/dep3changelog.1:26
@@ -654,8 +654,8 @@ msgid ""
 "30321 normal #inflated severity\", then this program is smart enough to "
 "figure out where the comment is, and include it in the email.  Note that "
 "most shells do strip out such comments before they get to the program, "
-"unless the comment is quoted.  (Something like \"bts severity #85942 normal"
-"\" will not be treated as a comment!)"
+"unless the comment is quoted.  (Something like \"bts severity #85942 "
+"normal\" will not be treated as a comment!)"
 msgstr ""
 "Es ist ebenfalls möglich, der E-Mail an das BTS einen Kommentar beizufügen. "
 "Falls Ihre Shell nicht den Kommentar in einem Befehl wie »bts severity 30321 "
@@ -843,8 +843,8 @@ msgid ""
 "Specify the command to read the mbox.  Must contain a \"B<%s>\" string "
 "(unquoted!), which will be replaced by the name of the mbox file.  The "
 "command will be split on white space and will not be passed to a shell.  "
-"Default is 'B<mutt -f %s>'.  (Also, B<%%> will be substituted by a single B<"
-"%> if this is needed.)"
+"Default is 'B<mutt -f %s>'.  (Also, B<%%> will be substituted by a single "
+"B<%> if this is needed.)"
 msgstr ""
 "gibt den Befehl zum Lesen der Mbox an; muss eine »B<%s>«-Zeichenkette (ohne "
 "Anführungszeichen) enthalten, die durch den Namen der Mbox-Datei ersetzt "
@@ -2096,8 +2096,8 @@ msgstr ""
 #. type: textblock
 #: ../scripts/bts.pl:1468
 msgid ""
-"This is equivalent to the sequence of commands \"B<found> I<bug> I<version>"
-"\", \"B<notfound> I<bug> I<version>\"."
+"This is equivalent to the sequence of commands \"B<found> I<bug> "
+"I<version>\", \"B<notfound> I<bug> I<version>\"."
 msgstr ""
 "Dies ist gleichbedeutend mit der Abfolge der Befehle »B<found> I<Fehler> "
 "I<Version>«, »B<notfound> I<Fehler> I<Version>«."
@@ -10035,7 +10035,7 @@ msgstr ""
 #. type: SH
 #: ../scripts/debdiff-apply.1:105 ../scripts/debsnap.1:143
 #: ../doc/edit-patch.1:37 ../doc/suspicious-source.1:51 ../doc/what-patch.1:27
-#: ../doc/wrap-and-sort.1:86
+#: ../doc/wrap-and-sort.1:98
 #, no-wrap
 msgid "AUTHORS"
 msgstr "AUTOREN"
@@ -10420,8 +10420,8 @@ msgid ""
 "between the two builds."
 msgstr ""
 "Um herauszufinden, was genau sich zwischen den beiden Bauvorgängen geändert "
-"hat, ist B<diff(1)> zwischen I<$AUSGABEVERZ/first/build.sh> und I<"
-"$AUSGABEVERZ/second/build.sh> eine hervorragende Methode."
+"hat, ist B<diff(1)> zwischen I<$AUSGABEVERZ/first/build.sh> und "
+"I<$AUSGABEVERZ/second/build.sh> eine hervorragende Methode."
 
 #. type: =head1
 #: ../scripts/debrepro.pod:53
@@ -10577,28 +10577,74 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debrepro.pod:113
+#, fuzzy
+#| msgid "-b COMMAND, --before-second-build COMMAND"
+msgid "-B COMMAND, --build-command COMMAND"
+msgstr "-b BEFEHL, --before-second-build BEFEHL"
+
+#. type: textblock
+#: ../scripts/debrepro.pod:115
+msgid "Use custom build command. Default: I<dpkg-buildpackage -b -us -uc>."
+msgstr ""
+
+#. type: textblock
+#: ../scripts/debrepro.pod:117
+msgid ""
+"If a custom build command is specified, the restriction of only running "
+"against a Debian source tree is relaxed and you can run debrepro against any "
+"source directory."
+msgstr ""
+
+#. type: =item
+#: ../scripts/debrepro.pod:121
+msgid "-a PATTERN, --artifact-pattern PATTERN"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/debrepro.pod:123
+msgid ""
+"Define a file glob pattern to determine which artifacts need to be compared "
+"across the builds. Default: I<../*.deb>."
+msgstr ""
+
+#. type: =item
+#: ../scripts/debrepro.pod:126
+#, fuzzy
+#| msgid "B<-n>, B<--no-action>"
+msgid "-n, --no-copy"
+msgstr "B<-n>, B<--no-action>"
+
+#. type: textblock
+#: ../scripts/debrepro.pod:128
+msgid ""
+"Do not copy the source directory to the temporary work directory before each "
+"build. Use this to run deprepro against the source directory directly."
+msgstr ""
+
+#. type: =item
+#: ../scripts/debrepro.pod:132
 msgid "-t TIME, --timeout TIME"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debrepro.pod:115
+#: ../scripts/debrepro.pod:134
 msgid ""
 "Apply a timeout to all builds. I<TIME> must be a time specification "
 "compatible with GNU timeout(1)."
 msgstr ""
 
 #. type: =item
-#: ../scripts/debrepro.pod:119
+#: ../scripts/debrepro.pod:138
 msgid "-h, --help"
 msgstr "-h, --help"
 
 #. type: textblock
-#: ../scripts/debrepro.pod:121
+#: ../scripts/debrepro.pod:140
 msgid "Display this help message and exit."
 msgstr "zeigt diese Hilfenachricht und beendet sich."
 
 #. type: SH
-#: ../scripts/debrepro.pod:125 ../scripts/debsnap.1:102
+#: ../scripts/debrepro.pod:144 ../scripts/debsnap.1:102
 #: ../scripts/dscextract.1:20 ../scripts/transition-check.pl:54
 #: ../scripts/uscan.pl:1917 ../scripts/wnpp-check.1:28
 #, no-wrap
@@ -10606,18 +10652,18 @@ msgid "EXIT STATUS"
 msgstr "EXIT-STATUS"
 
 #. type: =item
-#: ../scripts/debrepro.pod:129 ../scripts/transition-check.pl:61
+#: ../scripts/debrepro.pod:148 ../scripts/transition-check.pl:61
 #: ../scripts/who-permits-upload.pl:125
 msgid "0Z<>"
 msgstr "0Z<>"
 
 #. type: textblock
-#: ../scripts/debrepro.pod:131
+#: ../scripts/debrepro.pod:150
 msgid "Package is reproducible."
 msgstr "Paket ist reproduzierbar."
 
 #. type: textblock
-#: ../scripts/debrepro.pod:133
+#: ../scripts/debrepro.pod:152
 msgid ""
 "Reproducible here means that the two builds produced the exactly the same "
 "binaries, under the set of variations that B<debrepro> tests. Other sources "
@@ -10630,43 +10676,43 @@ msgstr ""
 "nicht getestet, können jedoch in freier Wildbahn das Bauen beeinflussen."
 
 #. type: =item
-#: ../scripts/debrepro.pod:138 ../scripts/transition-check.pl:66
+#: ../scripts/debrepro.pod:157 ../scripts/transition-check.pl:66
 #: ../scripts/who-permits-upload.pl:129
 msgid "1Z<>"
 msgstr "1Z<>"
 
 #. type: textblock
-#: ../scripts/debrepro.pod:140
+#: ../scripts/debrepro.pod:159
 msgid "Package is not reproducible."
 msgstr "Paket ist nicht reproduzierbar."
 
 #. type: =item
-#: ../scripts/debrepro.pod:142 ../scripts/who-permits-upload.pl:133
+#: ../scripts/debrepro.pod:161 ../scripts/who-permits-upload.pl:133
 msgid "2Z<>"
 msgstr "2Z<>"
 
 #. type: textblock
-#: ../scripts/debrepro.pod:144
+#: ../scripts/debrepro.pod:163
 msgid "The given input is not a valid Debian source package."
 msgstr "Die angegebene Eingabe ist kein gültiges Debian-Quellpaket."
 
 #. type: =item
-#: ../scripts/debrepro.pod:146
+#: ../scripts/debrepro.pod:165
 msgid "3Z<>"
 msgstr "3Z<>"
 
 #. type: textblock
-#: ../scripts/debrepro.pod:148
+#: ../scripts/debrepro.pod:167
 msgid "Required programs are missing."
 msgstr "Erforderliche Programme fehlen."
 
 #. type: textblock
-#: ../scripts/debrepro.pod:154
+#: ../scripts/debrepro.pod:173
 msgid "diffoscope (1), disorderfs (1), timeout(1)"
 msgstr "diffoscope (1), disorderfs (1), timeout(1)"
 
 #. type: textblock
-#: ../scripts/debrepro.pod:158
+#: ../scripts/debrepro.pod:177
 msgid "Antonio Terceiro <terceiro@debian.org>."
 msgstr "Antonio Terceiro <terceiro@debian.org>."
 
@@ -10948,12 +10994,12 @@ msgstr "einfaches Skript, um die Version einer .deb-Datei zu ändern"
 #: ../scripts/deb-reversion.dbk:72
 msgid ""
 "<command>&dhcommand;</command> <arg choice=\"opt\"> <replaceable>options</"
-"replaceable> </arg> <replaceable> .deb-file</replaceable> <arg choice=\"opt"
-"\" rep=\"repeat\"><replaceable>log message</replaceable></arg>"
+"replaceable> </arg> <replaceable> .deb-file</replaceable> <arg "
+"choice=\"opt\" rep=\"repeat\"><replaceable>log message</replaceable></arg>"
 msgstr ""
 "<command>&dhcommand;</command> <arg choice=\"opt\"> <replaceable>Optionen</"
-"replaceable> </arg> <replaceable> .deb-Datei</replaceable> <arg choice=\"opt"
-"\" rep=\"repeat\"><replaceable>log message</replaceable></arg>"
+"replaceable> </arg> <replaceable> .deb-Datei</replaceable> <arg "
+"choice=\"opt\" rep=\"repeat\"><replaceable>log message</replaceable></arg>"
 
 #. type: Content of: <refentry><refsect1><para>
 #: ../scripts/deb-reversion.dbk:85
@@ -11012,12 +11058,12 @@ msgid ""
 "With <option>-k <replaceable class=\"parameter\">hook</replaceable></"
 "option>, a hook script may be specified, which is run on the unpacked binary "
 "packages just before it is repacked. If you want to write changelog entries "
-"from within the hook, use '<command>dch -a -- <replaceable class=\"parameter"
-"\">your message</replaceable></command>'.  (Alternatively, do not give a "
-"changelog entry on the <command>&dhcommand;</command> command line and "
-"<command>dch</command> will be called automatically.)  The hook command must "
-"be placed in quotes if it has more than one word; it is called via "
-"<command>sh -c</command>."
+"from within the hook, use '<command>dch -a -- <replaceable "
+"class=\"parameter\">your message</replaceable></command>'.  (Alternatively, "
+"do not give a changelog entry on the <command>&dhcommand;</command> command "
+"line and <command>dch</command> will be called automatically.)  The hook "
+"command must be placed in quotes if it has more than one word; it is called "
+"via <command>sh -c</command>."
 msgstr ""
 "Mit <option>-k <replaceable class=\"parameter\">Hook</replaceable></option> "
 "kann ein Hook-Skript angegeben werden, das auf den entpackten Binärpaketen "
@@ -11045,8 +11091,8 @@ msgid ""
 "<option>--new-version</option> <replaceable class=\"parameter\">new-version</"
 "replaceable>"
 msgstr ""
-"<option>--new-version</option> <replaceable class=\"parameter"
-"\">neue_Version</replaceable>"
+"<option>--new-version</option> <replaceable "
+"class=\"parameter\">neue_Version</replaceable>"
 
 #. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: ../scripts/deb-reversion.dbk:135
@@ -11074,8 +11120,8 @@ msgid ""
 "<option>--old-version</option> <replaceable class=\"parameter\">old-version</"
 "replaceable>"
 msgstr ""
-"<option>--old-version</option> <replaceable class=\"parameter"
-"\">alte_Version</replaceable>"
+"<option>--old-version</option> <replaceable "
+"class=\"parameter\">alte_Version</replaceable>"
 
 #. type: Content of: <refentry><refsect1><variablelist><varlistentry><listitem><para>
 #: ../scripts/deb-reversion.dbk:149
@@ -11393,7 +11439,7 @@ msgid "B<-h>, B<-?>, B<--help>"
 msgstr "B<-h>, B<--help>"
 
 #. type: textblock
-#: ../scripts/deb-why-removed.pl:227 ../scripts/sadt.pod:61
+#: ../scripts/deb-why-removed.pl:227 ../scripts/sadt.pod:66
 msgid "Show a help message and exit."
 msgstr "zeigt eine Hilfenachricht und wird beendet."
 
@@ -12004,9 +12050,10 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/debsnap.1:47
-#, no-wrap
-msgid "B<--list>"
-msgstr "B<--list>"
+#, fuzzy, no-wrap
+#| msgid "B<-l>, B<--list-files>"
+msgid "B<-l>, B<--list>"
+msgstr "B<-l>, B<--list-files>"
 
 #. type: Plain text
 #: ../scripts/debsnap.1:50
@@ -12866,9 +12913,9 @@ msgid ""
 "underscores!) or as a command line option B<--signing-hook-foo>.  The "
 "command will have certain percent substitutions made on it: B<%%> will be "
 "replaced by a single B<%> sign, B<%p> will be replaced by the package name, "
-"B<%v> by the package version number, B<%s> by the source version number, B<"
-"%u> by the upstream version number.  Neither B<%s> nor B<%u> will contain an "
-"epoch.  B<%a> will be B<1> if the immediately following action is to be "
+"B<%v> by the package version number, B<%s> by the source version number, "
+"B<%u> by the upstream version number.  Neither B<%s> nor B<%u> will contain "
+"an epoch.  B<%a> will be B<1> if the immediately following action is to be "
 "performed and B<0> if not (for example, in the B<dpkg-source> hook, B<%a> "
 "will become B<1> if B<dpkg-source> is to be run and B<0> if not).  Then it "
 "will be handed to the shell to deal with, so it can include redirections and "
@@ -13671,9 +13718,13 @@ msgstr "I<archpath>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:35
+#, fuzzy
+#| msgid ""
+#| "Prints arch (tla/Bazaar) package names. Also supports calculating the "
+#| "package names for other branches. [tla | bazaar]"
 msgid ""
-"Prints arch (tla/Bazaar) package names. Also supports calculating the "
-"package names for other branches. [tla | bazaar]"
+"Prints arch (tla/Bazaar 1.x) package names. Also supports calculating the "
+"package names for other branches. [tla]"
 msgstr ""
 "gibt Architekturpaketnamen (tla/Bazaar) aus. Unterstützt auch die Berechnung "
 "von Paketnamen für andere Zweige. [tla | bazaar]"
@@ -14631,7 +14682,9 @@ msgstr "I<sadt>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:153
-msgid "run DEP-8 tests. [python3-debian]"
+#, fuzzy
+#| msgid "run DEP-8 tests. [python3-debian]"
+msgid "run DEP-8 tests. [python3-debian, autodep8]"
 msgstr "führt DEP-8-Tests durch. [python3-debian]"
 
 #. type: IP
@@ -15593,8 +15646,8 @@ msgid ""
 "disabled with I<-feature>.  The currently recognised features are:"
 msgstr ""
 "aktiviert oder deaktiviert Funktionalitäten, die in einer durch Kommas "
-"getrennten I<LISTE> wie folgt angegeben sind. Eine Funktionalität mit I<"
-"+Funktionalität> oder nur I<Funktionalität> ist aktiviert und eine mit I<-"
+"getrennten I<LISTE> wie folgt angegeben sind. Eine Funktionalität mit "
+"I<+Funktionalität> oder nur I<Funktionalität> ist aktiviert und eine mit I<-"
 "Funktionalität> ist deaktiviert. Die derzeit bekannten Funktionalitäten sind:"
 
 #. type: TP
@@ -19839,8 +19892,8 @@ msgstr "B<--include-dists>, B<-d>"
 #: ../scripts/rc-alert.1:52
 msgid ""
 "A list of distributions which the bug must apply to, in the format used for "
-"output.  For example, to include bugs affecting testing or unstable, use \"TU"
-"\"."
+"output.  For example, to include bugs affecting testing or unstable, use "
+"\"TU\"."
 msgstr ""
 "eine Liste der Distributionen, für die der Fehlerbericht gelten muss, in dem "
 "für die Ausgabe benutzten Format. Um zum Beispiel Fehler einzuschließen, die "
@@ -20487,26 +20540,40 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/sadt.pod:55
+#, fuzzy
+#| msgid "B<--nodate>, B<--no-date>"
+msgid "B<--run-autodep8>, B<--no-run-autodep8>"
+msgstr "B<--nodate>, B<--no-date>"
+
+#. type: textblock
+#: ../scripts/sadt.pod:57
+msgid ""
+"Control whether to run autodep8(1) to determine the tests to run.  By "
+"default, autodep8 will be run."
+msgstr ""
+
+#. type: =item
+#: ../scripts/sadt.pod:60
 msgid "B<--ignore-restriction>=I<restriction>"
 msgstr "B<--ignore-restriction>=I<Restriktion>"
 
 #. type: textblock
-#: ../scripts/sadt.pod:57
+#: ../scripts/sadt.pod:62
 msgid "Don't skip tests that declare the I<restriction>."
 msgstr "überspringt keine Tests, die die I<Restriktion> deklarieren."
 
 #. type: =head1
-#: ../scripts/sadt.pod:65
+#: ../scripts/sadt.pod:70
 msgid "CONFORMING TO"
 msgstr "KONFORM ZU"
 
 #. type: textblock
-#: ../scripts/sadt.pod:67
+#: ../scripts/sadt.pod:72
 msgid "README.package-tests shipped by autopkgtest 2.7.2"
 msgstr "README.package-tests, bei Autopkgtest 2.7.2 mitgeliefert"
 
 #. type: textblock
-#: ../scripts/sadt.pod:71
+#: ../scripts/sadt.pod:76
 msgid "B<adt-run>(1)"
 msgstr "B<adt-run>(1)"
 
@@ -22596,7 +22663,7 @@ msgstr ""
 "E<lt>bdrung@debian.orgE<gt> geschrieben."
 
 #. type: Plain text
-#: ../doc/suspicious-source.1:55 ../doc/wrap-and-sort.1:90
+#: ../doc/suspicious-source.1:55 ../doc/wrap-and-sort.1:102
 msgid "Both are released under the ISC license."
 msgstr "Beide wurden unter der ISC-Lizenz veröffentlicht."
 
@@ -24014,8 +24081,8 @@ msgstr ""
 msgid ""
 "If the current directory is a git repository and the searched repository is "
 "listed among the registered \"remotes\", then uscan will use it instead of "
-"cloning separately.  The only local change is that uscan will run a \"fetch"
-"\" command to refresh the repository."
+"cloning separately.  The only local change is that uscan will run a "
+"\"fetch\" command to refresh the repository."
 msgstr ""
 "Falls das aktuelle Verzeichnis ein Git-Depot ist und das gesuchte Depot eine "
 "der registrierten »externen« aufgeführt ist, wird Uscan es benutzen, statt "
@@ -24705,8 +24772,8 @@ msgstr ""
 #. type: textblock
 #: ../scripts/uscan.pl:681
 msgid ""
-"Each mangling I<rule> cannot contain B<;> (semicolon), B<,> (comma), or B<"
-"\"> (double quote)."
+"Each mangling I<rule> cannot contain B<;> (semicolon), B<,> (comma), or "
+"B<\"> (double quote)."
 msgstr ""
 "Keine Zerlegungs-I<Regel> kann B<;> (Strichpunkt), B<,> (Komma) oder B<\"> "
 "(doppeltes Anführungszeichen) enthalten."
@@ -24714,11 +24781,11 @@ msgstr ""
 #. type: textblock
 #: ../scripts/uscan.pl:684
 msgid ""
-"Each mangling I<rule> behaves as if a Perl command \"I<$string> B<=~> I<rule>"
-"\" is executed.  There are some notable details."
+"Each mangling I<rule> behaves as if a Perl command \"I<$string> B<=~> "
+"I<rule>\" is executed.  There are some notable details."
 msgstr ""
-"Jede Zerlegungs-I<Regel> verhält sich, als ob ein Perl-Befehl »I<"
-"$Zeichenkette> B<=~> I<Regel>« ausgeführt würde. Es gibt einige "
+"Jede Zerlegungs-I<Regel> verhält sich, als ob ein Perl-Befehl "
+"»I<$Zeichenkette> B<=~> I<Regel>« ausgeführt würde. Es gibt einige "
 "beachtenswerte Einzelheiten."
 
 #. type: =item
@@ -24735,9 +24802,9 @@ msgstr "B<s/>I<regulärer_Ausdruck>B</>I<Ersatz>B</>I<Optionen>"
 #: ../scripts/uscan.pl:695
 msgid ""
 "Regex pattern match and replace the target string.  Only the B<g>, B<i> and "
-"B<x> flags are available.  Use the B<$1> syntax for back references (No B<"
-"\\1> syntax).  Code execution is not allowed (i.e. no B<(?{})> or B<(??{})> "
-"constructs)."
+"B<x> flags are available.  Use the B<$1> syntax for back references (No "
+"B<\\1> syntax).  Code execution is not allowed (i.e. no B<(?{})> or B<(??"
+"{})> constructs)."
 msgstr ""
 "gleicht Muster eines regulären Ausdrucks ab und ersetzt die "
 "Zielzeichenkette. Nur die Schalter B<g>, B<i> und B<x> sind verfügbar. "
@@ -25247,8 +25314,8 @@ msgid ""
 "So the combined options are set as B<opts=\"dversionmangle=s/\\+dfsg\\d*$// ,"
 "repacksuffix=+dfsg1\">, instead."
 msgstr ""
-"Daher werden die kombinierten Optionen stattdessen als B<opts="
-"\"dversionmangle=s/\\+dfsg\\d*$// ,repacksuffix=+dfsg1\"> gesetzt."
+"Daher werden die kombinierten Optionen stattdessen als "
+"B<opts=\"dversionmangle=s/\\+dfsg\\d*$// ,repacksuffix=+dfsg1\"> gesetzt."
 
 #. type: textblock
 #: ../scripts/uscan.pl:915
@@ -26083,8 +26150,8 @@ msgid ""
 "can be added to the upstream version as:"
 msgstr ""
 "Die Option B<oversionmangle> kann benutzt werden, um die Version des Quell-"
-"Tarballs  (B<.orig.tar.gz> und B<.orig-bar.tar.gz>) zu verarbeiten. B<"
-"+dfsg1> kann der Version der Ursprungsautoren zum Beispiel wie folgt "
+"Tarballs  (B<.orig.tar.gz> und B<.orig-bar.tar.gz>) zu verarbeiten. "
+"B<+dfsg1> kann der Version der Ursprungsautoren zum Beispiel wie folgt "
 "hinzugefügt werden:"
 
 #. type: verbatim
@@ -26465,7 +26532,7 @@ msgstr ""
 msgid ""
 "  version=4\n"
 "  https://pypi.python.org/packages/source/<initial>/<project>/ \\\n"
-"      <tar-name>-@@ANY_VERSION@@ARCHIVE_EXT@\n"
+"      <tar-name>-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
@@ -26862,8 +26929,8 @@ msgstr ""
 msgid ""
 "Please note that a local shallow copy of the git repository is made with "
 "\"B<git clone --bare --depth=1> ...\" normally in the target directory.  "
-"B<uscan> generates the new upstream version with \"B<git log --date=format:%Y"
-"%m%d --pretty=0.0~git%cd.%h>\" on this local copy of repository as its "
+"B<uscan> generates the new upstream version with \"B<git log --date=format:"
+"%Y%m%d --pretty=0.0~git%cd.%h>\" on this local copy of repository as its "
 "default behavior."
 msgstr ""
 "Bitte beachten Sie, dass eine lokale oberflächlich mit »B<git clone --bare --"
@@ -29703,8 +29770,8 @@ msgid ""
 "B<wnpp-alert> to the previous output (cached in the file I<wnpp-diff>) and "
 "output the differences."
 msgstr ""
-"vergleicht die Ausgabe von B<wnpp-alert>, falls das Verzeichnis I<"
-"$XDG_CACHE_HOME/devscripts> existiert, mit der vorherigen Ausgabe (in der "
+"vergleicht die Ausgabe von B<wnpp-alert>, falls das Verzeichnis "
+"I<$XDG_CACHE_HOME/devscripts> existiert, mit der vorherigen Ausgabe (in der "
 "Datei I<wnpp-diff> zwischengespeichert) und gibt die Unterschiede aus."
 
 #. type: Plain text
@@ -30020,8 +30087,36 @@ msgstr ""
 "verändert keine Datei, gibt stattdessen nur die Dateien aus, die verändert "
 "würden."
 
+#. type: TP
+#: ../doc/wrap-and-sort.1:86
+#, no-wrap
+msgid "B<--experimental-rts-parser>"
+msgstr ""
+
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:89
+#: ../doc/wrap-and-sort.1:90
+msgid ""
+"Enable the experimental round-trip safe parser.  When enabled, most comments "
+"in deb822 control will be preserved."
+msgstr ""
+
+#. type: Plain text
+#: ../doc/wrap-and-sort.1:94
+msgid ""
+"The option is a temporary means to enable users to opt-in to this new "
+"experimental feature. The option will be removed once the new parser is "
+"mature enough and is ready to unconditionally replace the previous parser."
+msgstr ""
+
+#. type: Plain text
+#: ../doc/wrap-and-sort.1:97
+msgid ""
+"This option requires python-debian version 0.1.43 or later to work.  "
+"However, some features will require 0.1.44 or later."
+msgstr ""
+
+#. type: Plain text
+#: ../doc/wrap-and-sort.1:101
 msgid ""
 "B<wrap-and-sort> and this manpage have been written by Benjamin Drung "
 "E<lt>bdrung@debian.orgE<gt>."
@@ -30173,6 +30268,10 @@ msgid ""
 msgstr ""
 "Diese Handbuchseite wurde für das Paket B<devscripts> durch den "
 "Paketbetreuer Julian Gilbey E<lt>jdg@debian.orgE<gt> geschrieben."
+
+#, no-wrap
+#~ msgid "B<--list>"
+#~ msgstr "B<--list>"
 
 #~ msgid "Or using the special strings:"
 #~ msgstr "oder mittels spezieller Zeichenketten:"

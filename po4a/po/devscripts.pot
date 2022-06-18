@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2022-01-10 19:19+0100\n"
+"POT-Creation-Date: 2022-06-18 12:21+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -244,7 +244,7 @@ msgstr ""
 #: ../scripts/debdiff-apply.1:62 ../scripts/debsnap.1:73 ../scripts/dget.pl:679
 #: ../scripts/dpkg-depcheck.1:96 ../scripts/getbuildlog.1:25
 #: ../scripts/mk-build-deps.pl:111 ../scripts/rmadison.pl:302
-#: ../scripts/sadt.pod:59 ../doc/suspicious-source.1:35 ../doc/what-patch.1:17
+#: ../scripts/sadt.pod:64 ../doc/suspicious-source.1:35 ../doc/what-patch.1:17
 #: ../doc/wrap-and-sort.1:36
 #, no-wrap
 msgid "B<-h>, B<--help>"
@@ -322,7 +322,7 @@ msgstr ""
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
 #: ../scripts/debcommit.pl:949 ../scripts/debdiff.1:251
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:132
-#: ../scripts/debrepro.pod:152 ../scripts/debrelease.1:132
+#: ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132
 #: ../scripts/deb-reversion.dbk:247 ../scripts/deb-why-removed.pl:247
 #: ../scripts/debrsign.1:66 ../scripts/debsign.1:132 ../scripts/debsnap.1:138
 #: ../scripts/debuild.1:447 ../scripts/dep3changelog.1:28
@@ -334,7 +334,7 @@ msgstr ""
 #: ../scripts/mk-origtargz.pl:210 ../scripts/nmudiff.1:121
 #: ../scripts/origtargz.pl:162 ../scripts/plotchangelog.1:124
 #: ../scripts/pts-subscribe.1:51 ../scripts/rc-alert.1:121
-#: ../scripts/rmadison.pl:399 ../scripts/sadt.pod:69 ../scripts/salsa.pl:869
+#: ../scripts/rmadison.pl:399 ../scripts/sadt.pod:74 ../scripts/salsa.pl:869
 #: ../scripts/tagpending.pl:149 ../scripts/uscan.pl:2094
 #: ../scripts/uupdate.1:189 ../doc/what-patch.1:35
 #: ../scripts/who-permits-upload.pl:167 ../scripts/wnpp-alert.1:29
@@ -371,7 +371,7 @@ msgstr ""
 #: ../scripts/debchange.1:488 ../scripts/debcheckout.pl:236
 #: ../scripts/debclean.1:113 ../scripts/debcommit.pl:945
 #: ../scripts/debdiff.1:259 ../scripts/debi.1:135 ../scripts/debpkg.1:23
-#: ../scripts/debrepro.pod:156 ../scripts/debrelease.1:136
+#: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136
 #: ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70
 #: ../scripts/debsign.1:144 ../scripts/debuild.1:459
 #: ../scripts/desktop2menu.pl:52 ../scripts/dep3changelog.1:26
@@ -8042,7 +8042,7 @@ msgstr ""
 #. type: SH
 #: ../scripts/debdiff-apply.1:105 ../scripts/debsnap.1:143
 #: ../doc/edit-patch.1:37 ../doc/suspicious-source.1:51 ../doc/what-patch.1:27
-#: ../doc/wrap-and-sort.1:86
+#: ../doc/wrap-and-sort.1:98
 #, no-wrap
 msgid "AUTHORS"
 msgstr ""
@@ -8471,28 +8471,70 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debrepro.pod:113
-msgid "-t TIME, --timeout TIME"
+msgid "-B COMMAND, --build-command COMMAND"
 msgstr ""
 
 #. type: textblock
 #: ../scripts/debrepro.pod:115
+msgid "Use custom build command. Default: I<dpkg-buildpackage -b -us -uc>."
+msgstr ""
+
+#. type: textblock
+#: ../scripts/debrepro.pod:117
+msgid ""
+"If a custom build command is specified, the restriction of only running "
+"against a Debian source tree is relaxed and you can run debrepro against any "
+"source directory."
+msgstr ""
+
+#. type: =item
+#: ../scripts/debrepro.pod:121
+msgid "-a PATTERN, --artifact-pattern PATTERN"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/debrepro.pod:123
+msgid ""
+"Define a file glob pattern to determine which artifacts need to be compared "
+"across the builds. Default: I<../*.deb>."
+msgstr ""
+
+#. type: =item
+#: ../scripts/debrepro.pod:126
+msgid "-n, --no-copy"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/debrepro.pod:128
+msgid ""
+"Do not copy the source directory to the temporary work directory before each "
+"build. Use this to run deprepro against the source directory directly."
+msgstr ""
+
+#. type: =item
+#: ../scripts/debrepro.pod:132
+msgid "-t TIME, --timeout TIME"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/debrepro.pod:134
 msgid ""
 "Apply a timeout to all builds. I<TIME> must be a time specification "
 "compatible with GNU timeout(1)."
 msgstr ""
 
 #. type: =item
-#: ../scripts/debrepro.pod:119
+#: ../scripts/debrepro.pod:138
 msgid "-h, --help"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debrepro.pod:121
+#: ../scripts/debrepro.pod:140
 msgid "Display this help message and exit."
 msgstr ""
 
 #. type: SH
-#: ../scripts/debrepro.pod:125 ../scripts/debsnap.1:102
+#: ../scripts/debrepro.pod:144 ../scripts/debsnap.1:102
 #: ../scripts/dscextract.1:20 ../scripts/transition-check.pl:54
 #: ../scripts/uscan.pl:1917 ../scripts/wnpp-check.1:28
 #, no-wrap
@@ -8500,18 +8542,18 @@ msgid "EXIT STATUS"
 msgstr ""
 
 #. type: =item
-#: ../scripts/debrepro.pod:129 ../scripts/transition-check.pl:61
+#: ../scripts/debrepro.pod:148 ../scripts/transition-check.pl:61
 #: ../scripts/who-permits-upload.pl:125
 msgid "0Z<>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debrepro.pod:131
+#: ../scripts/debrepro.pod:150
 msgid "Package is reproducible."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debrepro.pod:133
+#: ../scripts/debrepro.pod:152
 msgid ""
 "Reproducible here means that the two builds produced the exactly the same "
 "binaries, under the set of variations that B<debrepro> tests. Other sources "
@@ -8520,43 +8562,43 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/debrepro.pod:138 ../scripts/transition-check.pl:66
+#: ../scripts/debrepro.pod:157 ../scripts/transition-check.pl:66
 #: ../scripts/who-permits-upload.pl:129
 msgid "1Z<>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debrepro.pod:140
+#: ../scripts/debrepro.pod:159
 msgid "Package is not reproducible."
 msgstr ""
 
 #. type: =item
-#: ../scripts/debrepro.pod:142 ../scripts/who-permits-upload.pl:133
+#: ../scripts/debrepro.pod:161 ../scripts/who-permits-upload.pl:133
 msgid "2Z<>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debrepro.pod:144
+#: ../scripts/debrepro.pod:163
 msgid "The given input is not a valid Debian source package."
 msgstr ""
 
 #. type: =item
-#: ../scripts/debrepro.pod:146
+#: ../scripts/debrepro.pod:165
 msgid "3Z<>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debrepro.pod:148
+#: ../scripts/debrepro.pod:167
 msgid "Required programs are missing."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debrepro.pod:154
+#: ../scripts/debrepro.pod:173
 msgid "diffoscope (1), disorderfs (1), timeout(1)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debrepro.pod:158
+#: ../scripts/debrepro.pod:177
 msgid "Antonio Terceiro <terceiro@debian.org>."
 msgstr ""
 
@@ -9126,7 +9168,7 @@ msgid "B<-h>, B<-?>, B<--help>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/deb-why-removed.pl:227 ../scripts/sadt.pod:61
+#: ../scripts/deb-why-removed.pl:227 ../scripts/sadt.pod:66
 msgid "Show a help message and exit."
 msgstr ""
 
@@ -9606,7 +9648,7 @@ msgstr ""
 #. type: TP
 #: ../scripts/debsnap.1:47
 #, no-wrap
-msgid "B<--list>"
+msgid "B<-l>, B<--list>"
 msgstr ""
 
 #. type: Plain text
@@ -10915,8 +10957,8 @@ msgstr ""
 #. type: Plain text
 #: ../doc/devscripts.1:35
 msgid ""
-"Prints arch (tla/Bazaar) package names. Also supports calculating the "
-"package names for other branches. [tla | bazaar]"
+"Prints arch (tla/Bazaar 1.x) package names. Also supports calculating the "
+"package names for other branches. [tla]"
 msgstr ""
 
 #. type: IP
@@ -11703,7 +11745,7 @@ msgstr ""
 
 #. type: Plain text
 #: ../doc/devscripts.1:153
-msgid "run DEP-8 tests. [python3-debian]"
+msgid "run DEP-8 tests. [python3-debian, autodep8]"
 msgstr ""
 
 #. type: IP
@@ -16406,26 +16448,38 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/sadt.pod:55
-msgid "B<--ignore-restriction>=I<restriction>"
+msgid "B<--run-autodep8>, B<--no-run-autodep8>"
 msgstr ""
 
 #. type: textblock
 #: ../scripts/sadt.pod:57
+msgid ""
+"Control whether to run autodep8(1) to determine the tests to run.  By "
+"default, autodep8 will be run."
+msgstr ""
+
+#. type: =item
+#: ../scripts/sadt.pod:60
+msgid "B<--ignore-restriction>=I<restriction>"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/sadt.pod:62
 msgid "Don't skip tests that declare the I<restriction>."
 msgstr ""
 
 #. type: =head1
-#: ../scripts/sadt.pod:65
+#: ../scripts/sadt.pod:70
 msgid "CONFORMING TO"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/sadt.pod:67
+#: ../scripts/sadt.pod:72
 msgid "README.package-tests shipped by autopkgtest 2.7.2"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/sadt.pod:71
+#: ../scripts/sadt.pod:76
 msgid "B<adt-run>(1)"
 msgstr ""
 
@@ -17782,8 +17836,8 @@ msgstr ""
 #: ../scripts/salsa.pl:625
 #, no-wrap
 msgid ""
-"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline "
-"debian/devscripts\n"
+"  salsa update_safe --ci-config-path "
+"recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
 "\n"
 msgstr ""
 
@@ -18475,7 +18529,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../doc/suspicious-source.1:55 ../doc/wrap-and-sort.1:90
+#: ../doc/suspicious-source.1:55 ../doc/wrap-and-sort.1:102
 msgid "Both are released under the ISC license."
 msgstr ""
 
@@ -21254,7 +21308,7 @@ msgstr ""
 msgid ""
 "  version=4\n"
 "  https://pypi.python.org/packages/source/<initial>/<project>/ \\\n"
-"      <tar-name>-@@ANY_VERSION@@ARCHIVE_EXT@\n"
+"      <tar-name>-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 
@@ -23961,8 +24015,36 @@ msgstr ""
 msgid "Do not modify any file, instead only print the files that would be modified."
 msgstr ""
 
+#. type: TP
+#: ../doc/wrap-and-sort.1:86
+#, no-wrap
+msgid "B<--experimental-rts-parser>"
+msgstr ""
+
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:89
+#: ../doc/wrap-and-sort.1:90
+msgid ""
+"Enable the experimental round-trip safe parser.  When enabled, most comments "
+"in deb822 control will be preserved."
+msgstr ""
+
+#. type: Plain text
+#: ../doc/wrap-and-sort.1:94
+msgid ""
+"The option is a temporary means to enable users to opt-in to this new "
+"experimental feature. The option will be removed once the new parser is "
+"mature enough and is ready to unconditionally replace the previous parser."
+msgstr ""
+
+#. type: Plain text
+#: ../doc/wrap-and-sort.1:97
+msgid ""
+"This option requires python-debian version 0.1.43 or later to work.  "
+"However, some features will require 0.1.44 or later."
+msgstr ""
+
+#. type: Plain text
+#: ../doc/wrap-and-sort.1:101
 msgid ""
 "B<wrap-and-sort> and this manpage have been written by Benjamin Drung "
 "E<lt>bdrung@debian.orgE<gt>."
