@@ -6,6 +6,11 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
       Thanks to Akbarkhon Variskhanov <akbarkhon.variskhanov@gmail.com>
       for the patch!  Closes: #1012657
 
+  [ Edward Betts ]
+  * Remove procmail examples. Procmail is a security liability and has been
+    abandoned upstream for the last two decades.
+    See https://anarc.at/blog/2022-03-02-procmail-considered-harmful/
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium

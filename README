@@ -312,9 +312,8 @@ And now, in alphabetical order, the scripts:
 - wrap-and-sort: wrap long lines and sort items in packaging files.
   [python3-debian]
 
-- /usr/share/doc/devscripts/examples: This directory contains examples of
-  procmail and exim scripts for sorting mail arriving to Debian
-  mailing lists.
+- /usr/share/doc/devscripts/examples: This directory contains an example
+  exim script for sorting mail arriving to Debian mailing lists.
 
 Typical Maintenance cycle with devscripts
 -----------------------------------------
