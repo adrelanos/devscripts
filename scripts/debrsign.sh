@@ -32,7 +32,7 @@
 # Abort if anything goes wrong
 set -e
 
-PROGNAME=`basename $0`
+PROGNAME=${0##*/}
 
 usage () {
     echo \

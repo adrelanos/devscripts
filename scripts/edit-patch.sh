@@ -22,6 +22,7 @@
 
 set -e
 
+PROGNAME=${0##*/}
 
 PATCHSYSTEM="unknown"
 PATCHNAME="no-patch-name"
@@ -293,9 +294,9 @@ main() {
     normalize_patch_path
     normalize_patch_extension
     handle_file_patch
-    if [ "$(basename $0 .sh)" = "edit-patch" ]; then
+    if [ "${PROGNAME%.sh}" = edit-patch ]; then
         edit_patch_$PATCHSYSTEM $PATCHNAME
-    elif [ "$(basename $0 .sh)" = "add-patch" ]; then
+    elif [ "${PROGNAME%.sh}" = add-patch ]; then
         add_patch_$PATCHSYSTEM $1 $PATCHNAME
     else
         fatal_error "Unknown script name: $0"

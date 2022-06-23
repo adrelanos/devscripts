@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-PROGNAME=`basename $0`
+PROGNAME=${0##*/}
 
 if [ $# -gt 0 ]; then
     case $1 in

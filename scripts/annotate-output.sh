@@ -20,7 +20,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-progname=$(basename $0)
+PROGNAME=${0##*/}
 
 addtime ()
 {
@@ -45,7 +45,7 @@ addprefix ()
 usage ()
 {
 	echo \
-"Usage: $progname [options] program [args ...]
+"Usage: $PROGNAME [options] program [args ...]
   Run program and annotate STDOUT/STDERR with a timestamp.
 
   Options:

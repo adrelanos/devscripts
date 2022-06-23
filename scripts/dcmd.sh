@@ -33,7 +33,7 @@
 # c531310b18773d943249cfaa8b539a9b6e14b8f4  rcs_5.7-23_amd64.changes
 # $
 
-PROGNAME=`basename $0`
+PROGNAME=${0##*/}
 
 version () {
     echo \

@@ -15,7 +15,7 @@
 
 set -e
 
-PROGNAME="${0##*/}"
+PROGNAME=${0##*/}
 # TODO: Remove use of OLDCACHEDDIR post-Stretch
 OLDCACHEDIR=~/.devscripts_cache
 OLDCACHEDDIFF="${OLDCACHEDIR}/wnpp-diff"

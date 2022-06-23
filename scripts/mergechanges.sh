@@ -21,7 +21,7 @@
 
 set -e
 
-PROGNAME=`basename $0`
+PROGNAME=${0##*/}
 
 synopsis () {
     echo "Usage: $PROGNAME [-h|--help|--version] [-d] [-S|--source] [-i|--indep] [-f] <file1> <file2> [<file> ...]"
@@ -83,7 +83,7 @@ while [ $# -gt 0 ]; do
 	    shift
 	    ;;
 	-*)
-	    echo "Unrecognised option $1.  Use $progname --help for help" >&2
+	    echo "Unrecognised option $1.  Use $PROGNAME --help for help" >&2
 	    exit 1
 	    ;;
 	*)

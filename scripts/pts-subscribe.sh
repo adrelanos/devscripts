@@ -3,7 +3,7 @@ set -e
 
 # Subscribe to the PTS for a specified package for a limited length of time
 
-PROGNAME=`basename $0`
+PROGNAME=${0##*/}
 MODIFIED_CONF_MSG='Default settings modified by devscripts configuration files:'
 
 usage () {

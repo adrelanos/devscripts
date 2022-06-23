@@ -2,7 +2,7 @@
 
 set -e
 
-PROGNAME=`basename $0`
+PROGNAME=${0##*/}
 MODIFIED_CONF_MSG='Default settings modified by devscripts configuration files:'
 
 usage () {
@@ -201,7 +201,7 @@ for i in $directories; do
 	    -e 'else { eval "exit (basename(\$pwd) =~ /^$re\$/ ? 0:1);"; }'
 	then
 	    echo "Full directory path `pwd` does not match package name, skipping." >&2
-	    echo "Run $progname --help for more information on directory name matching." >&2
+	    echo "Run $PROGNAME --help for more information on directory name matching." >&2
 	    exit
 	fi
     fi
