@@ -187,22 +187,67 @@ class WrapAndSortControl(Control):
         return False
 
 
+class InstallContent:
+
+    __slots__ = ('content', 'comments')
+
+    def __init__(self, content, comments=None):
+        self.content = content
+        self.comments = comments
+
+    def __str__(self):
+        comments = "\n".join(self.comments) + "\n" if self.comments else ""
+        return comments + self.content
+
+    def __eq__(self, other):
+        return self.content == other.content
+
+    def __lt__(self, other):
+        return self.content < other.content
+
+
 class Install:
     def __init__(self, filename, args):
         self.content = None
         self.filename = None
         self.args = args
+        self.leading_comments = None
+        self.trailing_comments = None
         self.open(filename)
 
     def open(self, filename):
         assert os.path.isfile(filename), "%s does not exist." % (filename)
         self.filename = filename
+        comments = []
+        content = []
         with open(filename, encoding="utf8") as f:
-            lines = f.readlines()
-        self.content = [line.strip() for line in lines if line.strip()]
+            # When reading a debhelper file, we want to preserve blocks of comments.
+            #
+            # For the purpose of wrap-and-sort, we generally associate comments with
+            # a line of (non-whitespace) content. Though as special cases, we also
+            # preserve a file starting with a comment (with an empty line before the
+            # first content to distinguish it from a comment to that comment line) as
+            # well as trailing comments (i.e. comments before EOF).
+            for line in f:
+                line = line.strip()
+                if not line:
+                    if comments and not content:
+                        self.leading_comments = InstallContent("", comments=comments)
+                        comments = []
+                    continue
+                if line[0] == '#':
+                    comments.append(line)
+                    continue
+                if comments:
+                    content.append(InstallContent(line, comments=comments))
+                    comments = []
+                else:
+                    content.append(InstallContent(line, comments=None))
+        self.trailing_comments = comments
+        self.content = content
 
     def save(self):
-        to_write = "\n".join(self.content) + "\n"
+        to_write = self._serialize_content()
 
         with open(self.filename, "r+", encoding="utf8") as install_file:
             content = install_file.read()
@@ -211,6 +256,16 @@ class Install:
                     erase_and_write(install_file, to_write)
                 return True
         return False
+
+    def _serialize_content(self):
+        elements = []
+        if self.leading_comments:
+            elements.append(str(self.leading_comments))
+        elements.extend(str(x) for x in self.content)
+        if self.trailing_comments:
+            # Add a space between the last content and the trailing comments for readability
+            elements.append("\n" + "\n".join(self.trailing_comments))
+        return "\n".join(elements) + "\n"
 
     def sort(self):
         self.content = sorted(self.content)
