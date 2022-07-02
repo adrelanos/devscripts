@@ -26,16 +26,10 @@ else
     wrap_and_sort="${WORK_DIR}/../scripts/wrap-and-sort"
 fi
 
-samples="${WORK_DIR}/wrap_and_sort"
-
 . "${WORK_DIR}/test_helper.sh"
 
 oneTimeSetUp() {
-  TEMP_DIR=$(mktemp -d -p /tmp wrap-and-sort.XXXXX)
-}
-
-oneTimeTearDown() {
-  rm -fr "${TEMP_DIR}"
+  TEMP_DIR=$(mktemp -d -p "$SHUNIT_TMPDIR" wrap-and-sort.XXXXX)
 }
 
 # Run as `prepare_and_run_wrap_and_sort <test-name> [args-for-wrap-and-sort]`
