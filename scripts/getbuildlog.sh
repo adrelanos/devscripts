@@ -20,7 +20,7 @@
 
 set -e
 
-PROGNAME=`basename $0`
+PROGNAME=${0##*/}
 
 usage() {
     cat <<EOT

@@ -23,7 +23,7 @@
 
 set -e
 
-PROGNAME=`basename $0 .sh`  # .sh for debugging purposes
+PROGNAME=${0##*/} PROGNAME="${PROGNAME%.sh}" # .sh for debugging purposes
 
 usage () {
     if   [ "$PROGNAME" = cvs-debi ];  then usage_i
@@ -104,11 +104,11 @@ the GNU General Public License, version 2 or later."
 setq() {
     # Variable Value Doc string
     if [ "x$2" = "x" ]; then
-	echo >&2 "$progname: Unable to determine $3"
+	echo >&2 "$PROGNAME: Unable to determine $3"
 	exit 1;
     else
 	if [ ! "x$Verbose" = "x" ]; then
-	    echo "$progname: $3 is $2";
+	    echo "$PROGNAME: $3 is $2";
 	fi
 	eval "$1=\"\$2\"";
     fi
@@ -176,7 +176,7 @@ done
 
 if [ "x$opt_cvsmodule" = "x" -a "x$opt_package" = "x" -a \
       ! -e 'debian/changelog' ] ; then
-    echo >&2 "$progname should be run in the top working directory of"
+    echo >&2 "$PROGNAME should be run in the top working directory of"
     echo >&2 "a Debian Package, or an explicit package (or CVS module) name"
     echo >&2 "should be given."
     exit 1
@@ -365,6 +365,6 @@ fi
 
 # Just call debc/debi respectively, now that we have a changes file
 
-SUBPROG=${PROGNAME#cvs-}
+SUBPROG="${PROGNAME#cvs-}"
 
-exec $SUBPROG --check-dirname-level 0 $changes "$@"
+exec "$SUBPROG" --check-dirname-level 0 $changes "$@"

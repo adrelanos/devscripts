@@ -23,7 +23,7 @@
 
 set -e
 
-PROGNAME=`basename $0`
+PROGNAME=${0##*/}
 MODIFIED_CONF_MSG='Default settings modified by devscripts configuration files:'
 
 usage () {
@@ -270,13 +270,13 @@ if [ $CHECK_DIRNAME_LEVEL -eq 2 -o \
 	-e 'else { eval "exit (basename(\$pwd) =~ /^$re\$/ ? 0:1);"; }'
     then
 	echo >&2 <<EOF
-$progname: found debian/changelog for package $PACKAGE in the directory
+$PROGNAME: found debian/changelog for package $PACKAGE in the directory
   $pwd
 but this directory name does not match the package name according to the
 regex  $check_dirname_regex.
 
-To run $progname on this package, see the --check-dirname-level and
---check-dirname-regex options; run $progname --help for more info.
+To run $PROGNAME on this package, see the --check-dirname-level and
+--check-dirname-regex options; run $PROGNAME --help for more info.
 EOF
 	exit 1
     fi

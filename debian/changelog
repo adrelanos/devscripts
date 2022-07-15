@@ -35,6 +35,10 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
       - Add Bash completion handling for more options that need it.
         Closes: #1012158
 
+  [ Akbarkhon Variskhanov ]
+  * Uniform the way the shell script discover their own name, from shelling
+    out to `basename` to use ${0##*/}.  MR: 269
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium

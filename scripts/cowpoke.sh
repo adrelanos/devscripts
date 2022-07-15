@@ -101,7 +101,7 @@ display_override_vars()
 }
 
 
-PROGNAME="$(basename $0)"
+PROGNAME=${0##*/}
 version ()
 {
     echo \

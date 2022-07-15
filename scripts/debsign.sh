@@ -23,8 +23,8 @@
 # Abort if anything goes wrong
 set -e
 
+PROGNAME=${0##*/}
 PRECIOUS_FILES=0
-PROGNAME=`basename $0`
 MODIFIED_CONF_MSG='Default settings modified by devscripts configuration files:'
 HAVE_SIGNED=""
 NUM_SIGNED=0
