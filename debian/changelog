@@ -23,6 +23,18 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     + Pass `--no-ext-diff` to `git diff`; external diff commands can produce
       output that is not handled by debcommit.  MR: !266
 
+  [ Ben Finney ]
+  * debsign:
+    + Rework the bash completion script to:  MR: !265
+      - Fix behaviour with filenames with special characters.
+      - Improve the coding style.
+      - Correct use of Bash command completion to match file paths.
+        Closes: #1012156
+      - Correct Bash completion handling of ‘--version’ option.
+        Closes: #1012086
+      - Add Bash completion handling for more options that need it.
+        Closes: #1012158
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium
