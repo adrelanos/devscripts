@@ -18,6 +18,11 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     abandoned upstream for the last two decades.  MR: !270
     See https://anarc.at/blog/2022-03-02-procmail-considered-harmful/
 
+  [ Sebastian Dröge ]
+  * debcommit:
+    + Pass `--no-ext-diff` to `git diff`; external diff commands can produce
+      output that is not handled by debcommit.  MR: !266
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium
