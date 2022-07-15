@@ -144,9 +144,9 @@ class WrapAndSortControl(Control):
                     package_ref.remove()
             if sort:
                 field_content.sort(key=_sort_packages_key)
-                if self._formatter:
-                    field_content.value_formatter(self._formatter)
-                field_content.reformat_when_finished()
+            if self._formatter:
+                field_content.value_formatter(self._formatter)
+            field_content.reformat_when_finished()
 
     def _wrap_field_deb822(self, control, entry, sort):
         # An empty element is not explicitly disallowed by Policy but known to
@@ -176,7 +176,10 @@ class WrapAndSortControl(Control):
             else:
                 control[entry] = packages_with_indention.strip()
         else:
-            control[entry] = ", ".join(packages)
+            new_value = ", ".join(packages)
+            if self.args.trailing_comma:
+                new_value += ','
+            control[entry] = new_value
 
     def check_changed(self):
         """Checks if the content has changed in the control file"""

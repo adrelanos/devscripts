@@ -9,7 +9,9 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   [ Niels Thykier ]
   * wrap-and-sort:
     + Do not sort multi-line comments and pin a comment to the value
-     directly following where possible.  Closes: #788998; MR: !268
+      directly following where possible.  Closes: #788998; MR: !268
+    + Always apply a trailing comma when run with -t also when the field
+      is not being wrapped.  Closes: #989785; MR: !267
 
   [ Edward Betts ]
   * Remove procmail examples. Procmail is a security liability and has been
