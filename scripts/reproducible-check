@@ -116,7 +116,7 @@ class ReproducibleCheck:
 
         self.log.info(
             "These results are based on data from the Reproducible Builds "
-            "CI framework, showing only the show the theoretical (and "
+            "CI framework, showing only the theoretical (and "
             "unofficial) reproducibility of these Debian packages."
         )
 
