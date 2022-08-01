@@ -21,7 +21,7 @@ use warnings;
 
 use Getopt::Long qw(:config bundling permute no_getopt_compat);
 use File::Basename;
-use Cwd qw/cwd abs_path/;
+use Cwd        qw/cwd abs_path/;
 use File::Path qw/make_path/;
 use Dpkg::Version;
 use JSON::PP;

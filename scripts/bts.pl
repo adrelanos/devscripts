@@ -65,7 +65,7 @@ use URI 1.37;
 use URI::QueryParam;
 
 use Scalar::Util qw(looks_like_number);
-use POSIX qw(locale_h strftime);
+use POSIX        qw(locale_h strftime);
 
 setlocale(LC_TIME, "C");    # so that strftime is locale independent
 

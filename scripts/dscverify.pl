@@ -32,9 +32,9 @@ use File::HomeDir;
 use File::Spec;
 use File::Temp;
 use File::Basename;
-use POSIX qw(:errno_h);
+use POSIX        qw(:errno_h);
 use Getopt::Long qw(:config bundling permute no_getopt_compat);
-use List::Util qw(first);
+use List::Util   qw(first);
 
 my $progname = basename $0;
 my $modified_conf_msg;
