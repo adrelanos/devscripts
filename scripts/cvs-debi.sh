@@ -202,7 +202,7 @@ fi
 # put a slash at the end of the prefix
 if [ "X$prefix" != "X" ]; then
     prefix="$prefix/";
-    prefix=`echo $prefix | sed 's://:/:g'`;
+    prefix=$(echo $prefix | sed 's://:/:g');
 fi
 
 if [ ! -f CVS/Root ]; then
