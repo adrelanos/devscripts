@@ -25,7 +25,7 @@ set -e
 
 PROGNAME=${0##*/} PROGNAME="${PROGNAME%.sh}"  # .sh for debugging purposes
 
-usage () {
+usage() {
     echo \
 "Usage: $PROGNAME [cvs-debrelease options] [--dopts [dupload/dput options]]
   Upload the .changes file(s) just created by cvs-buildpackage or
@@ -65,7 +65,7 @@ configuration files, run:  debrelease --help"
 }
 
 
-version () { echo \
+version() { echo \
 "This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This code is copyright 2003, Julian Gilbey <jdg@debian.org>,
 all rights reserved.

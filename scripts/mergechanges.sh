@@ -23,11 +23,11 @@ set -e
 
 PROGNAME=${0##*/}
 
-synopsis () {
+synopsis() {
     echo "Usage: $PROGNAME [-h|--help|--version] [-d] [-S|--source] [-i|--indep] [-f] <file1> <file2> [<file> ...]"
 }
 
-usage () {
+usage() {
     synopsis
     cat <<EOT
   Merge the changes files <file1>, <file2>, ....  Output on stdout
@@ -39,7 +39,7 @@ usage () {
 EOT
 }
 
-version () {
+version() {
     echo \
 "This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This code is copyright (C) 2002 Gergely Nagy <algernon@debian.org>
@@ -108,7 +108,7 @@ for f in "$@"; do
 done
 
 # Get a (possibly multi-line) field.
-get_field () {
+get_field() {
     perl -e '
     use warnings;
     use strict;

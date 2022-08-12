@@ -25,14 +25,14 @@ set -e
 
 PROGNAME=${0##*/} PROGNAME="${PROGNAME%.sh}" # .sh for debugging purposes
 
-usage () {
+usage() {
     if   [ "$PROGNAME" = cvs-debi ];  then usage_i
     elif [ "$PROGNAME" = cvs-debc ];  then usage_c
     else echo "Unrecognised invocation name: $PROGNAME" >&2; exit 1
     fi;
 }
 
-usage_i () {
+usage_i() {
     echo \
 "Usage: $PROGNAME [options] [package ...]
   Install the .deb file(s) just created by cvs-buildpackage or cvs-debuild,
@@ -61,7 +61,7 @@ usage_i () {
   Other cvs-buildpackage options will be silently ignored."
 }
 
-usage_c () {
+usage_c() {
     echo \
 "Usage: $PROGNAME [options] [package ...]
   Display the contents of the .deb file(s) just created by
@@ -91,7 +91,7 @@ usage_c () {
   Other cvs-buildpackage options will be silently ignored."
 }
 
-version () { echo \
+version() { echo \
 "This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This code is copyright 2003, Julian Gilbey <jdg@debian.org>,
 all rights reserved.

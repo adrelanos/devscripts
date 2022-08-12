@@ -21,12 +21,12 @@ set -eu
 
 PROGNAME=${0##*/}
 
-die () {
+die() {
 	echo "$*" >&2
 	exit 2
 }
 
-setzip () {
+setzip() {
 	case $1 in
 		*.gz) ZIP=--gzip ;;
 		*.xz) ZIP=--xz ;;

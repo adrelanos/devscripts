@@ -47,7 +47,7 @@ set -e
 PROGNAME=${0##*/}
 MODIFIED_CONF_MSG='Default settings modified by devscripts configuration files:'
 
-usage () {
+usage() {
     echo \
 "Usage for a new archive:
   $PROGNAME [options] <new upstream archive> [<version>]
@@ -87,7 +87,7 @@ $PROGNAME [--help|--version]
 $MODIFIED_CONF_MSG"
 }
 
-version () {
+version() {
     echo \
 "This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 Copyright 1999-2003, Julian Gilbey <jdg@debian.org>, all rights reserved.
@@ -97,7 +97,7 @@ You are free to redistribute this code under the terms of the
 GNU General Public License, version 2 or later."
 }
 
-mustsetvar () {
+mustsetvar() {
     if [ "x$2" = x ]
     then
 	echo >&2 "$PROGNAME: unable to determine $3"
@@ -108,7 +108,7 @@ mustsetvar () {
     fi
 }
 
-findzzz () {
+findzzz() {
     LISTNAME=$(ls -1 $@ 2>/dev/null |sed -e 's,\.[^\.]*$,,' | sort | uniq )
     for f in $LISTNAME ; do
 	if [ -r "$f.xz" ]; then

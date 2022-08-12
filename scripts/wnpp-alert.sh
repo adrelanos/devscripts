@@ -25,7 +25,7 @@ CACHEDDIFF="${CACHEDIR}/wnpp-diff"
 CURLORWGET=""
 GETCOMMAND=""
 
-usage () { echo \
+usage() { echo \
 "Usage: $PROGNAME [--help|-h|--version|-v|--diff|-d] [package ...]
   List all installed (or listed) packages with Request for
   Adoption (RFA), Request for Help (RHF), or Orphaned (O)
@@ -33,14 +33,14 @@ usage () { echo \
   https://www.debian.org/devel/wnpp"
 }
 
-version () { echo \
+version() { echo \
 "This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This script is in the PUBLIC DOMAIN.
 Authors: Arthur Korn <arthur@korn.ch>
 Modifications: Julian Gilbey <jdg@debian.org>"
 }
 
-wnppdiff () {
+wnppdiff() {
     if [ -f "$OLDCACHEDDIFF" ]; then
         mv "$OLDCACHEDDIFF" "$CACHEDDIFF"
     fi

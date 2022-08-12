@@ -37,7 +37,7 @@ trap cleanup_tmpdir EXIT
 
 # --- Functions
 
-mksigningdir () {
+mksigningdir() {
     if [ -z "$signingdir" ]; then
 	signingdir="$(mktemp -dt debsign.XXXXXXXX)" || {
 	    echo "$PROGNAME: Can't create temporary directory" >&2
@@ -47,7 +47,7 @@ mksigningdir () {
     fi
 }
 
-mkremotefilesdir () {
+mkremotefilesdir() {
     if [ -z "$remotefilesdir" ]; then
 	remotefilesdir="$(mktemp -dt debsign.XXXXXXXX)" || {
 	    echo "$PROGNAME: Can't create temporary directory" >&2
@@ -57,7 +57,7 @@ mkremotefilesdir () {
     fi
 }
 
-usage () {
+usage() {
     echo \
 "Usage: debsign [options] [changes, buildinfo, dsc or commands file]
   Options:
@@ -91,7 +91,7 @@ usage () {
 $MODIFIED_CONF_MSG"
 }
 
-version () {
+version() {
     echo \
 "This is debsign, from the Debian devscripts package, version ###VERSION###
 This code is copyright 1999 by Julian Gilbey, all rights reserved.
@@ -128,7 +128,7 @@ movefile() {
     fi
 }
 
-cleanup_tmpdir () {
+cleanup_tmpdir() {
     if [ -n "$remotefilesdir" ] && [ -d "$remotefilesdir" ]; then
 	if [ "$PRECIOUS_FILES" -gt 0 ]; then
 	    echo "$PROGNAME: aborting with $PRECIOUS_FILES signed files in $remotefilesdir" >&2
@@ -145,7 +145,7 @@ cleanup_tmpdir () {
     fi
 }
 
-mustsetvar () {
+mustsetvar() {
     if [ "x$2" = x ]
     then
 	echo >&2 "$PROGNAME: unable to determine $3"
@@ -160,7 +160,7 @@ mustsetvar () {
 # key or maintainer name to use.  NOTE: this usage differs from that
 # of dpkg-buildpackage, because we do not know all of the necessary
 # information when this function is read first.
-signfile () {
+signfile() {
     local type="$1"
     local file="$2"
     local signas="$3"
@@ -204,7 +204,7 @@ signfile () {
     movefile "$ASCII_SIGNED_FILE" "$file"
 }
 
-withecho () {
+withecho() {
     echo " $@"
     "$@"
 }
@@ -225,7 +225,7 @@ unsignfile() {
 # resigning the file or accepting it as is.  Returns success if already
 # and failure if the file needs signing.  Parameters: $1=filename,
 # $2=file type for message (e.g. "changes", "commands")
-check_already_signed () {
+check_already_signed() {
     file_is_already_signed "$1" || return 1
 
     local resign

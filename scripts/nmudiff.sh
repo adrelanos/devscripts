@@ -17,7 +17,7 @@ set -e
 PROGNAME=${0##*/}
 MODIFIED_CONF_MSG='Default settings modified by devscripts configuration files:'
 
-usage () {
+usage() {
     echo \
 "Usage: $PROGNAME
   Generate a diff for an NMU and mail it to the BTS.
@@ -54,7 +54,7 @@ usage () {
 $MODIFIED_CONF_MSG"
 }
 
-version () {
+version() {
 	cat <<EOF
 This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This code is copyright 2006 by Steinar H. Gunderson, with modifications
