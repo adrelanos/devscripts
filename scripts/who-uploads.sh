@@ -73,10 +73,10 @@ DEFAULT_WHOUPLOADS_DATE=no
 VARS="WHOUPLOADS_KEYRINGS WHOUPLOADS_MAXUPLOADS WHOUPLOADS_DATE"
 
 GPG=gpg
-if ! command -v $GPG >/dev/null 2>&1; then
+if ! command -v $GPG > /dev/null; then
     echo "$GPG missing"
     GPG=gpg2
-    if  ! command -v $GPG >/dev/null 2>&1; then
+    if  ! command -v $GPG > /dev/null; then
 	echo "$GPG missing"
 	exit 1
     fi
@@ -243,7 +243,7 @@ for package; do
 	    DATE=$(echo "$HTML_TEXT" |  sed -ne 's%<li><em>Date</em>: \(.*\)</li>%\1%p')
 	fi
 
-	GPG_ID=$(echo "$GPG_TEXT" | LC_ALL=C $GPG $GPG_NO_KEYRING --keyid-format long --verify 2>&1 |
+	GPG_ID=$(echo "$GPG_TEXT" | LC_ALL=C $GPG $GPG_NO_KEYRING --keyid-format long --verify |&
 	         sed -rne 's/.*using [^ ]* key ([0-9A-Z]+).*/\1/p')
 
 	# First try to get the uid@debian.org email

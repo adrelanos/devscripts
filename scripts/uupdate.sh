@@ -753,7 +753,7 @@ elif [ "$OPMODE" = 2 ]; then
 	# Otherwise, we put them into a new directory
 	mkdir $PACKAGE-$SNEW_VERSION
 	mv $TEMP_DIR/* $PACKAGE-$SNEW_VERSION
-	if ls $TEMP_DIR/.[!.]* >/dev/null 2>&1 ; then
+	if ls $TEMP_DIR/.[!.]* &> /dev/null; then
 	    mv $TEMP_DIR/.[!.]* $PACKAGE-$SNEW_VERSION
 	fi
     fi

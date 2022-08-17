@@ -245,9 +245,9 @@ if [ $# -gt 0 ]; then
 fi
 
 if [ "$NMUDIFF_MUTT" = yes ]; then
-    if command -v mutt > /dev/null 2>&1; then
+    if command -v mutt > /dev/null; then
         MUTT_PRG=mutt
-    elif command -v neomutt > /dev/null 2>&1; then
+    elif command -v neomutt > /dev/null; then
         MUTT_PRG=neomutt
     else
         echo "$PROGNAME: can't find mutt, falling back to sendmail instead" >&2
