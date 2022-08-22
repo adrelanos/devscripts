@@ -252,7 +252,7 @@ if test -n "${UNSUPCHECKSUMS}"; then
 fi
 
 if test ${FILE} = 1; then
-    DIR=`dirname "$1"`
+    DIR=$(dirname "$1")
     REDIR1="> '${DIR}/${SOURCE}_${SVERSION}_multi.changes'"
     REDIR2=">$REDIR1"
 fi

@@ -354,11 +354,11 @@ else
 	TO_ADDRESSES_SENDMAIL="$TO_ADDRESSES_SENDMAIL,
   $b@bugs.debian.org"
 	TO_ADDRESSES_MUTT="$TO_ADDRESSES_MUTT $b@bugs.debian.org"
-	if [ "`bts select bugs:$b tag:patch`" != "$b" ]; then
+	if [ "$(bts select bugs:$b tag:patch)" != "$b" ]; then
 	    TAGS="$TAGS
 Control: tags $b + patch"
     fi
-    if [ "$NMUDIFF_DELAY" != "0" ] && [ "`bts select bugs:$b tag:pending`" != "$b" ] && [ $NMUDIFF_PENDING ]; then
+    if [ "$NMUDIFF_DELAY" != "0" ] && [ "$(bts select bugs:$b tag:pending)" != "$b" ] && [ $NMUDIFF_PENDING ]; then
 	TAGS="$TAGS
 Control: tags $b + pending"
 	fi
@@ -407,7 +407,7 @@ To: $TO_ADDRESSES_SENDMAIL
 Cc:
 Bcc: $BCC_ADDRESS_SENDMAIL
 Subject: $SOURCE: diff for NMU version $VERSION
-Date: `date -R`
+Date: $(date -R)
 X-NMUDIFF-Version: ###VERSION###
 
 $TAGS

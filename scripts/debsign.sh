@@ -104,7 +104,7 @@ temp_filename() {
     local filename
 
     if ! [ -w "$(dirname "$1")" ]; then
-	filename=`mktemp -t "$(basename "$1").$2.XXXXXXXXXX"` || {
+	filename=$(mktemp -t "$(basename "$1").$2.XXXXXXXXXX") || {
 	    echo "$PROGNAME: Unable to create temporary file; aborting" >&2
 	    exit 1
 	}
@@ -170,9 +170,9 @@ signfile() {
     ASCII_SIGNED_FILE="${UNSIGNED_FILE}.asc"
     (cat "$file" ; echo "") > "$UNSIGNED_FILE"
 
-    gpgversion=`$signcommand --version | head -n 1 | cut -d' ' -f3`
-    gpgmajorversion=`echo $gpgversion | cut -d. -f1`
-    gpgminorversion=`echo $gpgversion | cut -d. -f2`
+    gpgversion=$($signcommand --version | head -n 1 | cut -d' ' -f3)
+    gpgmajorversion=$(echo $gpgversion | cut -d. -f1)
+    gpgminorversion=$(echo $gpgversion | cut -d. -f2)
 
     if [ $gpgmajorversion -gt 1 -o $gpgminorversion -ge 4 ]
     then
@@ -503,10 +503,10 @@ guess_signas() {
     if [ -n "$maint" ]
     then maintainer="$maint"
     # Try the new "Changed-By:" field first
-    else maintainer=`sed -n 's/^Changed-By: //p' $1`
+    else maintainer=$(sed -n 's/^Changed-By: //p' $1)
     fi
     if [ -z "$maintainer" ]
-    then maintainer=`sed -n 's/^Maintainer: //p' $1`
+    then maintainer=$(sed -n 's/^Maintainer: //p' $1)
     fi
 
     echo "${signkey:-$maintainer}"
@@ -612,10 +612,10 @@ dosigning() {
 	remotebuildinfo=$buildinfo
 	remotedsc=$dsc
 	remotecommands=$commands
-	changes=`basename "$changes"`
-	buildinfo=`basename "$buildinfo"`
-	dsc=`basename "$dsc"`
-	commands=`basename "$commands"`
+	changes=$(basename "$changes")
+	buildinfo=$(basename "$buildinfo")
+	dsc=$(basename "$dsc")
+	commands=$(basename "$commands")
 
 	if [ -n "$changes" ]; then
 	    if [ ! -f "$changes" ]; then
@@ -682,7 +682,7 @@ for valid format" >&2;
 	if [ -n "$maint" ]
 	then maintainer="$maint"
 	else
-            maintainer=`sed -n 's/^Uploader: //p' $commands`
+            maintainer=$(sed -n 's/^Uploader: //p' $commands)
             if [ -z "$maintainer" ]
             then
 		echo "Unable to parse Uploader, .commands file invalid."
@@ -811,7 +811,7 @@ case $# in
 	    arch=source
 	fi
 
-	sversion=`echo "$version" | perl -pe 's/^\d+://'`
+	sversion=$(echo "$version" | perl -pe 's/^\d+://')
 	pva="${package}_${sversion}_${arch}"
 	changes="$debsdir/$pva.changes"
 	if [ -n "$multiarch" -o ! -r $changes ]; then

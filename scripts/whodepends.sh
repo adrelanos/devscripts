@@ -38,7 +38,7 @@ while [ -n "$1" ]; do
 		--version) version; exit 0 ;;
 		*)
 			echo "Dependent maintainers for $1:"
-			for package in `apt-cache showpkg $1 | sed -n '/Reverse Depends:/,/Dependencies/p' | grep '^ '|sed 's/,.*//'`; do
+			for package in $(apt-cache showpkg $1 | sed -n '/Reverse Depends:/,/Dependencies/p' | grep '^ '|sed 's/,.*//'); do
 				if [ $source ]; then
 					apt-cache showsrc $package |
 					awk '/^Maintainer:/ {maint=$0} /^Package:/ {pkg=$0} END {print maint, pkg}' |

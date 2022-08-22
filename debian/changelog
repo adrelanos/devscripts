@@ -41,6 +41,7 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
       out to `basename` to use ${0##*/}.  MR: !269
     + Place opening braces on the same line as function definitions.  MR: !273
     + Remove whitespace before parentheses.  MR: !273
+    + Replace backquoted form of command substitution with $().  MR: !274
 
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
