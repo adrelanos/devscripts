@@ -26,7 +26,7 @@ set -e
 PROGNAME=${0##*/}
 MODIFIED_CONF_MSG='Default settings modified by devscripts configuration files:'
 
-usage () {
+usage() {
     echo \
 "Usage: $PROGNAME [debrelease options] [dupload/dput options]
   Run dupload on the newly created changes file.
@@ -58,7 +58,7 @@ usage () {
 $MODIFIED_CONF_MSG"
 }
 
-version () {
+version() {
     echo \
 "This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This code is copyright 1999-2003 by Julian Gilbey, all rights reserved.
@@ -68,7 +68,7 @@ You are free to redistribute this code under the terms of the
 GNU General Public License, version 2 or later."
 }
 
-mustsetvar () {
+mustsetvar() {
     if [ "x$2" = x ]
     then
 	echo >&2 "$PROGNAME: unable to determine $3"

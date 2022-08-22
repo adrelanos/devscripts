@@ -26,7 +26,7 @@ set -e
 PROGNAME=${0##*/}
 MODIFIED_CONF_MSG='Default settings modified by devscripts configuration files:'
 
-usage () {
+usage() {
     echo \
 "Usage: $PROGNAME [options] package ...
   Display the most recent three uploaders of each package.
@@ -54,7 +54,7 @@ usage () {
 $MODIFIED_CONF_MSG"
 }
 
-version () {
+version() {
     echo \
 "This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This code is copyright 2006 by Julian Gilbey <jdg@debian.org>,

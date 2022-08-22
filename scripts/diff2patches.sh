@@ -24,7 +24,7 @@ set -e
 
 PROGNAME=${0##*/}
 
-usage () {
+usage() {
     echo \
 "Usage: $PROGNAME [options] FILE.diff.gz
   Options:
@@ -37,7 +37,7 @@ usage () {
   patches are extracted there)."
 }
 
-version () {
+version() {
     echo \
 "This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This code is copyright 2007, 2008 by Raphael Geissert, all rights reserved.

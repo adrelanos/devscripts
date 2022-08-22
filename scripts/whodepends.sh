@@ -8,7 +8,7 @@ set -e
 
 PROGNAME=${0##*/}
 
-usage () {
+usage() {
 	cat <<EOF
 Usage: $PROGNAME [package] [package] ... [options]
   Check which maintainers a particular package depends on.
@@ -19,7 +19,7 @@ Usage: $PROGNAME [package] [package] ... [options]
 EOF
 }
 
-version () {
+version() {
 	cat <<EOF
 This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This code is by Moshe Zadka <moshez@debian.org>, and is in the public domain.

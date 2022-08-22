@@ -34,7 +34,7 @@ set -e
 
 PROGNAME=${0##*/}
 
-usage () {
+usage() {
     echo \
 "Usage: debrsign [options] [username@]remotehost [changes or dsc]
   Options:
@@ -54,7 +54,7 @@ usage () {
   is performed on remotehost using ssh and debsign."
 }
 
-version () {
+version() {
     echo \
 "This is debrsign, from the Debian devscripts package, version ###VERSION###
 This code is copyright 1999 by Mike Goldman and Julian Gilbey,
@@ -63,7 +63,7 @@ You are free to redistribute this code under the terms of the
 GNU General Public License, version 2 or later."
 }
 
-mustsetvar () {
+mustsetvar() {
     if [ "x$2" = x ]
     then
         echo >&2 "$PROGNAME: unable to determine $3"
@@ -74,7 +74,7 @@ mustsetvar () {
     fi
 }
 
-withecho () {
+withecho() {
     echo " $@"
     "$@"
 }

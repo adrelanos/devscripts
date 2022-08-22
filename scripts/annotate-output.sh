@@ -22,8 +22,7 @@
 
 PROGNAME=${0##*/}
 
-addtime ()
-{
+addtime() {
 	while IFS= read -r line; do
 		printf "%s %s: %s\n" "$(date "${FMT}")" "$1" "$line"
 	done
@@ -32,8 +31,7 @@ addtime ()
 	fi
 }
 
-addprefix ()
-{
+addprefix() {
 	while IFS= read -r line; do
 		printf "%s: %s\n" "$1" "$line"
 	done
@@ -42,8 +40,7 @@ addprefix ()
 	fi
 }
 
-usage ()
-{
+usage() {
 	echo \
 "Usage: $PROGNAME [options] program [args ...]
   Run program and annotate STDOUT/STDERR with a timestamp.

@@ -15,7 +15,7 @@ GETCOMMAND=""
 EXACT=0
 PROGNAME=${0##*/}
 
-usage () { echo \
+usage() { echo \
 "Usage: $PROGNAME <package name> [...]
   -e,--exact         Require an exact package name match,
                      rather than the default substring match.
@@ -28,7 +28,7 @@ usage () { echo \
   https://www.debian.org/devel/wnpp/"
 }
 
-version () { echo \
+version() { echo \
 "This is $PROGNAME, from the Debian devscripts package, version ###VERSION###
 This script is in the PUBLIC DOMAIN.
 Authors: David Paleino <d.paleino@gmail.com>
