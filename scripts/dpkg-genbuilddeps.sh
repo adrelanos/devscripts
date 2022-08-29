@@ -29,7 +29,7 @@ if ! [ -x debian/rules ]; then
     exit 1
 fi
 
-if ! dpkg -L build-essential &> /dev/null
+if ! dpkg -L build-essential > /dev/null 2>&1
 then
     echo "You must have the build-essential package installed to use $PROGNAME" >&2
     echo "You can try running the dpkg-depcheck program directly as:" >&2
