@@ -25,7 +25,6 @@ import sys
 from devscripts.control import (Control, wrap_and_sort_formatter,
                                 HAS_FULL_RTS_FORMATTING, HAS_RTS_PARSER,
                                 )
-from devscripts.logger import Logger
 
 try:
     from debian._deb822_repro import LIST_COMMA_SEPARATED_INTERPRETATION
@@ -403,22 +402,12 @@ def main():
                         )
 
     args = parser.parse_args()
-
-    if args.rts_parser:
-        if not HAS_RTS_PARSER:
-            parser.error("The --experimental-rts-parser parser requires python-debian 0.1.43"
-                         " or later")
-        if args.short_indent and not HAS_FULL_RTS_FORMATTING:
-            parser.error("The --experimental-rts-parser with -s/--short-indent requires"
-                         " python-debian (>= 0.1.44~).")
-        if not args.wrap_always and not HAS_FULL_RTS_FORMATTING:
-            parser.error("The --experimental-rts-parser without -a/--wrap-always requires"
-                         " python-debian (>= 0.1.44~).")
-        if not args.trailing_comma and not HAS_FULL_RTS_FORMATTING:
-            parser.error("The --experimental-rts-parser without -t/--trailing-comma requires"
-                         " python-debian (>= 0.1.44~).")
-        Logger.warn("The --experimental-rts-parser feature is work in progress and the option"
-                    " may be removed without notice when the test phase is complete")
+    use_rts_parser = HAS_RTS_PARSER
+    if use_rts_parser and not HAS_FULL_RTS_FORMATTING:
+        # Cases where we might have some but not full support.
+        if args.short_indent or not args.wrap_always or not args.trailing_comma:
+            use_rts_parser = False
+    setattr(args, 'rts_parser', use_rts_parser)
 
     if not os.path.isdir(args.debian_directory):
         parser.error('Debian directory not found, expecting "%s".' %

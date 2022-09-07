@@ -12,6 +12,7 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
       directly following where possible.  Closes: #788998; MR: !268
     + Always apply a trailing comma when run with -t also when the field
       is not being wrapped.  Closes: #989785; MR: !267
+    + Enable the new RTS parser by default.  Closes: #820625; MR: !271
 
   [ Edward Betts ]
   * Remove procmail examples. Procmail is a security liability and has been
