@@ -63,10 +63,10 @@ wnppdiff() {
 if [ "x$1" = "x--help" -o "x$1" = "x-h" ]; then usage; exit 0; fi
 if [ "x$1" = "x--version" -o "x$1" = "x-v" ]; then version; exit 0; fi
 
-if command -v wget >/dev/null 2>&1; then
+if command -v wget > /dev/null; then
     CURLORWGET="wget"
     GETCOMMAND="wget -q -O"
-elif command -v curl >/dev/null 2>&1; then
+elif command -v curl > /dev/null; then
     CURLORWGET="curl"
     GETCOMMAND="curl -qfsL -o"
 else

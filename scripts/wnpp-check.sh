@@ -60,10 +60,10 @@ fi
 
 PACKAGES="$@"
 
-if command -v wget >/dev/null 2>&1; then
+if command -v wget > /dev/null; then
     CURLORWGET="wget"
     GETCOMMAND="wget -q -O"
-elif command -v curl >/dev/null 2>&1; then
+elif command -v curl >/dev/null; then
     CURLORWGET="curl"
     GETCOMMAND="curl -qfsL -o"
 else

@@ -42,6 +42,7 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     + Place opening braces on the same line as function definitions.  MR: !273
     + Remove whitespace before parentheses.  MR: !273
     + Replace backquoted form of command substitution with $().  MR: !274
+    + Remove the 2>/dev/null redirects from `command -v`.  MR: !275
 
   [ Américo Monteiro ]
   * Update Portuguese translations.  Closes: #1019170

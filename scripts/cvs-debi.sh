@@ -115,7 +115,7 @@ setq() {
 }
 
 # Is cvs-buildpackage installed?
-if ! command -v cvs-buildpackage >/dev/null 2>&1; then
+if ! command -v cvs-buildpackage > /dev/null; then
     echo "$PROGNAME: need the cvs-buildpackage package installed to run this" >&2
     exit 1
 fi

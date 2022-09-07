@@ -320,9 +320,9 @@ signcommand=''
 if [ -n "$DEBSIGN_PROGRAM" ]; then
     signcommand="$DEBSIGN_PROGRAM"
 else
-    if command -v gpg > /dev/null 2>&1; then
+    if command -v gpg > /dev/null; then
 	signcommand=gpg
-    elif command -v gpg2 > /dev/null 2>&1; then
+    elif command -v gpg2 > /dev/null; then
 	signcommand=gpg2
     fi
 fi
