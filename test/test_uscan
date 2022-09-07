@@ -60,6 +60,11 @@ containsName(){
   echo $?
 }
 
+validXML(){
+  echo "$1" | perl -ne 's/<[^\/].*?>.*?<\/.*>//g;$open++ if/<[^\/].*?>/;$open-- if/<\/.*>/;if(!$open and /^\s+\w/){$false++}}{exit ($false || $open) ? 1 : 0'
+  echo $?
+}
+
 . "$test_dir/shunit2-helper-functions.sh"
 
 # The following tests do the following: (1) create a minimal Debian package
@@ -122,6 +127,7 @@ END
     CONTENTS="$(tar atf "$TEMP_PKG_DIR"/$TARBALL)"
     assertTrue 'file contents missing'        \
                 $(containsName "$CONTENTS" content)
+    assertTrue "malfored target in dehs output: $OUTPUT" $(validXML "$OUTPUT")
     assertTrue "malfored target in dehs output: $OUTPUT" \
                $(containsName "$OUTPUT" "<target>$TARBALL</target>")
 
@@ -181,6 +187,7 @@ END
     CONTENTS="$(tar atf "$TEMP_PKG_DIR"/$TARBALL)"
     assertTrue 'file contents missing'        \
                 $(containsName "$CONTENTS" content)
+    assertTrue "malfored target in dehs output: $OUTPUT" $(validXML "$OUTPUT")
     assertTrue "malfored target in dehs output: $OUTPUT" \
                $(containsName "$OUTPUT" "<target>$TARBALL</target>")
 
@@ -484,6 +491,7 @@ END
 
     OUTPUT=$( (cd "$TEMP_PKG_DIR"/$PKG ; $COMMANDDEHS --report --dehs) )
     assertEquals "uscan: exit_code!=0 but exit_code=0" "$?" "0"
+    assertTrue "malfored target in dehs output: $OUTPUT" $(validXML "$OUTPUT")
     assertTrue "malfored target in dehs output: $OUTPUT" \
                $(containsName "$OUTPUT" '<component id="baz">')
     assertTrue "malfored target in dehs output: $OUTPUT" \
