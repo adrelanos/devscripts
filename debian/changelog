@@ -43,6 +43,9 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     + Remove whitespace before parentheses.  MR: !273
     + Replace backquoted form of command substitution with $().  MR: !274
 
+  [ Américo Monteiro ]
+  * Update Portuguese translations.  Closes: #1019170
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium

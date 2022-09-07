@@ -5,9 +5,9 @@
 # Américo Monteiro <a_monteiro@gmx.com>, 2020 - 2022.
 msgid ""
 msgstr ""
-"Project-Id-Version: devscripts 2.22.1\n"
+"Project-Id-Version: devscripts 2.22.2\n"
 "POT-Creation-Date: 2022-06-18 12:21+0200\n"
-"PO-Revision-Date: 2022-05-20 00:02+0100\n"
+"PO-Revision-Date: 2022-09-04 23:47+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
 "Language: pt\n"
@@ -699,10 +699,12 @@ msgstr ""
 #: ../scripts/bts.pl:259
 #, no-wrap
 msgid ""
-" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\"\n"
+" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo"
+" option\"\n"
 "\n"
 msgstr ""
-" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\"\n"
+" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo"
+" option\"\n"
 "\n"
 
 #. type: textblock
@@ -4738,8 +4740,12 @@ msgstr "Matrizes bash são inicializadas usando o seguinte formato:"
 #. type: Plain text
 #: ../scripts/cowpoke.1:292
 #, no-wrap
-msgid "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
-msgstr "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
+msgid ""
+"    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc."
+" etc.\" )\n"
+msgstr ""
+"    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc."
+" etc.\" )\n"
 
 #. type: TP
 #: ../scripts/cowpoke.1:293
@@ -7141,7 +7147,8 @@ msgstr "B<--local>, B<-l>I<suffix>"
 #: ../scripts/debchange.1:272
 #, no-wrap
 msgid " Add a suffix to the Debian version number for a local build.\n"
-msgstr " Adiciona um sufixo ao número de versão Debian para uma compilação local.\n"
+msgstr ""
+" Adiciona um sufixo ao número de versão Debian para uma compilação local.\n"
 
 #. type: TP
 #: ../scripts/debchange.1:272
@@ -10330,7 +10337,7 @@ msgstr ""
 #. type: =item
 #: ../scripts/debrepro.pod:101
 msgid "-b COMMAND, --before-second-build COMMAND"
-msgstr "-b COMMAND, --before-second-build COMMAND"
+msgstr "-b COMANDO, --before-second-build COMANDO"
 
 #. type: textblock
 #: ../scripts/debrepro.pod:103
@@ -10370,15 +10377,16 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debrepro.pod:113
-#, fuzzy
 #| msgid "-b COMMAND, --before-second-build COMMAND"
 msgid "-B COMMAND, --build-command COMMAND"
-msgstr "-b COMMAND, --before-second-build COMMAND"
+msgstr "-B COMANDO, --build-command COMANDO"
 
 #. type: textblock
 #: ../scripts/debrepro.pod:115
 msgid "Use custom build command. Default: I<dpkg-buildpackage -b -us -uc>."
 msgstr ""
+"Usa comando de compilação personalizado. Predefinição: "
+"I<dpkg-buildpackage -b -us -uc>."
 
 #. type: textblock
 #: ../scripts/debrepro.pod:117
@@ -10387,11 +10395,14 @@ msgid ""
 "against a Debian source tree is relaxed and you can run debrepro against any "
 "source directory."
 msgstr ""
+"Se for especificado um comando de compilação personalizado, a restrição de "
+"apenas correr contra uma árvore fonte Debian é relaxada e você pode correr "
+"debrepro contra qualquer directório fonte."
 
 #. type: =item
 #: ../scripts/debrepro.pod:121
 msgid "-a PATTERN, --artifact-pattern PATTERN"
-msgstr ""
+msgstr "-a PADRÃO, --artifact-pattern PADRÃO"
 
 #. type: textblock
 #: ../scripts/debrepro.pod:123
@@ -10399,13 +10410,14 @@ msgid ""
 "Define a file glob pattern to determine which artifacts need to be compared "
 "across the builds. Default: I<../*.deb>."
 msgstr ""
+"Define um ficheiro padrão glob para determinar quais artefactos precisam de "
+"ser comparados por entre as compilações. Predefinição: I<../*.deb>."
 
 #. type: =item
 #: ../scripts/debrepro.pod:126
-#, fuzzy
 #| msgid "B<-n>, B<--no-action>"
 msgid "-n, --no-copy"
-msgstr "B<-n>, B<--no-action>"
+msgstr "-n, --no-copy"
 
 #. type: textblock
 #: ../scripts/debrepro.pod:128
@@ -10413,11 +10425,14 @@ msgid ""
 "Do not copy the source directory to the temporary work directory before each "
 "build. Use this to run deprepro against the source directory directly."
 msgstr ""
+"Não copia o directório fonte para o directório de trabalho temporário "
+"antes de cada compilação. Use isto para correr o deprepro contra qualquer "
+"directório directamente."
 
 #. type: =item
 #: ../scripts/debrepro.pod:132
 msgid "-t TIME, --timeout TIME"
-msgstr "-t TIME, --timeout TIME"
+msgstr "-t TEMPO, --timeout TEMPO"
 
 #. type: textblock
 #: ../scripts/debrepro.pod:134
@@ -11826,10 +11841,10 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/debsnap.1:47
-#, fuzzy, no-wrap
+#, no-wrap
 #| msgid "B<-l>, B<--list-files>"
 msgid "B<-l>, B<--list>"
-msgstr "B<-l>, B<--list-files>"
+msgstr "B<-l>, B<--list>"
 
 #. type: Plain text
 #: ../scripts/debsnap.1:50
@@ -12057,8 +12072,12 @@ msgstr ""
 #. type: TP
 #: ../scripts/debsnap.1:126
 #, no-wrap
-msgid "B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
-msgstr "B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
+msgid ""
+"B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a"
+" $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
+msgstr ""
+"B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a"
+" $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
 
 #. type: Plain text
 #: ../scripts/debsnap.1:129
@@ -13021,8 +13040,12 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debuild.1:373
 #, no-wrap
-msgid "DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -sa\"\n"
-msgstr "DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -sa\"\n"
+msgid ""
+"DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>'"
+" -sa\"\n"
+msgstr ""
+"DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>'"
+" -sa\"\n"
 
 #. type: Plain text
 #: ../scripts/debuild.1:378
@@ -13465,7 +13488,6 @@ msgstr "I<archpath>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:35
-#, fuzzy
 #| msgid ""
 #| "Prints arch (tla/Bazaar) package names. Also supports calculating the "
 #| "package names for other branches. [tla | bazaar]"
@@ -13473,8 +13495,9 @@ msgid ""
 "Prints arch (tla/Bazaar 1.x) package names. Also supports calculating the "
 "package names for other branches. [tla]"
 msgstr ""
-"Escreve nomes de pacote arch (tla/Bazaar). Também suporta calcular os nomes "
-"de pacotes para outros ramos. [tla | bazaar]"
+"Escreve nomes de pacote arch (tla/Bazaar 1.x). Também suporta calcular os"
+" nomes "
+"de pacotes para outros ramos. [tla]"
 
 #. type: IP
 #: ../doc/devscripts.1:35
@@ -14424,10 +14447,9 @@ msgstr "I<sadt>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:153
-#, fuzzy
 #| msgid "run DEP-8 tests. [python3-debian]"
 msgid "run DEP-8 tests. [python3-debian, autodep8]"
-msgstr "corre testes DEP-8. [python3-debian]"
+msgstr "corre testes DEP-8. [python3-debian, autodep8]"
 
 #. type: IP
 #: ../doc/devscripts.1:153
@@ -20142,10 +20164,9 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/sadt.pod:55
-#, fuzzy
 #| msgid "B<--nodate>, B<--no-date>"
 msgid "B<--run-autodep8>, B<--no-run-autodep8>"
-msgstr "B<--nodate>, B<--no-date>"
+msgstr "B<--run-autodep8>, B<--no-run-autodep8>"
 
 #. type: textblock
 #: ../scripts/sadt.pod:57
@@ -20153,6 +20174,8 @@ msgid ""
 "Control whether to run autodep8(1) to determine the tests to run.  By "
 "default, autodep8 will be run."
 msgstr ""
+"Controla se se deve correr autodep8(1) para determinar os testes a correr. "
+"Por predefinição, o autodep8 irá correr."
 
 #. type: =item
 #: ../scripts/sadt.pod:60
@@ -21824,10 +21847,12 @@ msgstr ""
 #: ../scripts/salsa.pl:625
 #, no-wrap
 msgid ""
-"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline"
+" debian/devscripts\n"
 "\n"
 msgstr ""
-"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline"
+" debian/devscripts\n"
 "\n"
 
 #. type: textblock
@@ -22097,11 +22122,13 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \\\n"
-"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification'\n"
+"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification"
+"'\n"
 "\n"
 msgstr ""
 "  $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \\\n"
-"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification'\n"
+"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification"
+"'\n"
 "\n"
 
 #. type: textblock
@@ -22692,10 +22719,12 @@ msgstr ""
 #: ../scripts/svnpath.pl:37
 #, no-wrap
 msgid ""
-"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.example/svn/project/tags/1.0\n"
+"  svn cp svn+ssh://my.server.example/svn/project/trunk"
+" svn+ssh://my.server.example/svn/project/tags/1.0\n"
 "\n"
 msgstr ""
-"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.example/svn/project/tags/1.0\n"
+"  svn cp svn+ssh://my.server.example/svn/project/trunk"
+" svn+ssh://my.server.example/svn/project/tags/1.0\n"
 "\n"
 
 #. type: textblock
@@ -23632,10 +23661,12 @@ msgstr ""
 #: ../scripts/uscan.pl:301
 #, no-wrap
 msgid ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:\\.(?:asc|pgp|gpg|sig|sign))'\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:"
+"\\.(?:asc|pgp|gpg|sig|sign))'\n"
 "\n"
 msgstr ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:\\.(?:asc|pgp|gpg|sig|sign))'\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:"
+"\\.(?:asc|pgp|gpg|sig|sign))'\n"
 "\n"
 
 #. type: =item
@@ -25301,12 +25332,14 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html"
+" \\\n"
 "      files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html"
+" \\\n"
 "      files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
@@ -25524,13 +25557,15 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\""
+" \\\n"
 "      http://tmrc.mit.edu/mirror/twisted/Twisted/@ANY_VERSION@/ \\\n"
 "      Twisted-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\""
+" \\\n"
 "      http://tmrc.mit.edu/mirror/twisted/Twisted/@ANY_VERSION@/ \\\n"
 "      Twisted-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -25604,12 +25639,14 @@ msgstr ""
 msgid ""
 "  version=4\n"
 "  opts=\"pgpsigurlmangle=s%$%.sig%\" \\\n"
-"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARC"
+"HIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"pgpsigurlmangle=s%$%.sig%\" \\\n"
-"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARC"
+"HIVE_EXT@\n"
 "\n"
 
 #. type: textblock
@@ -25816,13 +25853,15 @@ msgid ""
 "  version=4\n"
 "  opts=downloadurlmangle=s/prdownload/download/ \\\n"
 "  http://developer.berlios.de/project/showfiles.php?group_id=2051 \\\n"
-"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE"
+"_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=downloadurlmangle=s/prdownload/download/ \\\n"
 "  http://developer.berlios.de/project/showfiles.php?group_id=2051 \\\n"
-"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE"
+"_EXT@\n"
 "\n"
 
 #. type: =head2
@@ -25919,13 +25958,15 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" \\\n"
+"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\""
+" \\\n"
 "  http://example.com/release/foo.html \\\n"
 "  (?:.*)/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" \\\n"
+"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\""
+" \\\n"
 "  http://example.com/release/foo.html \\\n"
 "  (?:.*)/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -25940,11 +25981,13 @@ msgstr "sítio FTP (básico):"
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EX"
+"T@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EX"
+"T@\n"
 "\n"
 
 #. type: =head2
@@ -26073,7 +26116,8 @@ msgid ""
 "  opts=\"uversionmangle=s/-pre/~pre/, \\\n"
 "    filenamemangle=s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%\\\n"
 "                         audacity-$1.tar.xz%\" \\\n"
-"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ \\\n"
+"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/"
+" \\\n"
 "    (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
 "\n"
 msgstr ""
@@ -26081,7 +26125,8 @@ msgstr ""
 "  opts=\"uversionmangle=s/-pre/~pre/, \\\n"
 "    filenamemangle=s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%\\\n"
 "                         audacity-$1.tar.xz%\" \\\n"
-"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ \\\n"
+"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/"
+" \\\n"
 "    (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
 "\n"
 
@@ -26113,13 +26158,15 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%(?:.*?)?v?(\\d[\\d.]*@ARCHIVE_EXT@)%@PACKAGE@-$1%\" \\\n"
+"  opts=\"filenamemangle=s%(?:.*?)?v?(\\d[\\d.]*@ARCHIVE_EXT@)%@PACKAGE@-$1%\""
+" \\\n"
 "      https://github.com/<user>/<project>/tags \\\n"
 "      (?:.*?/)?v?@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%(?:.*?)?v?(\\d[\\d.]*@ARCHIVE_EXT@)%@PACKAGE@-$1%\" \\\n"
+"  opts=\"filenamemangle=s%(?:.*?)?v?(\\d[\\d.]*@ARCHIVE_EXT@)%@PACKAGE@-$1%\""
+" \\\n"
 "      https://github.com/<user>/<project>/tags \\\n"
 "      (?:.*?/)?v?@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -26142,7 +26189,7 @@ msgstr ""
 
 #. type: verbatim
 #: ../scripts/uscan.pl:1262
-#, fuzzy, no-wrap
+#, no-wrap
 #| msgid ""
 #| "  version=4\n"
 #| "  https://pypi.python.org/packages/source/<initial>/<project>/ \\\n"
@@ -26156,7 +26203,7 @@ msgid ""
 msgstr ""
 "  version=4\n"
 "  https://pypi.python.org/packages/source/<initial>/<project>/ \\\n"
-"      <tar-name>-@@ANY_VERSION@@ARCHIVE_EXT@\n"
+"      <tar-name>-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: textblock
@@ -26262,31 +26309,37 @@ msgid ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
+" group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
 "    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
+"VE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
+"N@@ARCHIVE_EXT@ group\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
+" group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
 "    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
+"VE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
+"N@@ARCHIVE_EXT@ group\n"
 "\n"
 
 #. type: textblock
@@ -26315,31 +26368,39 @@ msgid ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
+" group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
-"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@"
+" checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
+"VE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
+"N@@ARCHIVE_EXT@ checksum\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
+" group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
-"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@"
+" checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
+"VE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
+"N@@ARCHIVE_EXT@ checksum\n"
 "\n"
 
 #. type: textblock
@@ -26855,7 +26916,8 @@ msgid ""
 "  \tsubpkt 16 len 8 (issuer key ID C77E2D6872543FAF)\n"
 "  \tdata: [4091 bits]\n"
 "  gpg: assuming signed data in `foo-2.0.tar.gz'\n"
-"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FAF\n"
+"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID"
+" 72543FAF\n"
 "  ...\n"
 "\n"
 msgstr ""
@@ -26869,7 +26931,8 @@ msgstr ""
 "  \tsubpkt 16 len 8 (issuer key ID C77E2D6872543FAF)\n"
 "  \tdata: [4091 bits]\n"
 "  gpg: assuming signed data in `foo-2.0.tar.gz'\n"
-"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FAF\n"
+"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID"
+" 72543FAF\n"
 "  ...\n"
 "\n"
 
@@ -27337,22 +27400,36 @@ msgstr ""
 #: ../scripts/uscan.pl:1731
 #, no-wrap
 msgid ""
-"  |        --http-header value         |           Good for          | Never used |\n"
-"  +------------------------------------+-----------------------------+------------+\n"
-"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |            |\n"
-"  | https://example.org.com/@Hdr=Value |                             |     X      |\n"
-"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |            |\n"
-"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |            |\n"
-"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X      |\n"
+"  |        --http-header value         |           Good for          | Never"
+" used |\n"
+"  +------------------------------------+-----------------------------+--------"
+"----+\n"
+"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |       "
+"     |\n"
+"  | https://example.org.com/@Hdr=Value |                             |     X "
+"     |\n"
+"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |       "
+"     |\n"
+"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |       "
+"     |\n"
+"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X "
+"     |\n"
 "\n"
 msgstr ""
-"  |        --http-header value         |           Good for          | Never used |\n"
-"  +------------------------------------+-----------------------------+------------+\n"
-"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |            |\n"
-"  | https://example.org.com/@Hdr=Value |                             |     X      |\n"
-"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |            |\n"
-"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |            |\n"
-"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X      |\n"
+"  |        --http-header value         |           Good for          | Never"
+" used |\n"
+"  +------------------------------------+-----------------------------+--------"
+"----+\n"
+"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |       "
+"     |\n"
+"  | https://example.org.com/@Hdr=Value |                             |     X "
+"     |\n"
+"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |       "
+"     |\n"
+"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |       "
+"     |\n"
+"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X "
+"     |\n"
 "\n"
 
 #. type: =item
@@ -29564,7 +29641,7 @@ msgstr ""
 #: ../doc/wrap-and-sort.1:86
 #, no-wrap
 msgid "B<--experimental-rts-parser>"
-msgstr ""
+msgstr "B<--experimental-rts-parser>"
 
 #. type: Plain text
 #: ../doc/wrap-and-sort.1:90
@@ -29572,6 +29649,8 @@ msgid ""
 "Enable the experimental round-trip safe parser.  When enabled, most comments "
 "in deb822 control will be preserved."
 msgstr ""
+"Activa o analisador seguro experimental round-trip. Quando activo, a maioria "
+"dos comentários no controle deb822 irão ser preservados."
 
 #. type: Plain text
 #: ../doc/wrap-and-sort.1:94
@@ -29580,6 +29659,10 @@ msgid ""
 "experimental feature. The option will be removed once the new parser is "
 "mature enough and is ready to unconditionally replace the previous parser."
 msgstr ""
+"A opção é um meio temporário de fazer os utilizadores optarem por esta "
+"nova funcionalidade experimental. A opção será removida assim que o novo "
+"analisador esteja suficientemente maduro e pronto para substituir "
+"incondicionalmente o analisador anterior."
 
 #. type: Plain text
 #: ../doc/wrap-and-sort.1:97
@@ -29587,6 +29670,8 @@ msgid ""
 "This option requires python-debian version 0.1.43 or later to work.  "
 "However, some features will require 0.1.44 or later."
 msgstr ""
+"Esta opção requer python-debian versão 0.1.43 ou posterior para funcionar. "
+"No entanto, algumas funcionalidades irão requerer 0.1.44 ou posterior."
 
 #. type: Plain text
 #: ../doc/wrap-and-sort.1:101
