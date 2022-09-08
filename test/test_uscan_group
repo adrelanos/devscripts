@@ -173,7 +173,7 @@ helperNoDownload() {
     next="${10}"
     makeRepo "$@"
 
-    OUTPUT=$( cd "$TEMP_PKG_DIR"/$PKG ; $COMMANDDEHS --dehs )
+    OUTPUT=$( cd "$TEMP_PKG_DIR"/$PKG ; $COMMANDDEHS --dehs 2>&1 )
     assertTrue "bad change detected: $OUTPUT" \
                $(containsName "$OUTPUT" "<status>up to date</status>")
     BASETARBALL=${PKG}_$next.orig

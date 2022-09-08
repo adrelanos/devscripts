@@ -48,6 +48,10 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   [ Américo Monteiro ]
   * Update Portuguese translations.  Closes: #1019170
 
+  [ Yadd ]
+  * uscan:
+    + Fix DEHS output.  Closes: #1019259; MR: !279
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium
