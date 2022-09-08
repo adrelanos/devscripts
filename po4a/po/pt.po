@@ -19970,10 +19970,10 @@ msgstr "não lê os ficheiros de configuração do devscripts"
 #: ../scripts/rmadison.pl:347
 msgid ""
 "ARCH, COMPONENT and SUITE can be comma (or space) separated lists, e.g.  --"
-"architecture=m68k,i386"
+"architecture=amd64,i386"
 msgstr ""
 "ARCH, COMPONENT e SUITE podem ser listas separadas por vírgulas (ou "
-"espaços), ex.  --architecture=m68k,i386"
+"espaços), ex.  --architecture=amd64,i386"
 
 #. type: =item
 #: ../scripts/rmadison.pl:360

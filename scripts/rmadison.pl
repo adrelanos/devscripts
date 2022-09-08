@@ -89,7 +89,7 @@ Display information about PACKAGE(s).
   --noconf, --no-conf        don\'t read devscripts configuration files
 
 ARCH, COMPONENT and SUITE can be comma (or space) separated lists, e.g.
-    --architecture=m68k,i386
+    --architecture=amd64,i386
 
 Aliases for URLs:
 EOT
@@ -345,7 +345,7 @@ don't read the devscripts configuration files
 =back
 
 ARCH, COMPONENT and SUITE can be comma (or space) separated lists, e.g.
---architecture=m68k,i386
+--architecture=amd64,i386
 
 =head1 CONFIGURATION VARIABLES
 

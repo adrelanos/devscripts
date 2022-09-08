@@ -20342,10 +20342,10 @@ msgstr "liest die Devscripts-Konfigurationsdateien nicht."
 #: ../scripts/rmadison.pl:347
 msgid ""
 "ARCH, COMPONENT and SUITE can be comma (or space) separated lists, e.g.  --"
-"architecture=m68k,i386"
+"architecture=amd64,i386"
 msgstr ""
 "ARCHITEKTUR, KOMPONENTE und SUITE können durch Kommas (oder Leerzeichen) "
-"getrennte Listen sein, z.B. --architecture=m68k,i386."
+"getrennte Listen sein, z.B. --architecture=amd64,i386."
 
 #. type: =item
 #: ../scripts/rmadison.pl:360

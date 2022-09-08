@@ -16290,7 +16290,7 @@ msgstr ""
 #: ../scripts/rmadison.pl:347
 msgid ""
 "ARCH, COMPONENT and SUITE can be comma (or space) separated lists, e.g.  "
-"--architecture=m68k,i386"
+"--architecture=amd64,i386"
 msgstr ""
 
 #. type: =item
