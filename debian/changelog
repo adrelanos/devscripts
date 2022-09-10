@@ -52,6 +52,10 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   * uscan:
     + Fix DEHS output.  Closes: #1019259; MR: !279
 
+  [ Paul Wise ]
+  * grep-excuses:
+    + Add support for the pseudo-excuses for experimental
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium
