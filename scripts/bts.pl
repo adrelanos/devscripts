@@ -3000,7 +3000,7 @@ sub mailto {
 
 # The following routines are taken from a patched version of MIME::Words
 # posted at http://mail.nl.linux.org/linux-utf8/2002-01/msg00242.html
-# by Richard =?utf-8?B?xIxlcGFz?= (Chepas) <rch@richard.eu.org>
+# by Richard Čepas (Chepas) <rch@richard.eu.org>
 
 sub MIME_encode_B {
     my $str = shift;
