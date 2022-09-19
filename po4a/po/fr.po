@@ -23976,10 +23976,10 @@ msgstr ""
 #: ../scripts/uscan.pl:289
 #, no-wrap
 msgid ""
-"  [-_]?(\\d[\\-+\\.:\\~\\da-zA-Z]*)\n"
+"  [-_]?v?(\\d[\\-+\\.:\\~\\da-zA-Z]*)\n"
 "\n"
 msgstr ""
-"  [-_]?(\\d[\\-+\\.:\\~\\da-zA-Z]*)\n"
+"  [-_]?v?(\\d[\\-+\\.:\\~\\da-zA-Z]*)\n"
 "\n"
 
 #. type: =item
