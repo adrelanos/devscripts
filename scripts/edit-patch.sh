@@ -122,8 +122,10 @@ edit_patch_dpatch() {
 
 edit_patch_quilt() {
     export QUILT_PATCHES=debian/patches
-    top_patch=$(quilt top)
-    echo "Top patch: $top_patch"
+    if [ -e $QUILT_PATCHES ]; then
+        top_patch=$(quilt top)
+        echo "Top patch: $top_patch"
+    fi
     if [ -e $PREFIX/$1 ]; then
         # if it's an existing patch and we are at the end of the stack,
         # go back at the beginning
@@ -141,8 +143,10 @@ edit_patch_quilt() {
     # use a sub-shell
     quilt shell
     quilt refresh
-    echo "Reverting quilt back to $top_patch"
-    quilt pop $top_patch
+    if [ -n $top_patch ]; then
+        echo "Reverting quilt back to $top_patch"
+        quilt pop $top_patch
+    fi
     vcs_add $PREFIX/$1 $PREFIX/series
 }
 
