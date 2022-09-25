@@ -511,6 +511,7 @@ def run_mmdebstrap(
             f"--architectures={','.join([nativearch] + list(foreignarches))}",
             "--variant=essential",
             "--include=debootsnap-dummy",
+            "--format=tar",
             '--aptopt=Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"',
             '--customize-hook=chroot "$1" dpkg -r debootsnap-dummy',
             '--customize-hook=chroot "$1" dpkg-query --showformat '
