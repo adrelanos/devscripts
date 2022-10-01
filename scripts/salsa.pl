@@ -28,7 +28,7 @@ salsa - tool to manipulate salsa repositories and group members
 
 =head1 DESCRIPTION
 
-B<salsa> is a designed to create and configure repositories on
+B<salsa> is designed to create and configure repositories on
 L<https://salsa.debian.org> and manage users of groups.
 
 A Salsa token is required, except for search* commands, and must be set in
