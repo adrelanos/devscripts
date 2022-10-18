@@ -9,6 +9,80 @@ use File::Which;
 use File::Path qw/make_path remove_tree/;
 use File::Temp qw/tempfile tempdir/;
 use List::Util qw/first/;
+use MIME::Base64;
+
+# _pgp_* functions are strictly for applying or removing ASCII armor.
+# see https://datatracker.ietf.org/doc/html/rfc4880#section-6 for more
+# details.
+
+sub _pgp_unarmor_data {
+    my ($type, $data) = @_;
+    # note that we ignore an incorrect or absent checksum, following the
+    # guidance of
+    # https://datatracker.ietf.org/doc/draft-ietf-openpgp-crypto-refresh/
+
+    if ($data
+        =~ m"-----BEGIN PGP $type-----\n([^:]+: .*\n)*\n([a-zA-Z0-9/+\n]+={0,2})\n(=[a-zA-Z0-9/+]{4}\n)?-----END PGP $type-----"m
+    ) {
+        return decode_base64($2);
+    }
+}
+
+sub _pgp_armor_checksum {
+    my ($data) = @_;
+    # from the upcoming revision to RFC 4880
+    # https://datatracker.ietf.org/doc/draft-ietf-openpgp-crypto-refresh/:
+    #
+    # #define CRC24_INIT 0xB704CEL
+    # #define CRC24_GENERATOR 0x864CFBL
+
+    # typedef unsigned long crc24;
+    # crc24 crc_octets(unsigned char *octets, size_t len)
+    # {
+    #     crc24 crc = CRC24_INIT;
+    #     int i;
+    #     while (len--) {
+    #         crc ^= (*octets++) << 16;
+    #         for (i = 0; i < 8; i++) {
+    #             crc <<= 1;
+    #             if (crc & 0x1000000) {
+    #                 crc &= 0xffffff; /* Clear bit 25 to avoid overflow */
+    #                 crc ^= CRC24_GENERATOR;
+    #             }
+    #         }
+    #     }
+    #     return crc & 0xFFFFFFL;
+    # }
+    #
+    # the resulting three-octet-wide value then gets base64-encoded into
+    # four base64 ASCII characters.
+
+    my $CRC24_INIT      = 0xB704CE;
+    my $CRC24_GENERATOR = 0x864CFB;
+
+    my @bytes = unpack 'C*', $data;
+    my $crc   = $CRC24_INIT;
+    for my $b (@bytes) {
+        $crc ^= ($b << 16);
+        for (my $i = 0 ; $i < 8 ; $i++) {
+            $crc <<= 1;
+            if ($crc & 0x1000000) {
+                $crc &= 0xffffff;    # Clear bit 25 to avoid overflow
+                $crc ^= $CRC24_GENERATOR;
+            }
+        }
+    }
+    return encode_base64(
+        pack('CCC', (($crc >> 16) & 0xff, ($crc >> 8) & 0xff, $crc & 0xff)));
+}
+
+sub _pgp_armor_data {
+    my ($type, $data) = @_;
+    my $out = encode_base64($data);
+    my $crc = _pgp_armor_checksum($data);
+    return
+      "-----BEGIN PGP $type-----\n\n$out\n=$crc\n-----END PGP $type-----\n";
+}
 
 sub new {
     my ($class) = @_;
