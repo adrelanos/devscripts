@@ -15,6 +15,10 @@ use MIME::Base64;
 # see https://datatracker.ietf.org/doc/html/rfc4880#section-6 for more
 # details.
 
+# Note that these _pgp_* functions are only necessary while relying on
+# gpgv, and gpgv itself does not verify multiple signatures correctly
+# (see https://bugs.debian.org/1010955)
+
 sub _pgp_unarmor_data {
     my ($type, $data) = @_;
     # note that we ignore an incorrect or absent checksum, following the
@@ -104,7 +108,9 @@ sub new {
     my ($class) = @_;
     my $keyring;
     my $havegpgv = first { which $_ } qw(gpgv2 gpgv);
-    uscan_die("Please install gpgv or gpgv2.") unless defined $havegpgv;
+    my $havesop  = first { which $_ } qw(sqop pgpainless-cli gosop);
+    uscan_die("Please install sqop, pgpainless-cli, gosop, or gpgv.")
+      unless (defined $havegpgv or defined $havesop);
 
     # upstream/signing-key.pgp and upstream-signing-key.pgp are deprecated
     # but supported
@@ -126,19 +132,30 @@ sub new {
             $keyring = "debian/upstream/signing-key.asc";
             uscan_warn "Found deprecated binary keyring ($binkeyring). "
               . "Please save it in armored format in $keyring. For example:\n"
-              . "   gpg --output $keyring --enarmor $binkeyring";
-            open INKEYRING, "<$binkeyring"
-              or uscan_warn(
-                "Can't open $binkeyring to read deprecated binary keyring");
-            read INKEYRING, my $keycontent, -s INKEYRING;
-            close INKEYRING;
-            open OUTKEYRING, ">$keyring"
-              or uscan_warn(
-                "Can't open $keyring for writing ASCII-armored keyring");
-            my $outkey = _pgp_armor_data('PUBLIC KEY BLOCK', $keycontent);
-            print OUTKEYRING $outkey
-              or uscan_warn("Can't write ASCII-armored keyring to $keyring");
-            close OUTKEYRING;
+              . "   sop armor < $binkeyring > $keyring";
+            if ($havesop) {
+                spawn(
+                    exec       => [$havesop, 'armor'],
+                    from_file  => $binkeyring,
+                    to_file    => $keyring,
+                    wait_child => 1,
+                );
+            } else {
+                open INKEYRING, "<$binkeyring"
+                  or uscan_warn(
+                    "Can't open $binkeyring to read deprecated binary keyring"
+                  );
+                read INKEYRING, my $keycontent, -s INKEYRING;
+                close INKEYRING;
+                open OUTKEYRING, ">$keyring"
+                  or uscan_warn(
+                    "Can't open $keyring for writing ASCII-armored keyring");
+                my $outkey = _pgp_armor_data('PUBLIC KEY BLOCK', $keycontent);
+                print OUTKEYRING $outkey
+                  or
+                  uscan_warn("Can't write ASCII-armored keyring to $keyring");
+                close OUTKEYRING;
+            }
 
             uscan_warn("Generated upstream signing keyring: $keyring");
             move $binkeyring, "$binkeyring.backup";
@@ -150,7 +167,8 @@ sub new {
     # Need to convert an armored key to binary for use by gpgv
     if (defined $keyring) {
         uscan_verbose("Found upstream signing keyring: $keyring");
-        if ($keyring =~ m/\.asc$/) {    # always true
+        if ($keyring =~ m/\.asc$/ && !defined $havesop)
+        {    # binary keyring is only necessary for gpgv:
             my $pgpworkdir = tempdir(CLEANUP => 1);
             my $newkeyring = "$pgpworkdir/upstream-signing-key.pgp";
             open INKEYRING, '<', $keyring
@@ -177,6 +195,7 @@ sub new {
     my $self = bless {
         keyring => $keyring,
         gpgv    => $havegpgv,
+        sop     => $havesop,
     }, $class;
     return $self;
 }
@@ -185,31 +204,48 @@ sub verify {
     my ($self, $sigfile, $newfile) = @_;
     uscan_verbose(
         "Verifying OpenPGP self signature of $newfile and extract $sigfile");
-    unless (
-        uscan_exec_no_fail(
-            $self->{gpgv},
-            '--homedir' => '/dev/null',
-            '--keyring' => $self->{keyring},
-            '-o'        => "$sigfile",
-            "$newfile"
-        ) >> 8 == 0
-    ) {
-        uscan_die("OpenPGP signature did not verify.");
+    if ($self->{sop}) {
+        spawn(
+            exec       => [$self->{sop}, 'inline-verify', $self->{keyring}],
+            from_file  => $newfile,
+            to_file    => $sigfile,
+            wait_child => 1
+        ) or uscan_die("OpenPGP signature did not verify.");
+    } else {
+        unless (
+            uscan_exec_no_fail(
+                $self->{gpgv},
+                '--homedir' => '/dev/null',
+                '--keyring' => $self->{keyring},
+                '-o'        => "$sigfile",
+                "$newfile"
+            ) >> 8 == 0
+        ) {
+            uscan_die("OpenPGP signature did not verify.");
+        }
     }
 }
 
 sub verifyv {
     my ($self, $sigfile, $base) = @_;
     uscan_verbose("Verifying OpenPGP signature $sigfile for $base");
-    unless (
-        uscan_exec_no_fail(
-            $self->{gpgv},
-            '--homedir' => '/dev/null',
-            '--keyring' => $self->{keyring},
-            $sigfile, $base
-        ) >> 8 == 0
-    ) {
-        uscan_die("OpenPGP signature did not verify.");
+    if ($self->{sop}) {
+        spawn(
+            exec       => [$self->{sop}, 'verify', $sigfile, $self->{keyring}],
+            from_file  => $base,
+            wait_child => 1
+        ) or uscan_die("OpenPGP signature did not verify.");
+    } else {
+        unless (
+            uscan_exec_no_fail(
+                $self->{gpgv},
+                '--homedir' => '/dev/null',
+                '--keyring' => $self->{keyring},
+                $sigfile, $base
+            ) >> 8 == 0
+        ) {
+            uscan_die("OpenPGP signature did not verify.");
+        }
     }
 }
 
@@ -243,15 +279,23 @@ sub verify_git {
     close F;
     close S;
 
-    unless (
-        uscan_exec_no_fail(
-            $self->{gpgv},
-            '--homedir' => '/dev/null',
-            '--keyring' => $self->{keyring},
-            "$dir/sig", "$dir/txt"
-        ) >> 8 == 0
-    ) {
-        uscan_die("OpenPGP signature did not verify.");
+    if ($self->{sop}) {
+        spawn(
+            exec => [$self->{sop}, 'verify', "$dir/sig", $self->{keyring}],
+            from_file  => "$dir/txt",
+            wait_child => 1
+        ) or uscan_die("OpenPGP signature did not verify");
+    } else {
+        unless (
+            uscan_exec_no_fail(
+                $self->{gpgv},
+                '--homedir' => '/dev/null',
+                '--keyring' => $self->{keyring},
+                "$dir/sig", "$dir/txt"
+            ) >> 8 == 0
+        ) {
+            uscan_die("OpenPGP signature did not verify.");
+        }
     }
     remove_tree($dir);
 }
