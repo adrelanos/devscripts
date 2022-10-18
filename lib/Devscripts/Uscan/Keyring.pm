@@ -104,9 +104,7 @@ sub new {
     my ($class) = @_;
     my $keyring;
     my $havegpgv = first { which $_ } qw(gpgv2 gpgv);
-    my $havegpg  = first { which $_ } qw(gpg2 gpg);
-    uscan_die("Please install gpgv or gpgv2.")   unless defined $havegpgv;
-    uscan_die("Please install gnupg or gnupg2.") unless defined $havegpg;
+    uscan_die("Please install gpgv or gpgv2.") unless defined $havegpgv;
 
     # upstream/signing-key.pgp and upstream-signing-key.pgp are deprecated
     # but supported
@@ -129,16 +127,19 @@ sub new {
             uscan_warn "Found deprecated binary keyring ($binkeyring). "
               . "Please save it in armored format in $keyring. For example:\n"
               . "   gpg --output $keyring --enarmor $binkeyring";
-            spawn(
-                exec => [
-                    $havegpg,
-                    '--homedir' => "/dev/null",
-                    '--no-options', '-q', '--batch', '--no-default-keyring',
-                    '--output' => $keyring,
-                    '--enarmor', $binkeyring
-                ],
-                wait_child => 1
-            );
+            open INKEYRING, "<$binkeyring"
+              or uscan_warn(
+                "Can't open $binkeyring to read deprecated binary keyring");
+            read INKEYRING, my $keycontent, -s INKEYRING;
+            close INKEYRING;
+            open OUTKEYRING, ">$keyring"
+              or uscan_warn(
+                "Can't open $keyring for writing ASCII-armored keyring");
+            my $outkey = _pgp_armor_data('PUBLIC KEY BLOCK', $keycontent);
+            print OUTKEYRING $outkey
+              or uscan_warn("Can't write ASCII-armored keyring to $keyring");
+            close OUTKEYRING;
+
             uscan_warn("Generated upstream signing keyring: $keyring");
             move $binkeyring, "$binkeyring.backup";
             uscan_verbose(
@@ -147,23 +148,25 @@ sub new {
     }
 
     # Need to convert an armored key to binary for use by gpgv
-    my $gpghome;
     if (defined $keyring) {
         uscan_verbose("Found upstream signing keyring: $keyring");
         if ($keyring =~ m/\.asc$/) {    # always true
-            $gpghome = tempdir(CLEANUP => 1);
-            my $newkeyring = "$gpghome/trustedkeys.gpg";
-            spawn(
-                exec => [
-                    $havegpg,
-                    '--homedir' => $gpghome,
-                    '--no-options', '-q', '--batch', '--no-default-keyring',
-                    '--output' => $newkeyring,
-                    '--dearmor', $keyring
-                ],
-                wait_child => 1
-            );
-            $keyring = $newkeyring;
+            my $pgpworkdir = tempdir(CLEANUP => 1);
+            my $newkeyring = "$pgpworkdir/upstream-signing-key.pgp";
+            open INKEYRING, '<', $keyring
+              or uscan_die("Can't open keyring file $keyring");
+            read INKEYRING, my $keycontent, -s INKEYRING;
+            close INKEYRING;
+            my $binkey = _pgp_unarmor_data('PUBLIC KEY BLOCK', $keycontent);
+            if ($binkey) {
+                open OUTKEYRING, '>:raw', $newkeyring
+                  or uscan_die("Can't write to temporary keyring $newkeyring");
+                print OUTKEYRING $binkey;
+                close OUTKEYRING;
+                $keyring = $newkeyring;
+            } else {
+                uscan_die("Failed to dearmor key(s) from $keyring");
+            }
         }
     }
 
@@ -173,9 +176,7 @@ sub new {
     }
     my $self = bless {
         keyring => $keyring,
-        gpghome => $gpghome,
         gpgv    => $havegpgv,
-        gpg     => $havegpg,
     }, $class;
     return $self;
 }
