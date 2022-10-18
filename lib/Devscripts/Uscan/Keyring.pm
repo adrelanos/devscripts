@@ -97,7 +97,7 @@ sub verify {
     unless (
         uscan_exec_no_fail(
             $self->{gpgv},
-            '--homedir' => $self->{gpghome},
+            '--homedir' => '/dev/null',
             '--keyring' => $self->{keyring},
             '-o'        => "$sigfile",
             "$newfile"
@@ -155,7 +155,7 @@ sub verify_git {
     unless (
         uscan_exec_no_fail(
             $self->{gpgv},
-            '--homedir' => $self->{gpghome},
+            '--homedir' => '/dev/null',
             '--keyring' => $self->{keyring},
             "$dir/sig", "$dir/txt"
         ) >> 8 == 0
