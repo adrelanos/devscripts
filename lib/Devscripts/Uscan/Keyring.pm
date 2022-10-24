@@ -21,11 +21,19 @@ sub _pgp_unarmor_data {
     # guidance of
     # https://datatracker.ietf.org/doc/draft-ietf-openpgp-crypto-refresh/
 
-    if ($data
-        =~ m"-----BEGIN PGP $type-----\n([^:]+: .*\n)*\n([a-zA-Z0-9/+\n]+={0,2})\n(=[a-zA-Z0-9/+]{4}\n)?-----END PGP $type-----"m
-    ) {
-        return decode_base64($2);
+    my $armor_regex = qr"
+                          -----BEGIN\ PGP\ \Q$type\E-----[\r\t ]*\n
+                          (?:[^:]+:\ [^\n]*[\r\t ]*\n)*
+                          [\r\t ]*\n
+                          ([a-zA-Z0-9/+\n]+={0,2})[\r\t ]*\n
+                          (?:=[a-zA-Z0-9/+]{4}[\r\t ]*\n)?
+                          -----END\ PGP\ \Q$type\E-----
+                        "xm;
+
+    if ($data =~ m/$armor_regex/) {
+        return decode_base64($1);
     }
+    return;
 }
 
 sub _pgp_armor_checksum {
@@ -72,16 +80,24 @@ sub _pgp_armor_checksum {
             }
         }
     }
-    return encode_base64(
-        pack('CCC', (($crc >> 16) & 0xff, ($crc >> 8) & 0xff, $crc & 0xff)));
+    my $sum
+      = pack('CCC', (($crc >> 16) & 0xff, ($crc >> 8) & 0xff, $crc & 0xff));
+    return encode_base64($sum, q{});
 }
 
 sub _pgp_armor_data {
     my ($type, $data) = @_;
-    my $out = encode_base64($data);
-    my $crc = _pgp_armor_checksum($data);
-    return
-      "-----BEGIN PGP $type-----\n\n$out\n=$crc\n-----END PGP $type-----\n";
+    my $out = encode_base64($data, q{}) =~ s/(.{1,64})/$1\n/gr;
+    chomp $out;
+    my $crc   = _pgp_armor_checksum($data);
+    my $armor = <<~ARMOR;
+    -----BEGIN PGP $type-----
+
+    $out
+    =$crc
+    -----END PGP $type-----
+    ARMOR
+    return $armor;
 }
 
 sub new {
