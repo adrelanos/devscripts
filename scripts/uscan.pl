@@ -1249,7 +1249,7 @@ upstream tarball from into the standard F<< <project>-<version>.tar.gz >> using
 B<filenamemangle>:
 
   version=4
-  opts="filenamemangle=s%(?:.*?)?v?(\d[\d.]*@ARCHIVE_EXT@)%@PACKAGE@-$1%" \
+  opts="filenamemangle=s%(?:.*?)?v?@ANY_VERSION@(@ARCHIVE_EXT@)%@PACKAGE@-$1$2%" \
       https://github.com/<user>/<project>/tags \
       (?:.*?/)?v?@ANY_VERSION@@ARCHIVE_EXT@
 
