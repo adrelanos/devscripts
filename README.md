@@ -277,7 +277,7 @@ And now, in alphabetical order, the scripts:
   version based on the new update.  Whilst uscan could be used to release
   the updated version automatically, it is probably better not to without
   testing it first.  Uscan can also verify detached OpenPGP signatures if
-  upstream's signing key is known. [file, gpgv | gpgv2, gnupg | gnupg2,
+  upstream's signing key is known. [file, sqop | pgpainless-cli | gosop | gpgv,
   libfile-dirlist-perl, libfile-touch-perl, libfile-which-perl,
   liblwp-protocol-https-perl, libmoo-perl, libwww-perl, unzip, xz-utils]*
 
