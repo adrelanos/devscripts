@@ -161,7 +161,7 @@ class WrapAndSortControl(Control):
             packages = set(packages)
             packages = sort_list(packages)
 
-        length = len(entry) + sum([2 + len(package) for package in packages])
+        length = len(entry) + sum(2 + len(package) for package in packages)
         if self.args.wrap_always or length > self.args.max_line_length:
             indentation = " "
             if not self.args.short_indent:
