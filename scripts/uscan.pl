@@ -1726,6 +1726,13 @@ Specify the current upstream version rather than examine F<debian/watch> or
 F<debian/changelog> to determine it. This is ignored if a directory scan is being
 performed and more than one F<debian/watch> file is found.
 
+=item B<--vcs-export-uncompressed>
+
+Disable compression of tarballs exported from a version control system
+(Git or Subversion). This takes more space, but saves time if
+B<mk-origtargz> must repack the tarball to exclude files. It forces
+repacking of all exported tarballs.
+
 =item B<--watchfile> I<watchfile>
 
 Specify the I<watchfile> rather than perform a directory scan to determine it.
@@ -1941,6 +1948,12 @@ This is equivalent to the B<--no-exclusion> option.
 
 If set, the specified http header will be used if URL match. This is equivalent
 to B<--http-header> option.
+
+=item B<USCAN_VCS_EXPORT_UNCOMPRESSED>
+
+If this is set to yes, tarballs exported from a version control system
+will not be compressed. This is equivalent to the
+B<--vcs-export-uncompressed> option.
 
 =back
 

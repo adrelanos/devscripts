@@ -3,6 +3,11 @@ devscripts (2.24.1) UNRELEASED; urgency=medium
   [ Christoph Anton Mitterer ]
   * Overhauled annotate-output. (Closes: #1057963)
 
+  [ Ben Hutchings ]
+  * uscan:
+    + Allow compression of VCS exports to be disabled (Closes: #1003251).
+      MR: !292
+
  -- Christoph Anton Mitterer <mail@christoph.anton.mitterer.name>  Fri, 12 Apr 2024 16:28:00 +0200
 
 devscripts (2.23.7) unstable; urgency=medium

@@ -143,7 +143,7 @@ sub download ($$$$$$$$) {
     } else {    # elsif ($$optref{'mode'} eq 'git')
         my $destdir = $self->destdir;
         my $curdir  = cwd();
-        $fname =~ m%(.*)/$pkg-([^_/]*)\.tar\.(gz|xz|bz2|lzma|zstd?)%;
+        $fname =~ m%(.*)/$pkg-([^_/]*)\.tar(?:\.(gz|xz|bz2|lzma|zstd?))?%;
         my $dst     = $1;
         my $abs_dst = abs_path($dst);
         my $ver     = $2;
@@ -280,21 +280,25 @@ sub download ($$$$$$$$) {
               or $clean_and_die->("git archive failed");
         }
 
-        chdir "$abs_dst" or $clean_and_die->("Unable to chdir($abs_dst): $!");
-        if ($suffix eq 'gz') {
-            uscan_exec("gzip", "-n", "-9", "$pkg-$ver.tar");
-        } elsif ($suffix eq 'xz') {
-            uscan_exec("xz", "$pkg-$ver.tar");
-        } elsif ($suffix eq 'bz2') {
-            uscan_exec("bzip2", "$pkg-$ver.tar");
-        } elsif ($suffix eq 'lzma') {
-            uscan_exec("lzma", "$pkg-$ver.tar");
-            #} elsif ($suffix =~ /^zstd?$/) {
-            #    uscan_exec("zstd", "$pkg-$ver.tar");
-        } else {
-            $clean_and_die->("Unknown suffix file to repack: $suffix");
+        if (defined($suffix)) {
+            chdir "$abs_dst"
+              or $clean_and_die->("Unable to chdir($abs_dst): $!");
+            if ($suffix eq 'gz') {
+                uscan_exec("gzip", "-n", "-9", "$pkg-$ver.tar");
+            } elsif ($suffix eq 'xz') {
+                uscan_exec("xz", "$pkg-$ver.tar");
+            } elsif ($suffix eq 'bz2') {
+                uscan_exec("bzip2", "$pkg-$ver.tar");
+            } elsif ($suffix eq 'lzma') {
+                uscan_exec("lzma", "$pkg-$ver.tar");
+                #} elsif ($suffix =~ /^zstd?$/) {
+                #    uscan_exec("zstd", "$pkg-$ver.tar");
+            } else {
+                $clean_and_die->("Unknown suffix file to repack: $suffix");
+            }
+            chdir "$curdir"
+              or $clean_and_die->("Unable to chdir($curdir): $!");
         }
-        chdir "$curdir" or $clean_and_die->("Unable to chdir($curdir): $!");
         $clean->();
     }
     return 1;
