@@ -65,6 +65,9 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     + Support an optional 'v' prefix in @ANY_VERSION@.  MR: !281
       This allows uscan to automatically look for version tags like "v1.0.2".
 
+  [ Ben Hutchings ]
+  * Remove use of distutils.command.clean, which no longer works
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium

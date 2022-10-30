@@ -2,7 +2,6 @@
 
 import os
 import re
-from distutils.command.clean import clean as BaseCleanCommand
 
 from setuptools import setup
 
@@ -25,14 +24,6 @@ def get_version():
     raise Exception("Failed to determine version from debian/changelog")
 
 
-class MyCleanCommand(BaseCleanCommand):
-    def run(self):
-        super().run()
-        version_file_py = os.path.join("devscripts", "__init__.py")
-        if os.path.exists(version_file_py):
-            os.unlink(version_file_py)
-
-
 if __name__ == '__main__':
     setup(
         name='devscripts',
@@ -40,5 +31,4 @@ if __name__ == '__main__':
         scripts=SCRIPTS,
         packages=['devscripts', 'devscripts/test'],
         test_suite='devscripts.test',
-        cmdclass={'clean': MyCleanCommand},
     )
