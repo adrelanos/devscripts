@@ -67,6 +67,7 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
 
   [ Ben Hutchings ]
   * Remove use of distutils.command.clean, which no longer works
+  * debbisect, debootsnap, reproducible-check: Set timeout for HTTP requests
 
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 

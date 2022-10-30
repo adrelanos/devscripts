@@ -321,6 +321,7 @@ def query_metasnap(pkgsleft, archive, nativearch):
             "arch": nativearch,
             "pkgs": ",".join([n + ":" + a + "=" + v for n, a, v in handled_pkgs]),
         },
+        timeout=60,
     )
     if r.status_code == 404:
         for line in r.text.splitlines():
@@ -333,6 +334,7 @@ def query_metasnap(pkgsleft, archive, nativearch):
                 "arch": nativearch,
                 "pkgs": ",".join([n + ":" + a + "=" + v for n, a, v in handled_pkgs]),
             },
+            timeout=60,
         )
     assert r.status_code == 200, r.text
 

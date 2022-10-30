@@ -147,7 +147,7 @@ class ReproducibleCheck:
         new_cache = f"{self.CACHE}.new"
         self.log.info("Updating cache to %s...", new_cache)
 
-        response = requests.get(self.STATUS_URL)
+        response = requests.get(self.STATUS_URL, timeout=60)
 
         os.makedirs(os.path.dirname(self.CACHE), exist_ok=True)
 
