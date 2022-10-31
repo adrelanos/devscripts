@@ -70,6 +70,10 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   * debbisect, debootsnap, reproducible-check:
     + Fix new pylint warning, requiring a timeout for HTTP requests.  MR: !291
 
+  [ billchenchina ]
+  * salsa:
+    + verify the return of `git checkout` before continuing.  MR: !290
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium
