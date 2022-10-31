@@ -140,7 +140,7 @@ $(COMPLETION): $(BC_BUILD_DIR)/% : %.bash_completion $(BC_BUILD_DIR)
 	cp $< $@
 
 clean:
-	python3 setup.py clean -a
+	rm -f devscripts/__init__.py
 	find -name '*.pyc' -delete
 	find -name __pycache__ -delete
 	rm -rf devscripts.egg-info $(BC_BUILD_DIR) .pylint.d

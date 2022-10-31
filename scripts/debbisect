@@ -230,7 +230,8 @@ def srcpkgversions_by_timestamp(srcpkgname, timestamp, suite):
     versions = set()
     r = requests.get(
         "http://snapshot.debian.org/archive/debian/%s/dists/%s/main/source/Sources.xz"
-        % (timestamp.strftime("%Y%m%dT%H%M%SZ"), suite)
+        % (timestamp.strftime("%Y%m%dT%H%M%SZ"), suite),
+        timeout=60
     )
     data = lzma.decompress(r.content)
     for src in debian.deb822.Sources.iter_paragraphs(io.BytesIO(data)):
@@ -243,7 +244,8 @@ def srcpkgversions_by_timestamp(srcpkgname, timestamp, suite):
 def binpkgversion_by_timestamp(binpkgname, timestamp, suite, architecture):
     r = requests.get(
         "http://snapshot.debian.org/archive/debian/%s/dists/%s/main/binary-%s/Packages.xz"
-        % (timestamp.strftime("%Y%m%dT%H%M%SZ"), suite, architecture)
+        % (timestamp.strftime("%Y%m%dT%H%M%SZ"), suite, architecture),
+        timeout=60
     )
     data = lzma.decompress(r.content)
     for pkg in debian.deb822.Packages.iter_paragraphs(io.BytesIO(data)):
@@ -287,7 +289,8 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
                 newest_version = max(newest_versions)
 
             for result in requests.get(
-                "http://snapshot.debian.org/mr/package/%s/" % pkg
+                "http://snapshot.debian.org/mr/package/%s/" % pkg,
+                timeout=60
             ).json()["result"]:
                 if debian.debian_support.Version(result["version"]) < oldest_version:
                     continue
@@ -295,7 +298,8 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
                     continue
                 r = requests.get(
                     "http://snapshot.debian.org/mr/package/%s/%s/allfiles?fileinfo=1"
-                    % (pkg, result["version"])
+                    % (pkg, result["version"]),
+                    timeout=60
                 )
                 logging.info("retrieving for: %s", result["version"])
                 for fileinfo in [
@@ -323,7 +327,8 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
             if newest_version is None:
                 logging.error("binary package %s cannot be found in bad timestamp", pkg)
                 sys.exit(1)
-            r = requests.get("http://snapshot.debian.org/mr/binary/%s/" % pkg)
+            r = requests.get("http://snapshot.debian.org/mr/binary/%s/" % pkg,
+                             timeout=60)
             for result in r.json()["result"]:
                 if debian.debian_support.Version(result["version"]) < oldest_version:
                     continue
@@ -331,7 +336,8 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
                     continue
                 r = requests.get(
                     "http://snapshot.debian.org/mr/binary/%s/%s/binfiles?fileinfo=1"
-                    % (pkg, result["version"])
+                    % (pkg, result["version"]),
+                    timeout=60
                 )
                 logging.info("retrieving for: %s", result["version"])
                 hashes = [
