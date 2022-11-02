@@ -18,7 +18,7 @@ sub fork {
     $self->api->fork_project($project, { namespace => $path });
     my $p = $project;
     $p =~ s#.*/##;
-    if($self->checkout($p)) {
+    if ($self->checkout($p)) {
         ds_warn "Failed to checkout $project";
         return 1;
     }
