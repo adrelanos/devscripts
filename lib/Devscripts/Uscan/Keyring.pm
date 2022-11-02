@@ -25,14 +25,14 @@ sub _pgp_unarmor_data {
     # guidance of
     # https://datatracker.ietf.org/doc/draft-ietf-openpgp-crypto-refresh/
 
-    my $armor_regex = qr"
+    my $armor_regex = qr{
                           -----BEGIN\ PGP\ \Q$type\E-----[\r\t ]*\n
                           (?:[^:]+:\ [^\n]*[\r\t ]*\n)*
                           [\r\t ]*\n
                           ([a-zA-Z0-9/+\n]+={0,2})[\r\t ]*\n
                           (?:=[a-zA-Z0-9/+]{4}[\r\t ]*\n)?
                           -----END\ PGP\ \Q$type\E-----
-                        "xm;
+                        }xm;
 
     if ($data =~ m/$armor_regex/) {
         return decode_base64($1);
@@ -76,7 +76,7 @@ sub _pgp_armor_checksum {
     my $crc   = $CRC24_INIT;
     for my $b (@bytes) {
         $crc ^= ($b << 16);
-        for (my $i = 0 ; $i < 8 ; $i++) {
+        for (1 .. 8) {
             $crc <<= 1;
             if ($crc & 0x1000000) {
                 $crc &= 0xffffff;    # Clear bit 25 to avoid overflow
@@ -94,7 +94,7 @@ sub _pgp_armor_data {
     my $out = encode_base64($data, q{}) =~ s/(.{1,64})/$1\n/gr;
     chomp $out;
     my $crc   = _pgp_armor_checksum($data);
-    my $armor = <<~ARMOR;
+    my $armor = <<~"ARMOR";
     -----BEGIN PGP $type-----
 
     $out
