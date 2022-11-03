@@ -2904,7 +2904,8 @@ sub confirmmail {
                 # added due to interactive).
                 if ($interactive ne 'force' && !$setHeader) {
                     $setHeader = 1;
-                    my $ccs = generate_packages_cc();
+                    my @ccemails = generate_packages_cc();
+                    my $ccs = join(', ', @ccemails);
                     if ($header =~ m/^Cc: (.*?)$/m) {
                         $ccs = "$1, $ccs";
                         $header =~ s/^Cc: .*?$/Cc: $ccs/m;
