@@ -3337,7 +3337,8 @@ m%<a(?: class=\".*?\")? href="(?:/cgi(?:-bin)?/)?((bugreport\.cgi[^\"]+)"(?: .*?
             my $content_length
               = defined $response->content ? length($response->content) : 0;
             if ($content_length == 0) {
-                warn "$progname: failed to download $ref (length 0), skipping\n";
+                warn
+                  "$progname: failed to download $ref (length 0), skipping\n";
                 next;
             }
 
