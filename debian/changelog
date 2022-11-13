@@ -74,6 +74,11 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   * salsa:
     + verify the return of `git checkout` before continuing.  MR: !290
 
+  [ Jochen Sprickerhof]
+  * bts:
+    + Fix "Cc" feature (--cc-addr) that was printing the number of addresses
+    instead of the actual addresses.  Closes: #1006951
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium
