@@ -3337,7 +3337,7 @@ m%<a(?: class=\".*?\")? href="(?:/cgi(?:-bin)?/)?((bugreport\.cgi[^\"]+)"(?: .*?
             my $content_length
               = defined $response->content ? length($response->content) : 0;
             if ($content_length == 0) {
-                warn "$progname: failed to download $ref, skipping\n";
+                warn "$progname: failed to download $ref (length 0), skipping\n";
                 next;
             }
 
@@ -3355,7 +3355,8 @@ m%<a(?: class=\".*?\")? href="(?:/cgi(?:-bin)?/)?((bugreport\.cgi[^\"]+)"(?: .*?
             print OUT_CACHE $data;
             close OUT_CACHE;
         } else {
-            warn "$progname: failed to download $ref, skipping\n";
+            my $status = $response->status_line;
+            warn "$progname: failed to download $ref ($status), skipping\n";
             next;
         }
     }
@@ -3385,7 +3386,7 @@ sub download_mbox {
         my $content_length
           = defined $response->content ? length($response->content) : 0;
         if ($content_length == 0) {
-            die "$progname: failed to download mbox.\n";
+            die "$progname: failed to download mbox (length 0).\n";
         }
 
         my ($fh, $filename);
@@ -3409,7 +3410,8 @@ sub download_mbox {
 
         return ($fh, $filename);
     } else {
-        die "$progname: failed to download mbox.\n";
+        my $status = $response->status_line;
+        die "$progname: failed to download mbox ($status).\n";
     }
 }
 
