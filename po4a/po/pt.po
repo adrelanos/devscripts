@@ -25069,7 +25069,7 @@ msgstr ""
 "Se o ficheiro de assinatura for descarregado, o tarball de autor "
 "descarregado é verificado por autenticidade contra o ficheiro de assinatura "
 "descarregado usando o chaveiro blindado F<debian/upstream/signing-key.asc> "
-"(veja L<KEYRING FILE EXAMPLES>). Se a sua assinatura não for válida, ou não "
+"(veja L<EXEMPLOS DE FICHEIRO DE CHAVEIRO>). Se a sua assinatura não for válida, ou não "
 "for feita por uma das chaves listadas, o B<uscan> irá reportar um erro."
 
 #. type: textblock
