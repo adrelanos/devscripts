@@ -672,6 +672,13 @@ Enable, ignore or disable merge requests.
 
 C<.devscripts> values: B<SALSA_ENABLE_MR> (yes/ignore/no, default: ignore)
 
+=item B<--enable-remove-source-branch>, B<--disable-remove-source-branch>
+
+Enable or disable deleting source branch option by default for all new merge
+requests.
+
+C<.devscripts> values: B<SALSA_REMOVE_SOURCE_BRANCH> (yes/no, default: yes)
+
 =item B<--irc-channel>
 
 IRC channel for KGB or Irker. Can be used more than one time only with
