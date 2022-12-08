@@ -196,6 +196,9 @@ sub desc {
         $str  =~ s/%p/$repo/g;
         push @res, description => $str;
     }
+    if ($self->config->build_timeout) {
+        push @res, build_timeout => $self->config->build_timeout;
+    }
     if ($self->config->disable_issues) {
         push @res, issues_enabled => 0;
     } elsif ($self->config->enable_issues) {
