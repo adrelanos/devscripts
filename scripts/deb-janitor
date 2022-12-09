@@ -149,10 +149,13 @@ def main(argv):
         except NoSuchSource as err:
             sys.stderr.write('%s\n' % err.args[0])
             return 1
-        print(
-            'Scheduled. Estimated duration: %.2fs, '
-            'queue position: %d (wait time: %.2f)' % (
-                est_duration, pos, wait_time))
+        if pos is not None:
+            print(
+                'Scheduled. Estimated duration: %.2fs, '
+                'queue position: %d (wait time: %.2f)' % (
+                    est_duration, pos, wait_time))
+        else:
+            print('Scheduled.')
         return 0
     if args.subcommand == 'diff':
         try:
