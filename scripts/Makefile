@@ -64,6 +64,7 @@ $(VERSION_FILE):
 
 debchange: debchange.pl $(VERSION_FILE)
 	sed "s/###VERSION###/$(VERSION)/" $< > $@
+	chmod --reference=$< $@
 ifeq ($(DEB_VENDOR),Ubuntu)
 # On Ubuntu always default to targeting the release that it's built on,
 # not the current devel release, since its primary use on stable releases
