@@ -120,19 +120,27 @@ use constant keys => [
         'enable-remove-source-branch!',
         undef,
         sub {
-            !$_[1] or $_[0]->enable('yes', 'enable_remove_branch', 'disable_remove_branch');
+            !$_[1]
+              or $_[0]
+              ->enable('yes', 'enable_remove_branch', 'disable_remove_branch');
         }
     ],
     [
         'disable-remove-source-branch!',
         undef,
         sub {
-            !$_[1] or $_[0]->enable('no', 'enable_remove_branch', 'disable_remove_branch');
+            !$_[1]
+              or $_[0]
+              ->enable('no', 'enable_remove_branch', 'disable_remove_branch');
         }
     ],
     [
-        undef, 'SALSA_REMOVE_SOURCE_BRANCH',
-        sub { $_[0]->enable($_[1], 'enable_remove_branch', 'disable_remove_branch'); }
+        undef,
+        'SALSA_REMOVE_SOURCE_BRANCH',
+        sub {
+            $_[0]
+              ->enable($_[1], 'enable_remove_branch', 'disable_remove_branch');
+        }
     ],
     [
         'enable-issues!',
