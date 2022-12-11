@@ -36,7 +36,7 @@ sub _update_repo {
     my ($self, @reponames) = @_;
     my $res = 0;
     # Common options
-    my $configparams = { };
+    my $configparams = {};
     # visibility can be modified only by group owners
     $configparams->{visibility} = 'public'
       if $self->access_level >= $GITLAB_ACCESS_LEVEL_OWNER;

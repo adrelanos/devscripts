@@ -148,67 +148,71 @@ use constant keys => [
         }
     ],
     [
-        'issues=s',      'SALSA_ENABLE_ISSUES',
+        'issues=s', 'SALSA_ENABLE_ISSUES',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'repo=s',        'SALSA_ENABLE_REPO',
+        'repo=s', 'SALSA_ENABLE_REPO',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'mr=s',          'SALSA_ENABLE_MR',
+        'mr=s', 'SALSA_ENABLE_MR',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'forks=s',       'SALSA_ENABLE_FORKS',
+        'forks=s', 'SALSA_ENABLE_FORKS',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'lfs=s',         'SALSA_ENABLE_LFS',
+        'lfs=s', 'SALSA_ENABLE_LFS',
         qr/y(es)?|true|enabled?|no?|false|disabled?/
     ],
     [
-        'packages=s',     'SALSA_ENABLE_PACKAGES',
+        'packages=s',
+        'SALSA_ENABLE_PACKAGES',
         qr/y(es)?|true|enabled?|no?|false|disabled?/
     ],
     [
-        'jobs=s',        'SALSA_ENABLE_JOBS',
+        'jobs=s', 'SALSA_ENABLE_JOBS',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'container=s',   'SALSA_ENABLE_CONTAINER',
+        'container=s', 'SALSA_ENABLE_CONTAINER',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'analytics=s',   'SALSA_ENABLE_ANALYTICS',
+        'analytics=s', 'SALSA_ENABLE_ANALYTICS',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'requirements=s','SALSA_ENABLE_REQUIREMENTS',
+        'requirements=s',
+        'SALSA_ENABLE_REQUIREMENTS',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'wiki=s',        'SALSA_ENABLE_WIKI',
+        'wiki=s', 'SALSA_ENABLE_WIKI',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'snippets=s',    'SALSA_ENABLE_SNIPPETS',
+        'snippets=s', 'SALSA_ENABLE_SNIPPETS',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'pages=s',       'SALSA_ENABLE_PAGES',
+        'pages=s', 'SALSA_ENABLE_PAGES',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'releases=s',    'SALSA_ENABLE_RELEASES',
+        'releases=s', 'SALSA_ENABLE_RELEASES',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'auto-devops=s', 'SALSA_ENABLE_AUTO_DEVOPS',
+        'auto-devops=s',
+        'SALSA_ENABLE_AUTO_DEVOPS',
         qr/y(es)?|true|enabled?|no?|false|disabled?/
     ],
     [
-        'request-acc=s', 'SALSA_ENABLE_REQUEST_ACC',
+        'request-acc=s',
+        'SALSA_ENABLE_REQUEST_ACC',
         qr/y(es)?|true|enabled?|no?|false|disabled?/
     ],
     [
@@ -224,7 +228,7 @@ use constant keys => [
         sub { $_[0]->enable($_[1], 'email', 'disable_email'); }
     ],
     ['email-recipient=s', 'SALSA_EMAIL_RECIPIENTS', undef, sub { [] },],
-    ['irc-channel|irc=s', 'SALSA_IRC_CHANNEL', undef, sub { [] }],
+    ['irc-channel|irc=s', 'SALSA_IRC_CHANNEL',      undef, sub { [] }],
     [
         'irker!', undef,
         sub { !$_[1] or $_[0]->enable('yes', 'irker', 'disable_irker'); }

@@ -38,7 +38,8 @@ sub pipeline_schedules {
                 next;
             }
 
-            my $pipelines = $self->api->paginator('pipeline_schedules', $id)->all();
+            my $pipelines
+              = $self->api->paginator('pipeline_schedules', $id)->all();
 
             print "$p\n" if @$pipelines;
 

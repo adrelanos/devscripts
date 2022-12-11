@@ -201,128 +201,214 @@ sub desc {
         push @res, build_timeout => $self->config->build_timeout;
     }
     if ($self->config->issues) {
-        switch($self->config->issues) {
-            case "private"                { push @res, issues_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, issues_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, issues_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_ISSUES" }
+        switch ($self->config->issues) {
+            case "private" { push @res, issues_access_level => "private"; }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, issues_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, issues_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_ISSUES";
+            }
         }
     }
     if ($self->config->repo) {
-        switch($self->config->repo) {
-            case "private"                { push @res, repository_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, repository_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, repository_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_REPO" }
+        switch ($self->config->repo) {
+            case "private" { push @res, repository_access_level => "private"; }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, repository_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, repository_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_REPO";
+            }
         }
     }
     if ($self->config->mr) {
-        switch($self->config->mr) {
-            case "private"                { push @res, merge_requests_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, merge_requests_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, merge_requests_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_MR" }
+        switch ($self->config->mr) {
+            case "private" {
+                push @res, merge_requests_access_level => "private";
+            }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, merge_requests_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, merge_requests_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_MR";
+            }
         }
     }
 
     if ($self->config->forks) {
-        switch($self->config->forks) {
-            case "private"                { push @res, forking_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, forking_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, forking_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_FORKS" }
+        switch ($self->config->forks) {
+            case "private" { push @res, forking_access_level => "private"; }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, forking_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, forking_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_FORKS";
+            }
         }
     }
     if ($self->config->lfs) {
-        switch($self->config->lfs) {
-            case qr/y(es)?|true|enabled?/ { push @res, lfs_enabled => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, lfs_enabled => "disabled"; }
-            else { print "error with SALSA_ENABLE_LFS" }
+        switch ($self->config->lfs) {
+            case qr/y(es)?|true|enabled?/ {
+                push @res, lfs_enabled => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, lfs_enabled => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_LFS";
+            }
         }
     }
     if ($self->config->packages) {
-        switch($self->config->packages) {
-            case qr/y(es)?|true|enabled?/ { push @res, packages_enabled => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, packages_enabled => "disabled"; }
-            else { print "error with SALSA_ENABLE_PACKAGES" }
+        switch ($self->config->packages) {
+            case qr/y(es)?|true|enabled?/ {
+                push @res, packages_enabled => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, packages_enabled => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_PACKAGES";
+            }
         }
     }
     if ($self->config->jobs) {
-        switch($self->config->jobs) {
-            case "private"                { push @res, builds_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, builds_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, builds_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_JOBS" }
+        switch ($self->config->jobs) {
+            case "private" { push @res, builds_access_level => "private"; }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, builds_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, builds_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_JOBS";
+            }
         }
     }
     if ($self->config->container) {
-        switch($self->config->container) {
-            case "private"                { push @res, container_registry_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, container_registry_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, container_registry_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_CONTAINER" }
+        switch ($self->config->container) {
+            case "private" {
+                push @res, container_registry_access_level => "private";
+            }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, container_registry_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, container_registry_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_CONTAINER";
+            }
         }
     }
     if ($self->config->analytics) {
-        switch($self->config->analytics) {
-            case "private"                { push @res, analytics_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, analytics_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, analytics_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_ANALYTICS" }
+        switch ($self->config->analytics) {
+            case "private" { push @res, analytics_access_level => "private"; }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, analytics_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, analytics_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_ANALYTICS";
+            }
         }
     }
     if ($self->config->requirements) {
-        switch($self->config->requirements) {
-            case "private"                { push @res, requirements_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, requirements_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, requirements_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_REQUIREMENTS" }
+        switch ($self->config->requirements) {
+            case "private" {
+                push @res, requirements_access_level => "private";
+            }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, requirements_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, requirements_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_REQUIREMENTS";
+            }
         }
     }
     if ($self->config->wiki) {
-        switch($self->config->wiki) {
-            case "private"                { push @res, wiki_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, wiki_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, wiki_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_WIKI" }
+        switch ($self->config->wiki) {
+            case "private" { push @res, wiki_access_level => "private"; }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, wiki_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, wiki_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_WIKI";
+            }
         }
     }
     if ($self->config->snippets) {
-        switch($self->config->snippets) {
-            case "private"                { push @res, snippets_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, snippets_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, snippets_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_SNIPPETS" }
+        switch ($self->config->snippets) {
+            case "private" { push @res, snippets_access_level => "private"; }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, snippets_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, snippets_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_SNIPPETS";
+            }
         }
     }
     if ($self->config->pages) {
-        switch($self->config->pages) {
-            case "private"                { push @res, pages_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, pages_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, pages_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_PAGES" }
+        switch ($self->config->pages) {
+            case "private" { push @res, pages_access_level => "private"; }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, pages_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, pages_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_PAGES";
+            }
         }
     }
     if ($self->config->releases) {
-        switch($self->config->releases) {
-            case "private"                { push @res, releases_access_level => "private" ; }
-            case qr/y(es)?|true|enabled?/ { push @res, releases_access_level => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, releases_access_level => "disabled"; }
-            else { print "error with SALSA_ENABLE_RELEASES" }
+        switch ($self->config->releases) {
+            case "private" { push @res, releases_access_level => "private"; }
+            case qr/y(es)?|true|enabled?/ {
+                push @res, releases_access_level => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, releases_access_level => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_RELEASES";
+            }
         }
     }
     if ($self->config->auto_devops) {
-        switch($self->config->auto_devops) {
-            case qr/y(es)?|true|enabled?/ { push @res, auto_devops_enabled => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, auto_devops_enabled => "disabled"; }
-            else { print "error with SALSA_ENABLE_AUTO_DEVOPS" }
+        switch ($self->config->auto_devops) {
+            case qr/y(es)?|true|enabled?/ {
+                push @res, auto_devops_enabled => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, auto_devops_enabled => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_AUTO_DEVOPS";
+            }
         }
     }
     if ($self->config->request_acc) {
-        switch($self->config->request_acc) {
-            case qr/y(es)?|true|enabled?/ { push @res, request_access_enabled => "enabled" ; }
-            case qr/no?|false|disabled?/  { push @res, request_access_enabled => "disabled"; }
-            else { print "error with SALSA_ENABLE_REQUEST_ACC" }
+        switch ($self->config->request_acc) {
+            case qr/y(es)?|true|enabled?/ {
+                push @res, request_access_enabled => "enabled";
+            }
+            case qr/no?|false|disabled?/ {
+                push @res, request_access_enabled => "disabled";
+            } else {
+                print "error with SALSA_ENABLE_REQUEST_ACC";
+            }
         }
     }
     if ($self->config->disable_remove_branch) {
