@@ -41,14 +41,14 @@ def _get_json_url(http_url: str, timeout: int = DEFAULT_URLLIB_TIMEOUT):
     return json.loads(http_contents)
 
 
-def schedule(source, suite, api_url=DEFAULT_API_URL):
+def schedule(source, campaign, api_url=DEFAULT_API_URL):
     """Schedule a new run for a package.
 
     Args:
       source: the source package name
-      suite: the suite to schedule for
+      campaign: the campaign to schedule for
     """
-    url = '%s%s/pkg/%s/schedule' % (api_url, suite, source)
+    url = '%s%s/pkg/%s/schedule' % (api_url, campaign, source)
     headers = {'User-Agent': USER_AGENT}
     req = Request(url, headers=headers, method='POST')
     try:
@@ -65,26 +65,26 @@ def schedule(source, suite, api_url=DEFAULT_API_URL):
 
 
 class MissingDiffError(Exception):
-    """There is no diff for the specified package/suite combination."""
+    """There is no diff for the specified package/campaign combination."""
 
 
 class NoSuchSource(Exception):
     """There is no source package known with the specified name."""
 
 
-def diff(source, suite, api_url=DEFAULT_API_URL):
-    """Retrieve the source diff for a package/suite.
+def diff(source, campaign, api_url=DEFAULT_API_URL):
+    """Retrieve the source diff for a package/campaign.
 
     Args:
       source: the source package name
-      suite: the suite to retrieve
+      campaign: the campaign to retrieve
     Returns:
       the diff as a bytestring
     Raises:
       MissingDiffError: If the diff was missing
-        (source not valid, suite not valid, no runs yet, etc)
+        (source not valid, campaign not valid, no runs yet, etc)
     """
-    url = '%s%s/pkg/%s/diff' % (api_url, suite, source)
+    url = '%s%s/pkg/%s/diff' % (api_url, campaign, source)
     headers = {'User-Agent': USER_AGENT, 'Accept': 'text/plain'}
     req = Request(url, headers=headers)
     try:
@@ -98,16 +98,16 @@ def diff(source, suite, api_url=DEFAULT_API_URL):
         return data
 
 
-def review(source, suite, verdict, comment=None, api_url=DEFAULT_API_URL):
+def review(source, campaign, verdict, comment=None, api_url=DEFAULT_API_URL):
     """Submit a review of a package.
 
     Args:
       source: the source package name
-      suite: applicable suite
+      campaign: applicable campaign
       verdict: a verdict ("approved", "abstained", "rejected", "reschedule")
       comment: optional comment explaining the verdict
     """
-    url = '%s%s/pkg/%s' % (api_url, suite, source)
+    url = '%s%s/pkg/%s' % (api_url, campaign, source)
     print(url)
     headers = {'User-Agent': USER_AGENT, 'Accept': 'text/plain'}
     data = {'review-status': verdict}
@@ -129,13 +129,13 @@ def main(argv):
         help='sub-command help', dest='subcommand')
     schedule_parser = subparsers.add_parser('schedule')
     schedule_parser.add_argument('source')
-    schedule_parser.add_argument('suite')
+    schedule_parser.add_argument('campaign')
     diff_parser = subparsers.add_parser('diff')
     diff_parser.add_argument('source', help='Source package name')
-    diff_parser.add_argument('suite')
+    diff_parser.add_argument('campaign')
     review_parser = subparsers.add_parser('review')
     review_parser.add_argument('source', help='Source package name')
-    review_parser.add_argument('suite')
+    review_parser.add_argument('campaign')
     review_parser.add_argument(
         'verdict', help='Verdict',
         choices=['approved', 'rejected', 'abstained', 'reschedule'], type=str)
@@ -145,7 +145,7 @@ def main(argv):
     if args.subcommand == 'schedule':
         try:
             (est_duration, pos, wait_time) = schedule(
-                args.source, args.suite, api_url=args.api_url)
+                args.source, args.campaign, api_url=args.api_url)
         except NoSuchSource as err:
             sys.stderr.write('%s\n' % err.args[0])
             return 1
@@ -160,7 +160,7 @@ def main(argv):
     if args.subcommand == 'diff':
         try:
             sys.stdout.buffer.write(
-                diff(args.source, args.suite, api_url=args.api_url))
+                diff(args.source, args.campaign, api_url=args.api_url))
             sys.stdout.flush()
         except MissingDiffError as err:
             sys.stderr.write('%s\n' % err.args[0])
@@ -168,7 +168,7 @@ def main(argv):
         else:
             return 0
     if args.subcommand == 'review':
-        review(args.source, args.suite, args.verdict, args.comment,
+        review(args.source, args.campaign, args.verdict, args.comment,
                api_url=args.api_url)
     parser.print_usage()
     return 1
