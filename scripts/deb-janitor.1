@@ -18,11 +18,13 @@
 deb-janitor \- interact with the Debian Janitor service
 
 .SH SYNOPSIS
-.B deb-janitor diff SOURCE SUITE
+.B deb-janitor diff SOURCE CAMPAIGN
 .TP
-.B deb-janitor schedule SOURCE SUITE
+.B deb-janitor schedule SOURCE CAMPAIGN
 .TP
-.B deb-janitor review SOURCE SUITE rejected|approved|reschedule COMMENT?
+.B deb-janitor review SOURCE CAMPAIGN rejected|approved|reschedule COMMENT?
+.TP
+.B deb-janitor status SOURCE CAMPAIGN
 
 .SH DESCRIPTION
 .B deb-janitor
@@ -32,7 +34,7 @@ specific packages or scheduling new runs.
 .PP
 \fBSOURCE\fR is the name of a source package.
 .PP
-\fBSUITE\fR is the name of one of the suites supported by the janitor. Common values
+\fBCAMPAIGN\fR is the name of one of the campaigns supported by the janitor. Common values
 include \fIlintian-fixes\fR and \fImultiarch-fixes\fR. See the homepage for a
 full list.
 

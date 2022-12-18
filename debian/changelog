@@ -81,6 +81,9 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     + Fix "Cc" feature (--cc-addr) that was printing the number of addresses
     instead of the actual addresses.  Closes: #1006951
 
+  [ Jelmer Vernooĳ ]
+  * deb-janitor: Add status subcommand.
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium
