@@ -29,6 +29,8 @@ from urllib.parse import urlencode
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 
+from debian.changelog import Changelog
+
 import devscripts
 
 DEFAULT_API_URL = 'https://janitor.debian.net/api/'
@@ -121,7 +123,7 @@ def review(source, campaign, verdict, comment=None, api_url=DEFAULT_API_URL):
     return 0
 
 
-def status(source: str, campaign: str, api_url: str = DEFAULT_API_URL) -> None:
+def status(source: str, campaign: str, api_url: str = DEFAULT_API_URL) -> int:
     """Print the status for a package.
 
     Args:
@@ -145,7 +147,7 @@ def status(source: str, campaign: str, api_url: str = DEFAULT_API_URL) -> None:
     return 0
 
 
-def main(argv):  # pylint: disable=R0911
+def main(argv):  # pylint: disable=R0911,R0915
     """Handle command-line arguments."""
     parser = argparse.ArgumentParser('janitor')
     parser.add_argument(
@@ -154,25 +156,39 @@ def main(argv):  # pylint: disable=R0911
     subparsers = parser.add_subparsers(
         help='sub-command help', dest='subcommand')
     schedule_parser = subparsers.add_parser('schedule')
-    schedule_parser.add_argument('source')
     schedule_parser.add_argument('campaign')
+    schedule_parser.add_argument(
+        'source', help='Source package name', nargs='?')
     diff_parser = subparsers.add_parser('diff')
-    diff_parser.add_argument('source', help='Source package name')
     diff_parser.add_argument('campaign')
+    diff_parser.add_argument('source', help='Source package name', nargs='?')
     review_parser = subparsers.add_parser('review')
-    review_parser.add_argument('source', help='Source package name')
     review_parser.add_argument('campaign')
+    review_parser.add_argument('--source', help='Source package name')
     review_parser.add_argument(
         'verdict', help='Verdict',
         choices=['approved', 'rejected', 'abstained', 'reschedule'], type=str)
     review_parser.add_argument(
         'comment', help='Comment explaining review', nargs='?')
     status_parser = subparsers.add_parser('status')
-    status_parser.add_argument('source', help='Source package name')
     status_parser.add_argument('campaign')
+    status_parser.add_argument('source', help='Source package name', nargs='?')
     args = parser.parse_args(argv)
     logging.basicConfig(format='%(message)s', level=logging.INFO)
+
+    def _get_local_source() -> str:
+        try:
+            with open('debian/changelog', 'r', encoding='utf-8') as changelog_file:
+                changelog = Changelog(changelog_file)
+        except FileNotFoundError:
+            parser.error(
+                'not in Debian package, and no source package name specified')
+        logging.info('Using source package: %s', changelog.package)
+        return changelog.package
+
     if args.subcommand == 'schedule':
+        if args.source is None:
+            args.source = _get_local_source()
         try:
             (est_duration, pos, wait_time) = schedule(
                 args.source, args.campaign, api_url=args.api_url)
@@ -188,6 +204,8 @@ def main(argv):  # pylint: disable=R0911
             logging.info('Scheduled.')
         return 0
     if args.subcommand == 'diff':
+        if args.source is None:
+            args.source = _get_local_source()
         try:
             sys.stdout.buffer.write(
                 diff(args.source, args.campaign, api_url=args.api_url))
@@ -202,6 +220,8 @@ def main(argv):  # pylint: disable=R0911
             args.source, args.campaign, args.verdict, args.comment,
             api_url=args.api_url)
     if args.subcommand == 'status':
+        if args.source is None:
+            args.source = _get_local_source()
         return status(args.source, args.campaign, api_url=args.api_url)
     parser.print_usage()
     return 1

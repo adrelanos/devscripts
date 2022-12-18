@@ -83,6 +83,8 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
 
   [ Jelmer Vernooĳ ]
   * deb-janitor: Add status subcommand.
+  * deb-janitor: Make source package argument optional, reading from
+    local debian/changelog instead.
 
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
