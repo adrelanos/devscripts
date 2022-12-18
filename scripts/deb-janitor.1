@@ -18,9 +18,14 @@
 deb-janitor \- interact with the Debian Janitor service
 
 .SH SYNOPSIS
+.TP
+.B deb-janitor status CAMPAIGN SOURCE?
+.TP
 .B deb-janitor diff CAMPAIGN SOURCE?
 .TP
 .B deb-janitor schedule CAMPAIGN SOURCE?
+.TP
+.B deb-janitor merge [--force] CAMPAIGN
 .TP
 .B deb-janitor review CAMPAIGN [--source SOURCE] rejected|approved|reschedule COMMENT?
 
@@ -69,6 +74,13 @@ $ deb-janitor diff fontmake lintian-fixes
 
 # Leave a review for a package
 $ deb-janitor review fontmake lintian-fixes rejected "Some fonts are no longer installed"
+
+# Merge lintian-fixes for a package
+$ debcheckout a56
+$ cd a56
+$ deb-janitor merge lintian-fixes
+Adding debian-janitor remote
+
 
 .EE
 
