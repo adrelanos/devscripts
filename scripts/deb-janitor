@@ -22,6 +22,7 @@ See https://janitor.debian.net/
 
 import argparse
 import json
+import logging
 import sys
 from urllib.parse import urlencode
 from urllib.request import urlopen, Request
@@ -142,20 +143,21 @@ def main(argv):
     review_parser.add_argument(
         'comment', help='Comment explaining review', nargs='?')
     args = parser.parse_args(argv)
+    logging.basicConfig(format='%(message)s', level=logging.INFO)
     if args.subcommand == 'schedule':
         try:
             (est_duration, pos, wait_time) = schedule(
                 args.source, args.campaign, api_url=args.api_url)
         except NoSuchSource as err:
-            sys.stderr.write('%s\n' % err.args[0])
+            logging.fatal('%s', err.args[0])
             return 1
         if pos is not None:
-            print(
+            logging.info(
                 'Scheduled. Estimated duration: %.2fs, '
-                'queue position: %d (wait time: %.2f)' % (
-                    est_duration, pos, wait_time))
+                'queue position: %d (wait time: %.2f)',
+                est_duration, pos, wait_time)
         else:
-            print('Scheduled.')
+            logging.info('Scheduled.')
         return 0
     if args.subcommand == 'diff':
         try:
@@ -163,7 +165,7 @@ def main(argv):
                 diff(args.source, args.campaign, api_url=args.api_url))
             sys.stdout.flush()
         except MissingDiffError as err:
-            sys.stderr.write('%s\n' % err.args[0])
+            logging.fatal('%s', err.args[0])
             return 1
         else:
             return 0
