@@ -99,6 +99,7 @@ DINSTALLRATE = 21600
 def format_timestamp(timestamp):
     return timestamp.strftime("%Y%m%dT%H%M%SZ")
 
+
 # We utilize the fact that the HTTP interface of snapshot.d.o responds with a
 # HTTP 301 redirect to the corresponding timestamp.
 # It would be better if there as an officially documented API function:
@@ -111,7 +112,7 @@ def sanitize_timestamp(timestamp):
     res = conn.getresponse()
     if res.status == 200:
         return timestamp
-    assert res.status in (301, 302) # moved permanently or temporarily
+    assert res.status in (301, 302)  # moved permanently or temporarily
     prefix = "http://snapshot.debian.org/archive/debian/"
     location = res.headers["Location"]
     assert location.startswith(prefix)
@@ -234,7 +235,7 @@ def srcpkgversions_by_timestamp(srcpkgname, timestamp, suite):
     r = requests.get(
         "http://snapshot.debian.org/archive/debian/%s/dists/%s/main/source/Sources.xz"
         % (timestamp.strftime("%Y%m%dT%H%M%SZ"), suite),
-        timeout=60
+        timeout=60,
     )
     data = lzma.decompress(r.content)
     for src in debian.deb822.Sources.iter_paragraphs(io.BytesIO(data)):
@@ -248,7 +249,7 @@ def binpkgversion_by_timestamp(binpkgname, timestamp, suite, architecture):
     r = requests.get(
         "http://snapshot.debian.org/archive/debian/%s/dists/%s/main/binary-%s/Packages.xz"
         % (timestamp.strftime("%Y%m%dT%H%M%SZ"), suite, architecture),
-        timeout=60
+        timeout=60,
     )
     data = lzma.decompress(r.content)
     for pkg in debian.deb822.Packages.iter_paragraphs(io.BytesIO(data)):
@@ -292,8 +293,7 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
                 newest_version = max(newest_versions)
 
             for result in requests.get(
-                "http://snapshot.debian.org/mr/package/%s/" % pkg,
-                timeout=60
+                "http://snapshot.debian.org/mr/package/%s/" % pkg, timeout=60
             ).json()["result"]:
                 if debian.debian_support.Version(result["version"]) < oldest_version:
                     continue
@@ -302,7 +302,7 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
                 r = requests.get(
                     "http://snapshot.debian.org/mr/package/%s/%s/allfiles?fileinfo=1"
                     % (pkg, result["version"]),
-                    timeout=60
+                    timeout=60,
                 )
                 logging.info("retrieving for: %s", result["version"])
                 for fileinfo in [
@@ -330,8 +330,9 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
             if newest_version is None:
                 logging.error("binary package %s cannot be found in bad timestamp", pkg)
                 sys.exit(1)
-            r = requests.get("http://snapshot.debian.org/mr/binary/%s/" % pkg,
-                             timeout=60)
+            r = requests.get(
+                "http://snapshot.debian.org/mr/binary/%s/" % pkg, timeout=60
+            )
             for result in r.json()["result"]:
                 if debian.debian_support.Version(result["version"]) < oldest_version:
                     continue
@@ -340,7 +341,7 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
                 r = requests.get(
                     "http://snapshot.debian.org/mr/binary/%s/%s/binfiles?fileinfo=1"
                     % (pkg, result["version"]),
-                    timeout=60
+                    timeout=60,
                 )
                 logging.info("retrieving for: %s", result["version"])
                 hashes = [
@@ -421,7 +422,7 @@ def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
         if logging.root.isEnabledFor(logging.INFO):
             with subprocess.Popen(
                 cmd, stderr=subprocess.STDOUT, stdout=subprocess.PIPE, env=env
-                    ) as process:
+            ) as process:
                 buf = io.BytesIO()
                 for line in iter(process.stdout.readline, b""):
                     sys.stdout.buffer.write(line)
@@ -657,6 +658,7 @@ def qemuarg(val):
             raise argparse.ArgumentTypeError("cannot parse size value: %s" % val)
         ret[key] = val
     return ret
+
 
 def scriptarg(val):
     if os.path.exists(val) and not os.access(val, os.X_OK):
