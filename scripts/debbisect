@@ -96,6 +96,9 @@ except ImportError:
 DINSTALLRATE = 21600
 
 
+def format_timestamp(timestamp):
+    return timestamp.strftime("%Y%m%dT%H%M%SZ")
+
 # We utilize the fact that the HTTP interface of snapshot.d.o responds with a
 # HTTP 301 redirect to the corresponding timestamp.
 # It would be better if there as an officially documented API function:
@@ -479,7 +482,7 @@ def bisect(good, bad, staticargs):
             "#%d: using cached results from %s" % (stepnum, get_log_fname(good, "good"))
         )
     else:
-        print("#%d: trying known good %s..." % (stepnum, good))
+        print("#%d: trying known good %s..." % (stepnum, format_timestamp(good)))
         ret, output = runtest(good, staticargs)
         if ret != 0:
             write_log_symlink("bad", output, good)
@@ -500,7 +503,7 @@ def bisect(good, bad, staticargs):
             "#%d: using cached results from %s" % (stepnum, get_log_fname(bad, "bad"))
         )
     else:
-        print("#%d: trying known bad %s..." % (stepnum, bad))
+        print("#%d: trying known bad %s..." % (stepnum, format_timestamp(bad)))
         ret, output = runtest(bad, staticargs)
         if ret == 0:
             write_log_symlink("good", output, bad)
@@ -550,7 +553,7 @@ def bisect(good, bad, staticargs):
             )
             bad = newts
         else:
-            print("#%d: trying %s..." % (stepnum, newts))
+            print("#%d: trying %s..." % (stepnum, format_timestamp(newts)))
             ret, output = runtest(newts, staticargs)
             if ret == 0:
                 print("test script output: good")
@@ -1104,13 +1107,13 @@ def main():
     if good != args.good:
         print(
             "good timestamp %s was remapped to snapshot.d.o timestamp %s"
-            % (args.good, good)
+            % (format_timestamp(args.good), format_timestamp(good))
         )
     bad = sanitize_timestamp(args.bad)
     if bad != args.bad:
         print(
             "bad timestamp %s was remapped to snapshot.d.o timestamp %s"
-            % (args.bad, bad)
+            % (format_timestamp(args.bad), format_timestamp(bad))
         )
 
     if good > bad:
@@ -1131,7 +1134,7 @@ def main():
         setattr(staticargs, a, getattr(args, a))
     if good == bad:
         # test only single timestamp
-        print("testing single timestamp")
+        print("trying single timestamp %s..." % format_timestamp(good))
         if os.path.exists(get_log_fname(good, "good")):
             print(
                 "using cached result (was good) from %s" % get_log_fname(good, "good")
@@ -1153,8 +1156,8 @@ def main():
     if res is not None:
         good, bad = res
         print("bisection finished successfully")
-        print("  last good timestamp: %s" % good)
-        print("  first bad timestamp: %s" % bad)
+        print("  last good timestamp: %s" % format_timestamp(good))
+        print("  first bad timestamp: %s" % format_timestamp(bad))
 
         find_exact_package(
             good, bad, staticargs, args.depends, args.no_find_exact_package
