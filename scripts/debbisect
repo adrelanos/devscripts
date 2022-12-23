@@ -658,6 +658,11 @@ def qemuarg(val):
         ret[key] = val
     return ret
 
+def scriptarg(val):
+    if os.path.exists(val) and not os.access(val, os.X_OK):
+        logging.warning("script %s is a file but not executable", val)
+    return val
+
 
 def read_pkglist(infile):
     result = {}
@@ -987,7 +992,7 @@ Written by Johannes Schauer Marin Rodrigues <josch@debian.org>
     )
     parser.add_argument(
         "script",
-        type=str,
+        type=scriptarg,
         help="test script -- can either be a shell code snippet or an "
         + "executable script. A non zero exit code indicates failure. "
         + "When also --depends is used, then the first argument to the "
