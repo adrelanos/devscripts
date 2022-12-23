@@ -160,8 +160,22 @@ chroot "\$rootfs" chown 0:0 /root/.ssh/authorized_keys
 SCRIPT
 chmod +x "$TMPDIR/customize.sh"
 
+# The following hacks are needed to go back as far as 2006-08-10:
+#
+#  - Acquire::Check-Valid-Until "false" allows Release files with an expired
+#    Valid-Until dates
+#  - Apt::Key::gpgvcommand allows expired GPG keys
+#  - Apt::Hashes::SHA1::Weak "yes" allows GPG keys with weak SHA1 signature
+#  - /usr/share/keyrings lets apt use debian-archive-removed-keys.gpg
+#  - /usr/share/mmdebstrap/hooks/jessie-or-older performs some setup that is
+#    only required for Debian Jessie or older
+#
 mmdebstrap --architecture=$architecture --verbose --variant=apt --components="$components" \
 	--aptopt='Acquire::Check-Valid-Until "false"' \
+	--aptopt='Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"' \
+	--aptopt='Apt::Hashes::SHA1::Weak "yes"' \
+	--keyring=/usr/share/keyrings \
+	--hook-dir=/usr/share/mmdebstrap/hooks/jessie-or-older \
 	--include='openssh-server,systemd-sysv,ifupdown,netbase,isc-dhcp-client,udev,policykit-1,linux-image-'"$linuxarch" \
 	--customize-hook="$TMPDIR/customize.sh" \
 	"$suite" debian-rootfs.tar "$mirror1"
