@@ -111,7 +111,7 @@ def sanitize_timestamp(timestamp):
     res = conn.getresponse()
     if res.status == 200:
         return timestamp
-    assert res.status == 301
+    assert res.status in (301, 302) # moved permanently or temporarily
     prefix = "http://snapshot.debian.org/archive/debian/"
     location = res.headers["Location"]
     assert location.startswith(prefix)
