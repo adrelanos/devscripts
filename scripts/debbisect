@@ -73,9 +73,9 @@ import urllib.error
 import urllib.request
 import io
 import lzma
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, date, time
 from functools import partial
-import time
+from time import sleep
 import atexit
 import debian
 import debian.deb822
@@ -201,9 +201,9 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                                 trynum + 1,
                                 maxtries,
                             )
-                            time.sleep(10)
+                            sleep(10)
                             break
-                        time.sleep(1)  # snapshot.d.o needs heavy throttling
+                        sleep(1)  # snapshot.d.o needs heavy throttling
                         out.write(buf)
                         self.wfile.write(buf)
                         downloaded += chunksize
@@ -565,6 +565,11 @@ def bisect(good, bad, staticargs):
 
 
 def datetimestr(val):
+    if val == "now":
+        return datetime.now(timezone.utc)
+    if val == "today":
+        return datetime.combine(date.today(), time(0, 0, 0, 0), timezone.utc)
+
     # since py3 we don't need pytz to figure out the local timezone
     localtz = datetime.now(timezone.utc).astimezone().tzinfo
 
