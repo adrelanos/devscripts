@@ -73,9 +73,9 @@ import urllib.error
 import urllib.request
 import io
 import lzma
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone, date, time
 from functools import partial
-import time
+from time import sleep
 import atexit
 import debian
 import debian.deb822
@@ -96,6 +96,10 @@ except ImportError:
 DINSTALLRATE = 21600
 
 
+def format_timestamp(timestamp):
+    return timestamp.strftime("%Y%m%dT%H%M%SZ")
+
+
 # We utilize the fact that the HTTP interface of snapshot.d.o responds with a
 # HTTP 301 redirect to the corresponding timestamp.
 # It would be better if there as an officially documented API function:
@@ -108,7 +112,7 @@ def sanitize_timestamp(timestamp):
     res = conn.getresponse()
     if res.status == 200:
         return timestamp
-    assert res.status == 301
+    assert res.status in (301, 302)  # moved permanently or temporarily
     prefix = "http://snapshot.debian.org/archive/debian/"
     location = res.headers["Location"]
     assert location.startswith(prefix)
@@ -201,9 +205,9 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                                 trynum + 1,
                                 maxtries,
                             )
-                            time.sleep(10)
+                            sleep(10)
                             break
-                        time.sleep(1)  # snapshot.d.o needs heavy throttling
+                        sleep(1)  # snapshot.d.o needs heavy throttling
                         out.write(buf)
                         self.wfile.write(buf)
                         downloaded += chunksize
@@ -231,7 +235,7 @@ def srcpkgversions_by_timestamp(srcpkgname, timestamp, suite):
     r = requests.get(
         "http://snapshot.debian.org/archive/debian/%s/dists/%s/main/source/Sources.xz"
         % (timestamp.strftime("%Y%m%dT%H%M%SZ"), suite),
-        timeout=60
+        timeout=60,
     )
     data = lzma.decompress(r.content)
     for src in debian.deb822.Sources.iter_paragraphs(io.BytesIO(data)):
@@ -245,7 +249,7 @@ def binpkgversion_by_timestamp(binpkgname, timestamp, suite, architecture):
     r = requests.get(
         "http://snapshot.debian.org/archive/debian/%s/dists/%s/main/binary-%s/Packages.xz"
         % (timestamp.strftime("%Y%m%dT%H%M%SZ"), suite, architecture),
-        timeout=60
+        timeout=60,
     )
     data = lzma.decompress(r.content)
     for pkg in debian.deb822.Packages.iter_paragraphs(io.BytesIO(data)):
@@ -289,8 +293,7 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
                 newest_version = max(newest_versions)
 
             for result in requests.get(
-                "http://snapshot.debian.org/mr/package/%s/" % pkg,
-                timeout=60
+                "http://snapshot.debian.org/mr/package/%s/" % pkg, timeout=60
             ).json()["result"]:
                 if debian.debian_support.Version(result["version"]) < oldest_version:
                     continue
@@ -299,7 +302,7 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
                 r = requests.get(
                     "http://snapshot.debian.org/mr/package/%s/%s/allfiles?fileinfo=1"
                     % (pkg, result["version"]),
-                    timeout=60
+                    timeout=60,
                 )
                 logging.info("retrieving for: %s", result["version"])
                 for fileinfo in [
@@ -327,8 +330,9 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
             if newest_version is None:
                 logging.error("binary package %s cannot be found in bad timestamp", pkg)
                 sys.exit(1)
-            r = requests.get("http://snapshot.debian.org/mr/binary/%s/" % pkg,
-                             timeout=60)
+            r = requests.get(
+                "http://snapshot.debian.org/mr/binary/%s/" % pkg, timeout=60
+            )
             for result in r.json()["result"]:
                 if debian.debian_support.Version(result["version"]) < oldest_version:
                     continue
@@ -337,7 +341,7 @@ def first_seen_by_pkg(packages, timestamp_begin, timestamp_end, suite, architect
                 r = requests.get(
                     "http://snapshot.debian.org/mr/binary/%s/%s/binfiles?fileinfo=1"
                     % (pkg, result["version"]),
-                    timeout=60
+                    timeout=60,
                 )
                 logging.info("retrieving for: %s", result["version"])
                 hashes = [
@@ -418,7 +422,7 @@ def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
         if logging.root.isEnabledFor(logging.INFO):
             with subprocess.Popen(
                 cmd, stderr=subprocess.STDOUT, stdout=subprocess.PIPE, env=env
-                    ) as process:
+            ) as process:
                 buf = io.BytesIO()
                 for line in iter(process.stdout.readline, b""):
                     sys.stdout.buffer.write(line)
@@ -479,7 +483,7 @@ def bisect(good, bad, staticargs):
             "#%d: using cached results from %s" % (stepnum, get_log_fname(good, "good"))
         )
     else:
-        print("#%d: trying known good %s..." % (stepnum, good))
+        print("#%d: trying known good %s..." % (stepnum, format_timestamp(good)))
         ret, output = runtest(good, staticargs)
         if ret != 0:
             write_log_symlink("bad", output, good)
@@ -500,7 +504,7 @@ def bisect(good, bad, staticargs):
             "#%d: using cached results from %s" % (stepnum, get_log_fname(bad, "bad"))
         )
     else:
-        print("#%d: trying known bad %s..." % (stepnum, bad))
+        print("#%d: trying known bad %s..." % (stepnum, format_timestamp(bad)))
         ret, output = runtest(bad, staticargs)
         if ret == 0:
             write_log_symlink("good", output, bad)
@@ -550,7 +554,7 @@ def bisect(good, bad, staticargs):
             )
             bad = newts
         else:
-            print("#%d: trying %s..." % (stepnum, newts))
+            print("#%d: trying %s..." % (stepnum, format_timestamp(newts)))
             ret, output = runtest(newts, staticargs)
             if ret == 0:
                 print("test script output: good")
@@ -565,6 +569,11 @@ def bisect(good, bad, staticargs):
 
 
 def datetimestr(val):
+    if val == "now":
+        return datetime.now(timezone.utc)
+    if val == "today":
+        return datetime.combine(date.today(), time(0, 0, 0, 0), timezone.utc)
+
     # since py3 we don't need pytz to figure out the local timezone
     localtz = datetime.now(timezone.utc).astimezone().tzinfo
 
@@ -649,6 +658,12 @@ def qemuarg(val):
             raise argparse.ArgumentTypeError("cannot parse size value: %s" % val)
         ret[key] = val
     return ret
+
+
+def scriptarg(val):
+    if os.path.exists(val) and not os.access(val, os.X_OK):
+        logging.warning("script %s is a file but not executable", val)
+    return val
 
 
 def read_pkglist(infile):
@@ -979,7 +994,7 @@ Written by Johannes Schauer Marin Rodrigues <josch@debian.org>
     )
     parser.add_argument(
         "script",
-        type=str,
+        type=scriptarg,
         help="test script -- can either be a shell code snippet or an "
         + "executable script. A non zero exit code indicates failure. "
         + "When also --depends is used, then the first argument to the "
@@ -1099,13 +1114,13 @@ def main():
     if good != args.good:
         print(
             "good timestamp %s was remapped to snapshot.d.o timestamp %s"
-            % (args.good, good)
+            % (format_timestamp(args.good), format_timestamp(good))
         )
     bad = sanitize_timestamp(args.bad)
     if bad != args.bad:
         print(
             "bad timestamp %s was remapped to snapshot.d.o timestamp %s"
-            % (args.bad, bad)
+            % (format_timestamp(args.bad), format_timestamp(bad))
         )
 
     if good > bad:
@@ -1126,7 +1141,7 @@ def main():
         setattr(staticargs, a, getattr(args, a))
     if good == bad:
         # test only single timestamp
-        print("testing single timestamp")
+        print("trying single timestamp %s..." % format_timestamp(good))
         if os.path.exists(get_log_fname(good, "good")):
             print(
                 "using cached result (was good) from %s" % get_log_fname(good, "good")
@@ -1148,8 +1163,8 @@ def main():
     if res is not None:
         good, bad = res
         print("bisection finished successfully")
-        print("  last good timestamp: %s" % good)
-        print("  first bad timestamp: %s" % bad)
+        print("  last good timestamp: %s" % format_timestamp(good))
+        print("  first bad timestamp: %s" % format_timestamp(bad))
 
         find_exact_package(
             good, bad, staticargs, args.depends, args.no_find_exact_package
