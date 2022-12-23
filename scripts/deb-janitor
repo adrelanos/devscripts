@@ -24,6 +24,7 @@ import argparse
 import json
 import logging
 import sys
+from typing import Any
 from urllib.parse import urlencode
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
@@ -35,7 +36,7 @@ USER_AGENT = 'devscripts janitor cli (%s)' % (devscripts.version)
 DEFAULT_URLLIB_TIMEOUT = 30
 
 
-def _get_json_url(http_url: str, timeout: int = DEFAULT_URLLIB_TIMEOUT):
+def _get_json_url(http_url: str, timeout: int = DEFAULT_URLLIB_TIMEOUT) -> Any:
     headers = {'User-Agent': USER_AGENT, 'Accept': 'application/json'}
     with urlopen(Request(http_url, headers=headers), timeout=timeout) as resp:
         http_contents = resp.read()
@@ -109,7 +110,6 @@ def review(source, campaign, verdict, comment=None, api_url=DEFAULT_API_URL):
       comment: optional comment explaining the verdict
     """
     url = '%s%s/pkg/%s' % (api_url, campaign, source)
-    print(url)
     headers = {'User-Agent': USER_AGENT, 'Accept': 'text/plain'}
     data = {'review-status': verdict}
     if comment:
@@ -118,9 +118,34 @@ def review(source, campaign, verdict, comment=None, api_url=DEFAULT_API_URL):
         url, headers=headers, method='POST', data=urlencode(data).encode())
     with urlopen(req) as resp:
         resp.read()
+    return 0
 
 
-def main(argv):
+def status(source: str, campaign: str, api_url: str = DEFAULT_API_URL) -> None:
+    """Print the status for a package.
+
+    Args:
+      source: the source package name
+      campaign: applicable campaign
+    """
+    url = '%s%s/pkg/%s' % (api_url, campaign, source)
+    try:
+        data = _get_json_url(url)
+    except HTTPError as err:
+        if err.code == 404:
+            logging.info('No relevant runs.')
+            # TODO(jelmer): print info about next scheduled run and command?
+            return 2
+        raise
+    logging.info('Status: %s - %s', data['result_code'], data['description'])
+    logging.info('Command: %s', data['command'])
+    if data.get('failure'):
+        logging.warning('Failure stage: %s', data['failure'])
+        return 1
+    return 0
+
+
+def main(argv):  # pylint: disable=R0911
     """Handle command-line arguments."""
     parser = argparse.ArgumentParser('janitor')
     parser.add_argument(
@@ -142,6 +167,9 @@ def main(argv):
         choices=['approved', 'rejected', 'abstained', 'reschedule'], type=str)
     review_parser.add_argument(
         'comment', help='Comment explaining review', nargs='?')
+    status_parser = subparsers.add_parser('status')
+    status_parser.add_argument('source', help='Source package name')
+    status_parser.add_argument('campaign')
     args = parser.parse_args(argv)
     logging.basicConfig(format='%(message)s', level=logging.INFO)
     if args.subcommand == 'schedule':
@@ -170,8 +198,11 @@ def main(argv):
         else:
             return 0
     if args.subcommand == 'review':
-        review(args.source, args.campaign, args.verdict, args.comment,
-               api_url=args.api_url)
+        return review(
+            args.source, args.campaign, args.verdict, args.comment,
+            api_url=args.api_url)
+    if args.subcommand == 'status':
+        return status(args.source, args.campaign, api_url=args.api_url)
     parser.print_usage()
     return 1
 
