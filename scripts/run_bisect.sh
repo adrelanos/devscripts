@@ -33,6 +33,8 @@
 # If not only six but eight arguments are given, then the second mirror URL
 # (7.) will be added to the apt sources and the single package (8.) will be
 # upgraded to its version from (7.).
+#
+# shellcheck disable=SC2016
 
 set -exu
 
