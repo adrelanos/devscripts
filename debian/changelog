@@ -61,6 +61,8 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     + Add support for the pseudo-excuses for experimental.  MR: !280
   * bts:
     + Add reasons for "failing to download" errors , for easier dubug.  MR: !293
+  * rmadison:
+    + Add URL maps for archived releases and unofficial ports archive
 
   [ Andrea Pappacoda ]
   * uscan:
