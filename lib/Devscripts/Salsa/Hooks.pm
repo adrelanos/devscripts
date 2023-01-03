@@ -217,9 +217,9 @@ sub desc_multipart {
     my @res = ();
     if ($self->config->avatar_path) {
         my $str = $self->config->avatar_path;
-        $str  =~ s/%p/$repo/g;
+        $str =~ s/%p/$repo/g;
         unless (-r $str) {
-            ds_warn "Unable to find: $str" ;
+            ds_warn "Unable to find: $str";
             if (!$self->config->no_fail) {
                 return 1;
             }

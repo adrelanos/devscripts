@@ -40,7 +40,7 @@ sub _check_repo {
             next;
         }
         # check description
-        my %prms = $self->desc($name);
+        my %prms           = $self->desc($name);
         my %prms_multipart = $self->desc_multipart($name);
         if ($self->config->desc) {
             $project->{description} //= '';
@@ -71,13 +71,15 @@ sub _check_repo {
             my ($md5_file, $md5_url) = "";
             if ($prms_multipart{avatar}) {
                 ds_verbose "Calculating local checksum";
-                $md5_file = file_md5_hex($prms_multipart{avatar}) or die "$prms_multipart{avatar} failed md5: $!";
-            if ($project->{avatar_url}) {
-                ds_verbose "Calculating remote checksum";
-                $md5_url = url_md5_hex($project->{avatar_url}) or die "$project->{avatar_url} failed md5: $!";
-            }
-            push @err, "Will set the avatar to be: $prms_multipart{avatar}"
-                if ($md5_file ne $md5_url);
+                $md5_file = file_md5_hex($prms_multipart{avatar})
+                  or die "$prms_multipart{avatar} failed md5: $!";
+                if ($project->{avatar_url}) {
+                    ds_verbose "Calculating remote checksum";
+                    $md5_url = url_md5_hex($project->{avatar_url})
+                      or die "$project->{avatar_url} failed md5: $!";
+                }
+                push @err, "Will set the avatar to be: $prms_multipart{avatar}"
+                  if ($md5_file ne $md5_url);
             }
         }
         # KGB
