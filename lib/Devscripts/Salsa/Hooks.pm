@@ -212,4 +212,23 @@ sub desc {
     return @res;
 }
 
+sub desc_multipart {
+    my ($self, $repo) = @_;
+    my @res = ();
+    if ($self->config->avatar_path) {
+        my $str = $self->config->avatar_path;
+        $str  =~ s/%p/$repo/g;
+        unless (-r $str) {
+            ds_warn "Unable to find: $str" ;
+            if (!$self->config->no_fail) {
+                return 1;
+            }
+        } else {
+            # avatar_path (salsa) -> avatar (GitLab API)
+            push @res, avatar => $str;
+        }
+    }
+    return @res;
+}
+
 1;

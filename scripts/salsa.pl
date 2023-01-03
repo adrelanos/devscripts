@@ -618,6 +618,13 @@ C<.devscripts> value: B<SALSA_SKIP_FILE>
 
 =back
 
+=item B<--avatar-path>
+
+Path to an image for the project's avatar.
+If path value contains "%p", it is replaced by project name.
+
+C<.devscripts> value: B<SALSA_AVATAR_PATH>
+
 =item B<--ci-config-path>
 
 Configure configuration file path of GitLab CI. Default: empty. Example:

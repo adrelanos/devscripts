@@ -46,7 +46,8 @@ sub _update_repo {
         eval {
             # apply new parameters
             $self->api->edit_project($id,
-                { %$configparams, $self->desc($repo->[1]) });
+                { %$configparams, $self->desc($repo->[1]) },
+                { $self->desc_multipart($repo->[1]) });
             # add hooks if needed
             $str =~ s#^.*/##;
             $self->add_hooks($id, $str);
