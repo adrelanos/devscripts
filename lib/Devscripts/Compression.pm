@@ -91,6 +91,13 @@ my %comp_properties = (
 sub compression_get_property {
     my ($compression, $property) = @_;
     if (!exists $comp_properties{$compression}) {
+        if ($property eq 'file_ext') {
+            return Dpkg::Compression::compression_get_file_extension(
+                $compression);
+        } elsif ($property eq 'decomp_prog') {
+            return Dpkg::Compression::compression_get_cmdline_decompress(
+                $compression);
+        }
         return Dpkg::Compression::compression_get_property($compression,
             $property);
     }
