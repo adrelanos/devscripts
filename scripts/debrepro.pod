@@ -126,7 +126,7 @@ compared across the builds. Default: I<../*.deb>.
 =item -n, --no-copy
 
 Do not copy the source directory to the temporary work directory before
-each build. Use this to run deprepro against the source directory
+each build. Use this to run debrepro against the source directory
 directly.
 
 =item -t TIME, --timeout TIME

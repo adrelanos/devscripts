@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.22.2\n"
-"POT-Creation-Date: 2022-06-18 12:21+0200\n"
+"POT-Creation-Date: 2023-01-03 06:44+0400\n"
 "PO-Revision-Date: 2022-09-04 23:47+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -81,7 +81,7 @@ msgstr "DEBIAN"
 #: ../scripts/deb-why-removed.pl:196 ../scripts/debrsign.1:2
 #: ../scripts/debsign.1:2 ../scripts/debsnap.1:3 ../scripts/debuild.1:2
 #: ../scripts/desktop2menu.pl:24 ../scripts/dep3changelog.1:2
-#: ../doc/devscripts.1:2 ../scripts/dget.pl:564 ../scripts/diff2patches.1:2
+#: ../doc/devscripts.1:2 ../scripts/dget.pl:565 ../scripts/diff2patches.1:2
 #: ../scripts/dpkg-depcheck.1:2 ../scripts/dpkg-genbuilddeps.1:2
 #: ../doc/edit-patch.1:2 ../scripts/dscextract.1:2 ../scripts/dscverify.1:2
 #: ../scripts/getbuildlog.1:2 ../scripts/git-deborig.pl:20
@@ -92,7 +92,7 @@ msgstr "DEBIAN"
 #: ../scripts/mk-origtargz.pl:25 ../scripts/namecheck.pl:3
 #: ../scripts/nmudiff.1:2 ../scripts/origtargz.pl:20
 #: ../scripts/plotchangelog.1:2 ../scripts/pts-subscribe.1:2
-#: ../scripts/rc-alert.1:2 ../scripts/rmadison.pl:257 ../scripts/sadt.pod:17
+#: ../scripts/rc-alert.1:2 ../scripts/rmadison.pl:259 ../scripts/sadt.pod:17
 #: ../scripts/salsa.pl:3 ../doc/suspicious-source.1:17 ../scripts/svnpath.pl:3
 #: ../scripts/tagpending.pl:80 ../scripts/transition-check.pl:23
 #: ../scripts/uscan.pl:34 ../scripts/uupdate.1:2 ../doc/what-patch.1:2
@@ -122,7 +122,7 @@ msgstr "annotate-output - anota resultados de programa com hora e fluxo"
 #: ../scripts/deb-why-removed.pl:200 ../scripts/debrsign.1:4
 #: ../scripts/debsign.1:4 ../scripts/debsnap.1:6 ../scripts/debuild.1:4
 #: ../scripts/desktop2menu.pl:28 ../scripts/dep3changelog.1:4
-#: ../scripts/dget.pl:568 ../scripts/dpkg-depcheck.1:4
+#: ../scripts/dget.pl:569 ../scripts/dpkg-depcheck.1:4
 #: ../scripts/dpkg-genbuilddeps.1:4 ../doc/edit-patch.1:6
 #: ../scripts/dscextract.1:4 ../scripts/dscverify.1:4
 #: ../scripts/getbuildlog.1:4 ../scripts/git-deborig.pl:24
@@ -133,7 +133,7 @@ msgstr "annotate-output - anota resultados de programa com hora e fluxo"
 #: ../scripts/mk-origtargz.pl:29 ../scripts/nmudiff.1:4
 #: ../scripts/origtargz.pl:24 ../scripts/plotchangelog.1:4
 #: ../scripts/pts-subscribe.1:4 ../scripts/rc-alert.1:4
-#: ../scripts/rmadison.pl:261 ../scripts/sadt.pod:21 ../scripts/salsa.pl:7
+#: ../scripts/rmadison.pl:263 ../scripts/sadt.pod:21 ../scripts/salsa.pl:7
 #: ../doc/suspicious-source.1:21 ../scripts/svnpath.pl:7
 #: ../scripts/tagpending.pl:84 ../scripts/transition-check.pl:27
 #: ../scripts/uscan.pl:38 ../scripts/uupdate.1:4 ../doc/what-patch.1:5
@@ -162,7 +162,7 @@ msgstr "B<annotate-output> [I<options>] I<program> [I<args> ...]"
 #: ../scripts/deb-reversion.dbk:82 ../scripts/deb-why-removed.pl:204
 #: ../scripts/debrsign.1:7 ../scripts/debsign.1:6 ../scripts/debsnap.1:14
 #: ../scripts/debuild.1:10 ../scripts/desktop2menu.pl:34
-#: ../scripts/dep3changelog.1:6 ../doc/devscripts.1:4 ../scripts/dget.pl:578
+#: ../scripts/dep3changelog.1:6 ../doc/devscripts.1:4 ../scripts/dget.pl:579
 #: ../scripts/diff2patches.1:10 ../scripts/dpkg-depcheck.1:6
 #: ../scripts/dpkg-genbuilddeps.1:6 ../doc/edit-patch.1:11
 #: ../scripts/dscextract.1:6 ../scripts/dscverify.1:6
@@ -174,7 +174,7 @@ msgstr "B<annotate-output> [I<options>] I<program> [I<args> ...]"
 #: ../scripts/mk-origtargz.pl:39 ../scripts/nmudiff.1:6
 #: ../scripts/origtargz.pl:34 ../scripts/plotchangelog.1:7
 #: ../scripts/pts-subscribe.1:8 ../scripts/rc-alert.1:8
-#: ../scripts/rmadison.pl:269 ../scripts/sadt.pod:25 ../scripts/salsa.pl:29
+#: ../scripts/rmadison.pl:271 ../scripts/sadt.pod:25 ../scripts/salsa.pl:29
 #: ../doc/suspicious-source.1:24 ../scripts/svnpath.pl:17
 #: ../scripts/tagpending.pl:88 ../scripts/transition-check.pl:33
 #: ../scripts/uscan.pl:42 ../scripts/uupdate.1:10 ../doc/what-patch.1:8
@@ -209,7 +209,7 @@ msgstr ""
 #: ../scripts/deb-reversion.dbk:128 ../scripts/deb-why-removed.pl:209
 #: ../scripts/debrsign.1:30 ../scripts/debsign.1:39 ../scripts/debsnap.1:26
 #: ../scripts/debuild.1:256 ../scripts/dep3changelog.1:15
-#: ../scripts/dget.pl:619 ../scripts/diff2patches.1:16
+#: ../scripts/dget.pl:620 ../scripts/diff2patches.1:16
 #: ../scripts/dpkg-depcheck.1:15 ../scripts/dscextract.1:14
 #: ../scripts/dscverify.1:17 ../scripts/getbuildlog.1:24
 #: ../scripts/git-deborig.pl:47 ../scripts/grep-excuses.1:14
@@ -219,7 +219,7 @@ msgstr ""
 #: ../scripts/mk-origtargz.pl:64 ../scripts/nmudiff.1:24
 #: ../scripts/origtargz.pl:100 ../scripts/plotchangelog.1:43
 #: ../scripts/pts-subscribe.1:18 ../scripts/rc-alert.1:17
-#: ../scripts/rmadison.pl:278 ../scripts/sadt.pod:42 ../scripts/salsa.pl:426
+#: ../scripts/rmadison.pl:280 ../scripts/sadt.pod:42 ../scripts/salsa.pl:426
 #: ../doc/suspicious-source.1:34 ../scripts/tagpending.pl:94
 #: ../scripts/transition-check.pl:42 ../scripts/uupdate.1:54
 #: ../doc/what-patch.1:15 ../scripts/whodepends.1:10
@@ -247,9 +247,9 @@ msgstr ""
 #. type: TP
 #: ../scripts/annotate-output.1:16 ../scripts/chdist.pl:37
 #: ../scripts/dd-list.1:59 ../scripts/debcheckout.pl:96
-#: ../scripts/debdiff-apply.1:62 ../scripts/debsnap.1:73 ../scripts/dget.pl:679
+#: ../scripts/debdiff-apply.1:62 ../scripts/debsnap.1:73 ../scripts/dget.pl:680
 #: ../scripts/dpkg-depcheck.1:96 ../scripts/getbuildlog.1:25
-#: ../scripts/mk-build-deps.pl:111 ../scripts/rmadison.pl:302
+#: ../scripts/mk-build-deps.pl:111 ../scripts/rmadison.pl:304
 #: ../scripts/sadt.pod:64 ../doc/suspicious-source.1:35 ../doc/what-patch.1:17
 #: ../doc/wrap-and-sort.1:36
 #, no-wrap
@@ -339,27 +339,27 @@ msgstr ""
 "que o programa annotated pendurou, mas isso não aconteceu."
 
 #. type: SH
-#: ../scripts/annotate-output.1:47 ../scripts/bts.pl:4342
+#: ../scripts/annotate-output.1:47 ../scripts/bts.pl:4346
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379
 #: ../scripts/cvs-debc.1:58 ../scripts/cvs-debi.1:62
 #: ../scripts/cvs-debrelease.1:64 ../scripts/cvs-debuild.1:53
 #: ../scripts/dcmd.1:107 ../scripts/debc.1:125 ../scripts/debchange.1:482
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
-#: ../scripts/debcommit.pl:949 ../scripts/debdiff.1:251
+#: ../scripts/debcommit.pl:954 ../scripts/debdiff.1:251
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:132
 #: ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132
 #: ../scripts/deb-reversion.dbk:247 ../scripts/deb-why-removed.pl:247
 #: ../scripts/debrsign.1:66 ../scripts/debsign.1:132 ../scripts/debsnap.1:138
 #: ../scripts/debuild.1:447 ../scripts/dep3changelog.1:28
-#: ../scripts/dget.pl:741 ../scripts/diff2patches.1:45
+#: ../scripts/dget.pl:742 ../scripts/diff2patches.1:45
 #: ../scripts/dpkg-depcheck.1:118 ../scripts/dpkg-genbuilddeps.1:30
 #: ../scripts/dscverify.1:78 ../scripts/git-deborig.pl:79
-#: ../scripts/grep-excuses.1:58 ../scripts/hardening-check.pl:680
+#: ../scripts/grep-excuses.1:61 ../scripts/hardening-check.pl:680
 #: ../scripts/list-unreleased.1:19 ../scripts/ltnu.pod:105
 #: ../scripts/mk-origtargz.pl:210 ../scripts/nmudiff.1:121
 #: ../scripts/origtargz.pl:162 ../scripts/plotchangelog.1:124
 #: ../scripts/pts-subscribe.1:51 ../scripts/rc-alert.1:121
-#: ../scripts/rmadison.pl:399 ../scripts/sadt.pod:74 ../scripts/salsa.pl:869
+#: ../scripts/rmadison.pl:403 ../scripts/sadt.pod:74 ../scripts/salsa.pl:869
 #: ../scripts/tagpending.pl:149 ../scripts/uscan.pl:2094
 #: ../scripts/uupdate.1:189 ../doc/what-patch.1:35
 #: ../scripts/who-permits-upload.pl:167 ../scripts/wnpp-alert.1:29
@@ -397,23 +397,23 @@ msgstr ""
 #: ../scripts/cvs-debrelease.1:68 ../scripts/cvs-debuild.1:58
 #: ../scripts/dcmd.1:110 ../scripts/dd-list.1:107 ../scripts/debc.1:129
 #: ../scripts/debchange.1:488 ../scripts/debcheckout.pl:236
-#: ../scripts/debclean.1:113 ../scripts/debcommit.pl:945
+#: ../scripts/debclean.1:113 ../scripts/debcommit.pl:950
 #: ../scripts/debdiff.1:259 ../scripts/debi.1:135 ../scripts/debpkg.1:23
 #: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136
 #: ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70
 #: ../scripts/debsign.1:144 ../scripts/debuild.1:459
 #: ../scripts/desktop2menu.pl:52 ../scripts/dep3changelog.1:26
-#: ../scripts/dget.pl:733 ../scripts/diff2patches.1:48
+#: ../scripts/dget.pl:734 ../scripts/diff2patches.1:48
 #: ../scripts/dpkg-genbuilddeps.1:36 ../scripts/dscextract.1:32
 #: ../scripts/dscverify.1:83 ../scripts/getbuildlog.1:41
-#: ../scripts/git-deborig.pl:83 ../scripts/grep-excuses.1:60
+#: ../scripts/git-deborig.pl:83 ../scripts/grep-excuses.1:63
 #: ../scripts/hardening-check.pl:668 ../scripts/list-unreleased.1:21
 #: ../scripts/manpage-alert.1:28 ../scripts/mass-bug.pl:566
 #: ../scripts/mergechanges.1:28 ../scripts/mk-build-deps.pl:141
 #: ../scripts/mk-origtargz.pl:214 ../scripts/namecheck.pl:24
 #: ../scripts/nmudiff.1:125 ../scripts/origtargz.pl:166
 #: ../scripts/plotchangelog.1:126 ../scripts/pts-subscribe.1:56
-#: ../scripts/rc-alert.1:125 ../scripts/rmadison.pl:403 ../scripts/salsa.pl:873
+#: ../scripts/rc-alert.1:125 ../scripts/rmadison.pl:407 ../scripts/salsa.pl:873
 #: ../scripts/svnpath.pl:96 ../scripts/transition-check.pl:81
 #: ../scripts/uscan.pl:2098 ../scripts/uupdate.1:196 ../scripts/whodepends.1:19
 #: ../scripts/who-uploads.1:73 ../scripts/who-permits-upload.pl:162
@@ -699,12 +699,10 @@ msgstr ""
 #: ../scripts/bts.pl:259
 #, no-wrap
 msgid ""
-" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo"
-" option\"\n"
+" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\"\n"
 "\n"
 msgstr ""
-" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo"
-" option\"\n"
+" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\"\n"
 "\n"
 
 #. type: textblock
@@ -1231,7 +1229,7 @@ msgstr ""
 "predefinido."
 
 #. type: =item
-#: ../scripts/bts.pl:458 ../scripts/dget.pl:634
+#: ../scripts/bts.pl:458 ../scripts/dget.pl:635
 msgid "B<-q>, B<--quiet>"
 msgstr "B<-q>, B<--quiet>"
 
@@ -1253,7 +1251,7 @@ msgstr ""
 #: ../scripts/debrelease.1:95 ../scripts/debsign.1:95 ../scripts/debuild.1:258
 #: ../scripts/dpkg-depcheck.1:92 ../scripts/dscverify.1:24
 #: ../scripts/grep-excuses.1:15 ../scripts/mass-bug.pl:121
-#: ../scripts/nmudiff.1:72 ../scripts/rmadison.pl:341 ../scripts/salsa.pl:471
+#: ../scripts/nmudiff.1:72 ../scripts/rmadison.pl:345 ../scripts/salsa.pl:471
 #: ../scripts/uscan.pl:1558 ../scripts/uupdate.1:56 ../scripts/who-uploads.1:41
 #, no-wrap
 msgid "B<--no-conf>, B<--noconf>"
@@ -2795,19 +2793,19 @@ msgstr ""
 "manual."
 
 #. type: SH
-#: ../scripts/bts.pl:4216 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
+#: ../scripts/bts.pl:4220 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
 #: ../scripts/pts-subscribe.1:34
 #, no-wrap
 msgid "ENVIRONMENT VARIABLES"
 msgstr "VARIÁVEIS DE AMBIENTE"
 
 #. type: =item
-#: ../scripts/bts.pl:4220
+#: ../scripts/bts.pl:4224
 msgid "B<DEBEMAIL>"
 msgstr "B<DEBEMAIL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4222
+#: ../scripts/bts.pl:4226
 msgid ""
 "If this is set, the From: line in the email will be set to use this email "
 "address instead of your normal email address (as would be determined by "
@@ -2818,12 +2816,12 @@ msgstr ""
 "determinado por B<mail>)."
 
 #. type: =item
-#: ../scripts/bts.pl:4226
+#: ../scripts/bts.pl:4230
 msgid "B<DEBFULLNAME>"
 msgstr "B<DEBFULLNAME>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4228
+#: ../scripts/bts.pl:4232
 msgid ""
 "If B<DEBEMAIL> is set, B<DEBFULLNAME> is examined to determine the full name "
 "to use; if this is not set, B<bts> attempts to determine a name from your "
@@ -2834,12 +2832,12 @@ msgstr ""
 "determinar um nome a partir da sua entrada F<passwd>."
 
 #. type: =item
-#: ../scripts/bts.pl:4232
+#: ../scripts/bts.pl:4236
 msgid "B<BROWSER>"
 msgstr "B<BROWSER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4234
+#: ../scripts/bts.pl:4238
 msgid ""
 "If set, it specifies the browser to use for the B<show> and B<bugs> "
 "options.  See the description above."
@@ -2848,22 +2846,22 @@ msgstr ""
 "Veja a descrição em cima."
 
 #. type: SH
-#: ../scripts/bts.pl:4239 ../scripts/debc.1:102 ../scripts/debchange.1:405
+#: ../scripts/bts.pl:4243 ../scripts/debc.1:102 ../scripts/debchange.1:405
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
 #: ../scripts/debcommit.pl:104 ../scripts/debdiff.1:188 ../scripts/debi.1:109
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
-#: ../scripts/debsign.1:105 ../scripts/debuild.1:327 ../scripts/dget.pl:689
+#: ../scripts/debsign.1:105 ../scripts/debuild.1:327 ../scripts/dget.pl:690
 #: ../scripts/dpkg-depcheck.1:102 ../scripts/dscverify.1:43
-#: ../scripts/grep-excuses.1:43 ../scripts/mass-bug.pl:141
+#: ../scripts/grep-excuses.1:46 ../scripts/mass-bug.pl:141
 #: ../scripts/nmudiff.1:92 ../scripts/plotchangelog.1:106
-#: ../scripts/pts-subscribe.1:42 ../scripts/rmadison.pl:350
+#: ../scripts/pts-subscribe.1:42 ../scripts/rmadison.pl:354
 #: ../scripts/uupdate.1:107 ../scripts/who-uploads.1:51
 #, no-wrap
 msgid "CONFIGURATION VARIABLES"
 msgstr "VARIÁVEIS DE CONFIGURAÇÃO"
 
 #. type: textblock
-#: ../scripts/bts.pl:4241 ../scripts/debcommit.pl:106
+#: ../scripts/bts.pl:4245 ../scripts/debcommit.pl:106
 #: ../scripts/mass-bug.pl:143
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
@@ -2880,12 +2878,12 @@ msgstr ""
 "reconhecidas são:"
 
 #. type: =item
-#: ../scripts/bts.pl:4249
+#: ../scripts/bts.pl:4253
 msgid "B<BTS_OFFLINE>"
 msgstr "B<BTS_OFFLINE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4251
+#: ../scripts/bts.pl:4255
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--offline> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bugs> "
@@ -2898,12 +2896,12 @@ msgstr ""
 "cima para mais informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4256
+#: ../scripts/bts.pl:4260
 msgid "B<BTS_CACHE>"
 msgstr "B<BTS_CACHE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4258
+#: ../scripts/bts.pl:4262
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-cache> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bug> "
@@ -2916,12 +2914,12 @@ msgstr ""
 "B<show> em cima para mais informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4263
+#: ../scripts/bts.pl:4267
 msgid "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 msgstr "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 
 #. type: textblock
-#: ../scripts/bts.pl:4265
+#: ../scripts/bts.pl:4269
 msgid ""
 "How much of the BTS should we mirror when we are asked to cache something? "
 "Just the minimum, or also the mbox or the whole thing? The default is "
@@ -2935,12 +2933,12 @@ msgstr ""
 "Apenas tem efeito na cache. Veja o comando B<cache> para mais informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4271
+#: ../scripts/bts.pl:4275
 msgid "B<BTS_FORCE_REFRESH>"
 msgstr "B<BTS_FORCE_REFRESH>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4273
+#: ../scripts/bts.pl:4277
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--force-refresh> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -2953,12 +2951,12 @@ msgstr ""
 "informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4278
+#: ../scripts/bts.pl:4282
 msgid "B<BTS_MAIL_READER>"
 msgstr "B<BTS_MAIL_READER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4280
+#: ../scripts/bts.pl:4284
 msgid ""
 "If this is set, specifies a mail reader to use instead of B<mutt>.  Same as "
 "the B<--mailreader> command line option."
@@ -2967,13 +2965,13 @@ msgstr ""
 "B<mutt>. O mesmo que a opção de linha de comandos B<--mailreader>."
 
 #. type: TP
-#: ../scripts/bts.pl:4283 ../scripts/mass-bug.pl:151 ../scripts/nmudiff.1:117
+#: ../scripts/bts.pl:4287 ../scripts/mass-bug.pl:151 ../scripts/nmudiff.1:117
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4285 ../scripts/mass-bug.pl:153
+#: ../scripts/bts.pl:4289 ../scripts/mass-bug.pl:153
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of F</usr/"
 "sbin/sendmail>.  Same as the B<--sendmail> command line option."
@@ -2983,12 +2981,12 @@ msgstr ""
 "sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4288
+#: ../scripts/bts.pl:4292
 msgid "B<BTS_ONLY_NEW>"
 msgstr "B<BTS_ONLY_NEW>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4290
+#: ../scripts/bts.pl:4294
 msgid ""
 "Download only new bugs when caching. Do not check for updates in bugs we "
 "already have.  The default is B<no>.  Same as the B<--only-new> command line "
@@ -2999,12 +2997,12 @@ msgstr ""
 "de linha de comandos B<--only-new>."
 
 #. type: =item
-#: ../scripts/bts.pl:4294
+#: ../scripts/bts.pl:4298
 msgid "B<BTS_SMTP_HOST>"
 msgstr "B<BTS_SMTP_HOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4296
+#: ../scripts/bts.pl:4300
 msgid ""
 "If this is set, specifies an SMTP host to use for sending mail rather than "
 "using the B<sendmail> command.  Same as the B<--smtp-host> command line "
@@ -3015,7 +3013,7 @@ msgstr ""
 "comandos B<--smtp-host>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4300
+#: ../scripts/bts.pl:4304
 msgid ""
 "Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both "
 "are set, unless the B<--sendmail> option is used."
@@ -3024,12 +3022,12 @@ msgstr ""
 "estiverem definidas, a menos que seja usada a opção B<--sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4303
+#: ../scripts/bts.pl:4307
 msgid "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 msgstr "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4305
+#: ../scripts/bts.pl:4309
 msgid ""
 "If these options are set, then it is the same as the B<--smtp-username> and "
 "B<--smtp-password> options being used."
@@ -3038,22 +3036,22 @@ msgstr ""
 "smtp-username> e B<--smtp-password>."
 
 #. type: =item
-#: ../scripts/bts.pl:4308
+#: ../scripts/bts.pl:4312
 msgid "B<BTS_SMTP_HELO>"
 msgstr "B<BTS_SMTP_HELO>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4310
+#: ../scripts/bts.pl:4314
 msgid "Same as the B<--smtp-helo> command line option."
 msgstr "O mesmo que a opção de linha de comandos B<--smtp-helo>."
 
 #. type: =item
-#: ../scripts/bts.pl:4312
+#: ../scripts/bts.pl:4316
 msgid "B<BTS_INCLUDE_RESOLVED>"
 msgstr "B<BTS_INCLUDE_RESOLVED>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4314
+#: ../scripts/bts.pl:4318
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-include-resolved> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3066,12 +3064,12 @@ msgstr ""
 "informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4319
+#: ../scripts/bts.pl:4323
 msgid "B<BTS_SUPPRESS_ACKS>"
 msgstr "B<BTS_SUPPRESS_ACKS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4321
+#: ../scripts/bts.pl:4325
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--no-ack> command "
 "line parameter being used.  The default is B<no>."
@@ -3080,12 +3078,12 @@ msgstr ""
 "de linha de comandos B<--no-ack>. A predefinição é B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4324
+#: ../scripts/bts.pl:4328
 msgid "B<BTS_INTERACTIVE>"
 msgstr "B<BTS_INTERACTIVE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4326
+#: ../scripts/bts.pl:4330
 msgid ""
 "If this is set to B<yes> or B<force>, then it is the same as the B<--"
 "interactive> or B<--force-interactive> command line parameter being used.  "
@@ -3096,12 +3094,12 @@ msgstr ""
 "interactive>. A predefinição é B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4330
+#: ../scripts/bts.pl:4334
 msgid "B<BTS_DEFAULT_CC>"
 msgstr "B<BTS_DEFAULT_CC>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4332
+#: ../scripts/bts.pl:4336
 msgid ""
 "Specify a list of e-mail addresses to which a carbon copy of the generated e-"
 "mail to the control bot should automatically be sent."
@@ -3111,12 +3109,12 @@ msgstr ""
 "controle."
 
 #. type: =item
-#: ../scripts/bts.pl:4335
+#: ../scripts/bts.pl:4339
 msgid "B<BTS_SERVER>"
 msgstr "B<BTS_SERVER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4337
+#: ../scripts/bts.pl:4341
 msgid ""
 "Specify the name of a debbugs server which should be used instead of https://"
 "bugs.debian.org."
@@ -3125,7 +3123,7 @@ msgstr ""
 "https://bugs.debian.org."
 
 #. type: textblock
-#: ../scripts/bts.pl:4344
+#: ../scripts/bts.pl:4348
 msgid ""
 "Please see L<https://www.debian.org/Bugs/server-control> for more details on "
 "how to control the BTS using emails and L<https://www.debian.org/Bugs/> for "
@@ -3136,19 +3134,19 @@ msgstr ""
 "Bugs/> para mais informação sobre o BTS."
 
 #. type: textblock
-#: ../scripts/bts.pl:4348
+#: ../scripts/bts.pl:4352
 msgid "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 msgstr "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 
 #. type: =head1
-#: ../scripts/bts.pl:4350 ../scripts/chdist.pl:131 ../scripts/debsnap.1:146
+#: ../scripts/bts.pl:4354 ../scripts/chdist.pl:131 ../scripts/debsnap.1:146
 #: ../scripts/mass-bug.pl:559 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "COPYRIGHT"
 
 #. type: textblock
-#: ../scripts/bts.pl:4352
+#: ../scripts/bts.pl:4356
 msgid ""
 "This program is Copyright (C) 2001-2003 by Joey Hess <joeyh@debian.org>.  "
 "Many modifications have been made, Copyright (C) 2002-2005 Julian Gilbey "
@@ -3159,7 +3157,7 @@ msgstr ""
 "<jdg@debian.org> e Copyright (C) 2007 Josh Triplett <josh@freedesktop.org>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4357 ../scripts/chdist.pl:136 ../scripts/mass-bug.pl:563
+#: ../scripts/bts.pl:4361 ../scripts/chdist.pl:136 ../scripts/mass-bug.pl:563
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -3417,7 +3415,7 @@ msgstr "Mostra informação de utilização."
 #: ../scripts/dscverify.1:40 ../scripts/grep-excuses.1:26
 #: ../scripts/mass-bug.pl:130 ../scripts/nmudiff.1:89
 #: ../scripts/plotchangelog.1:95 ../scripts/pts-subscribe.1:31
-#: ../scripts/rmadison.pl:337 ../scripts/uscan.pl:1775 ../scripts/uupdate.1:104
+#: ../scripts/rmadison.pl:341 ../scripts/uscan.pl:1775 ../scripts/uupdate.1:104
 #: ../scripts/who-uploads.1:48
 #, no-wrap
 msgid "B<--version>"
@@ -3467,7 +3465,7 @@ msgstr ""
 "e corra apt-get update logo após ou use a opção update desta ferramenta."
 
 #. type: =head1
-#: ../scripts/build-rdeps.pl:539 ../scripts/debcommit.pl:938
+#: ../scripts/build-rdeps.pl:539 ../scripts/debcommit.pl:943
 #: ../scripts/desktop2menu.pl:43 ../scripts/namecheck.pl:30
 #: ../scripts/svnpath.pl:92 ../scripts/transition-check.pl:72
 msgid "LICENSE"
@@ -4740,12 +4738,8 @@ msgstr "Matrizes bash são inicializadas usando o seguinte formato:"
 #. type: Plain text
 #: ../scripts/cowpoke.1:292
 #, no-wrap
-msgid ""
-"    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc."
-" etc.\" )\n"
-msgstr ""
-"    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc."
-" etc.\" )\n"
+msgid "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
+msgstr "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
 
 #. type: TP
 #: ../scripts/cowpoke.1:293
@@ -4969,7 +4963,7 @@ msgstr ""
 
 #. type: =head1
 #: ../scripts/cowpoke.1:369 ../scripts/origtargz.pl:85
-#: ../scripts/rmadison.pl:391
+#: ../scripts/rmadison.pl:395
 #, no-wrap
 msgid "NOTES"
 msgstr "NOTAS"
@@ -5775,7 +5769,7 @@ msgstr "Reverte a ordem dos resultados."
 
 #. type: =head1
 #: ../scripts/dcmd.1:75 ../scripts/debsnap.1:109 ../scripts/debuild.1:404
-#: ../scripts/dget.pl:718 ../scripts/getbuildlog.1:31 ../scripts/rc-alert.1:96
+#: ../scripts/dget.pl:719 ../scripts/getbuildlog.1:31 ../scripts/rc-alert.1:96
 #: ../scripts/who-permits-upload.pl:139
 #, no-wrap
 msgid "EXAMPLES"
@@ -6110,7 +6104,7 @@ msgstr ""
 "pacotes fonte)."
 
 #. type: TP
-#: ../scripts/dd-list.1:103 ../scripts/dget.pl:683 ../scripts/getbuildlog.1:28
+#: ../scripts/dd-list.1:103 ../scripts/dget.pl:684 ../scripts/getbuildlog.1:28
 #, no-wrap
 msgid "B<-V>, B<--version>"
 msgstr "B<-V>, B<--version>"
@@ -7147,8 +7141,7 @@ msgstr "B<--local>, B<-l>I<suffix>"
 #: ../scripts/debchange.1:272
 #, no-wrap
 msgid " Add a suffix to the Debian version number for a local build.\n"
-msgstr ""
-" Adiciona um sufixo ao número de versão Debian para uma compilação local.\n"
+msgstr " Adiciona um sufixo ao número de versão Debian para uma compilação local.\n"
 
 #. type: TP
 #: ../scripts/debchange.1:272
@@ -7919,9 +7912,13 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/debcheckout.pl:83
+#, fuzzy
+#| msgid ""
+#| "There are built-in rules for salsa.debian.org, alioth.debian.org and "
+#| "github.com. Other hosts can be configured using B<DEBCHECKOUT_AUTH_URLS>."
 msgid ""
-"There are built-in rules for salsa.debian.org, alioth.debian.org and github."
-"com. Other hosts can be configured using B<DEBCHECKOUT_AUTH_URLS>."
+"There are built-in rules for salsa.debian.org and github.com. Other hosts "
+"can be configured using B<DEBCHECKOUT_AUTH_URLS>."
 msgstr ""
 "Existem regras embutidas para salsa.debian.org, alioth.debian.org e github."
 "com. Outras máquinas podem ser configuradas usando B<DEBCHECKOUT_AUTH_URLS>."
@@ -8143,7 +8140,7 @@ msgstr ""
 "ramos remotos."
 
 #. type: textblock
-#: ../scripts/debcheckout.pl:182 ../scripts/rmadison.pl:352
+#: ../scripts/debcheckout.pl:182 ../scripts/rmadison.pl:356
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
 "sourced by a shell in that order to set configuration variables. Command "
@@ -8598,7 +8595,7 @@ msgstr ""
 "Edita a mensagem de envio gerada no seu editor favorito antes de a enviar."
 
 #. type: TP
-#: ../scripts/debcommit.pl:71 ../scripts/dget.pl:623
+#: ../scripts/debcommit.pl:71 ../scripts/dget.pl:624
 #: ../scripts/dpkg-depcheck.1:16
 #, no-wrap
 msgid "B<-a>, B<--all>"
@@ -8848,7 +8845,7 @@ msgstr ""
 "revisão e os bugs."
 
 #. type: textblock
-#: ../scripts/debcommit.pl:940
+#: ../scripts/debcommit.pl:945
 msgid ""
 "This code is copyright by Joey Hess <joeyh@debian.org>, all rights "
 "reserved.  This program comes with ABSOLUTELY NO WARRANTY.  You are free to "
@@ -8861,12 +8858,12 @@ msgstr ""
 "License, versão 2 ou posterior."
 
 #. type: textblock
-#: ../scripts/debcommit.pl:947 ../scripts/mass-bug.pl:568
+#: ../scripts/debcommit.pl:952 ../scripts/mass-bug.pl:568
 msgid "Joey Hess <joeyh@debian.org>"
 msgstr "Joey Hess <joeyh@debian.org>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:951
+#: ../scripts/debcommit.pl:956
 msgid "B<debchange>(1), B<svnpath>(1)"
 msgstr "B<debchange>(1), B<svnpath>(1)"
 
@@ -10377,7 +10374,6 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debrepro.pod:113
-#| msgid "-b COMMAND, --before-second-build COMMAND"
 msgid "-B COMMAND, --build-command COMMAND"
 msgstr "-B COMANDO, --build-command COMANDO"
 
@@ -10385,8 +10381,8 @@ msgstr "-B COMANDO, --build-command COMANDO"
 #: ../scripts/debrepro.pod:115
 msgid "Use custom build command. Default: I<dpkg-buildpackage -b -us -uc>."
 msgstr ""
-"Usa comando de compilação personalizado. Predefinição: "
-"I<dpkg-buildpackage -b -us -uc>."
+"Usa comando de compilação personalizado. Predefinição: I<dpkg-buildpackage -"
+"b -us -uc>."
 
 #. type: textblock
 #: ../scripts/debrepro.pod:117
@@ -10415,18 +10411,22 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debrepro.pod:126
-#| msgid "B<-n>, B<--no-action>"
 msgid "-n, --no-copy"
 msgstr "-n, --no-copy"
 
 #. type: textblock
 #: ../scripts/debrepro.pod:128
+#, fuzzy
+#| msgid ""
+#| "Do not copy the source directory to the temporary work directory before "
+#| "each build. Use this to run deprepro against the source directory "
+#| "directly."
 msgid ""
 "Do not copy the source directory to the temporary work directory before each "
-"build. Use this to run deprepro against the source directory directly."
+"build. Use this to run debrepro against the source directory directly."
 msgstr ""
-"Não copia o directório fonte para o directório de trabalho temporário "
-"antes de cada compilação. Use isto para correr o deprepro contra qualquer "
+"Não copia o directório fonte para o directório de trabalho temporário antes "
+"de cada compilação. Use isto para correr o deprepro contra qualquer "
 "directório directamente."
 
 #. type: =item
@@ -11842,7 +11842,6 @@ msgstr ""
 #. type: TP
 #: ../scripts/debsnap.1:47
 #, no-wrap
-#| msgid "B<-l>, B<--list-files>"
 msgid "B<-l>, B<--list>"
 msgstr "B<-l>, B<--list>"
 
@@ -12072,12 +12071,8 @@ msgstr ""
 #. type: TP
 #: ../scripts/debsnap.1:126
 #, no-wrap
-msgid ""
-"B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a"
-" $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
-msgstr ""
-"B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a"
-" $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
+msgid "B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
+msgstr "B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
 
 #. type: Plain text
 #: ../scripts/debsnap.1:129
@@ -13040,12 +13035,8 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debuild.1:373
 #, no-wrap
-msgid ""
-"DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>'"
-" -sa\"\n"
-msgstr ""
-"DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>'"
-" -sa\"\n"
+msgid "DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -sa\"\n"
+msgstr "DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -sa\"\n"
 
 #. type: Plain text
 #: ../scripts/debuild.1:378
@@ -13380,10 +13371,14 @@ msgstr ""
 
 #. type: Plain text
 #: ../doc/devscripts.1:16
+#, fuzzy
+#| msgid ""
+#| "Also, the directory I</usr/share/doc/devscripts/examples> contains "
+#| "examples of B<procmail> and B<exim> scripts for sorting mail arriving to "
+#| "Debian mailing lists."
 msgid ""
-"Also, the directory I</usr/share/doc/devscripts/examples> contains examples "
-"of B<procmail> and B<exim> scripts for sorting mail arriving to Debian "
-"mailing lists."
+"Also, the directory I</usr/share/doc/devscripts/examples> contains an "
+"example B<exim> script for sorting mail arriving to Debian mailing lists."
 msgstr ""
 "Também, o directório I</usr/share/doc/devscripts/examples> contém exemplos "
 "de scripts de B<procmail> e B<exim> para ordenar o mail que chega às listas "
@@ -13488,16 +13483,12 @@ msgstr "I<archpath>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:35
-#| msgid ""
-#| "Prints arch (tla/Bazaar) package names. Also supports calculating the "
-#| "package names for other branches. [tla | bazaar]"
 msgid ""
 "Prints arch (tla/Bazaar 1.x) package names. Also supports calculating the "
 "package names for other branches. [tla]"
 msgstr ""
-"Escreve nomes de pacote arch (tla/Bazaar 1.x). Também suporta calcular os"
-" nomes "
-"de pacotes para outros ramos. [tla]"
+"Escreve nomes de pacote arch (tla/Bazaar 1.x). Também suporta calcular os "
+"nomes de pacotes para outros ramos. [tla]"
 
 #. type: IP
 #: ../doc/devscripts.1:35
@@ -14447,7 +14438,6 @@ msgstr "I<sadt>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:153
-#| msgid "run DEP-8 tests. [python3-debian]"
 msgid "run DEP-8 tests. [python3-debian, autodep8]"
 msgstr "corre testes DEP-8. [python3-debian, autodep8]"
 
@@ -14670,22 +14660,22 @@ msgstr ""
 "[python3-debian]"
 
 #. type: textblock
-#: ../scripts/dget.pl:566
+#: ../scripts/dget.pl:567
 msgid "dget - Download Debian source and binary packages"
 msgstr "dget - Descarrega pacotes Debian fonte e binários"
 
 #. type: =item
-#: ../scripts/dget.pl:572
+#: ../scripts/dget.pl:573
 msgid "B<dget> [I<options>] I<URL> ..."
 msgstr "B<dget> [I<options>] I<URL> ..."
 
 #. type: =item
-#: ../scripts/dget.pl:574
+#: ../scripts/dget.pl:575
 msgid "B<dget> [I<options>] [B<--all>] I<package>[B<=>I<version>] ..."
 msgstr "B<dget> [I<options>] [B<--all>] I<package>[B<=>I<version>] ..."
 
 #. type: textblock
-#: ../scripts/dget.pl:580
+#: ../scripts/dget.pl:581
 msgid ""
 "B<dget> downloads Debian packages.  In the first form, B<dget> fetches the "
 "requested URLs.  If this is a .dsc or .changes file, then B<dget> acts as a "
@@ -14701,7 +14691,7 @@ msgstr ""
 "desempacotada pelo B<dpkg-source>."
 
 #. type: textblock
-#: ../scripts/dget.pl:587
+#: ../scripts/dget.pl:588
 msgid ""
 "In the second form, B<dget> downloads a I<binary> package (i.e., a I<.deb> "
 "file) from the Debian mirror configured in /etc/apt/sources.list(.d).  "
@@ -14720,7 +14710,7 @@ msgstr ""
 "I<package> a partir do resultado de C<apt-cache showsrc package>."
 
 #. type: textblock
-#: ../scripts/dget.pl:596
+#: ../scripts/dget.pl:597
 msgid ""
 "In both cases dget is capable of getting several packages and/or URLs at "
 "once."
@@ -14729,7 +14719,7 @@ msgstr ""
 "vez."
 
 #. type: textblock
-#: ../scripts/dget.pl:599
+#: ../scripts/dget.pl:600
 msgid ""
 "(Note that I<.udeb> packages used by debian-installer are located in "
 "separate packages files from I<.deb> packages. In order to use I<.udebs> "
@@ -14742,7 +14732,7 @@ msgstr ""
 "ficheiro packages para I<component>/I<debian-installer>)."
 
 #. type: textblock
-#: ../scripts/dget.pl:604
+#: ../scripts/dget.pl:605
 msgid ""
 "Before downloading files listed in .dsc and .changes files, and before "
 "downloading binary packages, B<dget> checks to see whether any of these "
@@ -14765,7 +14755,7 @@ msgstr ""
 "de descarga usados são B<curl> e B<wget>, procurados por esta ordem."
 
 #. type: textblock
-#: ../scripts/dget.pl:614
+#: ../scripts/dget.pl:615
 msgid ""
 "B<dget> was written to make it easier to retrieve source packages from the "
 "web for sponsor uploads.  For checking the package with B<debdiff>, the last "
@@ -14778,7 +14768,7 @@ msgstr ""
 "versão fonte via B<apt-get source> I<package>."
 
 #. type: textblock
-#: ../scripts/dget.pl:625
+#: ../scripts/dget.pl:626
 msgid ""
 "Interpret I<package> as a source package name, and download all binaries as "
 "found in the output of \"apt-cache showsrc I<package>\".  If I<package> is "
@@ -14792,27 +14782,27 @@ msgstr ""
 "\"Arch: $arch\"."
 
 #. type: =item
-#: ../scripts/dget.pl:630
+#: ../scripts/dget.pl:631
 msgid "B<-b>, B<--backup>"
 msgstr "B<-b>, B<--backup>"
 
 #. type: textblock
-#: ../scripts/dget.pl:632
+#: ../scripts/dget.pl:633
 msgid "Move files that would be overwritten to I<./backup>."
 msgstr "Move ficheiros que seriam sobrepostos para I<./backup>."
 
 #. type: textblock
-#: ../scripts/dget.pl:636
+#: ../scripts/dget.pl:637
 msgid "Suppress B<wget>/B<curl> non-error output."
 msgstr "Suprime os resultados não-erro de B<wget>/B<curl>."
 
 #. type: =item
-#: ../scripts/dget.pl:638 ../scripts/origtargz.pl:134
+#: ../scripts/dget.pl:639 ../scripts/origtargz.pl:134
 msgid "B<-d>, B<--download-only>"
 msgstr "B<-d>, B<--download-only>"
 
 #. type: textblock
-#: ../scripts/dget.pl:640
+#: ../scripts/dget.pl:641
 msgid ""
 "Do not run B<dpkg-source -x> on the downloaded source package.  This can "
 "only be used with the first method of calling B<dget>."
@@ -14821,12 +14811,12 @@ msgstr ""
 "usado com o primeiro método de chamar B<dget>."
 
 #. type: =item
-#: ../scripts/dget.pl:643
+#: ../scripts/dget.pl:644
 msgid "B<-x>, B<--extract>"
 msgstr "B<-x>, B<--extract>"
 
 #. type: textblock
-#: ../scripts/dget.pl:645
+#: ../scripts/dget.pl:646
 msgid ""
 "Run B<dpkg-source -x> on the downloaded source package to unpack it.  This "
 "option is the default and can only be used with the first method of calling "
@@ -14837,12 +14827,12 @@ msgstr ""
 "chamar o B<dget>."
 
 #. type: =item
-#: ../scripts/dget.pl:649
+#: ../scripts/dget.pl:650
 msgid "B<-u>, B<--allow-unauthenticated>"
 msgstr "B<-u>, B<--allow-unauthenticated>"
 
 #. type: textblock
-#: ../scripts/dget.pl:651
+#: ../scripts/dget.pl:652
 msgid ""
 "Do not attempt to verify the integrity of downloaded source packages using "
 "B<dscverify>."
@@ -14851,22 +14841,22 @@ msgstr ""
 "B<dscverify>."
 
 #. type: =item
-#: ../scripts/dget.pl:654
+#: ../scripts/dget.pl:655
 msgid "B<--build>"
 msgstr "B<--build>"
 
 #. type: textblock
-#: ../scripts/dget.pl:656
+#: ../scripts/dget.pl:657
 msgid "Run B<dpkg-buildpackage -b -uc> on the downloaded source package."
 msgstr "Corre B<dpkg-buildpackage -b -uc> no pacote fonte descarregado."
 
 #. type: =item
-#: ../scripts/dget.pl:658
+#: ../scripts/dget.pl:659
 msgid "B<--path> I<DIR>[B<:>I<DIR> ...]"
 msgstr "B<--path> I<DIR>[B<:>I<DIR> ...]"
 
 #. type: textblock
-#: ../scripts/dget.pl:660
+#: ../scripts/dget.pl:661
 msgid ""
 "In addition to I</var/cache/apt/archives>, B<dget> uses the colon-separated "
 "list given as argument to B<--path> to find files with a matching md5sum.  "
@@ -14888,39 +14878,39 @@ msgstr ""
 "como: \"--path /srv/pbuilder/result --path /home/cb/UploadQueue\"."
 
 #. type: =item
-#: ../scripts/dget.pl:671
+#: ../scripts/dget.pl:672
 msgid "B<--insecure>"
 msgstr "B<--insecure>"
 
 #. type: textblock
-#: ../scripts/dget.pl:673
+#: ../scripts/dget.pl:674
 msgid "Allow SSL connections to untrusted hosts."
 msgstr "Permite ligações SSL a máquinas não-de-confiança."
 
 #. type: =item
-#: ../scripts/dget.pl:675 ../scripts/salsa.pl:445
+#: ../scripts/dget.pl:676 ../scripts/salsa.pl:445
 msgid "B<--no-cache>"
 msgstr "B<--no-cache>"
 
 #. type: textblock
-#: ../scripts/dget.pl:677
+#: ../scripts/dget.pl:678
 msgid "Bypass server-side HTTP caches by sending a B<Pragma: no-cache> header."
 msgstr ""
 "Ultrapassa caches HTTP do lado-servidor ao enviar um cabeçalho B<Pragma: no-"
 "cache>."
 
 #. type: textblock
-#: ../scripts/dget.pl:681
+#: ../scripts/dget.pl:682
 msgid "Show a help message."
 msgstr "Mostra uma mensagem de ajuda."
 
 #. type: textblock
-#: ../scripts/dget.pl:685
+#: ../scripts/dget.pl:686
 msgid "Show version information."
 msgstr "Mostra informação de versão."
 
 #. type: textblock
-#: ../scripts/dget.pl:691
+#: ../scripts/dget.pl:692
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
 "sourced by a shell in that order to set configuration variables.  Command "
@@ -14936,12 +14926,12 @@ msgstr ""
 "reconhecida é:"
 
 #. type: =item
-#: ../scripts/dget.pl:699
+#: ../scripts/dget.pl:700
 msgid "B<DGET_PATH>"
 msgstr "B<DGET_PATH>"
 
 #. type: textblock
-#: ../scripts/dget.pl:701
+#: ../scripts/dget.pl:702
 msgid ""
 "This can be set to a colon-separated list of directories in which to search "
 "for files in addition to the default I</var/cache/apt/archives>.  It has the "
@@ -14953,12 +14943,12 @@ msgstr ""
 "comandos B<--path>. Não está definido por predefinição."
 
 #. type: =item
-#: ../scripts/dget.pl:706
+#: ../scripts/dget.pl:707
 msgid "B<DGET_UNPACK>"
 msgstr "B<DGET_UNPACK>"
 
 #. type: textblock
-#: ../scripts/dget.pl:708
+#: ../scripts/dget.pl:709
 msgid ""
 "Set to 'no' to disable extracting downloaded source packages.  Default is "
 "'yes'."
@@ -14967,12 +14957,12 @@ msgstr ""
 "descarregados. A predefinição é 'yes'."
 
 #. type: =item
-#: ../scripts/dget.pl:711
+#: ../scripts/dget.pl:712
 msgid "B<DGET_VERIFY>"
 msgstr "B<DGET_VERIFY>"
 
 #. type: textblock
-#: ../scripts/dget.pl:713
+#: ../scripts/dget.pl:714
 msgid ""
 "Set to 'no' to disable checking signatures of downloaded source packages.  "
 "Default is 'yes'."
@@ -14981,7 +14971,7 @@ msgstr ""
 "fonte descarregados. A predefinição é 'yes'."
 
 #. type: textblock
-#: ../scripts/dget.pl:720
+#: ../scripts/dget.pl:721
 msgid ""
 "Download all I<.deb> files for the previous version of a package and run "
 "B<debdiff> on them:"
@@ -14990,7 +14980,7 @@ msgstr ""
 "correr B<debdiff> neles:"
 
 #. type: verbatim
-#: ../scripts/dget.pl:723
+#: ../scripts/dget.pl:724
 #, no-wrap
 msgid ""
 "  dget --all mypackage=1.2-1\n"
@@ -15002,17 +14992,17 @@ msgstr ""
 "\n"
 
 #. type: =head1
-#: ../scripts/dget.pl:726
+#: ../scripts/dget.pl:727
 msgid "BUGS AND COMPATIBILITY"
 msgstr "BUGS E COMPATIBILIDADE"
 
 #. type: textblock
-#: ../scripts/dget.pl:728
+#: ../scripts/dget.pl:729
 msgid "B<dget> I<package> should be implemented in B<apt-get install -d>."
 msgstr "B<dget> I<package> deve ser implementado em B<apt-get install -d>."
 
 #. type: textblock
-#: ../scripts/dget.pl:730
+#: ../scripts/dget.pl:731
 msgid ""
 "Before devscripts version 2.10.17, the default was not to extract the "
 "downloaded source. Set DGET_UNPACK=no to revert to the old behaviour."
@@ -15022,7 +15012,7 @@ msgstr ""
 "comportamento."
 
 #. type: textblock
-#: ../scripts/dget.pl:735
+#: ../scripts/dget.pl:736
 msgid ""
 "This program is Copyright (C) 2005-2013 by Christoph Berg <myon@debian."
 "org>.  Modifications are Copyright (C) 2005-06 by Julian Gilbey <jdg@debian."
@@ -15033,7 +15023,7 @@ msgstr ""
 "org>."
 
 #. type: textblock
-#: ../scripts/dget.pl:738 ../scripts/tagpending.pl:434
+#: ../scripts/dget.pl:739 ../scripts/tagpending.pl:434
 msgid ""
 "This program is licensed under the terms of the GPL, either version 2 of the "
 "License, or (at your option) any later version."
@@ -15042,7 +15032,7 @@ msgstr ""
 "ou (por sua opção) qualquer versão posterior."
 
 #. type: textblock
-#: ../scripts/dget.pl:743
+#: ../scripts/dget.pl:744
 msgid ""
 "B<apt-get>(1), B<curl>(1), B<debcheckout>(1), B<debdiff>(1), B<dpkg-"
 "source>(1), B<wget>(1)"
@@ -15484,7 +15474,7 @@ msgid "Display version and copyright information and exit."
 msgstr "Mostra informação de versão e copyright e termina."
 
 #. type: Plain text
-#: ../scripts/dpkg-depcheck.1:108 ../scripts/grep-excuses.1:49
+#: ../scripts/dpkg-depcheck.1:108 ../scripts/grep-excuses.1:52
 msgid ""
 "The two configuration files I</etc/devscripts.conf> and I<~/.devscripts> are "
 "sourced in that order to set configuration variables.  Command line options "
@@ -16407,27 +16397,40 @@ msgstr ""
 "Investiga e mostra apenas desculpas de propagação de testes, não auto-"
 "remoções."
 
+#. type: TP
+#: ../scripts/grep-excuses.1:40
+#, fuzzy, no-wrap
+#| msgid "B<--edit>, B<-e>"
+msgid "B<--experimental>, B<-e>"
+msgstr "B<--edit>, B<-e>"
+
+#. type: Plain text
+#: ../scripts/grep-excuses.1:43
+msgid ""
+"Print pseudo-excuses for manual migration from experimental to unstable."
+msgstr ""
+
 #. type: =item
-#: ../scripts/grep-excuses.1:40 ../scripts/hardening-check.pl:647
+#: ../scripts/grep-excuses.1:43 ../scripts/hardening-check.pl:647
 #: ../scripts/salsa.pl:476
 #, no-wrap
 msgid "B<--debug>"
 msgstr "B<--debug>"
 
 #. type: Plain text
-#: ../scripts/grep-excuses.1:43
+#: ../scripts/grep-excuses.1:46
 msgid "Print debugging output to stderr (including url(s) fetched)."
 msgstr ""
 "Escreve resultados de depuração no stderr (incluindo os url(s) obtidos)."
 
 #. type: TP
-#: ../scripts/grep-excuses.1:49
+#: ../scripts/grep-excuses.1:52
 #, no-wrap
 msgid "B<GREP_EXCUSES_MAINTAINER>"
 msgstr "B<GREP_EXCUSES_MAINTAINER>"
 
 #. type: Plain text
-#: ../scripts/grep-excuses.1:53
+#: ../scripts/grep-excuses.1:56
 msgid ""
 "The default maintainer, email or package to grep for if none is specified on "
 "the command line."
@@ -16436,13 +16439,13 @@ msgstr ""
 "especificado na linha de comandos."
 
 #. type: TP
-#: ../scripts/grep-excuses.1:53
+#: ../scripts/grep-excuses.1:56
 #, no-wrap
 msgid "B<GREP_EXCUSES_AUTOPKGTESTS>"
 msgstr "B<GREP_EXCUSES_AUTOPKGTESTS>"
 
 #. type: Plain text
-#: ../scripts/grep-excuses.1:58
+#: ../scripts/grep-excuses.1:61
 msgid ""
 "Boolean: whether to show autopkgtest failures in other packages.  See B<--"
 "autopkgtests>."
@@ -16451,12 +16454,12 @@ msgstr ""
 "B<--autopkgtests>."
 
 #. type: Plain text
-#: ../scripts/grep-excuses.1:60 ../scripts/plotchangelog.1:126
+#: ../scripts/grep-excuses.1:63 ../scripts/plotchangelog.1:126
 msgid "B<devscripts.conf>(5)"
 msgstr "B<devscripts.conf>(5)"
 
 #. type: Plain text
-#: ../scripts/grep-excuses.1:62
+#: ../scripts/grep-excuses.1:65
 msgid ""
 "Joey Hess E<lt>joeyh@debian.orgE<gt>; modifications by Julian Gilbey "
 "E<lt>jdg@debian.orgE<gt>."
@@ -19787,19 +19790,19 @@ msgstr ""
 "adicionada por Jan Hauke Rahm E<lt>info@jhr-online.deE<gt>."
 
 #. type: textblock
-#: ../scripts/rmadison.pl:259
+#: ../scripts/rmadison.pl:261
 msgid "rmadison -- Remotely query the Debian archive database about packages"
 msgstr ""
 "rmadison -- Consulta remotamente a base de dados do arquivo Debian acerca de "
 "pacotes"
 
 #. type: =item
-#: ../scripts/rmadison.pl:265
+#: ../scripts/rmadison.pl:267
 msgid "B<rmadison> [I<OPTIONS>] I<PACKAGE> ..."
 msgstr "B<rmadison> [I<OPTIONS>] I<PACKAGE> ..."
 
 #. type: textblock
-#: ../scripts/rmadison.pl:271
+#: ../scripts/rmadison.pl:273
 msgid ""
 "B<dak ls> queries the Debian archive database (\"projectb\") and displays "
 "which package version is registered per architecture/component/suite.  The "
@@ -19816,82 +19819,82 @@ msgstr ""
 "comandos para esta CGI."
 
 #. type: =item
-#: ../scripts/rmadison.pl:282
+#: ../scripts/rmadison.pl:284
 msgid "B<-a>, B<--architecture=>I<ARCH>"
 msgstr "B<-a>, B<--architecture=>I<ARCH>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:284
+#: ../scripts/rmadison.pl:286
 msgid "only show info for ARCH(s)"
 msgstr "apenas mostra informação para ARCH(arquitecturas)"
 
 #. type: =item
-#: ../scripts/rmadison.pl:286
+#: ../scripts/rmadison.pl:288
 msgid "B<-b>, B<--binary-type=>I<TYPE>"
 msgstr "B<-b>, B<--binary-type=>I<TYPE>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:288
+#: ../scripts/rmadison.pl:290
 msgid "only show info for binary TYPE"
 msgstr "apenas mostra informação para TYPE binário"
 
 #. type: =item
-#: ../scripts/rmadison.pl:290
+#: ../scripts/rmadison.pl:292
 msgid "B<-c>, B<--component=>I<COMPONENT>"
 msgstr "B<-c>, B<--component=>I<COMPONENT>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:292
+#: ../scripts/rmadison.pl:294
 msgid "only show info for COMPONENT(s)"
 msgstr "apenas mostra informação para COMPONENT(s)"
 
 #. type: =item
-#: ../scripts/rmadison.pl:294
+#: ../scripts/rmadison.pl:296
 msgid "B<-g>, B<--greaterorequal>"
 msgstr "B<-g>, B<--greaterorequal>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:296
+#: ../scripts/rmadison.pl:298
 msgid "show buildd 'dep-wait pkg >= {highest version}' info"
 msgstr "mostra informação buildd 'dep-wait pkg >= {versão mais alta}'"
 
 #. type: =item
-#: ../scripts/rmadison.pl:298
+#: ../scripts/rmadison.pl:300
 msgid "B<-G>, B<--greaterthan>"
 msgstr "B<-G>, B<--greaterthan>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:300
+#: ../scripts/rmadison.pl:302
 msgid "show buildd 'dep-wait pkg >> {highest version}' info"
 msgstr "mostra informação buildd 'dep-wait pkg >= {versão mais alta}'"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:304
+#: ../scripts/rmadison.pl:306
 msgid "show this help and exit"
 msgstr "mostra esta ajuda e termina"
 
 #. type: =item
-#: ../scripts/rmadison.pl:306
+#: ../scripts/rmadison.pl:308
 msgid "B<-s>, B<--suite=>I<SUITE>"
 msgstr "B<-s>, B<--suite=>I<SUITE>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:308
+#: ../scripts/rmadison.pl:310
 msgid "only show info for this suite"
 msgstr "apenas mostra informação para esta suite"
 
 #. type: =item
-#: ../scripts/rmadison.pl:310
+#: ../scripts/rmadison.pl:312
 msgid "B<-r>, B<--regex>"
 msgstr "B<-r>, B<--regex>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:312
+#: ../scripts/rmadison.pl:314
 msgid "treat PACKAGE as a regex"
 msgstr "trata PACKAGE como uma expressão regular"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:314
+#: ../scripts/rmadison.pl:316
 msgid ""
 "B<Note:> Since B<-r> can easily DoS the database (\"-r .\"), this option is "
 "not supported by the CGI on qa.debian.org and most other installations."
@@ -19901,34 +19904,34 @@ msgstr ""
 "instalações."
 
 #. type: =item
-#: ../scripts/rmadison.pl:317
+#: ../scripts/rmadison.pl:319
 msgid "B<-S>, B<--source-and-binary>"
 msgstr "B<-S>, B<--source-and-binary>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:319
+#: ../scripts/rmadison.pl:321
 msgid "show info for the binary children of source pkgs"
 msgstr "mostra informação sobre filhos binários de pacotes fonte"
 
 #. type: =item
-#: ../scripts/rmadison.pl:321
+#: ../scripts/rmadison.pl:323
 msgid "B<-t>, B<--time>"
 msgstr "B<-t>, B<--time>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:323
+#: ../scripts/rmadison.pl:325
 msgid "show projectb snapshot and reload time (not supported by all archives)"
 msgstr ""
 "mostra instantâneo de projectb e tempo de reload (não suportado por todos os "
 "arquivos)"
 
 #. type: =item
-#: ../scripts/rmadison.pl:325
+#: ../scripts/rmadison.pl:327
 msgid "B<-u>, B<--url=>I<URL>[B<,>I<URL> ...]"
 msgstr "B<-u>, B<--url=>I<URL>[B<,>I<URL> ...]"
 
 #. type: verbatim
-#: ../scripts/rmadison.pl:327
+#: ../scripts/rmadison.pl:329
 #, no-wrap
 msgid ""
 "use I<URL> for the query. Supported shorthands are\n"
@@ -19952,7 +19955,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:334
+#: ../scripts/rmadison.pl:338
 msgid ""
 "See the B<RMADISON_URL_MAP_> variable below for a method to add new "
 "shorthands."
@@ -19961,17 +19964,17 @@ msgstr ""
 "novas estenografias."
 
 #. type: textblock
-#: ../scripts/rmadison.pl:339
+#: ../scripts/rmadison.pl:343
 msgid "show version and exit"
 msgstr "mostra a versão e termina"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:343
+#: ../scripts/rmadison.pl:347
 msgid "don't read the devscripts configuration files"
 msgstr "não lê os ficheiros de configuração do devscripts"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:347
+#: ../scripts/rmadison.pl:351
 msgid ""
 "ARCH, COMPONENT and SUITE can be comma (or space) separated lists, e.g.  --"
 "architecture=amd64,i386"
@@ -19980,12 +19983,12 @@ msgstr ""
 "espaços), ex.  --architecture=amd64,i386"
 
 #. type: =item
-#: ../scripts/rmadison.pl:360
+#: ../scripts/rmadison.pl:364
 msgid "B<RMADISON_URL_MAP_>I<SHORTHAND>=I<URL>"
 msgstr "B<RMADISON_URL_MAP_>I<SHORTHAND>=I<URL>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:362
+#: ../scripts/rmadison.pl:366
 msgid ""
 "Add an entry to the set of shorthand URLs listed above. I<SHORTHAND> should "
 "be replaced with the shorthand form to be used to refer to I<URL>."
@@ -19995,7 +19998,7 @@ msgstr ""
 "se referir a I<URL>."
 
 #. type: textblock
-#: ../scripts/rmadison.pl:365
+#: ../scripts/rmadison.pl:369
 msgid ""
 "Multiple shorthand entries may be specified by using multiple "
 "B<RMADISON_URL_MAP_*> variables."
@@ -20004,12 +20007,12 @@ msgstr ""
 "variáveis B<RMADISON_URL_MAP_*>."
 
 #. type: =item
-#: ../scripts/rmadison.pl:368
+#: ../scripts/rmadison.pl:372
 msgid "B<RMADISON_DEFAULT_URL>=I<URL>"
 msgstr "B<RMADISON_DEFAULT_URL>=I<URL>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:370
+#: ../scripts/rmadison.pl:374
 msgid ""
 "Set the default URL to use unless overridden by a command line option.  For "
 "Debian this defaults to debian. For Ubuntu this defaults to ubuntu."
@@ -20019,12 +20022,12 @@ msgstr ""
 "predefinido para ubuntu."
 
 #. type: =item
-#: ../scripts/rmadison.pl:373
+#: ../scripts/rmadison.pl:377
 msgid "B<RMADISON_ARCHITECTURE>=I<ARCH>"
 msgstr "B<RMADISON_ARCHITECTURE>=I<ARCH>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:375
+#: ../scripts/rmadison.pl:379
 msgid ""
 "Set the default architecture to use unless overridden by a command line "
 "option.  To run an unrestricted query when B<RMADISON_ARCHITECTURE> is set, "
@@ -20035,12 +20038,12 @@ msgstr ""
 "B<RMADISON_ARCHITECTURE> está definido, use B<--architecture='*'>."
 
 #. type: =item
-#: ../scripts/rmadison.pl:379
+#: ../scripts/rmadison.pl:383
 msgid "B<RMADISON_SSL_CA_FILE>=I<FILE>"
 msgstr "B<RMADISON_SSL_CA_FILE>=I<FILE>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:381
+#: ../scripts/rmadison.pl:385
 msgid ""
 "Use the specified CA file instead of the default CA bundle for curl/wget, "
 "passed as --cacert to curl, and as --ca-certificate to wget."
@@ -20049,12 +20052,12 @@ msgstr ""
 "passado como --cacert ao curl, e como --ca-certificate ao wget."
 
 #. type: =item
-#: ../scripts/rmadison.pl:384
+#: ../scripts/rmadison.pl:388
 msgid "B<RMADISON_SSL_CA_PATH>=I<PATH>"
 msgstr "B<RMADISON_SSL_CA_PATH>=I<PATH>"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:386
+#: ../scripts/rmadison.pl:390
 msgid ""
 "Use the specified CA directory instead of the default CA bundle for curl/"
 "wget, passed as --capath to curl, and as --ca-directory to wget."
@@ -20063,12 +20066,12 @@ msgstr ""
 "wget, passado como --capath ao curl, e como --ca-directory ao wget."
 
 #. type: textblock
-#: ../scripts/rmadison.pl:393
+#: ../scripts/rmadison.pl:397
 msgid "B<dak ls> was formerly called B<madison>."
 msgstr "B<dak ls> foi antes chamado B<madison>."
 
 #. type: textblock
-#: ../scripts/rmadison.pl:395
+#: ../scripts/rmadison.pl:399
 msgid ""
 "The protocol used by rmadison is fairly simple, the CGI accepts query the "
 "parameters a, b, c, g, G, r, s, S, t, and package. The parameter text is "
@@ -20079,12 +20082,12 @@ msgstr ""
 "passado para proporcionar os resultados em texto-simples."
 
 #. type: textblock
-#: ../scripts/rmadison.pl:401
+#: ../scripts/rmadison.pl:405
 msgid "B<dak>(1), B<madison-lite>(1)"
 msgstr "B<dak>(1), B<madison-lite>(1)"
 
 #. type: textblock
-#: ../scripts/rmadison.pl:405
+#: ../scripts/rmadison.pl:409
 msgid ""
 "rmadison and https://qa.debian.org/madison.php were written by Christoph "
 "Berg <myon@debian.org>. dak was written by James Troup <james@nocrew.org>, "
@@ -20168,7 +20171,6 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/sadt.pod:55
-#| msgid "B<--nodate>, B<--no-date>"
 msgid "B<--run-autodep8>, B<--no-run-autodep8>"
 msgstr "B<--run-autodep8>, B<--no-run-autodep8>"
 
@@ -20260,9 +20262,13 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/salsa.pl:31
+#, fuzzy
+#| msgid ""
+#| "B<salsa> is a designed to create and configure repositories on L<https://"
+#| "salsa.debian.org> and manage users of groups."
 msgid ""
-"B<salsa> is a designed to create and configure repositories on L<https://"
-"salsa.debian.org> and manage users of groups."
+"B<salsa> is designed to create and configure repositories on L<https://salsa."
+"debian.org> and manage users of groups."
 msgstr ""
 "B<salsa> é designado para criar e configurar repositórios em L<https://salsa."
 "debian.org> e gerir utilizadores e grupos."
@@ -21851,12 +21857,10 @@ msgstr ""
 #: ../scripts/salsa.pl:625
 #, no-wrap
 msgid ""
-"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline"
-" debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
 "\n"
 msgstr ""
-"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline"
-" debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
 "\n"
 
 #. type: textblock
@@ -22126,13 +22130,11 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \\\n"
-"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification"
-"'\n"
+"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification'\n"
 "\n"
 msgstr ""
 "  $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \\\n"
-"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification"
-"'\n"
+"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification'\n"
 "\n"
 
 #. type: textblock
@@ -22723,12 +22725,10 @@ msgstr ""
 #: ../scripts/svnpath.pl:37
 #, no-wrap
 msgid ""
-"  svn cp svn+ssh://my.server.example/svn/project/trunk"
-" svn+ssh://my.server.example/svn/project/tags/1.0\n"
+"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.example/svn/project/tags/1.0\n"
 "\n"
 msgstr ""
-"  svn cp svn+ssh://my.server.example/svn/project/trunk"
-" svn+ssh://my.server.example/svn/project/tags/1.0\n"
+"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.example/svn/project/tags/1.0\n"
 "\n"
 
 #. type: textblock
@@ -23665,12 +23665,10 @@ msgstr ""
 #: ../scripts/uscan.pl:301
 #, no-wrap
 msgid ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:"
-"\\.(?:asc|pgp|gpg|sig|sign))'\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:\\.(?:asc|pgp|gpg|sig|sign))'\n"
 "\n"
 msgstr ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:"
-"\\.(?:asc|pgp|gpg|sig|sign))'\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:\\.(?:asc|pgp|gpg|sig|sign))'\n"
 "\n"
 
 #. type: =item
@@ -25073,8 +25071,9 @@ msgstr ""
 "Se o ficheiro de assinatura for descarregado, o tarball de autor "
 "descarregado é verificado por autenticidade contra o ficheiro de assinatura "
 "descarregado usando o chaveiro blindado F<debian/upstream/signing-key.asc> "
-"(veja L<EXEMPLOS DE FICHEIRO DE CHAVEIRO>). Se a sua assinatura não for válida, ou não "
-"for feita por uma das chaves listadas, o B<uscan> irá reportar um erro."
+"(veja L<EXEMPLOS DE FICHEIRO DE CHAVEIRO>). Se a sua assinatura não for "
+"válida, ou não for feita por uma das chaves listadas, o B<uscan> irá "
+"reportar um erro."
 
 #. type: textblock
 #: ../scripts/uscan.pl:873
@@ -25336,14 +25335,12 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html"
-" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html \\\n"
 "      files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html"
-" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html \\\n"
 "      files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
@@ -25561,15 +25558,13 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\""
-" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\" \\\n"
 "      http://tmrc.mit.edu/mirror/twisted/Twisted/@ANY_VERSION@/ \\\n"
 "      Twisted-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\""
-" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\" \\\n"
 "      http://tmrc.mit.edu/mirror/twisted/Twisted/@ANY_VERSION@/ \\\n"
 "      Twisted-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -25643,14 +25638,12 @@ msgstr ""
 msgid ""
 "  version=4\n"
 "  opts=\"pgpsigurlmangle=s%$%.sig%\" \\\n"
-"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARC"
-"HIVE_EXT@\n"
+"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"pgpsigurlmangle=s%$%.sig%\" \\\n"
-"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARC"
-"HIVE_EXT@\n"
+"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: textblock
@@ -25857,15 +25850,13 @@ msgid ""
 "  version=4\n"
 "  opts=downloadurlmangle=s/prdownload/download/ \\\n"
 "  http://developer.berlios.de/project/showfiles.php?group_id=2051 \\\n"
-"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE"
-"_EXT@\n"
+"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=downloadurlmangle=s/prdownload/download/ \\\n"
 "  http://developer.berlios.de/project/showfiles.php?group_id=2051 \\\n"
-"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE"
-"_EXT@\n"
+"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: =head2
@@ -25962,15 +25953,13 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\""
-" \\\n"
+"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" \\\n"
 "  http://example.com/release/foo.html \\\n"
 "  (?:.*)/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\""
-" \\\n"
+"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" \\\n"
 "  http://example.com/release/foo.html \\\n"
 "  (?:.*)/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -25985,13 +25974,11 @@ msgstr "sítio FTP (básico):"
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EX"
-"T@\n"
+"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EX"
-"T@\n"
+"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: =head2
@@ -26120,8 +26107,7 @@ msgid ""
 "  opts=\"uversionmangle=s/-pre/~pre/, \\\n"
 "    filenamemangle=s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%\\\n"
 "                         audacity-$1.tar.xz%\" \\\n"
-"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/"
-" \\\n"
+"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ \\\n"
 "    (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
 "\n"
 msgstr ""
@@ -26129,8 +26115,7 @@ msgstr ""
 "  opts=\"uversionmangle=s/-pre/~pre/, \\\n"
 "    filenamemangle=s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%\\\n"
 "                         audacity-$1.tar.xz%\" \\\n"
-"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/"
-" \\\n"
+"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ \\\n"
 "    (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
 "\n"
 
@@ -26162,15 +26147,13 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%(?:.*?)?v?(\\d[\\d.]*@ARCHIVE_EXT@)%@PACKAGE@-$1%\""
-" \\\n"
+"  opts=\"filenamemangle=s%(?:.*?)?v?(\\d[\\d.]*@ARCHIVE_EXT@)%@PACKAGE@-$1%\" \\\n"
 "      https://github.com/<user>/<project>/tags \\\n"
 "      (?:.*?/)?v?@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%(?:.*?)?v?(\\d[\\d.]*@ARCHIVE_EXT@)%@PACKAGE@-$1%\""
-" \\\n"
+"  opts=\"filenamemangle=s%(?:.*?)?v?(\\d[\\d.]*@ARCHIVE_EXT@)%@PACKAGE@-$1%\" \\\n"
 "      https://github.com/<user>/<project>/tags \\\n"
 "      (?:.*?/)?v?@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -26194,11 +26177,6 @@ msgstr ""
 #. type: verbatim
 #: ../scripts/uscan.pl:1262
 #, no-wrap
-#| msgid ""
-#| "  version=4\n"
-#| "  https://pypi.python.org/packages/source/<initial>/<project>/ \\\n"
-#| "      <tar-name>-@@ANY_VERSION@@ARCHIVE_EXT@\n"
-#| "\n"
 msgid ""
 "  version=4\n"
 "  https://pypi.python.org/packages/source/<initial>/<project>/ \\\n"
@@ -26313,37 +26291,31 @@ msgid ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
-" group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
 "    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
-"VE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
-"N@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
-" group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
 "    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
-"VE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
-"N@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "\n"
 
 #. type: textblock
@@ -26372,39 +26344,31 @@ msgid ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
-" group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
-"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@"
-" checksum\n"
+"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
-"VE_EXT@ checksum\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
-"N@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
-" group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
-"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@"
-" checksum\n"
+"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
-"VE_EXT@ checksum\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
-"N@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "\n"
 
 #. type: textblock
@@ -26920,8 +26884,7 @@ msgid ""
 "  \tsubpkt 16 len 8 (issuer key ID C77E2D6872543FAF)\n"
 "  \tdata: [4091 bits]\n"
 "  gpg: assuming signed data in `foo-2.0.tar.gz'\n"
-"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID"
-" 72543FAF\n"
+"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FAF\n"
 "  ...\n"
 "\n"
 msgstr ""
@@ -26935,8 +26898,7 @@ msgstr ""
 "  \tsubpkt 16 len 8 (issuer key ID C77E2D6872543FAF)\n"
 "  \tdata: [4091 bits]\n"
 "  gpg: assuming signed data in `foo-2.0.tar.gz'\n"
-"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID"
-" 72543FAF\n"
+"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FAF\n"
 "  ...\n"
 "\n"
 
@@ -27404,36 +27366,22 @@ msgstr ""
 #: ../scripts/uscan.pl:1731
 #, no-wrap
 msgid ""
-"  |        --http-header value         |           Good for          | Never"
-" used |\n"
-"  +------------------------------------+-----------------------------+--------"
-"----+\n"
-"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |       "
-"     |\n"
-"  | https://example.org.com/@Hdr=Value |                             |     X "
-"     |\n"
-"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |       "
-"     |\n"
-"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |       "
-"     |\n"
-"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X "
-"     |\n"
+"  |        --http-header value         |           Good for          | Never used |\n"
+"  +------------------------------------+-----------------------------+------------+\n"
+"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |            |\n"
+"  | https://example.org.com/@Hdr=Value |                             |     X      |\n"
+"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |            |\n"
+"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |            |\n"
+"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X      |\n"
 "\n"
 msgstr ""
-"  |        --http-header value         |           Good for          | Never"
-" used |\n"
-"  +------------------------------------+-----------------------------+--------"
-"----+\n"
-"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |       "
-"     |\n"
-"  | https://example.org.com/@Hdr=Value |                             |     X "
-"     |\n"
-"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |       "
-"     |\n"
-"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |       "
-"     |\n"
-"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X "
-"     |\n"
+"  |        --http-header value         |           Good for          | Never used |\n"
+"  +------------------------------------+-----------------------------+------------+\n"
+"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |            |\n"
+"  | https://example.org.com/@Hdr=Value |                             |     X      |\n"
+"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |            |\n"
+"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |            |\n"
+"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X      |\n"
 "\n"
 
 #. type: =item
@@ -29663,8 +29611,8 @@ msgid ""
 "experimental feature. The option will be removed once the new parser is "
 "mature enough and is ready to unconditionally replace the previous parser."
 msgstr ""
-"A opção é um meio temporário de fazer os utilizadores optarem por esta "
-"nova funcionalidade experimental. A opção será removida assim que o novo "
+"A opção é um meio temporário de fazer os utilizadores optarem por esta nova "
+"funcionalidade experimental. A opção será removida assim que o novo "
 "analisador esteja suficientemente maduro e pronto para substituir "
 "incondicionalmente o analisador anterior."
 
