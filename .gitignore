@@ -54,6 +54,7 @@ scripts/debi
 scripts/debootsnap.1
 scripts/debpkg
 scripts/debpkg-wrapper
+scripts/debrebuild
 scripts/debrelease
 scripts/debrepro
 scripts/debrepro.1
