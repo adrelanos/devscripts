@@ -25,6 +25,7 @@ salsa - tool to manipulate salsa repositories and group members
   salsa update_user maintainer foobar --group js-team
   salsa del_user foobar --group js-team
   salsa last_ci_status js-team/nodejs
+  salsa pipelines js-team/nodejs
 
 =head1 DESCRIPTION
 
@@ -257,6 +258,12 @@ are displayed using STDOUT while other are displayed I<(with details)> using
 STDERR. Then you can easily see only failures using:
 
   salsa --group js-team last_ci_status --all --no-fail >/dev/null
+
+=item B<pipelines>, B<schedules>
+
+Lists current pipeline schedule items.
+
+You can use B<--no-fail> and B<--all> options here.
 
 =item B<merge_request>, B<mr>
 

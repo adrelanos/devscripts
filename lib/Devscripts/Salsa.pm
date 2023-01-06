@@ -39,6 +39,9 @@ use constant cmd_aliases => {
     search_repo => 'search_project',
     mr          => 'merge_request',
     mrs         => 'merge_requests',
+    pipes       => 'pipeline_schedules',
+    pipelines   => 'pipeline_schedules', # preferred name
+    schedules   => 'pipeline_schedules',
 };
 
 =head1 ACCESSORS
