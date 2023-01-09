@@ -10,15 +10,16 @@ with "Devscripts::Salsa::Repo";
 
 sub pipeline_schedule {
     my ($self, @repos) = @_;
-    my $ret = 0;
+    my $ret    = 0;
     my $desc   = $self->config->schedule_desc;
     my $ref    = $self->config->schedule_ref;
     my $cron   = $self->config->schedule_cron;
     my $tz     = $self->config->schedule_tz;
     my $active = $self->config->schedule_enable;
-    $active = ($self->config->schedule_disable)
-        ? "0"
-        : $active;
+    $active
+      = ($self->config->schedule_disable)
+      ? "0"
+      : $active;
     my $run    = $self->config->schedule_run;
     my $delete = $self->config->schedule_delete;
 
@@ -43,7 +44,7 @@ sub pipeline_schedule {
     foreach my $repo (sort @repos) {
         my $id = $self->project2id($repo);
         unless ($id) {
-            #ds_warn "Project $repo not found";   # $self->project2id($repo) shows this error
+#ds_warn "Project $repo not found";   # $self->project2id($repo) shows this error
             $ret++;
             return 1 unless $self->config->no_fail;
         } else {
@@ -55,44 +56,43 @@ sub pipeline_schedule {
             $options->{cron_timezone} = $tz     if defined $tz;
             $options->{active}        = $active if defined $active;
 
-            # REF: https://docs.gitlab.com/ee/api/pipeline_schedules.html#get-all-pipeline-schedules
-            # $self->api->pipeline_schedules($id)
-            my $pipelines = $self->api->paginator('pipeline_schedules', $id)->all();
+# REF: https://docs.gitlab.com/ee/api/pipeline_schedules.html#get-all-pipeline-schedules
+# $self->api->pipeline_schedules($id)
+            my $pipelines
+              = $self->api->paginator('pipeline_schedules', $id)->all();
             ds_verbose "No pipelines scheduled for $repo" unless @$pipelines;
 
             foreach (@$pipelines) {
                 push @pipe_id, $_->{id}
-                    if ($_->{description} eq $desc);
+                  if ($_->{description} eq $desc);
             }
 
-            ds_warn "More than 1 scheduled pipeline matches: $desc (" . ++$#pipe_id . ")"
-                if ($pipe_id[1]);
+            ds_warn "More than 1 scheduled pipeline matches: $desc ("
+              . ++$#pipe_id . ")"
+              if ($pipe_id[1]);
 
             if (!@pipe_id) {
                 ds_warn "--schedule-ref / SALSA_SCHEDULE_REF is required"
-                    unless ($ref);
+                  unless ($ref);
                 ds_warn "--schedule-cron / SALSA_SCHEDULE_CRON is required"
-                    unless ($cron);
+                  unless ($cron);
                 return 1
-                    unless ($ref && $cron);
+                  unless ($ref && $cron);
 
                 $options->{description} = $desc if defined $desc;
 
                 ds_verbose "No scheduled pipelines matching: $desc. Creating!";
-                my $schedule = $self->api->create_pipeline_schedule(
-                    $id,
-                    $options);
+                my $schedule
+                  = $self->api->create_pipeline_schedule($id, $options);
 
                 @pipe_id = $schedule->{id};
             } elsif (keys %$options) {
                 ds_verbose "Editing scheduled pipelines matching: $desc";
                 foreach (@pipe_id) {
-                    next if ! $_;
+                    next if !$_;
 
-                    my $schedule = $self->api->edit_pipeline_schedule(
-                        $id,
-                        $_,
-                        $options);
+                    my $schedule
+                      = $self->api->edit_pipeline_schedule($id, $_, $options);
                 }
             }
 
@@ -100,11 +100,9 @@ sub pipeline_schedule {
                 ds_verbose "Running scheduled pipelines matching: $desc";
 
                 foreach (@pipe_id) {
-                    next if ! $_;
+                    next if !$_;
 
-                    my $schedule = $self->api->run_pipeline_schedule(
-                        $id,
-                        $_);
+                    my $schedule = $self->api->run_pipeline_schedule($id, $_);
                 }
             }
 
@@ -112,11 +110,10 @@ sub pipeline_schedule {
                 ds_verbose "Deleting scheduled pipelines matching: $desc";
 
                 foreach (@pipe_id) {
-                    next if ! $_;
+                    next if !$_;
 
-                    my $schedule = $self->api->delete_pipeline_schedule(
-                        $id,
-                        $_);
+                    my $schedule
+                      = $self->api->delete_pipeline_schedule($id, $_);
                 }
             }
         }

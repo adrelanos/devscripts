@@ -40,10 +40,10 @@ use constant cmd_aliases => {
     mr          => 'merge_request',
     mrs         => 'merge_requests',
     pipe        => 'pipeline_schedule',
-    pipeline    => 'pipeline_schedule',  # preferred name
+    pipeline    => 'pipeline_schedule',     # preferred name
     schedule    => 'pipeline_schedule',
     pipes       => 'pipeline_schedules',
-    pipelines   => 'pipeline_schedules', # preferred name
+    pipelines   => 'pipeline_schedules',    # preferred name
     schedules   => 'pipeline_schedules',
 };
 

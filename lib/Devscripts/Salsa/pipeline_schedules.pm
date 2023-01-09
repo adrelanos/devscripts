@@ -28,7 +28,7 @@ sub pipeline_schedules {
         my $id    = $self->project2id($p);
         my $count = 0;
         unless ($id) {
-            #ds_warn "Project $p not found";   # $self->project2id($p) shows this error
+    #ds_warn "Project $p not found";   # $self->project2id($p) shows this error
             $ret++;
             return 1 unless $self->config->no_fail;
         } else {

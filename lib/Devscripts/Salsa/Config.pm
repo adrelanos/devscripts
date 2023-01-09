@@ -218,14 +218,14 @@ use constant keys => [
     ],
 
     # Pipeline schedules options
-    ['schedule-desc=s', 'SALSA_SCHEDULE_DESC', qr/\w/],
-    ['schedule-ref=s', 'SALSA_SCHEDULE_REF'],
-    ['schedule-cron=s', 'SALSA_SCHEDULE_CRON'],
-    ['schedule-tz=s', 'SALSA_SCHEDULE_TZ'],
-    ['schedule-enable!', 'SALSA_SCHEDULE_ENABLE', 'bool'],
+    ['schedule-desc=s',   'SALSA_SCHEDULE_DESC', qr/\w/],
+    ['schedule-ref=s',    'SALSA_SCHEDULE_REF'],
+    ['schedule-cron=s',   'SALSA_SCHEDULE_CRON'],
+    ['schedule-tz=s',     'SALSA_SCHEDULE_TZ'],
+    ['schedule-enable!',  'SALSA_SCHEDULE_ENABLE',  'bool'],
     ['schedule-disable!', 'SALSA_SCHEDULE_DISABLE', 'bool'],
-    ['schedule-run!', 'SALSA_SCHEDULE_RUN', 'bool'],
-    ['schedule-delete!', 'SALSA_SCHEDULE_DELETE', 'bool'],
+    ['schedule-run!',     'SALSA_SCHEDULE_RUN',     'bool'],
+    ['schedule-delete!',  'SALSA_SCHEDULE_DELETE',  'bool'],
 
     # Merge requests options
     ['mr-allow-squash!', 'SALSA_MR_ALLOW_SQUASH', 'bool', 1],
