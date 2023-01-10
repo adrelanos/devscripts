@@ -55,8 +55,6 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   [ Yadd ]
   * uscan:
     + Fix DEHS output.  Closes: #1019259; MR: !279
-    + Replace deprecated Dpkg::Compression::compression_get_property calls by
-      new specialized getters calls
   * Update French translation.
 
   [ Paul Wise ]
