@@ -29,6 +29,8 @@ BEGIN {
     }
 }
 use Moo;
+use File::Basename;
+use File::Path qw(make_path);
 
 # Command aliases
 use constant cmd_aliases => {
@@ -67,6 +69,10 @@ has _cache => (
         return {} unless ($_[0]->config->cache_file);
         my %h;
         eval {
+            my ($cache_file, $cache_dir) = fileparse $_[0]->config->cache_file;
+            if (!-d $cache_dir) {
+                make_path $cache_dir;
+            }
             require Devscripts::JSONCache;
             tie %h, 'Devscripts::JSONCache', $_[0]->config->cache_file;
             ds_debug "Cache opened";
