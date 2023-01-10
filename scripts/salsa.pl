@@ -581,7 +581,7 @@ C<.devscripts> value: B<SALSA_YES> (yes/no)
 
 =over
 
-=item B<--archived> B<--no-archived>
+=item B<--archived>, B<--no-archived>
 
 Instead of looking to active projects, list or search in archived projects.
 Note that you can't have both archived and unarchived projects in the same
@@ -628,7 +628,7 @@ Configure configuration file path of GitLab CI. Default: empty. Example:
 
 C<.devscripts> value: B<SALSA_CI_CONFIG_PATH>
 
-=item B<--desc> B<--no-desc>
+=item B<--desc>, B<--no-desc>
 
 Configure repo description using pattern given in B<desc-pattern>
 
