@@ -219,9 +219,9 @@ sub desc {
     }
     if ($self->config->request_access) {
         if ($self->config->request_access =~ qr/y(es)?|true|enabled?|1/) {
-          push @res, request_access_enabled => 1;
+            push @res, request_access_enabled => 1;
         } else {
-          push @res, request_access_enabled => 0;
+            push @res, request_access_enabled => 0;
         }
     }
     return @res;
