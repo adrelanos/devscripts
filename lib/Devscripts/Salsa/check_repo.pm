@@ -57,7 +57,7 @@ sub _check_repo {
         }
         # check issues/MR authorizations
         foreach (
-            qw(issues_enabled merge_requests_enabled remove_source_branch_after_merge ci_config_path)
+            qw(issues_enabled merge_requests_enabled remove_source_branch_after_merge ci_config_path request_access_enabled)
         ) {
             push @err, "$_ should be $prms{$_}"
               if (defined $prms{$_}

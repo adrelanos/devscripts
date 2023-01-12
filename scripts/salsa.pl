@@ -764,6 +764,12 @@ Don't stop on error when using B<update_repo> with B<--all> or B<--all-archived>
 
 C<.devscripts> value: B<SALSA_NO_FAIL> (yes/no)
 
+=item B<--request-access>
+
+Allow users to request member access.
+
+C<.devscripts> value: B<SALSA_REQUEST_ACCESS> (yes/no)
+
 =item B<--rename-head>, B<--no-rename-head>
 
 Rename HEAD branch given by B<--source-branch> into B<--dest-branch> and change

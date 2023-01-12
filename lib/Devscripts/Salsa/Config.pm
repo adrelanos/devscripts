@@ -20,6 +20,7 @@ foreach (qw(
     enable_remove_branch disable_remove_branch all_archived
     schedule_desc schedule_ref schedule_cron schedule_tz
     schedule_enable schedule_disable schedule_run schedule_delete
+    request_access
     )
 ) {
     has $_ => (is => 'rw');
@@ -288,6 +289,12 @@ use constant keys => [
         'SALSA_TAGPENDING_SERVER_URL',
         qr'^https?://',
         'https://webhook.salsa.debian.org/tagpending/'
+    ],
+
+    [
+        'request-access=s',
+        'SALSA_REQUEST_ACCESS',
+        qr/y(es)?|true|enabled?|1|no?|false|disabled?|0/
     ],
 
     # List/search options
