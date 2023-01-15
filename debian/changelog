@@ -63,7 +63,8 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   * bts:
     + Add reasons for "failing to download" errors , for easier dubug.  MR: !293
   * rmadison:
-    + Add URL maps for archived releases and unofficial ports archive
+    + Add URL maps (`rmadison -u`) for archived releases ("archive") and
+      unofficial ports archive ("ports").  MR: !309
 
   [ Andrea Pappacoda ]
   * uscan:
@@ -85,10 +86,37 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     instead of the actual addresses.  Closes: #1006951
 
   [ Jelmer Vernooĳ ]
-  * deb-janitor: Add status subcommand.
-  * deb-janitor: Make source package argument optional, reading from
-    local debian/changelog instead.
-  * deb-janitor: Add merge subcommand.
+  * deb-janitor:
+    + Handle the `schedule` command not returning a queue position.  MR: !294
+    + Rename "suite" to "campaign", consistent with the service; this was done
+      to avoid confusion with the term 'suite' for apt repositories, which
+      only sometimes overlap with a campaign in the Debian Janitor.  MR: !301
+    + Use logging module for error output.  MR: !302
+    + Add status subcommand.  MR: !303
+    + Make source package argument optional, reading from local
+      debian/changelog instead.  MR: !304
+    + Add merge subcommand, merging changes from a campaign.  MR: !305
+
+  [ g0t mi1k ]
+  * build system:
+    + Fix build in docker due to permission issues.  MR: !289
+    + Fix errors reported by `podchecker` during the build.  MR: !289
+    + Add the missing +x bit to two perl source files.  MR: !295
+    + Correctly call pylint.  Closes: #1027759; MR: !313
+
+  [ Johannes Schauer Marin Rodrigues ]
+  * debbisect:  MR: !306
+    + Support 'now' and 'today' as datetime input.
+    + Format timestamps such that they can be used as input to debbisect.
+    + Allow http status 302 in addition to 301.
+    + Check if script given as input is marked executable.
+    + Run mmdebstrap so it can handle Debian unstable as far back as 2006-08-10.
+
+  [ Guillem Jover ]
+  * debcheckout:
+    + Remove all the code handling auth to alioth.debian.org.  MR: !308
+  * po4a:
+    + Update the po4a homepage links to the new location.  MR: !308
 
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
