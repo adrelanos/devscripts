@@ -429,15 +429,20 @@ def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
         )
         if not os.path.exists(run_bisect):
             run_bisect = os.path.join("/usr/share/devscripts/scripts/", scriptname)
-        cmd = [
-            run_bisect,
-            staticargs.depends,
-            staticargs.script,
-            goodmirror,
-            staticargs.architecture,
-            staticargs.suite,
-            staticargs.components,
-        ]
+        cmd = [run_bisect]
+        if staticargs.depends is not None:
+            cmd.append(staticargs.depends)
+        else:
+            cmd.append("")
+        cmd.extend(
+            [
+                staticargs.script,
+                goodmirror,
+                staticargs.architecture,
+                staticargs.suite,
+                staticargs.components,
+            ]
+        )
         if staticargs.qemu:
             cmd.extend([staticargs.qemu["memsize"], staticargs.qemu["disksize"]])
         if toupgrade:
