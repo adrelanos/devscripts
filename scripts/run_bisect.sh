@@ -69,6 +69,7 @@ if [ $# -eq 6 ]; then
 		--keyring=/usr/share/keyrings \
 		--hook-dir=/usr/share/mmdebstrap/hooks/maybe-jessie-or-older \
 		--hook-dir=/usr/share/mmdebstrap/hooks/maybe-merged-usr \
+		--skip=check/signed-by \
 		--variant=apt \
 		--components="$components" \
 		--include="$depends" \
@@ -93,6 +94,7 @@ elif [ $# -eq 8 ]; then
 		--keyring=/usr/share/keyrings \
 		--hook-dir=/usr/share/mmdebstrap/hooks/maybe-jessie-or-older \
 		--hook-dir=/usr/share/mmdebstrap/hooks/maybe-merged-usr \
+		--skip=check/signed-by \
 		--variant=apt \
 		--components="$components" \
 		--include="$depends" \

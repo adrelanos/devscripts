@@ -179,6 +179,7 @@ mmdebstrap --architecture="$architecture" --verbose --variant=apt --components="
 	--keyring=/usr/share/keyrings \
 	--hook-dir=/usr/share/mmdebstrap/hooks/maybe-jessie-or-older \
 	--hook-dir=/usr/share/mmdebstrap/hooks/maybe-merged-usr \
+	--skip=check/signed-by \
 	--include='openssh-server,systemd-sysv,ifupdown,netbase,isc-dhcp-client,udev,policykit-1,linux-image-'"$linuxarch" \
 	--customize-hook="$TMPDIR/customize.sh" \
 	"$suite" debian-rootfs.tar "$mirror1"
