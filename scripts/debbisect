@@ -491,7 +491,9 @@ def bisect(good, bad, staticargs):
     print(f"approximately {steps} steps left to test")
     # verify that the good timestamp is really good and the bad timestamp is really bad
     # we try the bad timestamp first to make sure that the problem exists
-    if os.path.exists(get_log_fname(good, "good")):
+    if not staticargs.ignore_cached_results and os.path.exists(
+        get_log_fname(good, "good")
+    ):
         print(f"#{stepnum}: using cached results from {get_log_fname(good, 'good')}")
     else:
         print(f"#{stepnum}: trying known good {format_timestamp(good)}...")
@@ -510,7 +512,9 @@ def bisect(good, bad, staticargs):
     timeleft = steps * (datetime.now(timezone.utc) - starttime) / (stepnum - 1)
     print(f"computation time left: {timeleft}")
     print(f"approximately {steps} steps left to test")
-    if os.path.exists(get_log_fname(bad, "bad")):
+    if not staticargs.ignore_cached_results and os.path.exists(
+        get_log_fname(bad, "bad")
+    ):
         print(f"#{stepnum}: using cached results from {get_log_fname(bad, 'bad')}")
     else:
         print(f"#{stepnum}: trying known bad {format_timestamp(bad)}...")
@@ -550,13 +554,17 @@ def bisect(good, bad, staticargs):
         timeleft = steps * (datetime.now(timezone.utc) - starttime) / (stepnum - 1)
         print(f"computation time left: {timeleft}")
         print(f"approximately {steps} steps left to test")
-        if os.path.exists(get_log_fname(newts, "good")):
+        if not staticargs.ignore_cached_results and os.path.exists(
+            get_log_fname(newts, "good")
+        ):
             print(
                 f"#{stepnum}: using cached result (was good)"
                 f" from {get_log_fname(newts, 'good')}"
             )
             good = newts
-        elif os.path.exists(get_log_fname(newts, "bad")):
+        elif not staticargs.ignore_cached_results and os.path.exists(
+            get_log_fname(newts, "bad")
+        ):
             print(
                 f"#{stepnum}: using cached result (was bad)"
                 f" from {get_log_fname(newts, 'bad')}"
@@ -693,8 +701,10 @@ def upgrade_single_package(toupgrade, goodpkgs, badpkgs, good, bad, staticargs):
     else:
         print(f"test installing {toupgrade} {badpkgs[toupgrade]}...")
     newbadpkgpath = f"./debbisect.{good.strftime('%Y%m%dT%H%M%SZ')}.{toupgrade}.pkglist"
-    if os.path.exists(newbadpkgpath) and os.path.exists(
-        get_log_fname(good, "good", toupgrade)
+    if (
+        not staticargs.ignore_cached_results
+        and os.path.exists(newbadpkgpath)
+        and os.path.exists(get_log_fname(good, "good", toupgrade))
     ):
         print(
             f"using cached result (was good)"
@@ -705,8 +715,10 @@ def upgrade_single_package(toupgrade, goodpkgs, badpkgs, good, bad, staticargs):
         else:
             print(f"  installing {toupgrade} does not cause the problem")
         return
-    if os.path.exists(newbadpkgpath) and os.path.exists(
-        get_log_fname(good, "bad", toupgrade)
+    if (
+        not staticargs.ignore_cached_results
+        and os.path.exists(newbadpkgpath)
+        and os.path.exists(get_log_fname(good, "bad", toupgrade))
     ):
         print(
             f"using cached result (was bad)"
@@ -978,6 +990,12 @@ Written by Johannes Schauer Marin Rodrigues <josch@debian.org>
         action="store_true",
     )
     parser.add_argument(
+        "--ignore-cached-results",
+        help="Perform a run for a timestamp even if a log file for it exists "
+        "in the current directory",
+        action="store_true",
+    )
+    parser.add_argument(
         "good",
         type=datetimestr,
         help="good timestamp -- see section TIMESTAMPS for valid formats",
@@ -1125,18 +1143,39 @@ def main():
 
     staticargs = collections.namedtuple(
         "args",
-        ["script", "port", "depends", "architecture", "suite", "components", "qemu"],
+        [
+            "script",
+            "port",
+            "depends",
+            "architecture",
+            "suite",
+            "components",
+            "qemu",
+            "ignore_cached_results",
+        ],
     )
     staticargs.port = port
-    for a in ["script", "depends", "architecture", "suite", "components", "qemu"]:
+    for a in [
+        "script",
+        "depends",
+        "architecture",
+        "suite",
+        "components",
+        "qemu",
+        "ignore_cached_results",
+    ]:
         setattr(staticargs, a, getattr(args, a))
     if good == bad:
         # test only single timestamp
         print(f"trying single timestamp {format_timestamp(good)}...")
-        if os.path.exists(get_log_fname(good, "good")):
+        if not staticargs.ignore_cached_results and os.path.exists(
+            get_log_fname(good, "good")
+        ):
             print(f"using cached result (was good) from {get_log_fname(good, 'good')}")
             ret = 0
-        elif os.path.exists(get_log_fname(good, "bad")):
+        elif not staticargs.ignore_cached_results and os.path.exists(
+            get_log_fname(good, "bad")
+        ):
             print(f"using cached result (was bad) from {get_log_fname(good, 'bad')}")
             ret = 1
         else:
