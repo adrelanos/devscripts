@@ -32,10 +32,17 @@ sub pipeline_schedules {
             $ret++;
             return 1 unless $self->config->no_fail;
         } else {
-            print "$p\n";
-            my $pipelines = $self->api->paginator('pipeline_schedules', $id);
+            my $projects = $self->api->project($id);
+            if ($projects->{jobs_enabled} == 0) {
+                print "$p has disabled CI/CD\n";
+                next;
+            }
 
-            while ($_ = $pipelines->next) {
+            my $pipelines = $self->api->paginator('pipeline_schedules', $id)->all();
+
+            print "$p\n" if @$pipelines;
+
+            foreach (@$pipelines) {
                 my $status = $_->{active} ? 'Enabled' : 'Disabled';
                 print <<END;
 \tID         : $_->{id}
@@ -53,7 +60,6 @@ END
             }
         }
         unless ($count) {
-            print "\n";
             next;
         }
     }
