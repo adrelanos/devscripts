@@ -1116,6 +1116,25 @@ def find_exact_package(good, bad, staticargs, depends, no_find_exact_package):
                 )
 
 
+def ensure_mmdebstrap_version(reqver: str) -> bool:
+    try:
+        version = subprocess.check_output(
+            ["mmdebstrap", "--version"], stderr=subprocess.DEVNULL
+        )
+    except subprocess.CalledProcessError:
+        print("running mmdebstrap --version resulted in non-zero exit")
+        sys.exit(1)
+    except FileNotFoundError:
+        print("you need to install mmdebstrap")
+        sys.exit(1)
+
+    version = version.decode().removeprefix("mmdebstrap ")
+
+    return debian.debian_support.Version(version) >= debian.debian_support.Version(
+        reqver
+    )
+
+
 def main():
     args = parseargs()
 
@@ -1136,6 +1155,11 @@ def main():
 
     if good > bad:
         print("good is later than bad")
+        sys.exit(1)
+
+    # check if mmdebstrap is installed and at least 1.3.0
+    if (args.depends or args.qemu) and not ensure_mmdebstrap_version("1.3.0"):
+        print("you need at least mmdebstrap version 1.3.0")
         sys.exit(1)
 
     port = None
