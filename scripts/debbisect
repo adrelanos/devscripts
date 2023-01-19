@@ -64,7 +64,9 @@ import logging
 import lzma
 import math
 import os
+import pty
 import re
+import select
 import shutil
 import socketserver
 import subprocess
@@ -368,8 +370,47 @@ def get_mirror(port, timestamp):
     return f"http://snapshot.debian.org/archive/debian/{timestamp_str}"
 
 
-def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
+def runtest_cmd(cmd, env):
     ret = 0
+    output = b""
+    try:
+        # we only use the more complex Popen method if live output is required
+        # for logging levels of INFO or lower
+        if logging.root.isEnabledFor(logging.INFO):
+            parent_fd, child_fd = pty.openpty()
+            with subprocess.Popen(
+                cmd,
+                stdin=child_fd,
+                stderr=child_fd,
+                stdout=child_fd,
+                close_fds=True,
+                env=env,
+            ) as process:
+                buf = io.BytesIO()
+                os.close(child_fd)
+                while process.poll() is None:
+                    ready, _, _ = select.select([parent_fd], [], [], 1)
+                    if parent_fd in ready:
+                        try:
+                            data = os.read(parent_fd, 10240)
+                        except OSError:
+                            break
+                        if not data:
+                            break  # EOF
+                        os.write(sys.stdout.fileno(), data)
+                        buf.write(data)
+                os.close(parent_fd)
+                ret = process.wait()
+                output = buf.getvalue()
+        else:
+            output = subprocess.check_output(cmd, stderr=subprocess.STDOUT, env=env)
+    except subprocess.CalledProcessError as e:
+        ret = e.returncode
+        output = e.output
+    return (ret, output)
+
+
+def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
     goodmirror = get_mirror(staticargs.port, timestamp)
     env = {k: v for k, v in os.environ.items() if k.startswith("DEBIAN_BISECT_")}
     env["DEBIAN_BISECT_EPOCH"] = str(int(timestamp.timestamp()))
@@ -411,27 +452,7 @@ def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
             cmd = [staticargs.script]
         else:
             cmd = ["sh", "-c", staticargs.script]
-    output = b""
-    try:
-        # we only use the more complex Popen method if live output is required
-        # for logging levels of INFO or lower
-        if logging.root.isEnabledFor(logging.INFO):
-            with subprocess.Popen(
-                cmd, stderr=subprocess.STDOUT, stdout=subprocess.PIPE, env=env
-            ) as process:
-                buf = io.BytesIO()
-                for line in iter(process.stdout.readline, b""):
-                    sys.stdout.buffer.write(line)
-                    sys.stdout.buffer.flush()
-                    buf.write(line)
-                ret = process.wait()
-                output = buf.getvalue()
-        else:
-            output = subprocess.check_output(cmd, stderr=subprocess.STDOUT, env=env)
-    except subprocess.CalledProcessError as e:
-        ret = e.returncode
-        output = e.output
-    return (ret, output)
+    return runtest_cmd(cmd, env)
 
 
 def get_log_fname(timestamp, goodbad, toupgrade=None):
