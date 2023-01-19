@@ -892,6 +892,8 @@ Examples (corresponding to the items in above list, respectively):
     > 5:50 A.M. on June 13, 1990
     > two weeks ago
 
+The earliest timestamp that works with debbisect should be 2006-08-10.
+
 *ENVIRONMENT VARIABLES*
 
 The following environment variables are available to the test script:
