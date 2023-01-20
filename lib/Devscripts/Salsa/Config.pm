@@ -16,7 +16,7 @@ foreach (qw(
     mr_desc mr_dst_branch mr_dst_project mr_remove_source_branch mr_src_branch
     mr_src_project mr_title no_fail path private_token skip source_branch
     group group_id user user_id tagpending tagpending_server_url email
-    email_recipient disable_email ci_config_path archived
+    email_recipient disable_email ci_config_path archived build_timeout
     enable_remove_branch disable_remove_branch
     )
 ) {
@@ -113,6 +113,7 @@ use constant keys => [
         }
     ],
     ['no-skip', undef, sub { $_[0]->skip([]); $_[0]->skip_file(undef); }],
+    ['build-timeout=s',  'SALSA_BUILD_TIMEOUT',  qr/^\d+$/, '3600'],
     ['ci-config-path=s', 'SALSA_CI_CONFIG_PATH', qr/\./],
     ['desc!',            'SALSA_DESC',           'bool'],
     ['desc-pattern=s',   'SALSA_DESC_PATTERN',   qr/\w/, 'Debian package %p'],

@@ -38,12 +38,18 @@ sub _check_repo {
             ds_warn "Project $name not found";
             next;
         }
-        # check description
         my %prms = $self->desc($name);
+        # check description
         if ($self->config->desc) {
             $project->{description} //= '';
             push @err, "bad description: $project->{description}"
               if ($prms{description} ne $project->{description});
+        }
+        # check build timeout
+        if ($self->config->desc) {
+            $project->{build_timeout} //= '';
+            push @err, "bad build_timeout: $project->{build_timeout}"
+              if ($prms{build_timeout} ne $project->{build_timeout});
         }
         # check issues/MR authorizations
         foreach (
