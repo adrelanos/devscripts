@@ -106,6 +106,7 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   * salsa:
     + Add SALSA_REMOVE_SOURCE_BRANCH.  MR: !296
     + Add SALSA_BUILD_TIMEOUT.  MR: !297
+    + Add SALSA_REQUEST_ACCESS.  MR: !319
 
   [ Johannes Schauer Marin Rodrigues ]
   * debbisect:  MR: !306
