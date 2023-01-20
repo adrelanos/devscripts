@@ -46,7 +46,9 @@ sub _check_repo {
               if ($prms{description} ne $project->{description});
         }
         # check issues/MR authorizations
-        foreach (qw(issues_enabled merge_requests_enabled ci_config_path)) {
+        foreach (
+            qw(issues_enabled merge_requests_enabled remove_source_branch_after_merge ci_config_path)
+        ) {
             push @err, "$_ should be $prms{$_}"
               if (defined $prms{$_}
                 and (!defined($project->{$_}) or $project->{$_} ne $prms{$_}));

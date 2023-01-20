@@ -17,6 +17,7 @@ foreach (qw(
     mr_src_project mr_title no_fail path private_token skip source_branch
     group group_id user user_id tagpending tagpending_server_url email
     email_recipient disable_email ci_config_path archived
+    enable_remove_branch disable_remove_branch
     )
 ) {
     has $_ => (is => 'rw');
@@ -115,6 +116,32 @@ use constant keys => [
     ['ci-config-path=s', 'SALSA_CI_CONFIG_PATH', qr/\./],
     ['desc!',            'SALSA_DESC',           'bool'],
     ['desc-pattern=s',   'SALSA_DESC_PATTERN',   qr/\w/, 'Debian package %p'],
+    [
+        'enable-remove-source-branch!',
+        undef,
+        sub {
+            !$_[1]
+              or $_[0]
+              ->enable('yes', 'enable_remove_branch', 'disable_remove_branch');
+        }
+    ],
+    [
+        'disable-remove-source-branch!',
+        undef,
+        sub {
+            !$_[1]
+              or $_[0]
+              ->enable('no', 'enable_remove_branch', 'disable_remove_branch');
+        }
+    ],
+    [
+        undef,
+        'SALSA_REMOVE_SOURCE_BRANCH',
+        sub {
+            $_[0]
+              ->enable($_[1], 'enable_remove_branch', 'disable_remove_branch');
+        }
+    ],
     [
         'enable-issues!',
         undef,

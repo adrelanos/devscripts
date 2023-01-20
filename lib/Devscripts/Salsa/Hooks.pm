@@ -206,6 +206,11 @@ sub desc {
     } elsif ($self->config->enable_mr) {
         push @res, merge_requests_enabled => 1;
     }
+    if ($self->config->disable_remove_branch) {
+        push @res, remove_source_branch_after_merge => 0;
+    } elsif ($self->config->enable_remove_branch) {
+        push @res, remove_source_branch_after_merge => 1;
+    }
     if ($self->config->ci_config_path) {
         push @res, ci_config_path => $self->config->ci_config_path;
     }
