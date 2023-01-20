@@ -105,6 +105,7 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     + Correctly call pylint.  Closes: #1027759; MR: !313
   * salsa:
     + Add SALSA_REMOVE_SOURCE_BRANCH.  MR: !296
+    + Add SALSA_BUILD_TIMEOUT.  MR: !297
 
   [ Johannes Schauer Marin Rodrigues ]
   * debbisect:  MR: !306
