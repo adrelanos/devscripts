@@ -25,6 +25,7 @@ salsa - tool to manipulate salsa repositories and group members
   salsa update_user maintainer foobar --group js-team
   salsa del_user foobar --group js-team
   salsa last_ci_status js-team/nodejs
+  salsa pipelines js-team/nodejs
 
 =head1 DESCRIPTION
 
@@ -257,6 +258,16 @@ are displayed using STDOUT while other are displayed I<(with details)> using
 STDERR. Then you can easily see only failures using:
 
   salsa --group js-team last_ci_status --all --no-fail >/dev/null
+
+=item B<pipeline>, B<schedule>
+
+Control pipeline schedule
+
+=item B<pipelines>, B<schedules>
+
+Lists current pipeline schedule items.
+
+You can use B<--no-fail> and B<--all> options here.
 
 =item B<merge_request>, B<mr>
 
@@ -775,6 +786,40 @@ C<.devscripts> value: B<SALSA_DEST_BRANCH>
 Enable, ignore or disable "tagpending" webhook.
 
 C<.devscripts> value: B<SALSA_TAGPENDING> (yes/ignore/no, default: ignore)
+
+=back
+
+=head2 Pipeline schedules
+
+=over
+
+=item B<--schedule-desc>
+
+Description of the pipeline schedule.
+
+=item B<--schedule-ref>
+
+Branch or tag name that is triggered.
+
+=item B<--schedule-cron>
+
+Cron schedule, for example: 0 1 * * *.
+
+=item B<--schedule-tz>
+
+Time zone to run cron schedule. Default: UTC
+
+=item B<--schedule-enable>, B<--schedule-disable>
+
+Enable/disable the pipeline schedule to run. Default: disabled
+
+=item B<--schedule-run>
+
+Trigger B<--schedule-desc> scheduled pipeline to run immediately. Default:
+
+=item B<--schedule-delete>
+
+Delete B<--schedule-desc> pipeline schedule
 
 =back
 

@@ -18,6 +18,8 @@ foreach (qw(
     group group_id user user_id tagpending tagpending_server_url email
     email_recipient disable_email ci_config_path archived build_timeout
     enable_remove_branch disable_remove_branch
+    schedule_desc schedule_ref schedule_cron schedule_tz
+    schedule_enable schedule_disable schedule_run schedule_delete
     )
 ) {
     has $_ => (is => 'rw');
@@ -242,6 +244,16 @@ use constant keys => [
         undef, 'SALSA_TAGPENDING',
         sub { $_[0]->enable($_[1], 'tagpending', 'disable_tagpending'); }
     ],
+
+    # Pipeline schedules options
+    ['schedule-desc=s',   'SALSA_SCHEDULE_DESC', qr/\w/],
+    ['schedule-ref=s',    'SALSA_SCHEDULE_REF'],
+    ['schedule-cron=s',   'SALSA_SCHEDULE_CRON'],
+    ['schedule-tz=s',     'SALSA_SCHEDULE_TZ'],
+    ['schedule-enable!',  'SALSA_SCHEDULE_ENABLE',  'bool'],
+    ['schedule-disable!', 'SALSA_SCHEDULE_DISABLE', 'bool'],
+    ['schedule-run!',     'SALSA_SCHEDULE_RUN',     'bool'],
+    ['schedule-delete!',  'SALSA_SCHEDULE_DELETE',  'bool'],
 
     # Merge requests options
     ['mr-allow-squash!', 'SALSA_MR_ALLOW_SQUASH', 'bool', 1],
