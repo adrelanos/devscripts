@@ -17,12 +17,16 @@ sub _check_repo {
     my ($self, @reponames) = @_;
     my $res = 0;
     my @fail;
-    unless (@reponames or $self->config->all) {
-        ds_warn "Repository name is missing";
+    unless (@reponames or $self->config->all or $self->config->all_archived) {
+        ds_warn "Usage $0 check_repo <--all|--all-archived|names>";
         return 1;
     }
     if (@reponames and $self->config->all) {
         ds_warn "--all with a reponame makes no sense";
+        return 1;
+    }
+    if (@reponames and $self->config->all_archived) {
+        ds_warn "--all-archived with a reponame makes no sense";
         return 1;
     }
     # Get repo list from Devscripts::Salsa::Repo

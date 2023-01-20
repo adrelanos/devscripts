@@ -17,12 +17,16 @@ sub update_repo {
           "update_repo can't be launched when -i is set, use update_safe";
         return 1;
     }
-    unless (@reponames or $self->config->all) {
-        ds_warn "Repository name is missing";
+    unless (@reponames or $self->config->all or $self->config->all_archived) {
+        ds_warn "Usage $0 update_repo <--all|--all-archived|names>";
         return 1;
     }
     if (@reponames and $self->config->all) {
         ds_warn "--all with a reponame makes no sense";
+        return 1;
+    }
+    if (@reponames and $self->config->all_archived) {
+        ds_warn "--all-archived with a reponame makes no sense";
         return 1;
     }
     return $self->_update_repo(@reponames);

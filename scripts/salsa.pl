@@ -166,8 +166,8 @@ user:
 
   salsa --user yadd co devscripts autodep8
   salsa co yadd/devscripts js-team/npm
-  salsa --group js-team co --all           # All js-team repos
-  salsa co --all                           # All your repos
+  salsa --group js-team co --all           # All js-team active repos
+  salsa co --all-archived                  # All your repos including archived
 
 =item B<create_repo>
 
@@ -386,7 +386,7 @@ Examples:
 =item B<rename_branch>
 
 Rename branch given in B<--source-branch> with name given in B<--dest-branch>.
-You can use B<--no-fail> and B<--all> options here.
+You can use B<--no-fail>, B<--all> and B<--all-archived> options here.
 
 =item B<search>, B<search_project>, B<search_repo>
 
@@ -400,7 +400,7 @@ information.
 =item B<update_repo>
 
 Configure repo(s) using parameters given to command line.
-A repo name has to be given unless B<--all> is set. Prefer to use
+A repo name has to be given unless B<--all> or B<--all-archived> is set. Prefer to use
 B<update_safe>.
 
   salsa --user yadd --tagpending --kgb --irc=devscripts update_repo test
@@ -592,7 +592,7 @@ C<.devscripts> value: B<SALSA_YES> (yes/no)
 
 =over
 
-=item B<--archived> B<--no-archived>
+=item B<--archived>, B<--no-archived>
 
 Instead of looking to active projects, list or search in archived projects.
 Note that you can't have both archived and unarchived projects in the same
@@ -606,13 +606,15 @@ C<.devscripts> value: B<SALSA_ARCHIVED> (yes/no)
 
 =over
 
-=item B<--all>
+=item B<--all>, B<--all-archived>
 
-When set, all project of group/user are affected by command.
+When set, all projects of group/user are affected by command.
+B<--all> will filter all active projects, whereas B<--all-archived> will
+include active and archived projects.
 
 =over
 
-=item B<--skip>: ignore project with B<--all>. Example:
+=item B<--skip>: ignore project with B<--all> or B<--all-achived>.. Example:
 
   salsa update_repo --tagpending --all --skip qa --skip devscripts
 
@@ -647,7 +649,7 @@ Configure configuration file path of GitLab CI. Default: empty. Example:
 
 C<.devscripts> value: B<SALSA_CI_CONFIG_PATH>
 
-=item B<--desc> B<--no-desc>
+=item B<--desc>, B<--no-desc>
 
 Configure repo description using pattern given in B<desc-pattern>
 
@@ -758,7 +760,7 @@ C<.devscripts> value: B<SALSA_KGB_OPTIONS>
 
 =item B<--no-fail>
 
-Don't stop on error when using B<update_repo> with B<--all>.
+Don't stop on error when using B<update_repo> with B<--all> or B<--all-archived>.
 
 C<.devscripts> value: B<SALSA_NO_FAIL> (yes/no)
 

@@ -17,7 +17,7 @@ foreach (qw(
     mr_src_project mr_title no_fail path private_token skip source_branch
     group group_id user user_id tagpending tagpending_server_url email
     email_recipient disable_email ci_config_path archived build_timeout
-    enable_remove_branch disable_remove_branch
+    enable_remove_branch disable_remove_branch all_archived
     schedule_desc schedule_ref schedule_cron schedule_tz
     schedule_enable schedule_disable schedule_run schedule_delete
     )
@@ -102,6 +102,7 @@ use constant keys => [
 
     # Update/create repo options
     ['all'],
+    ['all-archived'],
     ['skip=s', 'SALSA_SKIP', undef, sub { [] }],
     [
         'skip-file=s',
