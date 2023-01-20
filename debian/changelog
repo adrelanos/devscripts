@@ -103,6 +103,8 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     + Fix errors reported by `podchecker` during the build.  MR: !289
     + Add the missing +x bit to two perl source files.  MR: !295
     + Correctly call pylint.  Closes: #1027759; MR: !313
+  * salsa:
+    + Add SALSA_REMOVE_SOURCE_BRANCH.  MR: !296
 
   [ Johannes Schauer Marin Rodrigues ]
   * debbisect:  MR: !306
