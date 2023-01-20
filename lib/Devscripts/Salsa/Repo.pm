@@ -39,7 +39,7 @@ sub get_repo {
         }
         @repos = map {
             $self->projectCache->{ $_->{path_with_namespace} } = $_->{id};
-            [$_->{id}, $_->{name}]
+            [$_->{id}, $_->{path}]
         } @$projects;
         if (@{ $self->config->skip }) {
             @repos = map {
