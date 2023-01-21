@@ -21,6 +21,7 @@ foreach (qw(
     enable_remove_branch disable_remove_branch all_archived git_server_url
     schedule_desc schedule_ref schedule_cron schedule_tz
     schedule_enable schedule_disable schedule_run schedule_delete
+    avatar_path
     )
 ) {
     has $_ => (is => 'rw');
@@ -263,6 +264,7 @@ use constant keys => [
 
     ['no-fail',         'SALSA_NO_FAIL',       'bool'],
     ['rename-head!',    'SALSA_RENAME_HEAD',   'bool'],
+    ['avatar-path=s',   'SALSA_AVATAR_PATH',   undef],
     ['source-branch=s', 'SALSA_SOURCE_BRANCH', undef, 'master'],
     ['dest-branch=s',   'SALSA_DEST_BRANCH',   undef, 'debian/master'],
     [
