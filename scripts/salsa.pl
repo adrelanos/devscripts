@@ -614,7 +614,7 @@ include active and archived projects.
 
 =over
 
-=item B<--skip>: ignore project with B<--all> or B<--all-achived>.. Example:
+=item B<--skip>: ignore project with B<--all> or B<--all-achived>. Example:
 
   salsa update_repo --tagpending --all --skip qa --skip devscripts
 
