@@ -55,9 +55,26 @@ sub _check_repo {
             push @err, "bad build_timeout: $project->{build_timeout}"
               if ($prms{build_timeout} ne $project->{build_timeout});
         }
-        # check issues/MR authorizations
+        # check features (w/permission) & ci config
         foreach (
-            qw(issues_enabled merge_requests_enabled remove_source_branch_after_merge ci_config_path)
+            qw(analytics_access_level
+            auto_devops_enabled
+            builds_access_level
+            container_registry_access_level
+            forking_access_level
+            issues_access_level
+            lfs_enabled
+            merge_requests_access_level
+            packages_enabled
+            pages_access_level
+            releases_access_level
+            repository_access_level
+            request_access_enabled
+            requirements_access_level
+            snippets_access_level
+            wiki_access_level
+            remove_source_branch_after_merge
+            ci_config_path)
         ) {
             push @err, "$_ should be $prms{$_}"
               if (defined $prms{$_}
