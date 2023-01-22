@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.22.2\n"
-"POT-Creation-Date: 2023-01-21 07:11+0400\n"
+"POT-Creation-Date: 2023-01-22 13:56+0400\n"
 "PO-Revision-Date: 2022-09-04 23:47+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -359,7 +359,7 @@ msgstr ""
 #: ../scripts/mk-origtargz.pl:210 ../scripts/nmudiff.1:121
 #: ../scripts/origtargz.pl:162 ../scripts/plotchangelog.1:124
 #: ../scripts/pts-subscribe.1:51 ../scripts/rc-alert.1:121
-#: ../scripts/rmadison.pl:403 ../scripts/sadt.pod:74 ../scripts/salsa.pl:1023
+#: ../scripts/rmadison.pl:403 ../scripts/sadt.pod:74 ../scripts/salsa.pl:1029
 #: ../scripts/tagpending.pl:149 ../scripts/uscan.pl:2094
 #: ../scripts/uupdate.1:189 ../doc/what-patch.1:35
 #: ../scripts/who-permits-upload.pl:167 ../scripts/wnpp-alert.1:29
@@ -414,7 +414,7 @@ msgstr ""
 #: ../scripts/nmudiff.1:125 ../scripts/origtargz.pl:166
 #: ../scripts/plotchangelog.1:126 ../scripts/pts-subscribe.1:56
 #: ../scripts/rc-alert.1:125 ../scripts/rmadison.pl:407
-#: ../scripts/salsa.pl:1027 ../scripts/svnpath.pl:96
+#: ../scripts/salsa.pl:1033 ../scripts/svnpath.pl:96
 #: ../scripts/transition-check.pl:81 ../scripts/uscan.pl:2098
 #: ../scripts/uupdate.1:196 ../scripts/whodepends.1:19
 #: ../scripts/who-uploads.1:73 ../scripts/who-permits-upload.pl:162
@@ -16807,7 +16807,7 @@ msgid "Kees Cook <kees@debian.org>"
 msgstr "Kees Cook <kees@debian.org>"
 
 #. type: =head1
-#: ../scripts/hardening-check.pl:672 ../scripts/salsa.pl:1031
+#: ../scripts/hardening-check.pl:672 ../scripts/salsa.pl:1037
 msgid "COPYRIGHT AND LICENSE"
 msgstr "COPYRIGHT E LICENÇA"
 
@@ -22673,11 +22673,30 @@ msgstr "C<.devscripts> valor: B<SALSA_NO_FAIL> (yes/no)"
 
 #. type: =item
 #: ../scripts/salsa.pl:857
+#, fuzzy
+#| msgid "B<--quiet>"
+msgid "B<--request-access>"
+msgstr "B<--quiet>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:859
+msgid "Allow users to request member access."
+msgstr ""
+
+#. type: textblock
+#: ../scripts/salsa.pl:861
+#, fuzzy
+#| msgid "C<.devscripts> value: B<SALSA_DESC> (yes/no)"
+msgid "C<.devscripts> value: B<SALSA_REQUEST_ACCESS> (yes/no)"
+msgstr "C<.devscripts> valor: B<SALSA_DESC> (yes/no)"
+
+#. type: =item
+#: ../scripts/salsa.pl:863
 msgid "B<--rename-head>, B<--no-rename-head>"
 msgstr "B<--rename-head>, B<--no-rename-head>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:859
+#: ../scripts/salsa.pl:865
 msgid ""
 "Rename HEAD branch given by B<--source-branch> into B<--dest-branch> and "
 "change \"default branch\" of project. Works only with B<update_repo>."
@@ -22686,42 +22705,42 @@ msgstr ""
 "\"ramo predefinido\" do projeto. Apenas funciona com B<update_repo>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:862
+#: ../scripts/salsa.pl:868
 msgid "C<.devscripts> value: B<SALSA_RENAME_HEAD> (yes/no)"
 msgstr "C<.devscripts> valor: B<SALSA_RENAME_HEAD> (yes/no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:866
+#: ../scripts/salsa.pl:872
 msgid "B<--source-branch>: default \"master\""
 msgstr "B<--source-branch>: predefinido \"master\""
 
 #. type: textblock
-#: ../scripts/salsa.pl:868
+#: ../scripts/salsa.pl:874
 msgid "C<.devscripts> value: B<SALSA_SOURCE_BRANCH>"
 msgstr "C<.devscripts> valor: B<SALSA_SOURCE_BRANCH>"
 
 #. type: =item
-#: ../scripts/salsa.pl:870
+#: ../scripts/salsa.pl:876
 msgid "B<--dest-branch>: default \"debian/master\""
 msgstr "B<--dest-branch>: predefinido \"debian/master\""
 
 #. type: textblock
-#: ../scripts/salsa.pl:872
+#: ../scripts/salsa.pl:878
 msgid "C<.devscripts> value: B<SALSA_DEST_BRANCH>"
 msgstr "C<.devscripts> valor: B<SALSA_DEST_BRANCH>"
 
 #. type: =item
-#: ../scripts/salsa.pl:876
+#: ../scripts/salsa.pl:882
 msgid "B<--tagpending>, B<--no-tagpending>, B<--disable-tagpending>"
 msgstr "B<--tagpending>, B<--no-tagpending>, B<--disable-tagpending>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:878
+#: ../scripts/salsa.pl:884
 msgid "Enable, ignore or disable \"tagpending\" webhook."
 msgstr "Activa, ignora ou desactiva o webhook \"tagpending\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:880
+#: ../scripts/salsa.pl:886
 msgid ""
 "C<.devscripts> value: B<SALSA_TAGPENDING> (yes/ignore/no, default: ignore)"
 msgstr ""
@@ -22729,149 +22748,149 @@ msgstr ""
 "ignore)"
 
 #. type: =head2
-#: ../scripts/salsa.pl:884
+#: ../scripts/salsa.pl:890
 msgid "Pipeline schedules"
 msgstr ""
 
 #. type: =item
-#: ../scripts/salsa.pl:888
+#: ../scripts/salsa.pl:894
 #, fuzzy
 #| msgid "B<--cleandebs>"
 msgid "B<--schedule-desc>"
 msgstr "B<--cleandebs>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:890
+#: ../scripts/salsa.pl:896
 #, fuzzy
 #| msgid "Description of new MR. Default:"
 msgid "Description of the pipeline schedule."
 msgstr "Descrição do novo MR. Predefinição:"
 
 #. type: =item
-#: ../scripts/salsa.pl:892
+#: ../scripts/salsa.pl:898
 #, fuzzy
 #| msgid "B<--insecure>"
 msgid "B<--schedule-ref>"
 msgstr "B<--insecure>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:894
+#: ../scripts/salsa.pl:900
 msgid "Branch or tag name that is triggered."
 msgstr ""
 
 #. type: =item
-#: ../scripts/salsa.pl:896
+#: ../scripts/salsa.pl:902
 #, fuzzy
 #| msgid "B<--source-version>"
 msgid "B<--schedule-cron>"
 msgstr "B<--source-version>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:898
+#: ../scripts/salsa.pl:904
 msgid "Cron schedule, for example: 0 1 * * *."
 msgstr ""
 
 #. type: =item
-#: ../scripts/salsa.pl:900
+#: ../scripts/salsa.pl:906
 #, fuzzy
 #| msgid "B<--cache-file>"
 msgid "B<--schedule-tz>"
 msgstr "B<--cache-file>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:902
+#: ../scripts/salsa.pl:908
 msgid "Time zone to run cron schedule. Default: UTC"
 msgstr ""
 
 #. type: =item
-#: ../scripts/salsa.pl:904
+#: ../scripts/salsa.pl:910
 #, fuzzy
 #| msgid "B<--ignore-dirname>, B<--check-dirname>"
 msgid "B<--schedule-enable>, B<--schedule-disable>"
 msgstr "B<--ignore-dirname>, B<--check-dirname>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:906
+#: ../scripts/salsa.pl:912
 msgid "Enable/disable the pipeline schedule to run. Default: disabled"
 msgstr ""
 
 #. type: =item
-#: ../scripts/salsa.pl:908
+#: ../scripts/salsa.pl:914
 #, fuzzy
 #| msgid "B<--clean>"
 msgid "B<--schedule-run>"
 msgstr "B<--clean>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:910
+#: ../scripts/salsa.pl:916
 msgid ""
 "Trigger B<--schedule-desc> scheduled pipeline to run immediately. Default:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/salsa.pl:912
+#: ../scripts/salsa.pl:918
 #, fuzzy
 #| msgid "B<--cache-file>"
 msgid "B<--schedule-delete>"
 msgstr "B<--cache-file>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:914
+#: ../scripts/salsa.pl:920
 msgid "Delete B<--schedule-desc> pipeline schedule"
 msgstr ""
 
 #. type: =head2
-#: ../scripts/salsa.pl:918
+#: ../scripts/salsa.pl:924
 msgid "Merge requests options"
 msgstr "Funde opções de pedidos"
 
 #. type: =item
-#: ../scripts/salsa.pl:922
+#: ../scripts/salsa.pl:928
 msgid "B<--mr-title>"
 msgstr "B<--mr-title>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:924
+#: ../scripts/salsa.pl:930
 msgid "Title for merge request. Default: last commit title."
 msgstr "Título para fusão de pedido. Predefinição: último título enviado."
 
 #. type: =item
-#: ../scripts/salsa.pl:926
+#: ../scripts/salsa.pl:932
 msgid "B<--mr-desc>"
 msgstr "B<--mr-desc>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:928
+#: ../scripts/salsa.pl:934
 msgid "Description of new MR. Default:"
 msgstr "Descrição do novo MR. Predefinição:"
 
 #. type: =item
-#: ../scripts/salsa.pl:932
+#: ../scripts/salsa.pl:938
 msgid "empty if B<--mr-title> is set"
 msgstr "vazio se B<--mr-title> estiver definido"
 
 #. type: =item
-#: ../scripts/salsa.pl:934
+#: ../scripts/salsa.pl:940
 msgid "last commit description if any"
 msgstr "descrição do último envio se algum"
 
 #. type: =item
-#: ../scripts/salsa.pl:938
+#: ../scripts/salsa.pl:944
 msgid "B<--mr-dst-branch> (or second command line argument)"
 msgstr "B<--mr-dst-branch> (ou segundo argumento de linha de comandos)"
 
 #. type: textblock
-#: ../scripts/salsa.pl:940
+#: ../scripts/salsa.pl:946
 msgid "Destination branch. Default to \"master\"."
 msgstr "Ramo de destino. Predefinido para \"master\"."
 
 #. type: =item
-#: ../scripts/salsa.pl:942
+#: ../scripts/salsa.pl:948
 msgid "B<--mr-dst-project> (or first command line argument)"
 msgstr "B<--mr-dst-project> (ou primeiro argumento de linha de comandos)"
 
 #. type: textblock
-#: ../scripts/salsa.pl:944
+#: ../scripts/salsa.pl:950
 msgid ""
 "Destination project. Default: project from which the current project was "
 "forked; or, if not found, \"upstream\" value found using B<git remote --"
@@ -22882,7 +22901,7 @@ msgstr ""
 "usando B<git remote --verbose show>; ou usando o projeto fonte."
 
 #. type: textblock
-#: ../scripts/salsa.pl:948
+#: ../scripts/salsa.pl:954
 msgid ""
 "If B<--mr-dst-project> is set to B<same>, salsa will use source project as "
 "destination."
@@ -22891,22 +22910,22 @@ msgstr ""
 "projeto fonte como destino."
 
 #. type: =item
-#: ../scripts/salsa.pl:951
+#: ../scripts/salsa.pl:957
 msgid "B<--mr-src-branch>"
 msgstr "B<--mr-src-branch>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:953
+#: ../scripts/salsa.pl:959
 msgid "Source branch. Default: current branch."
 msgstr "Ramo fonte. Predefinição: ramo actual."
 
 #. type: =item
-#: ../scripts/salsa.pl:955
+#: ../scripts/salsa.pl:961
 msgid "B<--mr-src-project>"
 msgstr "B<--mr-src-project>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:957
+#: ../scripts/salsa.pl:963
 msgid ""
 "Source project. Default: current project found using B<git remote --verbose "
 "show>."
@@ -22915,124 +22934,124 @@ msgstr ""
 "verbose show>."
 
 #. type: =item
-#: ../scripts/salsa.pl:960
+#: ../scripts/salsa.pl:966
 msgid "B<--mr-allow-squash>, B<--no-mr-allow-squash>"
 msgstr "B<--mr-allow-squash>, B<--no-mr-allow-squash>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:962
+#: ../scripts/salsa.pl:968
 msgid "Allow upstream project to squash your commits, this is the default."
 msgstr ""
 "Permite ao projeto do autor esmagar os seus envios, isto é a predefinição."
 
 #. type: textblock
-#: ../scripts/salsa.pl:964
+#: ../scripts/salsa.pl:970
 msgid "C<.devscripts> value: B<SALSA_MR_ALLOW_SQUASH> (yes/no)"
 msgstr "C<.devscripts> valor: B<SALSA_MR_ALLOW_SQUASH> (yes/no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:966
+#: ../scripts/salsa.pl:972
 msgid "B<--mr-remove-source-branch>, B<--no-mr-remove-source-branch>"
 msgstr "B<--mr-remove-source-branch>, B<--no-mr-remove-source-branch>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:968
+#: ../scripts/salsa.pl:974
 msgid "Remove source branch if merge request is accepted. Default: no."
 msgstr ""
 "Remove o ramo fonte se o pedido de fusão for aceite. Predefinição: não."
 
 #. type: textblock
-#: ../scripts/salsa.pl:970
+#: ../scripts/salsa.pl:976
 msgid "C<.devscripts> value: B<SALSA_MR_REMOVE_SOURCE_BRANCH> (yes/no)"
 msgstr "C<.devscripts> valor: B<SALSA_MR_REMOVE_SOURCE_BRANCH> (yes/no)"
 
 #. type: =head2
-#: ../scripts/salsa.pl:974
+#: ../scripts/salsa.pl:980
 msgid "Options to manage other Gitlab instances"
 msgstr "Opções para gerir outras instâncias de Gitlab"
 
 #. type: =item
-#: ../scripts/salsa.pl:978
+#: ../scripts/salsa.pl:984
 msgid "B<--api-url>"
 msgstr "B<--api-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:980
+#: ../scripts/salsa.pl:986
 msgid "GitLab API. Default: L<https://salsa.debian.org/api/v4>."
 msgstr "API GitLab. Predefinição: L<https://salsa.debian.org/api/v4>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:982
+#: ../scripts/salsa.pl:988
 msgid "C<.devscripts> value: B<SALSA_API_URL>"
 msgstr "C<.devscripts> valor: B<SALSA_API_URL>"
 
 #. type: =item
-#: ../scripts/salsa.pl:984
+#: ../scripts/salsa.pl:990
 msgid "B<--git-server-url>"
 msgstr "B<--git-server-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:986
+#: ../scripts/salsa.pl:992
 msgid "Default to \"git@salsa.debian.org:\""
 msgstr "Predefinido para \"git@salsa.debian.org:\""
 
 #. type: textblock
-#: ../scripts/salsa.pl:988
+#: ../scripts/salsa.pl:994
 msgid "C<.devscripts> value: B<SALSA_GIT_SERVER_URL>"
 msgstr "C<.devscripts> valor: B<SALSA_GIT_SERVER_URL>"
 
 #. type: =item
-#: ../scripts/salsa.pl:990
+#: ../scripts/salsa.pl:996
 msgid "B<--irker-server-url>"
 msgstr "B<--irker-server-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:992
+#: ../scripts/salsa.pl:998
 msgid "Default to \"ircs://irc.oftc.net:6697/\""
 msgstr "Predefinido para \"ircs://irc.oftc.net:6697/\""
 
 #. type: textblock
-#: ../scripts/salsa.pl:994
+#: ../scripts/salsa.pl:1000
 msgid "C<.devscripts> value: B<SALSA_IRKER_SERVER_URL>"
 msgstr "C<.devscripts> valor: B<SALSA_IRKER_SERVER_URL>"
 
 #. type: =item
-#: ../scripts/salsa.pl:996
+#: ../scripts/salsa.pl:1002
 msgid "B<--kgb-server-url>"
 msgstr "B<--kgb-server-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:998
+#: ../scripts/salsa.pl:1004
 msgid "Default to L<http://kgb.debian.net:9418/webhook/?channel=>"
 msgstr "Predefinido para L<http://kgb.debian.net:9418/webhook/?channel=>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1000
+#: ../scripts/salsa.pl:1006
 msgid "C<.devscripts> value: B<SALSA_KGB_SERVER_URL>"
 msgstr "C<.devscripts> valor: B<SALSA_KGB_SERVER_URL>"
 
 #. type: =item
-#: ../scripts/salsa.pl:1002
+#: ../scripts/salsa.pl:1008
 msgid "B<--tagpending-server-url>"
 msgstr "B<--tagpending-server-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1004
+#: ../scripts/salsa.pl:1010
 msgid "Default to L<https://webhook.salsa.debian.org/tagpending/>"
 msgstr "Predefinido para L<https://webhook.salsa.debian.org/tagpending/>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1006
+#: ../scripts/salsa.pl:1012
 msgid "C<.devscripts> value: B<SALSA_TAGPENDING_SERVER_URL>"
 msgstr "C<.devscripts> valor: B<SALSA_TAGPENDING_SERVER_URL>"
 
 #. type: =head3
-#: ../scripts/salsa.pl:1010
+#: ../scripts/salsa.pl:1016
 msgid "Configuration file example"
 msgstr "Exemplo de ficheiro de configuração"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1012
+#: ../scripts/salsa.pl:1018
 msgid ""
 "Example to use salsa with L<https://gitlab.ow2.org> (group \"lemonldap-ng\"):"
 msgstr ""
@@ -23040,7 +23059,7 @@ msgstr ""
 "ng\"):"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:1014
+#: ../scripts/salsa.pl:1020
 #, no-wrap
 msgid ""
 "  SALSA_TOKEN=`cat ~/.ow2-gitlab-token`\n"
@@ -23053,40 +23072,40 @@ msgstr ""
 "  SALSA_API_URL=https://gitlab.ow2.org/api/v4\n"
 "  SALSA_GIT_SERVER_URL=git@gitlab.ow2.org:\n"
 "  SALSA_GROUP_ID=34\n"
-"\n"
-
-#. type: textblock
-#: ../scripts/salsa.pl:1019
-msgid "Then to use it, add something like this in your C<.bashrc> file:"
-msgstr "Então para o usar, adicione algo como isto no seu ficheiro C<.bashrc>:"
-
-#. type: verbatim
-#: ../scripts/salsa.pl:1021
-#, no-wrap
-msgid ""
-"  alias llng_admin='salsa --conffile ~/.salsa-ow2.conf'\n"
-"\n"
-msgstr ""
-"  alias llng_admin='salsa --conffile ~/.salsa-ow2.conf'\n"
 "\n"
 
 #. type: textblock
 #: ../scripts/salsa.pl:1025
+msgid "Then to use it, add something like this in your C<.bashrc> file:"
+msgstr "Então para o usar, adicione algo como isto no seu ficheiro C<.bashrc>:"
+
+#. type: verbatim
+#: ../scripts/salsa.pl:1027
+#, no-wrap
+msgid ""
+"  alias llng_admin='salsa --conffile ~/.salsa-ow2.conf'\n"
+"\n"
+msgstr ""
+"  alias llng_admin='salsa --conffile ~/.salsa-ow2.conf'\n"
+"\n"
+
+#. type: textblock
+#: ../scripts/salsa.pl:1031
 msgid "B<dpt-salsa>"
 msgstr "B<dpt-salsa>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1029
+#: ../scripts/salsa.pl:1035
 msgid "Xavier Guimard E<lt>yadd@debian.orgE<gt>"
 msgstr "Xavier Guimard E<lt>yadd@debian.orgE<gt>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1033
+#: ../scripts/salsa.pl:1039
 msgid "Copyright (C) 2018, Xavier Guimard E<lt>yadd@debian.orgE<gt>"
 msgstr "Copyright (C) 2018, Xavier Guimard E<lt>yadd@debian.orgE<gt>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1035
+#: ../scripts/salsa.pl:1041
 msgid ""
 "It contains code formerly found in L<dpt-salsa> I<(pkg-perl-tools)> "
 "copyright 2018, gregor herrmann E<lt>gregoa@debian.orgE<gt>."
@@ -23095,7 +23114,7 @@ msgstr ""
 "2018, gregor herrmann E<lt>gregoa@debian.orgE<gt>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1038
+#: ../scripts/salsa.pl:1044
 msgid ""
 "This library is free software; you can redistribute it and/or modify it "
 "under the terms of the GNU General Public License as published by the Free "
@@ -23108,7 +23127,7 @@ msgstr ""
 "posterior."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1043
+#: ../scripts/salsa.pl:1049
 msgid ""
 "This program is distributed in the hope that it will be useful, but WITHOUT "
 "ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or "
@@ -23120,7 +23139,7 @@ msgstr ""
 "OBJECTIVO PARTICULAR. Veja a GNU General Public License para mais detalhes."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1048
+#: ../scripts/salsa.pl:1054
 msgid ""
 "You should have received a copy of the GNU General Public License along with "
 "this program.  If not, see L<http://www.gnu.org/licenses/>."
