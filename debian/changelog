@@ -111,6 +111,7 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
         packages/pages/releases/repository/request_access/requirements/
         snippets/wiki
       - issues/merge_requests
+    + Add SALSA_REQUEST_ACCESS.  MR: !319
 
   [ Johannes Schauer Marin Rodrigues ]
   * debbisect:  MR: !306

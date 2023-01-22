@@ -76,7 +76,8 @@ sub _check_repo {
             snippets_access_level
             wiki_access_level
             remove_source_branch_after_merge
-            ci_config_path)
+            ci_config_path
+            request_access_enabled)
         ) {
             push @err, "$_ should be $prms{$_}"
               if (defined $prms{$_}
