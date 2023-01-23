@@ -110,11 +110,11 @@ sub _check_repo {
         if ($self->config->avatar_path) {
             my ($md5_file, $md5_url) = "";
             if ($prms_multipart{avatar}) {
-                ds_verbose "Calculating local checksum";
+                ds_verbose "Calculating local avatar checksum";
                 $md5_file = digest_file_hex($prms_multipart{avatar}, "MD5")
                   or die "$prms_multipart{avatar} failed md5: $!";
                 if ($project->{avatar_url}) {
-                    ds_verbose "Calculating remote checksum";
+                    ds_verbose "Calculating remote avatar checksum";
                     $md5_url = _url_md5_hex($project->{avatar_url})
                       or die "$project->{avatar_url} failed md5: $!";
                 }
