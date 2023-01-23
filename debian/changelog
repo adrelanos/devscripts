@@ -99,8 +99,8 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
 
   [ g0t mi1k ]
   * build system:
-    + Fix build in docker due to permission issues.  MR: !289
-    + Fix errors reported by `podchecker` during the build.  MR: !289
+    + Fix build in docker due to permission issues.  MR: !298
+    + Fix errors reported by `podchecker` during the build.  MR: !298
     + Add the missing +x bit to two perl source files.  MR: !295
     + Correctly call pylint.  Closes: #1027759; MR: !313
   * salsa:
@@ -112,6 +112,12 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
         snippets/wiki
       - issues/merge_requests
     + Add SALSA_REQUEST_ACCESS.  MR: !319
+    + Add SALSA_AVATAR_PATH.  MR: !311 & !321
+    + Add pipeline_schedule support.  MR: !314
+    + Switch the default for --all not to included archived projects.
+      Introduced --all-archive for original behaviour.  MR: !315
+    + Fix missing cache folder.  MR: !317
+    + Fix space issue with project name.  MR: !316
 
   [ Johannes Schauer Marin Rodrigues ]
   * debbisect:  MR: !306
