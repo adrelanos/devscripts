@@ -1186,6 +1186,13 @@ EOF
             $rc = errorcode();
             print STDERR "TopGit population failed\n" if $rc != 0;
         }
+
+        if (exists $ENV{'DEBEMAIL'} and $ENV{'DEBEMAIL'} =~ /^(.*)\s+<(.*)>$/)
+        {
+            $ENV{'DEBFULLNAME'} = $1 unless exists $ENV{'DEBFULLNAME'};
+            $ENV{'DEBEMAIL'}    = $2;
+        }
+
         system("cd $wcdir && git config user.name \"$ENV{'DEBFULLNAME'}\"")
           if (defined($ENV{'DEBFULLNAME'}));
         system("cd $wcdir && git config user.email \"$ENV{'DEBEMAIL'}\"")
