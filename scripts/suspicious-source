@@ -98,7 +98,7 @@ DEFAULT_WHITELISTED_EXTENSIONS = [
     ".sfdir",  # font source format: fontforge
     ".ttx",    # font source format: fonttools
     ".ufo",    # font source format: cross-toolkit UFO
-    ".vfb"     # font source format: FontLab
+    ".vfb",    # font source format: FontLab
     ".vtp",    # font source format: OpenType (VOLT)
     ".xgf",    # font source format: Xgridfit
 ]
