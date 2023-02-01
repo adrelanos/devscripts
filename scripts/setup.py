@@ -47,6 +47,6 @@ if __name__ == '__main__':
         name='devscripts',
         version=VERSION,
         scripts=SCRIPTS,
-        packages=['devscripts', 'devscripts/test'],
+        packages=['devscripts'],
         test_suite='devscripts.test',
     )
