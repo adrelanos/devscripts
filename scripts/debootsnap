@@ -22,6 +22,7 @@
 # snapshot.debian.org.
 
 import argparse
+import dataclasses
 import http.server
 import os
 import re
@@ -186,6 +187,20 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 # include a varnish cache error message
         else:
             raise Exception("failed too often...")
+
+
+@dataclasses.dataclass
+class Source:
+    archive: str
+    timestamp: str
+    suite: str
+    components: list[str]
+
+    def deb_line(self, host: str = "snapshot.debian.org") -> str:
+        return (
+            f"deb [check-valid-until=no] http://{host}/archive/{self.archive}"
+            f"/{self.timestamp}/ {self.suite} {' '.join(self.components)}\n"
+        )
 
 
 def parse_buildinfo(val):
@@ -363,7 +378,7 @@ def comp_ts(ranges):
     return res
 
 
-def compute_sources(pkgs, nativearch, ignore_notfound):
+def compute_sources(pkgs, nativearch, ignore_notfound) -> list[Source]:
     sources = []
     pkgsleft = set(pkgs)
     for archive in [
@@ -390,7 +405,7 @@ def compute_sources(pkgs, nativearch, ignore_notfound):
             ranges.sort(key=itemgetter(2))
 
             for ts, comps in comp_ts(ranges):
-                sources.append((archive, ts, bestsuite, " ".join(comps)))
+                sources.append(Source(archive, ts, bestsuite, comps))
 
             for nav in suite2pkgs[bestsuite]:
                 handled_pkgs.remove(nav)
@@ -463,13 +478,12 @@ def serve_repo(tmpdirname):
         server_thread.join()
 
 
-def run_mmdebstrap(tmpdirname, sources, nativearch, foreignarches, output):
+def run_mmdebstrap(
+    tmpdirname, sources: list[Source], nativearch, foreignarches, output
+):
     with open(tmpdirname + "/sources.list", "w", encoding="utf8") as f:
         for source in sources:
-            f.write(
-                "deb [check-valid-until=no] http://snapshot.debian.org/"
-                + "archive/%s/%s/ %s %s\n" % source
-            )
+            f.write(source.deb_line())
     # we serve the directory via http instead of using a copy:// mirror
     # because the temporary directory is not accessible to the unshared
     # user
@@ -528,7 +542,9 @@ def proxy_snapshot(tmpdirname):
         server_thread.join()
 
 
-def download_packages(tmpdirname, sources, pkgs, nativearch, foreignarches):
+def download_packages(
+    tmpdirname, sources: list[Source], pkgs, nativearch, foreignarches
+):
     for d in [
         "/etc/apt/apt.conf.d",
         "/etc/apt/sources.list.d",
@@ -562,10 +578,7 @@ def download_packages(tmpdirname, sources, pkgs, nativearch, foreignarches):
     with proxy_snapshot(tmpdirname) as port:
         with open(tmpdirname + "/etc/apt/sources.list", "w", encoding="utf8") as f:
             for source in sources:
-                f.write(
-                    "deb [check-valid-until=no] http://localhost:%d/" % port
-                    + "archive/%s/%s/ %s %s\n" % source
-                )
+                f.write(source.deb_line(f"localhost:{port}"))
         subprocess.check_call(
             ["apt-get", "update", "--error-on=any"],
             env={"APT_CONFIG": tmpdirname + "/apt.conf"},
@@ -631,10 +644,7 @@ def main():
 
     if args.sources_list_only:
         for source in sources:
-            print(
-                "deb [check-valid-until=no] http://snapshot.debian.org/"
-                + "archive/%s/%s/ %s %s" % source
-            )
+            print(source.deb_line(), end="")
         sys.exit(0)
 
     with tempfile.TemporaryDirectory() as tmpdirname:
