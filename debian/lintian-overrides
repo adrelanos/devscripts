@@ -6,6 +6,9 @@ devscripts: description-possibly-contains-homepage https://snapshot.debian.org
 devscripts: uses-dpkg-database-directly [usr/bin/chdist]
 devscripts: uses-dpkg-database-directly [usr/bin/debootsnap]
 
+# False positive: /var/lib/dpkg/status in apt policy output that will be skipped
+devscripts: uses-dpkg-database-directly [usr/bin/dget]
+
 # Yes, this is perfectly fine.
 # It's a suggestion to all the people interested in Debian development to
 # install debhelper in their host system...
