@@ -133,6 +133,9 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   * po4a:
     + Update the po4a homepage links to the new location.  MR: !308
 
+  [ Jelmer Vernooĳ ]
+  * rmadison: Add shorthand for janitor
+
  -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
 
 devscripts (2.22.2) unstable; urgency=medium

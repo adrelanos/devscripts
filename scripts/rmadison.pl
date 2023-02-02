@@ -58,6 +58,7 @@ my %url_map = (
     'udd'     => 'https://qa.debian.org/cgi-bin/madison.cgi',
     'archive' => 'https://qa.debian.org/cgi-bin/madison.cgi?table=archived',
     'ports'   => 'https://qa.debian.org/cgi-bin/madison.cgi?table=ports',
+    'janitor' => 'https://janitor.debian.net/api/madison',
 );
 my $default_url = 'debian';
 if (system('dpkg-vendor', '--is', 'ubuntu') == 0) {
