@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 import http.server
-from http.server import SimpleHTTPRequestHandler
 import logging
+from http.server import SimpleHTTPRequestHandler
 
 
 class GetHandler(SimpleHTTPRequestHandler):

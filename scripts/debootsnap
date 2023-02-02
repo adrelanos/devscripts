@@ -22,21 +22,22 @@
 # snapshot.debian.org.
 
 import argparse
-import sys
-import re
-from collections import defaultdict
-from operator import itemgetter
-import tempfile
-import os
-import subprocess
-import shutil
 import http.server
+import os
+import re
+import shutil
 import socketserver
-from functools import partial
+import subprocess
+import sys
+import tempfile
 import threading
 import time
-from http import HTTPStatus
+from collections import defaultdict
 from contextlib import contextmanager
+from functools import partial
+from http import HTTPStatus
+from operator import itemgetter
+
 import pycurl
 import requests
 from debian.deb822 import BuildInfo

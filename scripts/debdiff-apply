@@ -33,8 +33,7 @@ import tempfile
 import time
 
 import unidiff
-
-from debian.changelog import Changelog, ChangeBlock
+from debian.changelog import ChangeBlock, Changelog
 
 # this can be any valid value, it doesn't appear in the final output
 DCH_DUMMY_TAIL = (

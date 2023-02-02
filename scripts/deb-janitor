@@ -26,9 +26,9 @@ import logging
 import subprocess
 import sys
 from typing import Any, Optional
-from urllib.parse import urlencode, quote
-from urllib.request import urlopen, Request
 from urllib.error import HTTPError
+from urllib.parse import quote, urlencode
+from urllib.request import Request, urlopen
 
 from debian.changelog import Changelog
 

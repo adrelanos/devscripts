@@ -17,9 +17,9 @@ import textwrap
 
 try:
     from debian._deb822_repro.formatter import (
-        format_field,
-        FormatterContentToken,
         COMMA_SEPARATOR_FT,
+        FormatterContentToken,
+        format_field,
     )
 except ImportError as e:
     print(e)
@@ -31,12 +31,11 @@ except ImportError as e:
 
 
 from devscripts.control import (
-    Control,
-    wrap_and_sort_formatter,
     HAS_FULL_RTS_FORMATTING,
     HAS_RTS_PARSER,
+    Control,
+    wrap_and_sort_formatter,
 )
-
 from devscripts.test import unittest
 
 

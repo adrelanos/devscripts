@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import unittest
+
 import pylint
 from debian.debian_support import Version
 

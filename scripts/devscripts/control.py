@@ -28,7 +28,7 @@ except ImportError:
     sys.exit(1)
 
 try:
-    from debian._deb822_repro import parse_deb822_file, Deb822ParagraphElement
+    from debian._deb822_repro import Deb822ParagraphElement, parse_deb822_file
     from debian._deb822_repro.tokens import Deb822Token
 
     HAS_RTS_PARSER = True

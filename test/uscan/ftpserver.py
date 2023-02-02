@@ -1,7 +1,8 @@
 #!/usr/bin/python3
 
-import os
 import logging
+import os
+
 from pyftpdlib.authorizers import DummyAuthorizer
 from pyftpdlib.handlers import FTPHandler
 from pyftpdlib.servers import FTPServer
