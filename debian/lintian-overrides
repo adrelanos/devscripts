@@ -13,3 +13,6 @@ devscripts: uses-dpkg-database-directly [usr/share/perl5/Devscripts/PackageDeps.
 # It's a suggestion to all the people interested in Debian development to
 # install debhelper in their host system...
 devscripts: binary-package-depends-on-toolchain-package Suggests: debhelper
+
+# False positive: lintian interprets SQL command parameter for psql as Shell code
+devscripts: bash-term-in-posix-shell * [usr/bin/ltnu:*]
