@@ -77,8 +77,8 @@ class HelpTestCase(unittest.TestCase):
             self.assertEqual(
                 process.poll(),
                 0,
-                "%s failed to return usage within %i seconds.\n"
-                "Output:\n%s" % (script, TIMEOUT, "".encode("ascii").join(out)),
+                f"{script} failed to return usage within {TIMEOUT} seconds.\n"
+                f"Output:\n{b''.join(out)}",
             )
 
         return tester

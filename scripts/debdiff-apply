@@ -130,7 +130,7 @@ def call_patch(patch_str, *args, check=True, **kwargs):
         input=patch_str,
         universal_newlines=True,
         check=check,
-        **kwargs
+        **kwargs,
     )
 
 
@@ -144,7 +144,7 @@ def check_patch(patch_str, *args, **kwargs):
         check=False,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
-        **kwargs
+        **kwargs,
     )
     return patch.returncode == 0
 
@@ -159,12 +159,12 @@ def debdiff_apply(patch, patch_name, args):
         old_version = None
         target = ChangeBlock(
             package=CHBLOCK_DUMMY_PACKAGE,
-            author="%s <%s>" % (os.getenv("DEBFULLNAME"), os.getenv("DEBEMAIL")),
+            author=f"{os.getenv('DEBFULLNAME')} <{os.getenv('DEBEMAIL')}>",
             date=email.utils.formatdate(time.time(), localtime=True),
             version=None,
             distributions=args.distribution,
             urgency="low",
-            changes=["", "  * Rebase patch %s." % patch_name, ""],
+            changes=["", f"  * Rebase patch {patch_name}.", ""],
         )
         target.add_trailing_line("")
     elif len(changelog) > 1:
@@ -194,7 +194,7 @@ def debdiff_apply(patch, patch_name, args):
             return False
         else:
             call_patch(patch_str, "--dry-run", "-f")
-            raise ValueError("patch %s doesn't apply!" % (patch_name))
+            raise ValueError(f"patch {patch_name} doesn't apply!")
 
     # only apply d/changelog patch if the rest of the patch applied
     new_version = apply_dch_patch(args.changelog, current, old_version, target, dry_run)
@@ -305,12 +305,10 @@ def main(args):
                 raise
             continue
 
-    patch_name = "%s:%s" % (
-        os.path.basename(args.patch_file),
-        hashlib.sha256(data).hexdigest()[
-            : 20 if args.patch_file == "/dev/stdin" else 8
-        ],
-    )
+    hex_digest = hashlib.sha256(data).hexdigest()[
+        : 20 if args.patch_file == "/dev/stdin" else 8
+    ]
+    patch_name = f"{os.path.basename(args.patch_file)}:{hex_digest}"
     quiet = args.source_version or args.target_version
     dry_run = args.source_version or args.target_version
     # user can redirect stderr themselves
@@ -324,7 +322,7 @@ def main(args):
         dscfile = args.orig_dsc_or_dir
         parts = os.path.splitext(os.path.basename(dscfile))
         if parts[1] != ".dsc":
-            raise ValueError("unrecognised patch target: %s" % dscfile)
+            raise ValueError(f"unrecognised patch target: {dscfile}")
         extractdir = args.directory if args.directory else tempfile.mkdtemp()
         if not os.path.isdir(extractdir):
             os.makedirs(extractdir)

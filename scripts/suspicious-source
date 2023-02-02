@@ -125,7 +125,7 @@ def suspicious_source(
 
 def main():
     script_name = os.path.basename(sys.argv[0])
-    epilog = "See %s(1) for more info." % (script_name)
+    epilog = f"See {script_name}(1) for more info."
     parser = argparse.ArgumentParser(epilog=epilog)
 
     parser.add_argument(

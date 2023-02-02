@@ -236,7 +236,7 @@ class ReproducibleCheck:
             pkgs = ""
             if binaries != {source}:
                 src = "src:"
-                pkgs = " ({})".format(", ".join(binaries))
+                pkgs = f" ({', '.join(binaries)})"
 
             print(
                 f"{src}{source} ({version}){pkgs} is not reproducible "

@@ -139,10 +139,10 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 c.setopt(c.HEADERFUNCTION, header_cb)
                 c.perform()
                 if c.getinfo(c.RESPONSE_CODE) == 404:
-                    raise MyHTTP404Exception("got HTTP 404 for %s" % url)
+                    raise MyHTTP404Exception(f"got HTTP 404 for {url}")
                 if c.getinfo(c.RESPONSE_CODE) not in [200, 206]:
                     raise MyHTTPException(
-                        "got HTTP %d for %s" % (c.getinfo(c.RESPONSE_CODE), url)
+                        f"got HTTP {c.getinfo(c.RESPONSE_CODE)} for {url}"
                     )
                 c.close()
                 # if the requests finished too quickly, sleep the remaining time
@@ -172,7 +172,7 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                         # callback was aborted due to timeout
                         pass
                     sleep_time = 4 ** (retrynum + 1)
-                    print("retrying after %f s..." % sleep_time)
+                    print(f"retrying after {sleep_time} s...")
                     time.sleep(sleep_time)
                     continue
                 raise
@@ -181,7 +181,7 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 if retrynum == self.maxretries - 1:
                     break
                 sleep_time = 4 ** (retrynum + 1)
-                print("retrying after %f s..." % sleep_time)
+                print(f"retrying after {sleep_time} s...")
                 time.sleep(sleep_time)
                 # restart from the beginning or otherwise, the result might
                 # include a varnish cache error message
@@ -239,7 +239,7 @@ def parse_pkgs(val):
             continue
         match = pattern.fullmatch(line)
         if match is None:
-            print("cannot parse: %s" % line, file=sys.stderr)
+            print(f"cannot parse: {line}", file=sys.stderr)
             sys.exit(1)
         pkgs.append(match.groups())
     return [pkgs]
@@ -418,7 +418,10 @@ def compute_sources(pkgs, nativearch, ignore_notfound) -> list[Source]:
             del suite2pkgs[bestsuite]
     if pkgsleft:
         print("cannot find:", file=sys.stderr)
-        print("\n".join(["%s:%s=%s" % pkg for pkg in pkgsleft]), file=sys.stderr)
+        print(
+            "\n".join([f"{pkg[0]}:{pkg[1]}={pkg[2]}" for pkg in pkgsleft]),
+            file=sys.stderr,
+        )
         if not ignore_notfound:
             sys.exit(1)
 
@@ -430,11 +433,11 @@ def create_repo(tmpdirname, pkgs):
 
         def pkg2name(n, a, v):
             if a is None:
-                return "%s (= %s)" % (n, v)
-            return "%s:%s (= %s)" % (n, a, v)
+                return f"{n} (= {v})"
+            return f"{n}:{a} (= {v})"
 
         f.write("Package: debootsnap-dummy\n")
-        f.write("Depends: %s\n" % (", ".join([pkg2name(*pkg) for pkg in pkgs])))
+        f.write(f"Depends: {', '.join([pkg2name(*pkg) for pkg in pkgs])}\n")
     subprocess.check_call(
         ["equivs-build", tmpdirname + "/control"], cwd=tmpdirname + "/cache"
     )
@@ -490,7 +493,7 @@ def run_mmdebstrap(
     with serve_repo(tmpdirname) as port:
         cmd = [
             "mmdebstrap",
-            "--architectures=%s" % (",".join([nativearch] + list(foreignarches))),
+            f"--architectures={','.join([nativearch] + list(foreignarches))}",
             "--variant=essential",
             "--include=debootsnap-dummy",
             '--aptopt=Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"',
@@ -502,7 +505,7 @@ def run_mmdebstrap(
             "--customize-hook=upload sources.list /etc/apt/sources.list",
             "dummysuite",
             output,
-            "deb [trusted=yes] http://localhost:%d/ ./" % port,
+            f"deb [trusted=yes] http://localhost:{port}/ ./",
         ]
         subprocess.check_call(cmd, cwd=tmpdirname)
 
@@ -558,10 +561,10 @@ def download_packages(
     with open(tmpdirname + "/var/lib/dpkg/status", "w", encoding="utf8") as f:
         pass
     with open(tmpdirname + "/apt.conf", "w", encoding="utf8") as f:
-        f.write('Apt::Architecture "%s";\n' % nativearch)
-        f.write('Apt::Architectures { "%s"; ' % nativearch)
+        f.write(f'Apt::Architecture "{nativearch}";\n')
+        f.write("Apt::Architectures { " + f'"{nativearch}"; ')
         for a in foreignarches:
-            f.write('"%s"; ' % a)
+            f.write(f'"{a}"; ')
         f.write("};\n")
         f.write('Dir "' + tmpdirname + '";\n')
         f.write('Dir::Etc::Trusted "/etc/apt/trusted.gpg";\n')
@@ -584,10 +587,10 @@ def download_packages(
             env={"APT_CONFIG": tmpdirname + "/apt.conf"},
         )
         for i, nav in enumerate(pkgs):
-            print("%d of %d" % (i + 1, len(pkgs)))
+            print(f"{i + 1} of {len(pkgs)}")
             with tempfile.TemporaryDirectory() as tmpdir2:
                 subprocess.check_call(
-                    ["apt-get", "download", "--yes", "%s:%s=%s" % nav],
+                    ["apt-get", "download", "--yes", f"{nav[0]}:{nav[1]}={nav[2]}"],
                     cwd=tmpdir2,
                     env={"APT_CONFIG": tmpdirname + "/apt.conf"},
                 )

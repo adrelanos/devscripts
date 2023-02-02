@@ -35,7 +35,7 @@ from debian.changelog import Changelog
 import devscripts
 
 DEFAULT_API_URL = "https://janitor.debian.net/api/"
-USER_AGENT = "devscripts janitor cli (%s)" % (devscripts.version)
+USER_AGENT = f"devscripts janitor cli ({devscripts.version})"
 DEFAULT_URLLIB_TIMEOUT = 30
 
 
@@ -54,7 +54,7 @@ def schedule(source, campaign, api_url=DEFAULT_API_URL):
       source: the source package name
       campaign: the campaign to schedule for
     """
-    url = "%s%s/pkg/%s/schedule" % (api_url, quote(campaign), quote(source))
+    url = f"{api_url}{quote(campaign)}/pkg/{quote(source)}/schedule"
     headers = {"User-Agent": USER_AGENT}
     req = Request(url, headers=headers, method="POST")
     try:
@@ -90,7 +90,7 @@ def diff(source, campaign, api_url=DEFAULT_API_URL):
       MissingDiffError: If the diff was missing
         (source not valid, campaign not valid, no runs yet, etc)
     """
-    url = "%s%s/pkg/%s/diff" % (api_url, quote(campaign), quote(source))
+    url = f"{api_url}{quote(campaign)}/pkg/{quote(source)}/diff"
     headers = {"User-Agent": USER_AGENT, "Accept": "text/plain"}
     req = Request(url, headers=headers)
     try:
@@ -114,7 +114,7 @@ def merge(
       campaign: applicable campaign
       api_url: API URL
     """
-    url = "%s%s/pkg/%s" % (api_url, quote(campaign), quote(source))
+    url = f"{api_url}{quote(campaign)}/pkg/{quote(source)}"
     try:
         result = _get_json_url(url)
     except HTTPError as err:
@@ -163,7 +163,7 @@ def merge(
     for role, _details in result["branches"].items():
         try:
             subprocess.check_call(
-                ["git", "pull", "debian-janitor", "%s/%s" % (campaign, role or "main")]
+                ["git", "pull", "debian-janitor", f"{campaign}/{role or 'main'}"]
             )
         except subprocess.CalledProcessError:
             # Git would have already printed an error to stderr
@@ -187,7 +187,7 @@ def review(
       verdict: a verdict ("approved", "abstained", "rejected", "reschedule")
       comment: optional comment explaining the verdict
     """
-    url = "%s%s/pkg/%s" % (api_url, quote(campaign), quote(source))
+    url = f"{api_url}{quote(campaign)}/pkg/{quote(source)}"
     headers = {"User-Agent": USER_AGENT, "Accept": "text/plain"}
     data = {"review-status": verdict}
     if comment:
@@ -205,7 +205,7 @@ def status(source: str, campaign: str, api_url: str = DEFAULT_API_URL) -> int:
       source: the source package name
       campaign: applicable campaign
     """
-    url = "%s%s/pkg/%s" % (api_url, quote(campaign), quote(source))
+    url = f"{api_url}{quote(campaign)}/pkg/{quote(source)}"
     try:
         data = _get_json_url(url)
     except HTTPError as err:

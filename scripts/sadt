@@ -180,23 +180,23 @@ class VerboseProgress(Progress):
 
     def start(self, name):
         self._separator()
-        self._write("{test}\n".format(test=name))
+        self._write(f"{name}\n")
         self._separator()
 
     def output(self, line):
         self._write(line)
 
     def skip(self, name, reason):
-        self._write("{test}: SKIP ({reason})\n".format(test=name, reason=reason))
+        self._write(f"{name}: SKIP ({reason})\n")
 
     def fail(self, name, reason):
         self._separator()
-        self._write("{test}: FAIL ({reason})\n".format(test=name, reason=reason))
+        self._write(f"{name}: FAIL ({reason})\n")
         self._write("\n")
 
     def ok(self, name):
         self._separator()
-        self._write("{test}: PASS\n".format(test=name))
+        self._write(f"{name}: PASS\n")
         self._write("\n")
 
 
@@ -237,9 +237,7 @@ class TestCommand:
         for tag, line in annotate_output(child):
             if tag == "E":
                 stderr = True
-            this_line = "{tag}: {line}".format(
-                tag=tag, line=line.decode(sys.stdout.encoding, "replace")
-            )
+            this_line = f"{tag}: {line.decode(sys.stdout.encoding, 'replace')}"
             progress.output(this_line)
             output.append(this_line)
         for fp in child.stdout, child.stderr:
@@ -260,7 +258,7 @@ class TestCommand:
                 rc = -1
                 fail_reason = "stderr non-empty"
         else:
-            fail_reason = "exit code: {rc}".format(rc=rc)
+            fail_reason = f"exit code: {rc}"
 
         if rc != 0:
             if options.flaky:
@@ -302,9 +300,7 @@ class Test(TestCommand):
                 except OSError as exc:
                     progress.skip(
                         self.testname,
-                        "{path} could not be made executable: {exc}".format(
-                            path=self.path, exc=exc
-                        ),
+                        f"{self.path} could not be made executable: {exc}",
                     )
                     raise Skip from exc
 
@@ -400,7 +396,7 @@ class TestGroup:
             elif r == "skippable":
                 options.skippable = True
             else:
-                raise Skip("unknown restriction: {restr}".format(restr=r))
+                raise Skip(f"unknown restriction: {r}")
         return options
 
     def check(self, ignored_restrictions=()):
@@ -459,10 +455,7 @@ class TestGroup:
 
 def copy_build_tree():
     rw_build_tree = tempfile.mkdtemp(prefix="sadt-rwbt.")
-    print(
-        "sadt: info: copying build tree to {tree}".format(tree=rw_build_tree),
-        file=sys.stderr,
-    )
+    print(f"sadt: info: copying build tree to {rw_build_tree}", file=sys.stderr)
     ipc.check_call(["cp", "-a", ".", rw_build_tree])
     return rw_build_tree
 
@@ -604,23 +597,21 @@ def main():
     if failures:
         for name, exception in failures:
             print("=" * 70)
-            print("FAIL: {test} ({reason})".format(test=name, reason=exception.args[1]))
+            print(f"FAIL: {name} ({exception.args[1]})")
     if flakes:
         for name, exception in flakes:
             print("=" * 70)
-            print(
-                "FLAKY: {test} ({reason})".format(test=name, reason=exception.args[1])
-            )
+            print(f"FLAKY: {name} ({exception.args[1]})")
     print()
-    fmt_message = ["tests={n}".format(n=n_test)]
+    fmt_message = [f"tests={n_test}"]
     if n_skip > 0:
-        fmt_message += ["skipped={n}".format(n=n_skip)]
+        fmt_message += [f"skipped={n_skip}"]
     if n_fail > 0:
-        fmt_message += ["failures={n}".format(n=n_fail)]
+        fmt_message += [f"failures={n_fail}"]
     if n_flake > 0:
-        fmt_message += ["flaky={n}".format(n=n_flake)]
+        fmt_message += [f"flaky={n_flake}"]
     if fmt_message:
-        extra_message = " ({msg})".format(msg=", ".join(fmt_message))
+        extra_message = f" ({', '.join(fmt_message)})"
     else:
         extra_message = ""
     message = ("OK" if n_fail == 0 else "FAILED") + extra_message

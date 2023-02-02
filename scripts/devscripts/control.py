@@ -191,9 +191,7 @@ class Control:
     """Represents a debian/control file"""
 
     def __init__(self, filename, fd=None, use_rts_parser=None):
-        assert fd is not None or os.path.isfile(filename), "%s does not exist." % (
-            filename
-        )
+        assert fd is not None or os.path.isfile(filename), f"{filename} does not exist."
         self.filename = filename
         self._is_roundtrip_safe = use_rts_parser
         self.strip_trailing_whitespace_on_save = False

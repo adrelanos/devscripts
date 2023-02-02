@@ -220,7 +220,7 @@ class Install:
         self.open(filename)
 
     def open(self, filename):
-        assert os.path.isfile(filename), "%s does not exist." % (filename)
+        assert os.path.isfile(filename), f"{filename} does not exist."
         self.filename = filename
         comments = []
         content = []
@@ -277,7 +277,7 @@ class Install:
 
 
 def remove_trailing_whitespaces(filename, args):
-    assert os.path.isfile(filename), "%s does not exist." % (filename)
+    assert os.path.isfile(filename), f"{filename} does not exist."
     with open(filename, "br+") as file_object:
         content = file_object.read()
         if not content:
@@ -351,7 +351,7 @@ def get_files(debian_directory):
 
 def main():
     script_name = os.path.basename(sys.argv[0])
-    epilog = "See %s(1) for more info." % (script_name)
+    epilog = f"See {script_name}(1) for more info."
     parser = argparse.ArgumentParser(epilog=epilog)
 
     # Remember to keep doc/wrap-and-sort.1 updated!
@@ -466,12 +466,12 @@ def main():
 
     if not os.path.isdir(args.debian_directory):
         parser.error(
-            'Debian directory not found, expecting "%s".' % args.debian_directory
+            f'Debian directory not found, expecting "{args.debian_directory}".'
         )
 
     not_found = [f for f in args.files if not os.path.isfile(f)]
     if not_found:
-        parser.error("Specified files not found: %s" % ", ".join(not_found))
+        parser.error(f"Specified files not found: {', '.join(not_found)}")
 
     if not args.files:
         args.files = get_files(args.debian_directory)
