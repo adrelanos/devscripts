@@ -24,13 +24,13 @@ from devscripts.logger import Logger
 try:
     import debian.deb822
 except ImportError:
-    Logger.error(
-        "Please install 'python3-debian' in order to use this utility.")
+    Logger.error("Please install 'python3-debian' in order to use this utility.")
     sys.exit(1)
 
 try:
     from debian._deb822_repro import parse_deb822_file, Deb822ParagraphElement
     from debian._deb822_repro.tokens import Deb822Token
+
     HAS_RTS_PARSER = True
 except ImportError:
     HAS_RTS_PARSER = False
@@ -40,9 +40,13 @@ try:
 
     HAS_FULL_RTS_FORMATTING = True
 except ImportError:
-    def one_value_per_line_formatter(x, trailing_separator=True, immediate_empty_line=False):
-        raise AssertionError("Bug: The dummy one_value_per_line_formatter method should not"
-                             " be called!")
+
+    def one_value_per_line_formatter(
+        x, trailing_separator=True, immediate_empty_line=False
+    ):
+        raise AssertionError(
+            "Bug: The dummy one_value_per_line_formatter method should not be called!"
+        )
 
     HAS_FULL_RTS_FORMATTING = False
 
@@ -63,11 +67,11 @@ def _emit_one_line_value(value_tokens, sep_token, trailing_separator):
 
 
 def wrap_and_sort_formatter(
-        indentation,
-        trailing_separator=True,
-        immediate_empty_line=False,
-        max_line_length_one_liner=0,
-        ):
+    indentation,
+    trailing_separator=True,
+    immediate_empty_line=False,
+    max_line_length_one_liner=0,
+):
     """Provide a formatter that can handle indentation and trailing separators
 
     This is a custom wrap-and-sort formatter capable of supporting wrap-and-sort's
@@ -91,28 +95,26 @@ def wrap_and_sort_formatter(
 
     """
     if not HAS_FULL_RTS_FORMATTING:
-        raise NotImplementedError("wrap_and_sort_formatter requires python-debian 0.1.44")
+        raise NotImplementedError(
+            "wrap_and_sort_formatter requires python-debian 0.1.44"
+        )
     if indentation != "FIELD_NAME_LENGTH" and indentation < 1:
-        raise ValueError("indentation must be at least 1 (or \"FIELD_NAME_LENGTH\")")
+        raise ValueError('indentation must be at least 1 (or "FIELD_NAME_LENGTH")')
 
-    # The python-debian library provides support for all cases except cramming everything
-    # into a single line.  So we "only" have to implement the single-line case(s) ourselves
-    # (which sadly takes plenty of code on its own)
+    # The python-debian library provides support for all cases except cramming
+    # everything into a single line.  So we "only" have to implement the single-line
+    # case(s) ourselves (which sadly takes plenty of code on its own)
 
     _chain_formatter = one_value_per_line_formatter(
         indentation,
         trailing_separator=trailing_separator,
-        immediate_empty_line=immediate_empty_line
+        immediate_empty_line=immediate_empty_line,
     )
 
     if max_line_length_one_liner < 1:
         return _chain_formatter
 
-    def _formatter(
-            name,
-            sep_token,
-            formatter_tokens,
-            ):
+    def _formatter(name, sep_token, formatter_tokens):
         # We should have unconditionally delegated to the python-debian formatter
         # if max_line_length_one_liner was set to "wrap_always"
         assert max_line_length_one_liner > 0
@@ -133,11 +135,13 @@ def wrap_and_sort_formatter(
             # plus the field name + the ": " after the field name
             total_len += len(name) + 2
             if total_len <= max_line_length_one_liner:
-                yield from _emit_one_line_value(values_and_comments, sep_token, trailing_separator)
+                yield from _emit_one_line_value(
+                    values_and_comments, sep_token, trailing_separator
+                )
                 return
             # If it does not fit in one line, we fall through
-        # Chain into the python-debian provided formatter, which will handle this formatting for
-        # us.
+        # Chain into the python-debian provided formatter, which will handle this
+        # formatting for us.
         yield from _chain_formatter(name, sep_token, all_tokens)
 
     return _formatter
@@ -146,7 +150,7 @@ def wrap_and_sort_formatter(
 def _insert_after(paragraph, item_before, new_item, new_value):
     """Insert new_item into directly after item_before
 
-       New items added to a dictionary are appended."""
+    New items added to a dictionary are appended."""
     try:
         paragraph.order_after
     except AttributeError:
@@ -187,19 +191,23 @@ class Control:
     """Represents a debian/control file"""
 
     def __init__(self, filename, fd=None, use_rts_parser=None):
-        assert fd is not None or os.path.isfile(filename), "%s does not exist." % (filename)
+        assert fd is not None or os.path.isfile(filename), "%s does not exist." % (
+            filename
+        )
         self.filename = filename
         self._is_roundtrip_safe = use_rts_parser
         self.strip_trailing_whitespace_on_save = False
 
         if self._is_roundtrip_safe:
-            # Note: wrap-and-sort does not trigger this code path without python-debian 0.1.44
-            # due to the lack of formatter support (that we are not willing to re-implement
-            # ourselves). However, the 0.1.43 version is correct for the Control class itself
-            # and is left as-is for non-"wrap-and-sort" consumers (if any)
+            # Note: wrap-and-sort does not trigger this code path without python-debian
+            # 0.1.44 due to the lack of formatter support (that we are not willing to
+            # re-implement ourselves). However, the 0.1.43 version is correct for the
+            # Control class itself and is left as-is for non-"wrap-and-sort" consumers
+            # (if any)
             if not HAS_RTS_PARSER:
-                raise ValueError("The use_rts_parser option requires python-debian 0.1.43"
-                                 " or later")
+                raise ValueError(
+                    "The use_rts_parser option requires python-debian 0.1.43 or later"
+                )
             with _open(filename, fd=fd, encoding="utf8") as sequence:
                 self._deb822_file = parse_deb822_file(sequence)
             self.paragraphs = list(self._deb822_file)
@@ -249,9 +257,9 @@ class Control:
             elif isinstance(part, Deb822Token) and part.is_whitespace:
                 # Normalize empty lines between paragraphs to a single newline.
                 #
-                # Note we do this unconditionally of strip_trailing_whitespace_on_save because
-                # preserving whitespace between paragraphs while reordering them produce funky
-                # results.
+                # Note we do this unconditionally of
+                # strip_trailing_whitespace_on_save because preserving whitespace
+                # between paragraphs while reordering them produce funky results.
                 pending_newline = True
                 continue
             else:
@@ -278,5 +286,9 @@ class Control:
         if "XSBC-Original-Maintainer" in self.paragraphs[0]:
             self.paragraphs[0]["XSBC-Original-Maintainer"] = original_maintainer
         else:
-            _insert_after(self.paragraphs[0], "Maintainer",
-                          "XSBC-Original-Maintainer", original_maintainer)
+            _insert_after(
+                self.paragraphs[0],
+                "Maintainer",
+                "XSBC-Original-Maintainer",
+                original_maintainer,
+            )

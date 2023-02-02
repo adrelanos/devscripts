@@ -40,13 +40,13 @@ def write_version(version: str) -> None:
     init_py.write_text(f'version = "{version}"\n', encoding="utf-8")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     VERSION = make_pep440_compliant(get_debian_version())
     write_version(VERSION)
     setup(
-        name='devscripts',
+        name="devscripts",
         version=VERSION,
         scripts=SCRIPTS,
-        packages=['devscripts'],
-        test_suite='devscripts.test',
+        packages=["devscripts"],
+        test_suite="devscripts.test",
     )

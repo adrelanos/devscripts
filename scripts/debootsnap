@@ -68,10 +68,7 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
         for retrynum in range(self.maxretries):
             try:
                 c = pycurl.Curl()
-                c.setopt(
-                    c.URL,
-                    url,
-                )
+                c.setopt(c.URL, url)
                 # even 100 kB/s is too much sometimes
                 c.setopt(c.MAX_RECV_SPEED_LARGE, 1000 * 1024)  # bytes per second
                 c.setopt(c.CONNECTTIMEOUT, 30)  # the default is 300
@@ -476,25 +473,23 @@ def run_mmdebstrap(tmpdirname, sources, nativearch, foreignarches, output):
     # because the temporary directory is not accessible to the unshared
     # user
     with serve_repo(tmpdirname) as port:
-        subprocess.check_call(
-            [
-                "mmdebstrap",
-                "--architectures=%s" % (",".join([nativearch] + list(foreignarches))),
-                "--variant=essential",
-                "--include=debootsnap-dummy",
-                '--aptopt=Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"',
-                '--customize-hook=chroot "$1" dpkg -r debootsnap-dummy',
-                '--customize-hook=chroot "$1" dpkg-query --showformat '
-                "'${binary:Package}=${Version}\\n' --show > \"$1/pkglist\"",
-                "--customize-hook=download /pkglist ./pkglist",
-                '--customize-hook=rm "$1/pkglist"',
-                "--customize-hook=upload sources.list /etc/apt/sources.list",
-                "dummysuite",
-                output,
-                "deb [trusted=yes] http://localhost:%d/ ./" % port,
-            ],
-            cwd=tmpdirname,
-        )
+        cmd = [
+            "mmdebstrap",
+            "--architectures=%s" % (",".join([nativearch] + list(foreignarches))),
+            "--variant=essential",
+            "--include=debootsnap-dummy",
+            '--aptopt=Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"',
+            '--customize-hook=chroot "$1" dpkg -r debootsnap-dummy',
+            '--customize-hook=chroot "$1" dpkg-query --showformat '
+            "'${binary:Package}=${Version}\\n' --show > \"$1/pkglist\"",
+            "--customize-hook=download /pkglist ./pkglist",
+            '--customize-hook=rm "$1/pkglist"',
+            "--customize-hook=upload sources.list /etc/apt/sources.list",
+            "dummysuite",
+            output,
+            "deb [trusted=yes] http://localhost:%d/ ./" % port,
+        ]
+        subprocess.check_call(cmd, cwd=tmpdirname)
 
     newpkgs = set()
     with open(tmpdirname + "/pkglist", encoding="utf8") as f:

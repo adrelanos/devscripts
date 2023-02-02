@@ -247,7 +247,8 @@ def srcpkgversions_by_timestamp(srcpkgname, timestamp, suite):
 
 def binpkgversion_by_timestamp(binpkgname, timestamp, suite, architecture):
     r = requests.get(
-        "http://snapshot.debian.org/archive/debian/%s/dists/%s/main/binary-%s/Packages.xz"
+        "http://snapshot.debian.org/archive/debian/%s"
+        "/dists/%s/main/binary-%s/Packages.xz"
         % (timestamp.strftime("%Y%m%dT%H%M%SZ"), suite, architecture),
         timeout=60,
     )
@@ -1079,11 +1080,7 @@ def find_exact_package(good, bad, staticargs, depends, no_find_exact_package):
     elif len(upgraded) == 1:
         print(
             "only one package differs: %s %s -> %s"
-            % (
-                upgraded[0],
-                goodpkgs.get(upgraded[0], "(n.a.)"),
-                badpkgs[upgraded[0]],
-            )
+            % (upgraded[0], goodpkgs.get(upgraded[0], "(n.a.)"), badpkgs[upgraded[0]])
         )
     else:
         print(

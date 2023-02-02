@@ -22,9 +22,12 @@ import os
 import re
 import sys
 
-from devscripts.control import (Control, wrap_and_sort_formatter,
-                                HAS_FULL_RTS_FORMATTING, HAS_RTS_PARSER,
-                                )
+from devscripts.control import (
+    Control,
+    wrap_and_sort_formatter,
+    HAS_FULL_RTS_FORMATTING,
+    HAS_RTS_PARSER,
+)
 
 try:
     from debian._deb822_repro import LIST_COMMA_SEPARATED_INTERPRETATION
@@ -87,9 +90,9 @@ def erase_and_write(file_ob, data):
 
 class WrapAndSortControl(Control):
     def __init__(self, filename, args):
-        # The Control module supports the RTS parser with python-debian 0.1.43.  However, the
-        # `wrap_and_sort_formatter` requires 0.1.44.  The command line option check handles
-        # the compatibility check for now.
+        # The Control module supports the RTS parser with python-debian 0.1.43.
+        # However, the `wrap_and_sort_formatter` requires 0.1.44.  The command line
+        # option check handles the compatibility check for now.
         super().__init__(filename, use_rts_parser=args.rts_parser)
         self.args = args
         self._formatter = None
@@ -99,7 +102,7 @@ class WrapAndSortControl(Control):
                 1 if args.short_indent else "FIELD_NAME_LENGTH",
                 trailing_separator=args.trailing_comma,
                 immediate_empty_line=args.short_indent,
-                max_line_length_one_liner=0 if args.wrap_always else max_line_length
+                max_line_length_one_liner=0 if args.wrap_always else max_line_length,
             )
 
     def wrap_and_sort(self):
@@ -116,10 +119,10 @@ class WrapAndSortControl(Control):
                 paragraph["Architecture"] = " ".join(archs)
 
         if self.args.sort_binary_packages:
-            if self.filename.endswith('tests/control'):
+            if self.filename.endswith("tests/control"):
                 return
-            first = self.paragraphs[:1 + int(self.args.keep_first)]
-            sortable = self.paragraphs[1 + int(self.args.keep_first):]
+            first = self.paragraphs[: 1 + int(self.args.keep_first)]
+            sortable = self.paragraphs[1 + int(self.args.keep_first) :]
             sort_key = operator.itemgetter("Package")
             self.paragraphs = first + sorted(sortable, key=sort_key)
 
@@ -153,8 +156,7 @@ class WrapAndSortControl(Control):
         packages = [x.strip() for x in control[entry].split(",") if x.strip()]
 
         # Sanitize alternative packages. E.g. "a|b  |c" -> "a | b | c"
-        packages = [" | ".join(x.strip() for x in p.split("|"))
-                    for p in packages]
+        packages = [" | ".join(x.strip() for x in p.split("|")) for p in packages]
 
         if sort:
             # Remove duplicate entries
@@ -169,7 +171,7 @@ class WrapAndSortControl(Control):
             packages_with_indention = [indentation + x for x in packages]
             packages_with_indention = ",\n".join(packages_with_indention)
             if self.args.trailing_comma:
-                packages_with_indention += ','
+                packages_with_indention += ","
             if self.args.short_indent:
                 control[entry] = "\n" + packages_with_indention
             else:
@@ -177,7 +179,7 @@ class WrapAndSortControl(Control):
         else:
             new_value = ", ".join(packages)
             if self.args.trailing_comma:
-                new_value += ','
+                new_value += ","
             control[entry] = new_value
 
     def check_changed(self):
@@ -191,7 +193,7 @@ class WrapAndSortControl(Control):
 
 class InstallContent:
 
-    __slots__ = ('content', 'comments')
+    __slots__ = ("content", "comments")
 
     def __init__(self, content, comments=None):
         self.content = content
@@ -237,7 +239,7 @@ class Install:
                         self.leading_comments = InstallContent("", comments=comments)
                         comments = []
                     continue
-                if line[0] == '#':
+                if line[0] == "#":
                     comments.append(line)
                     continue
                 if comments:
@@ -265,7 +267,8 @@ class Install:
             elements.append(str(self.leading_comments))
         elements.extend(str(x) for x in self.content)
         if self.trailing_comments:
-            # Add a space between the last content and the trailing comments for readability
+            # Add a space between the last content and the trailing comments
+            # for readability
             elements.append("\n" + "\n".join(self.trailing_comments))
         return "\n".join(elements) + "\n"
 
@@ -280,12 +283,7 @@ def remove_trailing_whitespaces(filename, args):
         if not content:
             return True
         new_content = content.strip() + b"\n"
-        new_content = b"\n".join(
-            [
-                line.rstrip()
-                for line in new_content.split(b'\n')
-            ],
-        )
+        new_content = b"\n".join([line.rstrip() for line in new_content.split(b"\n")])
         if new_content != content:
             if not args.dry_run:
                 erase_and_write(file_object, new_content)
@@ -298,7 +296,8 @@ def sort_list(unsorted_list):
 
 
 def _sort_packages_key(package):
-    # Sort dependencies starting with a "real" package name before ones starting with a substvar
+    # Sort dependencies starting with a "real" package name before ones starting
+    # with a substvar
     return 0 if re.match("[a-z0-9]", package) else 1, package
 
 
@@ -317,8 +316,7 @@ def wrap_and_sort(args):
                 control.save()
             modified_files.append(control_file)
 
-    copyright_files = [f for f in args.files
-                       if re.search("/copyright[^/]*$", f)]
+    copyright_files = [f for f in args.files if re.search("/copyright[^/]*$", f)]
     for copyright_file in copyright_files:
         if args.verbose:
             print(copyright_file)
@@ -343,8 +341,11 @@ def get_files(debian_directory):
     files = []
     for supported_files in SUPPORTED_FILES:
         file_pattern = os.path.join(debian_directory, supported_files)
-        files.extend(file_name for file_name in glob.glob(file_pattern)
-                     if not os.access(file_name, os.X_OK))
+        files.extend(
+            file_name
+            for file_name in glob.glob(file_pattern)
+            if not os.access(file_name, os.X_OK)
+        )
     return files
 
 
@@ -354,52 +355,106 @@ def main():
     parser = argparse.ArgumentParser(epilog=epilog)
 
     # Remember to keep doc/wrap-and-sort.1 updated!
-    parser.add_argument("-a", "--wrap-always", action="store_true", default=False,
-                        help="wrap lists even if they do not exceed the line length limit")
-    parser.add_argument("-s", "--short-indent", dest="short_indent",
-                        help="only indent wrapped lines by one space (default is "
-                             "in-line with the field name)",
-                        action="store_true", default=False)
-    parser.add_argument("-b", "--sort-binary-packages",
-                        help="Sort binary package paragraphs by name",
-                        dest="sort_binary_packages", action="store_true",
-                        default=False)
-    parser.add_argument("-k", "--keep-first",
-                        help="When sorting binary package paragraphs, leave the "
-                             "first one at the top. Unqualified debhelper "
-                             "configuration files are applied to the first "
-                             "package.",
-                        dest="keep_first", action="store_true", default=False)
-    parser.add_argument("-n", "--no-cleanup", help="do not remove trailing whitespaces",
-                        dest="cleanup", action="store_false", default=True)
-    parser.add_argument("-t", "--trailing-comma", help="add trailing comma",
-                        dest="trailing_comma", action="store_true",
-                        default=False)
-    parser.add_argument("-d", "--debian-directory", dest="debian_directory",
-                        help="location of the 'debian' directory (default: ./debian)",
-                        metavar="PATH", default="debian")
-    parser.add_argument("-f", "--file", metavar="FILE",
-                        dest="files", action="append", default=[],
-                        help="Wrap and sort only the specified file.")
-    parser.add_argument("-v", "--verbose",
-                        help="print all files that are touched",
-                        dest="verbose", action="store_true", default=False)
-    parser.add_argument("--max-line-length", type=int, default=79,
-                        help="set maximum allowed line length before wrapping "
-                             "(default: %(default)i)")
-    parser.add_argument("-N", "--dry-run", dest="dry_run", action="store_true",
-                        default=False,
-                        help="do not modify any file, instead only "
-                             "print the files that would be modified")
-    parser.add_argument("--experimental-rts-parser", dest="rts_parser", action="store_true",
-                        default=False,
-                        help="Use the round-safe parser, which can preserve most comments."
-                             "The option is here to opt-in to using while the feature matures."
-                             "Some options are not available with this feature."
-                             "Note this option will eventually be removed. Please do not"
-                             "include it in scripts / functionality that requires backwards"
-                             " compatibility"
-                        )
+    parser.add_argument(
+        "-a",
+        "--wrap-always",
+        action="store_true",
+        default=False,
+        help="wrap lists even if they do not exceed the line length limit",
+    )
+    parser.add_argument(
+        "-s",
+        "--short-indent",
+        dest="short_indent",
+        help="only indent wrapped lines by one space"
+        " (default is in-line with the field name)",
+        action="store_true",
+        default=False,
+    )
+    parser.add_argument(
+        "-b",
+        "--sort-binary-packages",
+        help="Sort binary package paragraphs by name",
+        dest="sort_binary_packages",
+        action="store_true",
+        default=False,
+    )
+    parser.add_argument(
+        "-k",
+        "--keep-first",
+        help="When sorting binary package paragraphs, leave the first one at the top."
+        " Unqualified debhelper configuration files are applied to the first package.",
+        dest="keep_first",
+        action="store_true",
+        default=False,
+    )
+    parser.add_argument(
+        "-n",
+        "--no-cleanup",
+        help="do not remove trailing whitespaces",
+        dest="cleanup",
+        action="store_false",
+        default=True,
+    )
+    parser.add_argument(
+        "-t",
+        "--trailing-comma",
+        help="add trailing comma",
+        dest="trailing_comma",
+        action="store_true",
+        default=False,
+    )
+    parser.add_argument(
+        "-d",
+        "--debian-directory",
+        dest="debian_directory",
+        help="location of the 'debian' directory (default: ./debian)",
+        metavar="PATH",
+        default="debian",
+    )
+    parser.add_argument(
+        "-f",
+        "--file",
+        metavar="FILE",
+        dest="files",
+        action="append",
+        default=[],
+        help="Wrap and sort only the specified file.",
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        help="print all files that are touched",
+        dest="verbose",
+        action="store_true",
+        default=False,
+    )
+    parser.add_argument(
+        "--max-line-length",
+        type=int,
+        default=79,
+        help="set maximum allowed line length before wrapping (default: %(default)i)",
+    )
+    parser.add_argument(
+        "-N",
+        "--dry-run",
+        dest="dry_run",
+        action="store_true",
+        default=False,
+        help="do not modify any file, instead only print the files"
+        " that would be modified",
+    )
+    parser.add_argument(
+        "--experimental-rts-parser",
+        dest="rts_parser",
+        action="store_true",
+        default=False,
+        help="Use the round-safe parser, which can preserve most comments. The option"
+        " is here to opt-in to using while the feature matures. Some options are not"
+        " available with this feature. Note this option will eventually be removed."
+        " Please do not include it in scripts / functionality that requires backwards"
+        " compatibility",
+    )
 
     args = parser.parse_args()
     use_rts_parser = HAS_RTS_PARSER
@@ -407,15 +462,16 @@ def main():
         # Cases where we might have some but not full support.
         if args.short_indent or not args.wrap_always or not args.trailing_comma:
             use_rts_parser = False
-    setattr(args, 'rts_parser', use_rts_parser)
+    setattr(args, "rts_parser", use_rts_parser)
 
     if not os.path.isdir(args.debian_directory):
-        parser.error('Debian directory not found, expecting "%s".' %
-                     args.debian_directory)
+        parser.error(
+            'Debian directory not found, expecting "%s".' % args.debian_directory
+        )
 
     not_found = [f for f in args.files if not os.path.isfile(f)]
     if not_found:
-        parser.error('Specified files not found: %s' % ", ".join(not_found))
+        parser.error("Specified files not found: %s" % ", ".join(not_found))
 
     if not args.files:
         args.files = get_files(args.debian_directory)

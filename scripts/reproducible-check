@@ -49,9 +49,7 @@ class ReproducibleCheck:
     NAME = os.path.basename(__file__)
     VERSION = 1
 
-    STATUS_URL = (
-        "https://tests.reproducible-builds.org/debian/reproducible.json.bz2"
-    )
+    STATUS_URL = "https://tests.reproducible-builds.org/debian/reproducible.json.bz2"
 
     CACHE = os.path.join(xdg_cache_home, NAME, os.path.basename(STATUS_URL))
     CACHE_AGE_SECONDS = 86400
@@ -152,7 +150,7 @@ class ReproducibleCheck:
         os.makedirs(os.path.dirname(self.CACHE), exist_ok=True)
 
         with open(new_cache, "wb") as f:
-            for x in response.iter_content(chunk_size=2 ** 16):
+            for x in response.iter_content(chunk_size=2**16):
                 f.write(x)
 
         os.rename(new_cache, self.CACHE)
@@ -227,7 +225,7 @@ class ReproducibleCheck:
 
         num_unreproducible = 0
         for binary, source, version in self.iter_installed_unreproducible(
-                installed, reproducible
+            installed, reproducible
         ):
             by_source[(source, version)].add(binary)
             num_unreproducible += 1
