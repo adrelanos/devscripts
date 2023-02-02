@@ -17,6 +17,7 @@ Build-Depends:
  git (>= 1:2.7.0) <!nocheck>,
  gnupg <!nocheck> | gnupg2 <!nocheck>,
  help2man,
+ isort <!nocheck>,
  libdigest-md5-file-perl <!nocheck>,
  libdistro-info-perl <!nocheck>,
  libdpkg-perl <!nocheck>,
