@@ -36,7 +36,7 @@ class Flake8TestCase(unittest.TestCase):
             "-m",
             "flake8",
             "--ignore=E203,W503",
-            "--max-line-length=99",
+            "--max-line-length=88",
         ] + get_source_files()
         if unittest_verbosity() >= 2:
             sys.stderr.write(f"Running following command:\n{' '.join(cmd)}\n")
