@@ -460,10 +460,7 @@ def copy_build_tree():
     return rw_build_tree
 
 
-def main():
-    # TODO: refactor main function
-    # pylint: disable=too-many-branches,too-many-statements,too-many-locals
-    # pylint: disable=too-many-nested-blocks
+def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.strip())
     parser.add_argument("-v", "--verbose", action="store_true", help="verbose output")
     parser.add_argument(
@@ -489,34 +486,12 @@ def main():
     options = parser.parse_args()
     options.tests = frozenset(options.tests)
     options.ignore_restrictions = frozenset(options.ignore_restrictions.split(","))
-    binary_packages = set()
-    build_depends = []
-    try:
-        file = open("debian/control", encoding="UTF-8")
-    except IOError as exc:
-        if exc.errno == errno.ENOENT:
-            print("sadt: error: cannot find debian/control", file=sys.stderr)
-            sys.exit(1)
-        raise
-    with file:
-        for n, para in enumerate(deb822.Packages.iter_paragraphs(file)):
-            if n == 0:
-                # FIXME statement with no effect
-                # para['Source']
-                for field in (
-                    "Build-Depends",
-                    "Build-Depends-Indep",
-                    "Build-Depends-Arch",
-                ):
-                    try:
-                        build_depends += parse_relations(para[field])
-                    except KeyError:
-                        continue
-            else:
-                if para.get("Package-Type") == "udeb":
-                    # udebs can't be tested
-                    continue
-                binary_packages.add(para["Package"])
+    return options
+
+
+def get_test_groups(
+    binary_packages, build_depends, run_autodep8: bool
+) -> list[TestGroup]:
     test_groups = []
     try:
         ipc.check_call(["which", "autodep8"], stdout=ipc.DEVNULL)
@@ -524,7 +499,7 @@ def main():
     except ipc.CalledProcessError:
         autodep8_available = False
     try:
-        if options.run_autodep8 and autodep8_available:
+        if run_autodep8 and autodep8_available:
             file = tempfile.TemporaryFile("w+")
             ipc.check_call(["autodep8"], stdout=file)
             file.seek(0)
@@ -554,6 +529,40 @@ def main():
             if group is not None:
                 group.expand_depends(binary_packages, build_depends)
                 test_groups += [group]
+    return test_groups
+
+
+def test_summary(failures, flakes, n_skip: int, n_ok: int) -> str:
+    n_fail = len(failures)
+    n_flake = len(flakes)
+    n_test = n_fail + n_flake + n_skip + n_ok
+    if failures:
+        for name, exception in failures:
+            print("=" * 70)
+            print(f"FAIL: {name} ({exception.args[1]})")
+    if flakes:
+        for name, exception in flakes:
+            print("=" * 70)
+            print(f"FLAKY: {name} ({exception.args[1]})")
+    print()
+    fmt_message = [f"tests={n_test}"]
+    if n_skip > 0:
+        fmt_message += [f"skipped={n_skip}"]
+    if n_fail > 0:
+        fmt_message += [f"failures={n_fail}"]
+    if n_flake > 0:
+        fmt_message += [f"flaky={n_flake}"]
+    if fmt_message:
+        extra_message = f" ({', '.join(fmt_message)})"
+    else:
+        extra_message = ""
+    message = ("OK" if n_fail == 0 else "FAILED") + extra_message
+    return message
+
+
+def run_tests(test_groups: list[TestGroup], options: argparse.Namespace) -> None:
+    # TODO: refactor run_tests function
+    # pylint: disable=too-many-branches,too-many-nested-blocks
     failures = []
     flakes = []
     n_skip = n_ok = 0
@@ -592,33 +601,45 @@ def main():
     finally:
         progress.close()
     n_fail = len(failures)
-    n_flake = len(flakes)
-    n_test = n_fail + n_flake + n_skip + n_ok
-    if failures:
-        for name, exception in failures:
-            print("=" * 70)
-            print(f"FAIL: {name} ({exception.args[1]})")
-    if flakes:
-        for name, exception in flakes:
-            print("=" * 70)
-            print(f"FLAKY: {name} ({exception.args[1]})")
-    print()
-    fmt_message = [f"tests={n_test}"]
-    if n_skip > 0:
-        fmt_message += [f"skipped={n_skip}"]
-    if n_fail > 0:
-        fmt_message += [f"failures={n_fail}"]
-    if n_flake > 0:
-        fmt_message += [f"flaky={n_flake}"]
-    if fmt_message:
-        extra_message = f" ({', '.join(fmt_message)})"
-    else:
-        extra_message = ""
-    message = ("OK" if n_fail == 0 else "FAILED") + extra_message
-    print(message)
+    print(test_summary(failures, flakes, n_skip, n_ok))
     if rw_build_tree is not None:
         shutil.rmtree(rw_build_tree)
     sys.exit(n_fail > 0)
+
+
+def main() -> None:
+    options = parse_args()
+    binary_packages = set()
+    build_depends = []
+    try:
+        file = open("debian/control", encoding="UTF-8")
+    except IOError as exc:
+        if exc.errno == errno.ENOENT:
+            print("sadt: error: cannot find debian/control", file=sys.stderr)
+            sys.exit(1)
+        raise
+    with file:
+        for n, para in enumerate(deb822.Packages.iter_paragraphs(file)):
+            if n == 0:
+                # FIXME statement with no effect
+                # para['Source']
+                for field in (
+                    "Build-Depends",
+                    "Build-Depends-Indep",
+                    "Build-Depends-Arch",
+                ):
+                    try:
+                        build_depends += parse_relations(para[field])
+                    except KeyError:
+                        continue
+            else:
+                if para.get("Package-Type") == "udeb":
+                    # udebs can't be tested
+                    continue
+                binary_packages.add(para["Package"])
+
+    test_groups = get_test_groups(binary_packages, build_depends, options.run_autodep8)
+    run_tests(test_groups, options)
 
 
 if __name__ == "__main__":
