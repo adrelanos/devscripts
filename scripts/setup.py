@@ -37,7 +37,7 @@ def make_pep440_compliant(version: str) -> str:
 def write_version(version: str) -> None:
     """Write version into devscripts/__init__.py."""
     init_py = pathlib.Path(__file__).parent / "devscripts" / "__init__.py"
-    init_py.write_text(f'version = "{version}"\n', encoding="utf-8")
+    init_py.write_text(f'__version__ = "{version}"\n', encoding="utf-8")
 
 
 if __name__ == "__main__":

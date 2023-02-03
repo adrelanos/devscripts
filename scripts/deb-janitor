@@ -35,7 +35,7 @@ from debian.changelog import Changelog
 import devscripts
 
 DEFAULT_API_URL = "https://janitor.debian.net/api/"
-USER_AGENT = f"devscripts janitor cli ({devscripts.version})"
+USER_AGENT = f"devscripts janitor cli ({devscripts.__version__})"
 DEFAULT_URLLIB_TIMEOUT = 30
 
 
