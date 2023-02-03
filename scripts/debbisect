@@ -904,56 +904,56 @@ Written by Johannes Schauer Marin Rodrigues <josch@debian.org>
     parser.add_argument(
         "--port",
         help="manually choose port number for the apt cache instead of "
-        + "automatically choosing a free port",
+        "automatically choosing a free port",
         type=int,
         default=0,
     )
     parser.add_argument(
         "--depends",
         help="Comma separated list of binary packages the test script "
-        + "requires. With this option, the test script will run inside a "
-        + "chroot with the requested packages installed.",
+        "requires. With this option, the test script will run inside a "
+        "chroot with the requested packages installed.",
         type=str,
     )
     parser.add_argument(
         "--qemu",
         help="Create qemu virtual machine and pass a ssh config file to the "
-        + "test script. This argument takes a comma-separated series of "
-        + "key=value pairs to specify the virtual machine memory size (via "
-        + "memsize) and the virtual machine disksize (via disksize). Sizes "
-        + "are measured in bytes or with common unit suffixes like M or G. "
-        + "To pick the default values (disksize=4G,memsize=1G) the shorthand "
-        + "'defaults' can be passed.",
+        "test script. This argument takes a comma-separated series of "
+        "key=value pairs to specify the virtual machine memory size (via "
+        "memsize) and the virtual machine disksize (via disksize). Sizes "
+        "are measured in bytes or with common unit suffixes like M or G. "
+        "To pick the default values (disksize=4G,memsize=1G) the shorthand "
+        "'defaults' can be passed.",
         type=qemuarg,
     )
     parser.add_argument(
         "--architecture",
         help="Chosen architecture when creating the chroot with --depends or "
-        + "--qemu (default: native architecture)",
+        "--qemu (default: native architecture)",
         default=subprocess.check_output(["dpkg", "--print-architecture"]).rstrip(),
         type=str,
     )
     parser.add_argument(
         "--suite",
         help="Chosen suite when creating the chroot with --depends or --qemu "
-        + "(default: unstable)",
+        "(default: unstable)",
         default="unstable",
         type=str,
     )
     parser.add_argument(
         "--components",
         help="Chosen components (separated by comma or whitespace) when "
-        + "creating the chroot with --depends or --qemu (default: main)",
+        "creating the chroot with --depends or --qemu (default: main)",
         default="main",
         type=str,
     )
     parser.add_argument(
         "--no-find-exact-package",
         help="Normally, when the --depends argument is given so that "
-        + "debbisect takes care of managing dependencies, the precise package "
-        + "that introduced the problem is determined after bisection by "
-        + "installing the packages that differ between the last good and "
-        + "first bad timestamp one by one. This option disables this feature.",
+        "debbisect takes care of managing dependencies, the precise package "
+        "that introduced the problem is determined after bisection by "
+        "installing the packages that differ between the last good and "
+        "first bad timestamp one by one. This option disables this feature.",
         action="store_true",
     )
     parser.add_argument(
@@ -970,11 +970,11 @@ Written by Johannes Schauer Marin Rodrigues <josch@debian.org>
         "script",
         type=scriptarg,
         help="test script -- can either be a shell code snippet or an "
-        + "executable script. A non zero exit code indicates failure. "
-        + "When also --depends is used, then the first argument to the "
-        + "script will be the chroot directory. When --qemu is used, then "
-        + "the first argument to the script will an ssh config for a host "
-        + "named qemu.",
+        "executable script. A non zero exit code indicates failure. "
+        "When also --depends is used, then the first argument to the "
+        "script will be the chroot directory. When --qemu is used, then "
+        "the first argument to the script will an ssh config for a host "
+        "named qemu.",
     )
     return parser.parse_args()
 
@@ -1058,7 +1058,7 @@ def find_exact_package(good, bad, staticargs, depends, no_find_exact_package):
     else:
         print(
             "the following packages differ between the last good and "
-            + "first bad timestamp:"
+            "first bad timestamp:"
         )
         for toupgrade in upgraded:
             print(
