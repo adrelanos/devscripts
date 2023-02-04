@@ -126,6 +126,12 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
     + Allow http status 302 in addition to 301.
     + Check if script given as input is marked executable.
     + Run mmdebstrap so it can handle Debian unstable as far back as 2006-08-10.
+  * debbisect:  MR: !320
+    + provide a pty to subprocess
+    + add --ignore-cached-results option
+    + use the maybe-jessie-or-older and maybe-merged-usr hooks
+    + require mmdebstrap (>= 1.3.0)
+    + allow running with --qemu but without --depends
 
   [ Guillem Jover ]
   * debcheckout:
