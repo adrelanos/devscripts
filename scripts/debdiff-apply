@@ -13,6 +13,10 @@
 #
 # See file /usr/share/common-licenses/GPL-3 for more details.
 #
+
+# pylint: disable=invalid-name
+# pylint: enable=invalid-name
+
 """
 Apply a debdiff to a Debian source package.
 

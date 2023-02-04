@@ -107,8 +107,8 @@ class Fail(Exception):
 
 class Progress:
     @staticmethod
-    def _write(s):
-        sys.stdout.write(s)
+    def _write(text):
+        sys.stdout.write(text)
         sys.stdout.flush()
 
     def start(self, name):
@@ -153,10 +153,10 @@ class DefaultProgress(Progress):
         if not self._back:
             return
         hourglass = self._hourglass
-        c = self._counter + 1
+        counter = self._counter + 1
         self._reset()
-        self._write(hourglass[c % len(hourglass)])
-        self._counter = c
+        self._write(hourglass[counter % len(hourglass)])
+        self._counter = counter
         self._output = True
 
     def skip(self, name, reason):
@@ -242,25 +242,25 @@ class TestCommand:
             output.append(this_line)
         for fp in child.stdout, child.stderr:
             fp.close()
-        rc = child.wait()
+        returncode = child.wait()
         shutil.rmtree(tmpdir1)
         shutil.rmtree(tmpdir2)
 
-        if rc == 77 and options.skippable:
+        if returncode == 77 and options.skippable:
             reason = "exit status 77 and marked as skippable"
             progress.skip(self, reason)
             raise Skip(self, reason, "".join(output))
 
         fail_reason = None
 
-        if rc == 0:
+        if returncode == 0:
             if stderr and not options.allow_stderr:
-                rc = -1
+                returncode = -1
                 fail_reason = "stderr non-empty"
         else:
-            fail_reason = f"exit code: {rc}"
+            fail_reason = f"exit code: {returncode}"
 
-        if rc != 0:
+        if returncode != 0:
             if options.flaky:
                 progress.skip(self, fail_reason)
                 raise Flaky(self, fail_reason, "".join(output))
@@ -379,24 +379,24 @@ class TestGroup:
         options = TestOptions()
         restrictions = self.restrictions - frozenset(ignored_restrictions)
 
-        for r in restrictions:
-            if r == "rw-build-tree":
+        for restriction in restrictions:
+            if restriction == "rw-build-tree":
                 options.rw_build_tree_needed = True
-            elif r == "needs-root":
+            elif restriction == "needs-root":
                 if os.getuid() != 0:
                     raise Skip("this test needs root privileges")
-            elif r == "breaks-testbed":
+            elif restriction == "breaks-testbed":
                 raise Skip("breaks-testbed restriction is not implemented; use adt-run")
-            elif r == "build-needed":
+            elif restriction == "build-needed":
                 raise Skip("source tree not built")
-            elif r == "allow-stderr":
+            elif restriction == "allow-stderr":
                 options.allow_stderr = True
-            elif r == "flaky":
+            elif restriction == "flaky":
                 options.flaky = True
-            elif r == "skippable":
+            elif restriction == "skippable":
                 options.skippable = True
             else:
-                raise Skip(f"unknown restriction: {r}")
+                raise Skip(f"unknown restriction: {restriction}")
         return options
 
     def check(self, ignored_restrictions=()):
@@ -619,8 +619,8 @@ def main() -> None:
             sys.exit(1)
         raise
     with file:
-        for n, para in enumerate(deb822.Packages.iter_paragraphs(file)):
-            if n == 0:
+        for i, para in enumerate(deb822.Packages.iter_paragraphs(file)):
+            if i == 0:
                 # FIXME statement with no effect
                 # para['Source']
                 for field in (

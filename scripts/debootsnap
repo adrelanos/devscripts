@@ -21,6 +21,9 @@
 # The name was suggested by Adrian Bunk as a portmanteau of debootstrap and
 # snapshot.debian.org.
 
+# TODO: Adress invalid names
+# pylint: disable=invalid-name
+
 import argparse
 import dataclasses
 import http.server

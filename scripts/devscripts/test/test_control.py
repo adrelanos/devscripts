@@ -39,19 +39,19 @@ from devscripts.control import (
 from devscripts.test import unittest
 
 
-def _dedent(t):
+def _dedent(text):
     """Dedent and remove "EOL" line markers
 
     Removes ¶ which are used as "EOL" markers. The EOL markers helps humans understand
     that there is trailing whitespace (and it is significant) but also stops "helpful"
     editors from pruning it away and thereby ruining the text.
     """
-    return textwrap.dedent(t).replace("¶", "")
+    return textwrap.dedent(text).replace("¶", "")
 
 
-def _prune_trailing_whitespace(t):
-    return "\n".join(x.rstrip() for x in t.splitlines()) + (
-        "\n" if t.endswith("\n") else ""
+def _prune_trailing_whitespace(text):
+    return "\n".join(x.rstrip() for x in text.splitlines()) + (
+        "\n" if text.endswith("\n") else ""
     )
 
 

@@ -15,6 +15,9 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+# pylint: disable=invalid-name
+# pylint: enable=invalid-name
+
 import argparse
 import bz2
 import collections
@@ -150,8 +153,8 @@ class ReproducibleCheck:
         os.makedirs(os.path.dirname(self.CACHE), exist_ok=True)
 
         with open(new_cache, "wb") as f:
-            for x in response.iter_content(chunk_size=2**16):
-                f.write(x)
+            for content in response.iter_content(chunk_size=2**16):
+                f.write(content)
 
         os.rename(new_cache, self.CACHE)
 
@@ -169,13 +172,13 @@ class ReproducibleCheck:
         with bz2.open(self.CACHE) as f:
             all_packages = json.loads(f.read().decode("utf-8"))
 
-            for x in all_packages:
-                if x["status"] != "reproducible":
+            for pkg in all_packages:
+                if pkg["status"] != "reproducible":
                     continue
 
-                data.add((x["package"], x["architecture"], x["version"]))
+                data.add((pkg["package"], pkg["architecture"], pkg["version"]))
 
-                source_packages.add(x["package"])
+                source_packages.add(pkg["package"])
 
         self.log.debug("Parsed data about %d source packages", len(source_packages))
 
@@ -188,16 +191,18 @@ class ReproducibleCheck:
         """
 
         result = {}
-        for x in apt.Cache():
-            for y in x.versions:
-                if not y.is_installed:
+        for pkg in apt.Cache():
+            for pkg_ver in pkg.versions:
+                if not pkg_ver.is_installed:
                     continue
 
                 # We may have installed a binNMU version locally so we need to
                 # strip these off when looking up against the JSON of results.
-                version = re.sub(r"\+b\d+$", "", y.version)
+                version = re.sub(r"\+b\d+$", "", pkg_ver.version)
 
-                result[(x.shortname, y.architecture, version)] = y.source_name
+                result[
+                    (pkg.shortname, pkg_ver.architecture, version)
+                ] = pkg_ver.source_name
 
         self.log.debug("Parsed %d installed binary packages", len(result))
 
@@ -209,9 +214,7 @@ class ReproducibleCheck:
         default_architecture = apt.apt_pkg.config.find("APT::Architecture")
         self.log.debug("Using %s as our 'Architecture: all' lookup")
 
-        for x, source in sorted(installed.items()):
-            binary, architecture, version = x
-
+        for (binary, architecture, version), source in sorted(installed.items()):
             if architecture == "all":
                 architecture = default_architecture
 

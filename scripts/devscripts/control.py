@@ -42,7 +42,7 @@ try:
 except ImportError:
 
     def one_value_per_line_formatter(
-        x, trailing_separator=True, immediate_empty_line=False
+        indentation, trailing_separator=True, immediate_empty_line=False
     ):
         raise AssertionError(
             "Bug: The dummy one_value_per_line_formatter method should not be called!"

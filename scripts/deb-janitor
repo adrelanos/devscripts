@@ -13,6 +13,8 @@
 #
 # See file /usr/share/common-licenses/GPL-3 for more details.
 #
+# pylint: disable=invalid-name
+# pylint: enable=invalid-name
 
 """
 Command-line interface for the Debian Janitor.

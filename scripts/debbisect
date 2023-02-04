@@ -52,6 +52,9 @@
 #
 # allow more than 1000 lines in this file
 # pylint: disable=C0302
+#
+# TODO: Adress invalid names
+# pylint: disable=invalid-name
 
 import argparse
 import atexit
@@ -84,17 +87,17 @@ import debian
 import debian.deb822
 import requests
 
-have_dateutil = True
+HAVE_DATEUTIL = True
 try:
     import dateutil.parser
 except ImportError:
-    have_dateutil = False
+    HAVE_DATEUTIL = False
 
-have_parsedatetime = True
+HAVE_PARSEDATETIME = True
 try:
     import parsedatetime
 except ImportError:
-    have_parsedatetime = False
+    HAVE_PARSEDATETIME = False
 
 DINSTALLRATE = 21600
 
@@ -629,7 +632,7 @@ def datetimestr(val):
         return dt
 
     # next, try parsing using dateutil.parser
-    if have_dateutil:
+    if HAVE_DATEUTIL:
         try:
             dt = dateutil.parser.parse(val)
         except ValueError:
@@ -641,7 +644,7 @@ def datetimestr(val):
             return dt
 
     # if that didn't work, try freeform formats
-    if have_parsedatetime:
+    if HAVE_PARSEDATETIME:
         cal = parsedatetime.Calendar()
         dt, ret = cal.parseDT(val)
         if ret != 0:
@@ -650,9 +653,9 @@ def datetimestr(val):
                 dt = dt.replace(tzinfo=localtz)
             return dt
 
-    if not have_dateutil:
+    if not HAVE_DATEUTIL:
         logging.info("parsing date failed -- maybe install python3-dateutil")
-    if not have_parsedatetime:
+    if not HAVE_PARSEDATETIME:
         logging.info("parsing date failed -- maybe install python3-parsedatetime")
 
     # all failed, we cannot parse this
