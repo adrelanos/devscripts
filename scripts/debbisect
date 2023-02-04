@@ -1185,17 +1185,9 @@ def main():
             "ignore_cached_results",
         ],
     )
-    staticargs.port = port
-    for a in [
-        "script",
-        "depends",
-        "architecture",
-        "suite",
-        "components",
-        "qemu",
-        "ignore_cached_results",
-    ]:
+    for a in staticargs._fields:
         setattr(staticargs, a, getattr(args, a))
+    staticargs.port = port
     if good == bad:
         # test only single timestamp
         print(f"trying single timestamp {format_timestamp(good)}...")
