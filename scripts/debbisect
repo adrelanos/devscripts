@@ -64,7 +64,9 @@ import logging
 import lzma
 import math
 import os
+import pty
 import re
+import select
 import shutil
 import socketserver
 import subprocess
@@ -113,7 +115,7 @@ def sanitize_timestamp(timestamp):
     res = conn.getresponse()
     if res.status == 200:
         return timestamp
-    assert res.status in (301, 302)  # moved permanently or temporarily
+    assert res.status in (301, 302), res.status  # moved permanently or temporarily
     prefix = "http://snapshot.debian.org/archive/debian/"
     location = res.headers["Location"]
     assert location.startswith(prefix)
@@ -192,10 +194,10 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                         self.end_headers()
                         totalsize = int(f.headers["Content-Length"])
                     while downloaded < totalsize:
-                        chunksize = 800 * 1024
+                        chunksize = 200 * 1024
                         if totalsize - downloaded < chunksize:
                             chunksize = totalsize - downloaded
-                        buf = f.read(chunksize)  # 800 kB/s
+                        buf = f.read(chunksize)  # 200 kB/s
                         if len(buf) != chunksize:
                             # something went wrong
                             logging.warning(
@@ -368,8 +370,47 @@ def get_mirror(port, timestamp):
     return f"http://snapshot.debian.org/archive/debian/{timestamp_str}"
 
 
-def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
+def runtest_cmd(cmd, env):
     ret = 0
+    output = b""
+    try:
+        # we only use the more complex Popen method if live output is required
+        # for logging levels of INFO or lower
+        if logging.root.isEnabledFor(logging.INFO):
+            parent_fd, child_fd = pty.openpty()
+            with subprocess.Popen(
+                cmd,
+                stdin=child_fd,
+                stderr=child_fd,
+                stdout=child_fd,
+                close_fds=True,
+                env=env,
+            ) as process:
+                buf = io.BytesIO()
+                os.close(child_fd)
+                while process.poll() is None:
+                    ready, _, _ = select.select([parent_fd], [], [], 1)
+                    if parent_fd in ready:
+                        try:
+                            data = os.read(parent_fd, 10240)
+                        except OSError:
+                            break
+                        if not data:
+                            break  # EOF
+                        os.write(sys.stdout.fileno(), data)
+                        buf.write(data)
+                os.close(parent_fd)
+                ret = process.wait()
+                output = buf.getvalue()
+        else:
+            output = subprocess.check_output(cmd, stderr=subprocess.STDOUT, env=env)
+    except subprocess.CalledProcessError as e:
+        ret = e.returncode
+        output = e.output
+    return (ret, output)
+
+
+def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
     goodmirror = get_mirror(staticargs.port, timestamp)
     env = {k: v for k, v in os.environ.items() if k.startswith("DEBIAN_BISECT_")}
     env["DEBIAN_BISECT_EPOCH"] = str(int(timestamp.timestamp()))
@@ -388,15 +429,20 @@ def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
         )
         if not os.path.exists(run_bisect):
             run_bisect = os.path.join("/usr/share/devscripts/scripts/", scriptname)
-        cmd = [
-            run_bisect,
-            staticargs.depends,
-            staticargs.script,
-            goodmirror,
-            staticargs.architecture,
-            staticargs.suite,
-            staticargs.components,
-        ]
+        cmd = [run_bisect]
+        if staticargs.depends is not None:
+            cmd.append(staticargs.depends)
+        else:
+            cmd.append("")
+        cmd.extend(
+            [
+                staticargs.script,
+                goodmirror,
+                staticargs.architecture,
+                staticargs.suite,
+                staticargs.components,
+            ]
+        )
         if staticargs.qemu:
             cmd.extend([staticargs.qemu["memsize"], staticargs.qemu["disksize"]])
         if toupgrade:
@@ -411,27 +457,7 @@ def runtest(timestamp, staticargs, toupgrade=None, badtimestamp=None):
             cmd = [staticargs.script]
         else:
             cmd = ["sh", "-c", staticargs.script]
-    output = b""
-    try:
-        # we only use the more complex Popen method if live output is required
-        # for logging levels of INFO or lower
-        if logging.root.isEnabledFor(logging.INFO):
-            with subprocess.Popen(
-                cmd, stderr=subprocess.STDOUT, stdout=subprocess.PIPE, env=env
-            ) as process:
-                buf = io.BytesIO()
-                for line in iter(process.stdout.readline, b""):
-                    sys.stdout.buffer.write(line)
-                    sys.stdout.buffer.flush()
-                    buf.write(line)
-                ret = process.wait()
-                output = buf.getvalue()
-        else:
-            output = subprocess.check_output(cmd, stderr=subprocess.STDOUT, env=env)
-    except subprocess.CalledProcessError as e:
-        ret = e.returncode
-        output = e.output
-    return (ret, output)
+    return runtest_cmd(cmd, env)
 
 
 def get_log_fname(timestamp, goodbad, toupgrade=None):
@@ -470,7 +496,9 @@ def bisect(good, bad, staticargs):
     print(f"approximately {steps} steps left to test")
     # verify that the good timestamp is really good and the bad timestamp is really bad
     # we try the bad timestamp first to make sure that the problem exists
-    if os.path.exists(get_log_fname(good, "good")):
+    if not staticargs.ignore_cached_results and os.path.exists(
+        get_log_fname(good, "good")
+    ):
         print(f"#{stepnum}: using cached results from {get_log_fname(good, 'good')}")
     else:
         print(f"#{stepnum}: trying known good {format_timestamp(good)}...")
@@ -489,7 +517,9 @@ def bisect(good, bad, staticargs):
     timeleft = steps * (datetime.now(timezone.utc) - starttime) / (stepnum - 1)
     print(f"computation time left: {timeleft}")
     print(f"approximately {steps} steps left to test")
-    if os.path.exists(get_log_fname(bad, "bad")):
+    if not staticargs.ignore_cached_results and os.path.exists(
+        get_log_fname(bad, "bad")
+    ):
         print(f"#{stepnum}: using cached results from {get_log_fname(bad, 'bad')}")
     else:
         print(f"#{stepnum}: trying known bad {format_timestamp(bad)}...")
@@ -529,13 +559,17 @@ def bisect(good, bad, staticargs):
         timeleft = steps * (datetime.now(timezone.utc) - starttime) / (stepnum - 1)
         print(f"computation time left: {timeleft}")
         print(f"approximately {steps} steps left to test")
-        if os.path.exists(get_log_fname(newts, "good")):
+        if not staticargs.ignore_cached_results and os.path.exists(
+            get_log_fname(newts, "good")
+        ):
             print(
                 f"#{stepnum}: using cached result (was good)"
                 f" from {get_log_fname(newts, 'good')}"
             )
             good = newts
-        elif os.path.exists(get_log_fname(newts, "bad")):
+        elif not staticargs.ignore_cached_results and os.path.exists(
+            get_log_fname(newts, "bad")
+        ):
             print(
                 f"#{stepnum}: using cached result (was bad)"
                 f" from {get_log_fname(newts, 'bad')}"
@@ -672,8 +706,10 @@ def upgrade_single_package(toupgrade, goodpkgs, badpkgs, good, bad, staticargs):
     else:
         print(f"test installing {toupgrade} {badpkgs[toupgrade]}...")
     newbadpkgpath = f"./debbisect.{good.strftime('%Y%m%dT%H%M%SZ')}.{toupgrade}.pkglist"
-    if os.path.exists(newbadpkgpath) and os.path.exists(
-        get_log_fname(good, "good", toupgrade)
+    if (
+        not staticargs.ignore_cached_results
+        and os.path.exists(newbadpkgpath)
+        and os.path.exists(get_log_fname(good, "good", toupgrade))
     ):
         print(
             f"using cached result (was good)"
@@ -684,8 +720,10 @@ def upgrade_single_package(toupgrade, goodpkgs, badpkgs, good, bad, staticargs):
         else:
             print(f"  installing {toupgrade} does not cause the problem")
         return
-    if os.path.exists(newbadpkgpath) and os.path.exists(
-        get_log_fname(good, "bad", toupgrade)
+    if (
+        not staticargs.ignore_cached_results
+        and os.path.exists(newbadpkgpath)
+        and os.path.exists(get_log_fname(good, "bad", toupgrade))
     ):
         print(
             f"using cached result (was bad)"
@@ -859,6 +897,8 @@ Examples (corresponding to the items in above list, respectively):
     > 5:50 A.M. on June 13, 1990
     > two weeks ago
 
+The earliest timestamp that works with debbisect should be 2006-08-10.
+
 *ENVIRONMENT VARIABLES*
 
 The following environment variables are available to the test script:
@@ -954,6 +994,12 @@ Written by Johannes Schauer Marin Rodrigues <josch@debian.org>
         "that introduced the problem is determined after bisection by "
         "installing the packages that differ between the last good and "
         "first bad timestamp one by one. This option disables this feature.",
+        action="store_true",
+    )
+    parser.add_argument(
+        "--ignore-cached-results",
+        help="Perform a run for a timestamp even if a log file for it exists "
+        "in the current directory",
         action="store_true",
     )
     parser.add_argument(
@@ -1075,6 +1121,25 @@ def find_exact_package(good, bad, staticargs, depends, no_find_exact_package):
                 )
 
 
+def ensure_mmdebstrap_version(reqver: str) -> bool:
+    try:
+        version = subprocess.check_output(
+            ["mmdebstrap", "--version"], stderr=subprocess.DEVNULL
+        )
+    except subprocess.CalledProcessError:
+        print("running mmdebstrap --version resulted in non-zero exit")
+        sys.exit(1)
+    except FileNotFoundError:
+        print("you need to install mmdebstrap")
+        sys.exit(1)
+
+    version = version.decode().removeprefix("mmdebstrap ")
+
+    return debian.debian_support.Version(version) >= debian.debian_support.Version(
+        reqver
+    )
+
+
 def main():
     args = parseargs()
 
@@ -1097,6 +1162,11 @@ def main():
         print("good is later than bad")
         sys.exit(1)
 
+    # check if mmdebstrap is installed and at least 1.3.0
+    if (args.depends or args.qemu) and not ensure_mmdebstrap_version("1.3.0"):
+        print("you need at least mmdebstrap version 1.3.0")
+        sys.exit(1)
+
     port = None
     if not args.nocache:
         port, teardown = setupcache(args.cache, args.port)
@@ -1104,18 +1174,31 @@ def main():
 
     staticargs = collections.namedtuple(
         "args",
-        ["script", "port", "depends", "architecture", "suite", "components", "qemu"],
+        [
+            "script",
+            "port",
+            "depends",
+            "architecture",
+            "suite",
+            "components",
+            "qemu",
+            "ignore_cached_results",
+        ],
     )
-    staticargs.port = port
-    for a in ["script", "depends", "architecture", "suite", "components", "qemu"]:
+    for a in staticargs._fields:
         setattr(staticargs, a, getattr(args, a))
+    staticargs.port = port
     if good == bad:
         # test only single timestamp
         print(f"trying single timestamp {format_timestamp(good)}...")
-        if os.path.exists(get_log_fname(good, "good")):
+        if not staticargs.ignore_cached_results and os.path.exists(
+            get_log_fname(good, "good")
+        ):
             print(f"using cached result (was good) from {get_log_fname(good, 'good')}")
             ret = 0
-        elif os.path.exists(get_log_fname(good, "bad")):
+        elif not staticargs.ignore_cached_results and os.path.exists(
+            get_log_fname(good, "bad")
+        ):
             print(f"using cached result (was bad) from {get_log_fname(good, 'bad')}")
             ret = 1
         else:

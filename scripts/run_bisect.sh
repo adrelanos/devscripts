@@ -67,7 +67,9 @@ if [ $# -eq 6 ]; then
 		--aptopt='Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"' \
 		--aptopt='Apt::Hashes::SHA1::Weak "yes"' \
 		--keyring=/usr/share/keyrings \
-		--hook-dir=/usr/share/mmdebstrap/hooks/jessie-or-older \
+		--hook-dir=/usr/share/mmdebstrap/hooks/maybe-jessie-or-older \
+		--hook-dir=/usr/share/mmdebstrap/hooks/maybe-merged-usr \
+		--skip=check/signed-by \
 		--variant=apt \
 		--components="$components" \
 		--include="$depends" \
@@ -90,7 +92,9 @@ elif [ $# -eq 8 ]; then
 		--aptopt='Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"' \
 		--aptopt='Apt::Hashes::SHA1::Weak "yes"' \
 		--keyring=/usr/share/keyrings \
-		--hook-dir=/usr/share/mmdebstrap/hooks/jessie-or-older \
+		--hook-dir=/usr/share/mmdebstrap/hooks/maybe-jessie-or-older \
+		--hook-dir=/usr/share/mmdebstrap/hooks/maybe-merged-usr \
+		--skip=check/signed-by \
 		--variant=apt \
 		--components="$components" \
 		--include="$depends" \

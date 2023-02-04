@@ -177,7 +177,9 @@ mmdebstrap --architecture="$architecture" --verbose --variant=apt --components="
 	--aptopt='Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"' \
 	--aptopt='Apt::Hashes::SHA1::Weak "yes"' \
 	--keyring=/usr/share/keyrings \
-	--hook-dir=/usr/share/mmdebstrap/hooks/jessie-or-older \
+	--hook-dir=/usr/share/mmdebstrap/hooks/maybe-jessie-or-older \
+	--hook-dir=/usr/share/mmdebstrap/hooks/maybe-merged-usr \
+	--skip=check/signed-by \
 	--include='openssh-server,systemd-sysv,ifupdown,netbase,isc-dhcp-client,udev,policykit-1,linux-image-'"$linuxarch" \
 	--customize-hook="$TMPDIR/customize.sh" \
 	"$suite" debian-rootfs.tar "$mirror1"
@@ -294,9 +296,11 @@ SCRIPT
 
 # we install dependencies now and not with mmdebstrap --include in case some
 # dependencies require a full system present
-ssh -F "$TMPDIR/config" qemu apt-get update
-# shellcheck disable=SC2046,SC2086
-ssh -F "$TMPDIR/config" qemu env DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true apt-get --yes install --no-install-recommends $(echo $depends | tr ',' ' ')
+if [ -n "$depends" ]; then
+	ssh -F "$TMPDIR/config" qemu apt-get update
+	# shellcheck disable=SC2046,SC2086
+	ssh -F "$TMPDIR/config" qemu env DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true apt-get --yes install --no-install-recommends $(echo $depends | tr ',' ' ')
+fi
 
 # in its ten-argument form, a single package has to be upgraded to its
 # version from the first bad timestamp
