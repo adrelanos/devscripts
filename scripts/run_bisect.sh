@@ -77,7 +77,7 @@ if [ $# -eq 6 ]; then
 		--customize-hook='chroot "$1" sh -c "dpkg-query -W > /pkglist"' \
 		--customize-hook='download /pkglist ./debbisect.'"$DEBIAN_BISECT_TIMESTAMP"'.pkglist' \
 		--customize-hook='rm "$1"/pkglist' \
-		--customize-hook='chroot "$1" dpkg -l' \
+		--customize-hook='chroot "$1" dpkg-query --list --no-pager' \
 		--customize-hook="$script" \
 		"$suite" \
 		- \
@@ -105,7 +105,7 @@ elif [ $# -eq 8 ]; then
 		--customize-hook='chroot "$1" sh -c "dpkg-query -W > /pkglist"' \
 		--customize-hook='download /pkglist ./debbisect.'"$DEBIAN_BISECT_TIMESTAMP.$toupgrade"'.pkglist' \
 		--customize-hook='rm "$1"/pkglist' \
-		--customize-hook='chroot "$1" dpkg -l' \
+		--customize-hook='chroot "$1" dpkg-query --list --no-pager' \
 		--customize-hook="$script" \
 		"$suite" \
 		- \
