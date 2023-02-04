@@ -1,4 +1,6 @@
-devscripts (2.22.3) UNRELEASED; urgency=medium
+devscripts (2.23.0) unstable; urgency=medium
+
+  * Team upload.
 
   [ Mattia Rizzolo ]
   * list-unreleased:
@@ -142,7 +144,20 @@ devscripts (2.22.3) UNRELEASED; urgency=medium
   [ Jelmer Vernooĳ ]
   * rmadison: Add shorthand for janitor
 
- -- Mattia Rizzolo <mattia@debian.org>  Sat, 18 Jun 2022 12:38:19 +0200
+  [ Benjamin Drung ]
+  * Make Python version PEP440 compliant (LP: #1991606)
+  * chdist: Default to Ubuntu 22.04 "jammy" in sources.list example
+    (Closes: #826313)
+  * Do not install Python test cases
+  * suspicious-source: Fix detecting .vfb and .vtp
+  * Format Python code with black and run black during package build
+  * Sort Python imports with isort and run isort during package build
+  * Update lintian overrides
+  * Use f-strings and fix pylint's invalid names in most Python scripts
+  * Rename devscripts.version to devscripts.__version__
+  * Bump Standards-Version to 4.6.2
+
+ -- Benjamin Drung <bdrung@debian.org>  Sun, 05 Feb 2023 00:00:22 +0100
 
 devscripts (2.22.2) unstable; urgency=medium
 
