@@ -102,7 +102,7 @@ eval $(
 signargs=
 while [ $# != 0 ]
 do
-    value="$(echo x\"$1\" | sed -e 's/^x-.//')"
+    value="$(echo x"$1" | sed -e 's/^x-.//')"
     case "$1" in
         -S)         sourceonly="true" ;;
         -a*)        targetarch="$value" ;;
