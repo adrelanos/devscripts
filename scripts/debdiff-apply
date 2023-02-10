@@ -36,7 +36,14 @@ import sys
 import tempfile
 import time
 
-import unidiff
+try:
+    import unidiff
+except ImportError:
+    print(
+        "Please install 'python3-unidiff' in order to use this utility.",
+        file=sys.stderr,
+    )
+    sys.exit(1)
 from debian.changelog import ChangeBlock, Changelog
 
 # this can be any valid value, it doesn't appear in the final output
