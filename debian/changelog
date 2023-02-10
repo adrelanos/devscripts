@@ -1,3 +1,20 @@
+devscripts (2.23.1) unstable; urgency=medium
+
+  * Team upload.
+
+  [ Jochen Sprickerhof ]
+  * debrelease: fix escaping in command substitution (Closes: #1030590)
+
+  [ Mattia Rizzolo ]
+  * Fix generation of the extended description.
+    Thanks to Beatrice Torracca <beatricet@libero.it>
+
+  [ Benjamin Drung ]
+  * debdiff-apply: Ask user to install python3-unidiff if missing
+    (Closes: #1029985)
+
+ -- Benjamin Drung <bdrung@debian.org>  Fri, 10 Feb 2023 10:17:18 +0100
+
 devscripts (2.23.0) unstable; urgency=medium
 
   * Team upload.
