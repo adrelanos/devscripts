@@ -87,7 +87,6 @@ cd "$WNPPTMPDIR"
 
 INSTALLED=installed
 WNPP=wnpp
-WNPPTMP=wnpp.tmp
 WNPP_PACKAGES=wnpp_packages
 
 if [ "x$1" = "x--diff" ] || [ "x$1" = "x-d" ]; then
@@ -99,14 +98,17 @@ fi
 # matching lines and then processing them, this attempts to sed
 # every line; those which succeed execute the 'p' command, those
 # which don't skip over it to the label 'd'
+WNPPTMP=orphaned
 $GETCOMMAND $WNPPTMP https://www.debian.org/devel/wnpp/orphaned || \
     { echo "$PROGNAME: $CURLORWGET https://www.debian.org/devel/wnpp/orphaned failed" >&2; exit 1; }
 sed -ne 's/.*<li><a href="https\?:\/\/bugs.debian.org\/\([0-9]*\)">\([^:<]*\)[: ]*\([^<]*\)<\/a>.*/O \1 \2 -- \3/; T d; p; : d' $WNPPTMP > $WNPP
 
+WNPPTMP=rfa_bypackage
 $GETCOMMAND $WNPPTMP https://www.debian.org/devel/wnpp/rfa_bypackage || \
     { echo "$PROGNAME: $CURLORWGET https://www.debian.org/devel/wnpp/rfa_bypackage" >&2; exit 1; }
 sed -ne 's/.*<li><a href="https\?:\/\/bugs.debian.org\/\([0-9]*\)">\([^:<]*\)[: ]*\([^<]*\)<\/a>.*/RFA \1 \2 -- \3/; T d; p; : d' $WNPPTMP >> $WNPP
 
+WNPPTMP=help_requested
 $GETCOMMAND $WNPPTMP https://www.debian.org/devel/wnpp/help_requested || \
     { echo "$PROGNAME: $CURLORWGET https://www.debian.org/devel/wnpp/help_requested" >&2; exit 1; }
 sed -ne 's/.*<li><a href="https\?:\/\/bugs.debian.org\/\([0-9]*\)">\([^:<]*\)[: ]*\([^<]*\)<\/a>.*/RFH \1 \2 -- \3/; T d; p; : d' $WNPPTMP >> $WNPP
