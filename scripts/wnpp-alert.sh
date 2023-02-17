@@ -81,17 +81,18 @@ if [ -d "$CACHEDIR" ]; then
     rm -f "$CACHEDIR"/orphaned "$CACHEDIR"/rfa_bypackage
 fi
 
-INSTALLED=$(mktemp --tmpdir wnppalert-installed.XXXXXX)
-WNPP=$(mktemp --tmpdir wnppalert-wnpp.XXXXXX)
-WNPPTMP=$(mktemp --tmpdir wnppalert-wnpp.XXXXXX)
-WNPP_PACKAGES=$(mktemp --tmpdir wnppalert-wnpp_packages.XXXXXX)
-trap 'rm -f "$INSTALLED" "$WNPP" "$WNPPTMP" "$WNPP_PACKAGES"' EXIT
+WNPPTMPDIR=$(mktemp --directory --tmpdir wnppalert.XXXXXX)
+trap 'rm -rf "$WNPPTMPDIR"' EXIT
+cd "$WNPPTMPDIR"
+
+INSTALLED=installed
+WNPP=wnpp
+WNPPTMP=wnpp.tmp
+WNPP_PACKAGES=wnpp_packages
 
 if [ "x$1" = "x--diff" ] || [ "x$1" = "x-d" ]; then
     shift
-    WNPP_DIFF=$(mktemp --tmpdir wnppalert-wnpp_diff.XXXXXX)
-    trap 'rm -f "$INSTALLED" "$WNPP" "$WNPPTMP" "$WNPP_PACKAGES" "$WNPP_DIFF"' \
-        EXIT
+    WNPP_DIFF=wnpp_diff
 fi
 
 # Here's a really sly sed script.  Rather than first grepping for
