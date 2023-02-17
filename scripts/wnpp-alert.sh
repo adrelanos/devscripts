@@ -123,7 +123,7 @@ else
         > $INSTALLED
 fi
 
-if [ -f "$WNPP_DIFF" ]; then
+if [ -n "$WNPP_DIFF" ]; then
     # This may fail when run from a cronjob (c.f., #309802), so just ignore it
     # and carry on.
     mkdir -p "$CACHEDIR" >/dev/null 2>&1 || true
