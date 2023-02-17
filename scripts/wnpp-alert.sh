@@ -51,7 +51,7 @@ wnppdiff() {
           tee $CACHEDDIFF
     else
         comm -12 $WNPP_PACKAGES $INSTALLED | sed -e 's/+/\\+/g' | \
-          xargs -i grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP > $WNPP_DIFF
+          xargs -i grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP > $WNPP_DIFF || true
         sort -o $CACHEDDIFF $CACHEDDIFF
         sort -o $WNPP_DIFF $WNPP_DIFF
         comm -3 $CACHEDDIFF $WNPP_DIFF | \
@@ -136,4 +136,4 @@ if [ -n "$WNPP_DIFF" ]; then
 fi
 
 comm -12 $WNPP_PACKAGES $INSTALLED | sed -e 's/+/\\+/g' | \
-xargs -i grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP
+xargs -i grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP || true
