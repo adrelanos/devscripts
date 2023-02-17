@@ -47,21 +47,21 @@ wnppdiff() {
     if [ ! -f "$CACHEDDIFF" ]; then
         # First use
         comm -12 $WNPP_PACKAGES $INSTALLED | sed -e 's/\([+.]\)/\\\1/g' | \
-          xargs -i grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP | \
-          tee $CACHEDDIFF
+          xargs -I{} grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP | \
+          tee "$CACHEDDIFF"
     else
         comm -12 $WNPP_PACKAGES $INSTALLED | sed -e 's/\([+.]\)/\\\1/g' | \
-          xargs -i grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP > $WNPP_DIFF || true
-        sort -o $CACHEDDIFF $CACHEDDIFF
-        sort -o $WNPP_DIFF $WNPP_DIFF
-        comm -3 $CACHEDDIFF $WNPP_DIFF | \
+          xargs -I{} grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP > "$WNPP_DIFF" || true
+        sort -o "$CACHEDDIFF" "$CACHEDDIFF"
+        sort -o "$WNPP_DIFF" "$WNPP_DIFF"
+        comm -3 "$CACHEDDIFF" "$WNPP_DIFF" | \
           sed -e 's/\t/\+/g' -e 's/^\([^+]\)/-\1/g'
-        mv $WNPP_DIFF $CACHEDDIFF
+        mv "$WNPP_DIFF" "$CACHEDDIFF"
     fi
 }
 
-if [ "x$1" = "x--help" -o "x$1" = "x-h" ]; then usage; exit 0; fi
-if [ "x$1" = "x--version" -o "x$1" = "x-v" ]; then version; exit 0; fi
+if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then usage; exit 0; fi
+if [ "$1" = "--version" ] || [ "$1" = "-v" ]; then version; exit 0; fi
 
 if command -v wget > /dev/null; then
     CURLORWGET="wget"
@@ -89,7 +89,7 @@ INSTALLED=installed
 WNPP=wnpp
 WNPP_PACKAGES=wnpp_packages
 
-if [ "x$1" = "x--diff" ] || [ "x$1" = "x-d" ]; then
+if [ "$1" = "--diff" ] || [ "$1" = "-d" ]; then
     shift
     WNPP_DIFF=wnpp_diff
 fi
@@ -118,7 +118,7 @@ cut -f3 -d' ' $WNPP | sort > $WNPP_PACKAGES
 # A list of installed files.
 
 if [ $# -gt 0 ]; then
-    echo $* | tr ' ' '\n' | sort -u > $INSTALLED
+    printf '%s\n' "$@" | sort -u > $INSTALLED
 else
     dpkg-query -W -f '${Package} ${Status}\n${Source} ${Status}\n' | \
         awk '/^[^ ].*install ok installed/{print $1}' | \
@@ -139,4 +139,4 @@ if [ -n "$WNPP_DIFF" ]; then
 fi
 
 comm -12 $WNPP_PACKAGES $INSTALLED | sed -e 's/\([+.]\)/\\\1/g' | \
-xargs -i grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP || true
+xargs -I{} grep -E '^[A-Z]+ [0-9]+ {} ' $WNPP || true
