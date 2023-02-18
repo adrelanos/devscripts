@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2023-02-03 23:35+0100\n"
+"POT-Creation-Date: 2023-02-19 00:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1037,7 +1037,7 @@ msgid "Send control e-mails without confirmation.  This is the default behaviour
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:458 ../scripts/dget.pl:635
+#: ../scripts/bts.pl:458 ../scripts/build-rdeps.pl:105 ../scripts/dget.pl:635
 msgid "B<-q>, B<--quiet>"
 msgstr ""
 
@@ -2801,11 +2801,6 @@ msgid ""
 "virtual dependencies, does not find transitive dependencies and does not "
 "take version relationships, architecture restrictions, build profiles or "
 "multiarch relationships into account."
-msgstr ""
-
-#. type: =item
-#: ../scripts/build-rdeps.pl:105
-msgid "B<--quiet>"
 msgstr ""
 
 #. type: textblock
@@ -5973,7 +5968,7 @@ msgstr ""
 #. type: TP
 #: ../scripts/debchange.1:316
 #, no-wrap
-msgid " B<--no-preserve>, B<--nopreserve>"
+msgid "B<--no-preserve>, B<--nopreserve>"
 msgstr ""
 
 #. type: Plain text

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.22.2\n"
-"POT-Creation-Date: 2023-02-03 23:35+0100\n"
+"POT-Creation-Date: 2023-02-19 00:34+0100\n"
 "PO-Revision-Date: 2022-09-04 23:47+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -1230,7 +1230,7 @@ msgstr ""
 "predefinido."
 
 #. type: =item
-#: ../scripts/bts.pl:458 ../scripts/dget.pl:635
+#: ../scripts/bts.pl:458 ../scripts/build-rdeps.pl:105 ../scripts/dget.pl:635
 msgid "B<-q>, B<--quiet>"
 msgstr "B<-q>, B<--quiet>"
 
@@ -3367,11 +3367,6 @@ msgstr ""
 "as dependências virtuais, não encontra dependências transitivas e não tem em "
 "conta relacionamentos de versões, restrições de arquitectura, perfis de "
 "compilação ou relacionamentos de multi-arquitectura."
-
-#. type: =item
-#: ../scripts/build-rdeps.pl:105
-msgid "B<--quiet>"
-msgstr "B<--quiet>"
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:107
@@ -7294,8 +7289,8 @@ msgstr ""
 #. type: TP
 #: ../scripts/debchange.1:316
 #, no-wrap
-msgid " B<--no-preserve>, B<--nopreserve>"
-msgstr " B<--no-preserve>, B<--nopreserve>"
+msgid "B<--no-preserve>, B<--nopreserve>"
+msgstr "B<--no-preserve>, B<--nopreserve>"
 
 #. type: Plain text
 #: ../scripts/debchange.1:319

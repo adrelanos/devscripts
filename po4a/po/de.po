@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2023-02-03 23:35+0100\n"
+"POT-Creation-Date: 2023-02-19 00:34+0100\n"
 "PO-Revision-Date: 2020-04-25 23:04+0200\n"
 "Last-Translator: Chris Leick <c.leick@vollbio.de>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -1257,7 +1257,7 @@ msgstr ""
 "sendet Steuerungs-E-Mails ohne Bestätigung. Dies ist das Standardverhalten."
 
 #. type: =item
-#: ../scripts/bts.pl:458 ../scripts/dget.pl:635
+#: ../scripts/bts.pl:458 ../scripts/build-rdeps.pl:105 ../scripts/dget.pl:635
 msgid "B<-q>, B<--quiet>"
 msgstr "B<-q>, B<--quiet>"
 
@@ -3437,11 +3437,6 @@ msgstr ""
 "virtuelle Abhängigkeiten ignoriert, keine transitiven Abhängigkeiten findet "
 "und keine Versionsbeziehungen, Architekturbeschränkungen, Bauprofile oder "
 "Multiarch-Beziehungen berücksichtigt."
-
-#. type: =item
-#: ../scripts/build-rdeps.pl:105
-msgid "B<--quiet>"
-msgstr "B<--quiet>"
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:107
@@ -7445,8 +7440,8 @@ msgstr ""
 #. type: TP
 #: ../scripts/debchange.1:316
 #, no-wrap
-msgid " B<--no-preserve>, B<--nopreserve>"
-msgstr " B<--no-preserve>, B<--nopreserve>"
+msgid "B<--no-preserve>, B<--nopreserve>"
+msgstr "B<--no-preserve>, B<--nopreserve>"
 
 #. type: Plain text
 #: ../scripts/debchange.1:319
