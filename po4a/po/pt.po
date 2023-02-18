@@ -30394,36 +30394,3 @@ msgid ""
 msgstr ""
 "Este manual foi escrito para o pacote B<devscripts> pelo maintainer do "
 "pacote Julian Gilbey E<lt>jdg@debian.orgE<gt>."
-
-#~ msgid "B<--all>"
-#~ msgstr "B<--all>"
-
-#~ msgid "When set, all project of group/user are affected by command."
-#~ msgstr ""
-#~ "Quando definido, todos os projetos de grupo/utilizador são afectados pelo "
-#~ "comando."
-
-#~ msgid ""
-#~ "B<--enable-issues>, B<--no-enable-issues>, B<--disable-issues>, B<--no-"
-#~ "disable-issues>"
-#~ msgstr ""
-#~ "B<--enable-issues>, B<--no-enable-issues>, B<--disable-issues>, B<--no-"
-#~ "disable-issues>"
-
-#~ msgid "Enable, ignore or disable issues."
-#~ msgstr "Activa, ignora ou desactiva problemas."
-
-#~ msgid ""
-#~ "B<--enable-mr>, B<--no-enable-mr>, B<--disable-mr>, B<--no-disable-mr>"
-#~ msgstr ""
-#~ "B<--enable-mr>, B<--no-enable-mr>, B<--disable-mr>, B<--no-disable-mr>"
-
-#~ msgid "Enable, ignore or disable merge requests."
-#~ msgstr "Activa, ignora ou desactiva pedidos de fusão."
-
-#, no-wrap
-#~ msgid "B<--list>"
-#~ msgstr "B<--list>"
-
-#~ msgid "Or using the special strings:"
-#~ msgstr "Ou usando as strings especiais:"

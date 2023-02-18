@@ -30767,29 +30767,3 @@ msgid ""
 msgstr ""
 "Diese Handbuchseite wurde für das Paket B<devscripts> durch den "
 "Paketbetreuer Julian Gilbey E<lt>jdg@debian.orgE<gt> geschrieben."
-
-#~ msgid "B<--all>"
-#~ msgstr "B<--all>"
-
-#, no-wrap
-#~ msgid "B<--list>"
-#~ msgstr "B<--list>"
-
-#~ msgid "Or using the special strings:"
-#~ msgstr "oder mittels spezieller Zeichenketten:"
-
-#~ msgid ""
-#~ "Exclude files that match I<PATTERN>.  Multiple uses of this option are "
-#~ "permitted."
-#~ msgstr ""
-#~ "schließt Dateien aus, auf die I<MUSTER> passt. Es ist erlaubt, diese "
-#~ "Option mehrfach zu benutzen."
-
-#~ msgid ""
-#~ "B<uscan> actually scans not just the current directory but all its "
-#~ "subdirectories looking for F<debian/watch> to process them all.  See "
-#~ "L<Directory name checking>."
-#~ msgstr ""
-#~ "Tatsächlich durchsucht B<uscan> nicht nur das aktuelle Verzeichnis, "
-#~ "sondern auch alle Unterverzeichnisse nach F<debian/watch>, um sie alle zu "
-#~ "verarbeiten. Siehe L<Prüfung von Verzeichnisnamen>."
