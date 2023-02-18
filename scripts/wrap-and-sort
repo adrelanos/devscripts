@@ -195,7 +195,6 @@ class WrapAndSortControl(Control):
 
 
 class InstallContent:
-
     __slots__ = ("content", "comments")
 
     def __init__(self, content, comments=None):

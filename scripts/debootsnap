@@ -654,7 +654,6 @@ def main():
         sys.exit(0)
 
     with tempfile.TemporaryDirectory() as tmpdirname:
-
         download_packages(tmpdirname, sources, pkgs, nativearch, foreignarches)
 
         create_repo(tmpdirname, pkgs)

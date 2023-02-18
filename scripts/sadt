@@ -131,7 +131,6 @@ class Progress:
 
 
 class DefaultProgress(Progress):
-
     _hourglass = r"/-\|"
 
     def __init__(self):
