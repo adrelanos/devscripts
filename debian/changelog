@@ -1,3 +1,23 @@
+devscripts (2.23.2) unstable; urgency=medium
+
+  * Team upload.
+
+  [ Yadd ]
+  * Update French translation
+
+  [ Paul Wise ]
+  * wnpp-alert: Fix wnpp-alert --diff, which probably never worked
+
+  [ Benjamin Drung ]
+  * Format code with black 23.1 (Closes: #1031302)
+  * build-rdeps: Document -q in man page (Closes: #1030141)
+  * Update translations for recent changes
+
+  [ Jakub Wilk ]
+  * debchange.1: Fix uneven indentation in option list (Closes: #1031549)
+
+ -- Benjamin Drung <bdrung@debian.org>  Sun, 19 Feb 2023 00:56:21 +0100
+
 devscripts (2.23.1) unstable; urgency=medium
 
   * Team upload.
