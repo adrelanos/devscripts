@@ -323,7 +323,7 @@ else
 	ssh -F "$TMPDIR/config" qemu dpkg-query -W > "./debbisect.$DEBIAN_BISECT_TIMESTAMP.pkglist"
 fi
 
-ssh -F "$TMPDIR/config" qemu dpkg-query --list -no-pager
+ssh -F "$TMPDIR/config" qemu dpkg-query --list | cat
 
 # explicitly export all necessary variables
 # because we use set -u this also makes sure that this script has these
