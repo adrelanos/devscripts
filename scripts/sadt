@@ -346,7 +346,7 @@ class TestGroup:
                 for package in packages:
                     or_clauses += [
                         stripped_or_clause
-                        + [dict(name=package, version=None, arch=None)]
+                        + [{"name": package, "version": None, "arch": None}]
                     ]
             else:
                 or_clauses += [or_clause]

@@ -189,6 +189,7 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 # restart from the beginning or otherwise, the result might
                 # include a varnish cache error message
         else:
+            # pylint: disable=broad-exception-raised
             raise Exception("failed too often...")
 
 

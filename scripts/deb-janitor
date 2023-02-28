@@ -102,8 +102,7 @@ def diff(source, campaign, api_url=DEFAULT_API_URL):
         if err.code == 404:
             raise MissingDiffError(err.read().decode()) from err
         raise err
-    else:
-        return data
+    return data
 
 
 def merge(
@@ -299,8 +298,7 @@ def main(argv):  # pylint: disable=R0911,R0912,R0915
         except MissingDiffError as err:
             logging.fatal("%s", err.args[0])
             return 1
-        else:
-            return 0
+        return 0
     if args.subcommand == "merge":
         source = _get_local_source()
         return merge(source, args.campaign, api_url=args.api_url)
