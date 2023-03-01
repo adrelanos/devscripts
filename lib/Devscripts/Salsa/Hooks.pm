@@ -186,6 +186,23 @@ sub enabled_hooks {
     return $res;
 }
 
+sub _check_config {
+    my ($config, $key_name, $config_name, $can_be_private, $res_ref) = @_;
+    if (!$config) { return undef; }
+    for ($config) {
+        if ($can_be_private && ($_ eq "private")) { push @$res_ref, $key_name => "private"; }
+        elsif (qr/y(es)?|true|enabled?/) {
+            push @$res_ref, $key_name => "enabled";
+        }
+        elsif (qr/no?|false|disabled?/) {
+            push @$res_ref, $key_name => "disabled";
+        }
+        else {
+            print "error with SALSA_$config_name";
+        }
+    }
+}
+
 sub desc {
     my ($self, $repo) = @_;
     my @res = ();
@@ -199,217 +216,25 @@ sub desc {
     if ($self->config->build_timeout) {
         push @res, build_timeout => $self->config->build_timeout;
     }
-    if ($self->config->issues) {
-        for ($self->config->issues) {
-            if ($_ eq "private") { push @res, issues_access_level => "private"; }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, issues_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, issues_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_ISSUES";
-            }
-        }
-    }
-    if ($self->config->repo) {
-        for ($self->config->repo) {
-            if ($_ eq "private") { push @res, repository_access_level => "private"; }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, repository_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, repository_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_REPO";
-            }
-        }
-    }
-    if ($self->config->mr) {
-        for ($self->config->mr) {
-            if ($_ eq "private") {
-                push @res, merge_requests_access_level => "private";
-            }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, merge_requests_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, merge_requests_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_MR";
-            }
-        }
-    }
 
-    if ($self->config->forks) {
-        for ($self->config->forks) {
-            if ($_ eq "private") { push @res, forking_access_level => "private"; }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, forking_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, forking_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_FORKS";
-            }
-        }
-    }
-    if ($self->config->lfs) {
-        for ($self->config->lfs) {
-            if (qr/y(es)?|true|enabled?/) {
-                push @res, lfs_enabled => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, lfs_enabled => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_LFS";
-            }
-        }
-    }
-    if ($self->config->packages) {
-        for ($self->config->packages) {
-            if (qr/y(es)?|true|enabled?/) {
-                push @res, packages_enabled => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, packages_enabled => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_PACKAGES";
-            }
-        }
-    }
-    if ($self->config->jobs) {
-        for ($self->config->jobs) {
-            if ($_ eq "private") { push @res, builds_access_level => "private"; }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, builds_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, builds_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_JOBS";
-            }
-        }
-    }
-    if ($self->config->container) {
-        for ($self->config->container) {
-            if ($_ eq "private") {
-                push @res, container_registry_access_level => "private";
-            }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, container_registry_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, container_registry_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_CONTAINER";
-            }
-        }
-    }
-    if ($self->config->analytics) {
-        for ($self->config->analytics) {
-            if ($_ eq "private") { push @res, analytics_access_level => "private"; }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, analytics_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, analytics_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_ANALYTICS";
-            }
-        }
-    }
-    if ($self->config->requirements) {
-        for ($self->config->requirements) {
-            if ($_ eq "private") {
-                push @res, requirements_access_level => "private";
-            }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, requirements_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, requirements_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_REQUIREMENTS";
-            }
-        }
-    }
-    if ($self->config->wiki) {
-        for ($self->config->wiki) {
-            if ($_ eq "private") { push @res, wiki_access_level => "private"; }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, wiki_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, wiki_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_WIKI";
-            }
-        }
-    }
-    if ($self->config->snippets) {
-        for ($self->config->snippets) {
-            if ($_ eq "private") { push @res, snippets_access_level => "private"; }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, snippets_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, snippets_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_SNIPPETS";
-            }
-        }
-    }
-    if ($self->config->pages) {
-        for ($self->config->pages) {
-            if ($_ eq "private") { push @res, pages_access_level => "private"; }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, pages_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, pages_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_PAGES";
-            }
-        }
-    }
-    if ($self->config->releases) {
-        for ($self->config->releases) {
-            if ($_ eq "private") { push @res, releases_access_level => "private"; }
-            elsif (qr/y(es)?|true|enabled?/) {
-                push @res, releases_access_level => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, releases_access_level => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_RELEASES";
-            }
-        }
-    }
-    if ($self->config->auto_devops) {
-        for ($self->config->auto_devops) {
-            if (qr/y(es)?|true|enabled?/) {
-                push @res, auto_devops_enabled => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, auto_devops_enabled => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_AUTO_DEVOPS";
-            }
-        }
-    }
-    if ($self->config->request_acc) {
-        for ($self->config->request_acc) {
-            if (qr/y(es)?|true|enabled?/) {
-                push @res, request_access_enabled => "enabled";
-            }
-            elsif (qr/no?|false|disabled?/) {
-                push @res, request_access_enabled => "disabled";
-            } else {
-                print "error with SALSA_ENABLE_REQUEST_ACC";
-            }
-        }
-    }
+    #              config value                 key name                           config name      has private
+    _check_config( $self->config->issues,       "issues_access_level",             "ENABLE_ISSUES",       1, \@res );
+    _check_config( $self->config->repo,         "repository_access_level",         "ENABLE_REPO",         1, \@res );
+    _check_config( $self->config->mr,           "merge_requests_access_level",     "ENABLE_MR",           1, \@res );
+    _check_config( $self->config->forks,        "forking_access_level",            "ENABLE_FORKS",        1, \@res );
+    _check_config( $self->config->lfs,          "lfs_enabled",                     "ENABLE_LFS",          0, \@res );
+    _check_config( $self->config->packages,     "packages_enabled",                "ENABLE_PACKAGES",     0, \@res );
+    _check_config( $self->config->jobs,         "builds_access_level",             "ENABLE_JOBS",         1, \@res );
+    _check_config( $self->config->container,    "container_registry_access_level", "ENABLE_CONTAINER",    1, \@res );
+    _check_config( $self->config->analytics,    "analytics_access_level",          "ENABLE_ANALYTICS",    1, \@res );
+    _check_config( $self->config->requirements, "requirements_access_level",       "ENABLE_REQUIREMENTS", 1, \@res );
+    _check_config( $self->config->wiki,         "wiki_access_level",               "ENABLE_WIKI",         1, \@res );
+    _check_config( $self->config->snippets,     "snippets_access_level",           "ENABLE_SNIPPETS",     1, \@res );
+    _check_config( $self->config->pages,        "pages_access_level",              "ENABLE_PAGES",        1, \@res );
+    _check_config( $self->config->releases,     "releases_access_level",           "ENABLE_RELEASES",     1, \@res );
+    _check_config( $self->config->auto_devops,  "auto_devops_enabled",             "ENABLE_AUTO_DEVOPS",  0, \@res );
+    _check_config( $self->config->request_acc,  "request_access_enabled",          "ENABLE_REQUEST_ACC",  0, \@res );
+
     if ($self->config->disable_remove_branch) {
         push @res, remove_source_branch_after_merge => 0;
     } elsif ($self->config->enable_remove_branch) {
