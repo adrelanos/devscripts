@@ -3,7 +3,9 @@ package Devscripts::Salsa::check_repo;
 
 use strict;
 use Devscripts::Output;
-use Digest::MD5::File qw(file_md5_hex url_md5_hex);
+use Digest::MD5  qw(md5_hex);
+use Digest::file qw(digest_file_hex);
+use LWP::UserAgent;
 use Moo::Role;
 
 with "Devscripts::Salsa::Repo";
@@ -12,6 +14,14 @@ sub check_repo {
     my $self = shift;
     my ($res) = $self->_check_repo(@_);
     return $res;
+}
+
+sub _url_md5_hex {
+    my $res = LWP::UserAgent->new->get(shift());
+    if (!$res->is_success) {
+        return undef;
+    }
+    return Digest::MD5::md5_hex($res->content);
 }
 
 sub _check_repo {
@@ -101,11 +111,11 @@ sub _check_repo {
             my ($md5_file, $md5_url) = "";
             if ($prms_multipart{avatar}) {
                 ds_verbose "Calculating local checksum";
-                $md5_file = file_md5_hex($prms_multipart{avatar})
+                $md5_file = digest_file_hex($prms_multipart{avatar}, "MD5")
                   or die "$prms_multipart{avatar} failed md5: $!";
                 if ($project->{avatar_url}) {
                     ds_verbose "Calculating remote checksum";
-                    $md5_url = url_md5_hex($project->{avatar_url})
+                    $md5_url = _url_md5_hex($project->{avatar_url})
                       or die "$project->{avatar_url} failed md5: $!";
                 }
                 push @err, "Will set the avatar to be: $prms_multipart{avatar}"
