@@ -59,6 +59,10 @@ class MyHTTPTimeoutException(Exception):
     pass
 
 
+class RetryCountExceeded(Exception):
+    pass
+
+
 # pylint: disable=c-extension-no-member
 class Proxy(http.server.SimpleHTTPRequestHandler):
     last_request = None
@@ -189,8 +193,7 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 # restart from the beginning or otherwise, the result might
                 # include a varnish cache error message
         else:
-            # pylint: disable=broad-exception-raised
-            raise Exception("failed too often...")
+            raise RetryCountExceeded("failed too often...")
 
 
 @dataclasses.dataclass
