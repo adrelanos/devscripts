@@ -28,6 +28,7 @@ import argparse
 import dataclasses
 import http.server
 import os
+import pathlib
 import re
 import shutil
 import socketserver
@@ -229,6 +230,12 @@ def parse_buildinfo(val):
 def parse_pkgs(val):
     if val == "-":
         val = sys.stdin.read()
+    if val.startswith("./") or val.startswith("/"):
+        val = pathlib.Path(val)
+        if not val.exists():
+            print(f"{val} does not exist", file=sys.stderr)
+            sys.exit(1)
+        val = val.read_text(encoding="utf8")
     pkgs = []
     pattern = re.compile(
         r"""
@@ -314,7 +321,8 @@ Or use a buildinfo file as input:
         type=parse_pkgs,
         help="list of packages, optional architecture and version, separated "
         "by comma or linebreak. Read list from standard input if value is "
-        '"-". The option can be specified multiple times. Package name, '
+        '"-". Read list from a file if value starts with "./" or "/". The '
+        "option can be specified multiple times. Package name, "
         "version and architecture are separated by one or more characters "
         "that are not legal in the respective adjacent field. Leading and "
         "trailing illegal characters are allowed. Example: "
