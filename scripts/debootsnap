@@ -650,6 +650,17 @@ def main():
         if a != nativearch:
             foreignarches.add(a)
 
+    for tool in [
+        "equivs-build",
+        "apt-ftparchive",
+        "mmdebstrap",
+        "apt-get",
+        "dpkg-name",
+    ]:
+        if shutil.which(tool) is None:
+            print(f"{tool} is required but not installed", file=sys.stderr)
+            sys.exit(1)
+
     sources = compute_sources(pkgs, nativearch, args.ignore_notfound)
 
     if args.sources_list_only:
