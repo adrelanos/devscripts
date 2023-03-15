@@ -259,7 +259,7 @@ def parse_pkgs(val):
     return [pkgs]
 
 
-def parse_args():
+def parse_args(args: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description="""\
@@ -337,7 +337,7 @@ Or use a buildinfo file as input:
     parser.add_argument(
         "output", nargs="?", default="-", help="path to output chroot tarball"
     )
-    return parser.parse_args()
+    return parser.parse_args(args)
 
 
 def query_metasnap(pkgsleft, archive, nativearch):
@@ -624,8 +624,8 @@ def download_packages(
                 shutil.move(tmpdir2 + "/" + debs[0], tmpdirname + "/cache")
 
 
-def main():
-    args = parse_args()
+def main(arguments: list[str]) -> None:
+    args = parse_args(arguments)
     if args.packages:
         pkgs = [v for sublist in args.packages for v in sublist]
         if args.architecture is None:
@@ -691,4 +691,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
