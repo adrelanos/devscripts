@@ -190,15 +190,24 @@ sub _check_config {
     my ($config, $key_name, $config_name, $can_be_private, $res_ref) = @_;
     if (!$config) { return undef; }
     for ($config) {
-        if ($can_be_private && ($_ eq "private")) { push @$res_ref, $key_name => "private"; }
-        elsif (qr/y(es)?|true|enabled?/) {
-            push @$res_ref, $key_name => "enabled";
-        }
-        elsif (qr/no?|false|disabled?/) {
-            push @$res_ref, $key_name => "disabled";
-        }
-        else {
-            print "error with SALSA_$config_name";
+        if ($can_be_private) {
+            if ($_ eq "private") {
+                push @$res_ref, $key_name => "private";
+            } elsif (qr/y(es)?|true|enabled?/) {
+                push @$res_ref, $key_name => "enabled";
+            } elsif (qr/no?|false|disabled?/) {
+                push @$res_ref, $key_name => "disabled";
+            } else {
+                print "error with SALSA_$config_name";
+            }
+        } else {
+            if (qr/y(es)?|true|enabled?/) {
+                push @$res_ref, $key_name => 1;
+            } elsif (qr/no?|false|disabled?/) {
+                push @$res_ref, $key_name => 0;
+            } else {
+                print "error with SALSA_$config_name";
+            }
         }
     }
 }
