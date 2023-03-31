@@ -167,15 +167,16 @@ change_version() {
       [ -f usr/share/doc/${PACKAGE}/$i ] \
         && LOGFILE=usr/share/doc/${PACKAGE}/$i
     done
-    [ -z "$LOGFILE" ] && { echo "changelog file not found"; return 1; }
-    mkdir -p debian
-    zcat "$LOGFILE" > debian/changelog
-    shift
-    dch $DCH_OPTIONS -v "$VERSION" -- "$@"
-    call_hook
-    gzip -9 -c debian/changelog >| "$LOGFILE"
-    MD5SUM=$(md5sum "$LOGFILE")
-    sed -i "s@^[^ ]*  $LOGFILE\$@$MD5SUM@" DEBIAN/md5sums
+    if [ -n "$LOGFILE" ]; then
+      mkdir -p debian
+      zcat "$LOGFILE" > debian/changelog
+      shift
+      dch $DCH_OPTIONS -v "$VERSION" -- "$@"
+      call_hook
+      gzip -9 -c debian/changelog >| "$LOGFILE"
+      MD5SUM=$(md5sum "$LOGFILE")
+      sed -i "s@^[^ ]*  $LOGFILE\$@$MD5SUM@" DEBIAN/md5sums
+    fi
   else
     call_hook
   fi
