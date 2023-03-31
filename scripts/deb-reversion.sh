@@ -130,12 +130,12 @@ make_temp_dir() {
 }
 
 extract_deb_file() {
-  dpkg-deb $DPKGDEB_DEBUG --extract $1 .
-  dpkg-deb $DPKGDEB_DEBUG --control $1 DEBIAN
+  dpkg-deb $DPKGDEB_DEBUG --extract "$1" .
+  dpkg-deb $DPKGDEB_DEBUG --control "$1" DEBIAN
 }
 
 get_version() {
-  dpkg --info $1 | sed -ne 's,^[[:space:]]Version: ,,p'
+  dpkg --info "$1" | sed -ne 's,^[[:space:]]Version: ,,p'
 }
 
 bump_version() {
@@ -199,7 +199,7 @@ repack_file() {
   fi
 }
 
-[ -z "${OLD_VERSION:-}" ] && OLD_VERSION="$(get_version $DEB)"
+[ -z "${OLD_VERSION:-}" ] && OLD_VERSION="$(get_version "$DEB")"
 [ -z "${NEW_VERSION:-}" ] && NEW_VERSION="$(bump_version $OLD_VERSION)"
 
 if [ $CALCULATE -eq 1 ]; then
