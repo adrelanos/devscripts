@@ -106,7 +106,7 @@ sub have_lwp() {
 
 sub have_smtps() {
     return ($smtps_broken ? 0 : 1) if defined $smtps_broken;
-    eval { require Net::SMTPS; };
+    eval { require Net::SMTP; };
 
     if ($@) {
         if ($@ =~ m%^Can\'t locate Net/SMTPS%) {
@@ -2699,11 +2699,11 @@ sub send_mail {
             $port ||= '465';
 
             if (have_smtps) {
-                $smtp = Net::SMTPS->new(
+                $smtp = Net::SMTP->new(
                     $host,
                     Port  => $port,
                     Hello => $smtphelo,
-                    doSSL => 'ssl'
+                    SSL => 1,
                   )
                   or die
 "$progname: failed to open SMTPS connection to $smtphost\n($@)\n";
@@ -2716,11 +2716,10 @@ sub send_mail {
             $port ||= '25';
 
             if (have_smtps) {
-                $smtp = Net::SMTPS->new(
+                $smtp = Net::SMTP->new(
                     $host,
                     Port  => $port,
                     Hello => $smtphelo,
-                    doSSL => 'starttls'
                   )
                   or die
 "$progname: failed to open SMTP connection to $smtphost\n($@)\n";
