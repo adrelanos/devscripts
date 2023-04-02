@@ -76,9 +76,9 @@ $SIG{'__WARN__'} = sub {
       =~ /^Parsing of undecoded UTF-8 will give garbage when decoding entities/;
 };
 
-my $it           = undef;
-my $last_user    = '';
-my $lwp_broken   = undef;
+my $it         = undef;
+my $last_user  = '';
+my $lwp_broken = undef;
 my $authen_sasl_broken;
 my $ua;
 
@@ -2685,9 +2685,10 @@ sub send_mail {
                 $host,
                 Port  => $port,
                 Hello => $smtphelo,
-                SSL => 1,
+                SSL   => 1,
               )
-              or die "$progname: failed to open SMTP connection with TLS to $smtphost\n($@)\n";
+              or die
+"$progname: failed to open SMTP connection with TLS to $smtphost\n($@)\n";
         } else {
             my ($host, $port) = split(/:/, $smtphost);
             $port ||= '25';
@@ -2697,7 +2698,8 @@ sub send_mail {
                 Port  => $port,
                 Hello => $smtphelo,
               )
-              or die "$progname: failed to open SMTP connection to $smtphost\n($@)\n";
+              or die
+              "$progname: failed to open SMTP connection to $smtphost\n($@)\n";
         }
         if ($smtpuser) {
             if (have_authen_sasl) {
