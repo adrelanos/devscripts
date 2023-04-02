@@ -1,3 +1,31 @@
+devscripts (2.23.4) UNRELEASED; urgency=medium
+
+  [ Johannes Schauer Marin Rodrigues ]
+  * uscan: s/+dfsg1/+dfsg/ repack suffix to avoid lintian
+    anticipated-repack-count.  MR: !340
+
+  [ Arnaud Rebillout ]
+  * Salsa/Hooks: fix _check_config for boolean.  MR: !339
+
+  [ Jakub Kuczys ]
+  * deb-reversion:
+    + Fix issues with paths that have spaces in them.  MR: !341
+    + Allow reversioning of debs without changelog.  MR: !342
+
+  [ Dominique Dumont ]
+  * bts:
+    + drop obsolete Net::SMTPS (Closes: 1029588)  MR: !343
+    + clean up usage of obsolete Net::SMTPS
+
+  [ Roland Mas ]
+  * uscan: Fix uscan for multiple mode=git sources, thanks to Jonas Smedegaard
+    for the patch. Closes: #1004213.  MR: !300
+
+  [ Benjamin Drung ]
+  * Fix several fuzzy German translations
+
+ -- Benjamin Drung <bdrung@debian.org>  Mon, 03 Apr 2023 01:07:06 +0200
+
 devscripts (2.23.3) unstable; urgency=medium
 
   [ Samuel Henrique ]
