@@ -3397,10 +3397,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/build-rdeps.pl:90
-#, fuzzy
-#| msgid "B<--cache>, B<--no-cache>"
 msgid "B<--no-arch-all>, B<--no-arch-any>"
-msgstr "B<--cache>, B<--no-cache>"
+msgstr "B<--no-arch-all>, B<--no-arch-any>>"
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:92
@@ -3934,10 +3932,9 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/checkbashisms.1:39
-#, fuzzy, no-wrap
-#| msgid "B<--lintian>, B<-l>"
+#, no-wrap
 msgid "B<--lint>, B<-l>"
-msgstr "B<--lintian>, B<-l>"
+msgstr "B<--lint>, B<-l>"
 
 #. type: Plain text
 #: ../scripts/checkbashisms.1:43
@@ -9499,10 +9496,9 @@ msgstr "entpackt keine Tarbälle innerhalb von Quellpaketen."
 
 #. type: TP
 #: ../scripts/debdiff.1:158
-#, fuzzy, no-wrap
-#| msgid "B<--path>"
+#, no-wrap
 msgid "B<--apply-patches>"
-msgstr "B<--path>"
+msgstr "B<--apply-patches>"
 
 #. type: Plain text
 #: ../scripts/debdiff.1:162
@@ -9513,10 +9509,9 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/debdiff.1:162
-#, fuzzy, no-wrap
-#| msgid "B<--cache>, B<--no-cache>"
+#, no-wrap
 msgid "B<--no-apply-patches, --noapply-patches>"
-msgstr "B<--cache>, B<--no-cache>"
+msgstr "B<--no-apply-patches, --noapply-patches>"
 
 #. type: Plain text
 #: ../scripts/debdiff.1:166
@@ -9711,10 +9706,9 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/debdiff.1:232
-#, fuzzy, no-wrap
-#| msgid "B<DEB_PATCHES>"
+#, no-wrap
 msgid "B<DEBDIFF_APPLY_PATCHES>"
-msgstr "B<DEB_PATCHES>"
+msgstr "B<DEBDIFF_APPLY_PATCHES>"
 
 #. type: Plain text
 #: ../scripts/debdiff.1:237
@@ -10577,10 +10571,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debrepro.pod:113
-#, fuzzy
-#| msgid "-b COMMAND, --before-second-build COMMAND"
 msgid "-B COMMAND, --build-command COMMAND"
-msgstr "-b BEFEHL, --before-second-build BEFEHL"
+msgstr "-B BEFEHL, --build-command BEFEHL"
 
 #. type: textblock
 #: ../scripts/debrepro.pod:115
@@ -10609,10 +10601,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debrepro.pod:126
-#, fuzzy
-#| msgid "B<-n>, B<--no-action>"
 msgid "-n, --no-copy"
-msgstr "B<-n>, B<--no-action>"
+msgstr "-n, --no-copy"
 
 #. type: textblock
 #: ../scripts/debrepro.pod:128
@@ -11390,10 +11380,8 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/deb-why-removed.pl:202
-#, fuzzy
-#| msgid "B<cvs-debc> [I<options>] [I<package> ...]"
 msgid "B<deb-why-removed> [I<option>...] I<package>..."
-msgstr "B<cvs-debc> [I<Optionen>] [I<Paket> …]"
+msgstr "B<deb-why-removed> [I<Optionen>] I<Paket> …"
 
 #. type: textblock
 #: ../scripts/deb-why-removed.pl:206
@@ -11404,10 +11392,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/deb-why-removed.pl:213
-#, fuzzy
-#| msgid "B<-a>, B<--arch> I<ARCH>"
 msgid "B<-u>, B<--url> I<URL>"
-msgstr "B<-a>, B<--arch> I<ARCHITEKTUR>"
+msgstr ""
 
 #. type: textblock
 #: ../scripts/deb-why-removed.pl:215
@@ -11419,10 +11405,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/deb-why-removed.pl:220
-#, fuzzy
-#| msgid "B<--no-force-refresh>"
 msgid "B<--no-refresh>"
-msgstr "B<--no-force-refresh>"
+msgstr "B<--no-refresh>"
 
 #. type: textblock
 #: ../scripts/deb-why-removed.pl:222
@@ -11433,10 +11417,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/deb-why-removed.pl:225
-#, fuzzy
-#| msgid "B<-h>, B<--help>"
 msgid "B<-h>, B<-?>, B<--help>"
-msgstr "B<-h>, B<--help>"
+msgstr "B<-h>, B<-?>, B<--help>"
 
 #. type: textblock
 #: ../scripts/deb-why-removed.pl:227 ../scripts/sadt.pod:66
@@ -11472,10 +11454,8 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/deb-why-removed.pl:249
-#, fuzzy
-#| msgid "https://www.debian.org/devel/wnpp"
 msgid "L<https://ftp-master.debian.org/#removed>"
-msgstr "https://www.debian.org/devel/wnpp"
+msgstr "L<https://ftp-master.debian.org/#removed>"
 
 #. type: TH
 #: ../scripts/debrsign.1:1
@@ -12050,10 +12030,9 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/debsnap.1:47
-#, fuzzy, no-wrap
-#| msgid "B<-l>, B<--list-files>"
+#, no-wrap
 msgid "B<-l>, B<--list>"
-msgstr "B<-l>, B<--list-files>"
+msgstr "B<-l>, B<--list>"
 
 #. type: Plain text
 #: ../scripts/debsnap.1:50
@@ -13886,10 +13865,9 @@ msgstr ""
 
 #. type: IP
 #: ../doc/devscripts.1:55
-#, fuzzy, no-wrap
-#| msgid "I<debc>(1)"
+#, no-wrap
 msgid "I<debbisect>(1)"
-msgstr "I<debc>(1)"
+msgstr "I<debbisect>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:57
@@ -14056,10 +14034,9 @@ msgstr ""
 
 #. type: IP
 #: ../doc/devscripts.1:73
-#, fuzzy, no-wrap
-#| msgid "I<debsnap>(1)"
+#, no-wrap
 msgid "I<debootsnap>(1)"
-msgstr "I<debsnap>(1)"
+msgstr "I<debootsnap>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:75
@@ -14122,10 +14099,9 @@ msgstr ""
 
 #. type: IP
 #: ../doc/devscripts.1:79
-#, fuzzy, no-wrap
-#| msgid "I<debuild>(1)"
+#, no-wrap
 msgid "I<debrebuild>(1)"
-msgstr "I<debuild>(1)"
+msgstr "I<debrebuild>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:81
@@ -14245,10 +14221,9 @@ msgstr ""
 
 #. type: IP
 #: ../doc/devscripts.1:91
-#, fuzzy, no-wrap
-#| msgid "I<debi>(1)"
+#, no-wrap
 msgid "I<deb-janitor>(1)"
-msgstr "I<debi>(1)"
+msgstr "I<deb-janitor>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:93
@@ -14272,10 +14247,9 @@ msgstr ""
 
 #. type: IP
 #: ../doc/devscripts.1:95
-#, fuzzy, no-wrap
-#| msgid "I<deb-reversion>(1)"
+#, no-wrap
 msgid "I<deb-why-removed>(1)"
-msgstr "I<deb-reversion>(1)"
+msgstr "I<deb-why-removed>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:97
@@ -14652,10 +14626,9 @@ msgstr ""
 
 #. type: IP
 #: ../doc/devscripts.1:147
-#, fuzzy, no-wrap
-#| msgid "I<hardening-check>(1)"
+#, no-wrap
 msgid "I<reproducible-check>(1)"
-msgstr "I<hardening-check>(1)"
+msgstr "I<reproducible-check>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:149
@@ -14687,10 +14660,8 @@ msgstr "I<sadt>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:153
-#, fuzzy
-#| msgid "run DEP-8 tests. [python3-debian]"
 msgid "run DEP-8 tests. [python3-debian, autodep8]"
-msgstr "führt DEP-8-Tests durch. [python3-debian]"
+msgstr "führt DEP-8-Tests durch. [python3-debian, autodep8]"
 
 #. type: IP
 #: ../doc/devscripts.1:153
@@ -14925,10 +14896,8 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/dget.pl:567
-#, fuzzy
-#| msgid "dget -- Download Debian source and binary packages"
 msgid "dget - Download Debian source and binary packages"
-msgstr "dget -- lädt Debian-Quell- und -Binärpakete herunter"
+msgstr "dget - lädt Debian-Quell- und -Binärpakete herunter"
 
 #. type: =item
 #: ../scripts/dget.pl:573
@@ -16338,10 +16307,8 @@ msgstr "- /usr/share/keyrings/debian-maintainers.gpg"
 
 #. type: Plain text
 #: ../scripts/dscverify.1:78
-#, fuzzy
-#| msgid "- /usr/share/keyrings/debian-keyring.gpg"
 msgid "- /usr/share/keyrings/debian-nonupload.gpg"
-msgstr "- /usr/share/keyrings/debian-keyring.gpg"
+msgstr "- /usr/share/keyrings/debian-nonupload.gpg"
 
 #. type: Plain text
 #: ../scripts/dscverify.1:82
@@ -16565,10 +16532,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/git-deborig.pl:65
-#, fuzzy
-#| msgid "B<--just-print>"
 msgid "B<--just-print-tag-names>"
-msgstr "B<--just-print>"
+msgstr "B<--just-print-tag-names>"
 
 #. type: textblock
 #: ../scripts/git-deborig.pl:67
@@ -16700,10 +16665,9 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/grep-excuses.1:40
-#, fuzzy, no-wrap
-#| msgid "B<--edit>, B<-e>"
+#, no-wrap
 msgid "B<--experimental>, B<-e>"
-msgstr "B<--edit>, B<-e>"
+msgstr "B<--experimental>, B<-e>"
 
 #. type: Plain text
 #: ../scripts/grep-excuses.1:43
@@ -16993,10 +16957,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/hardening-check.pl:617
-#, fuzzy
-#| msgid "B<--nostackprotector>, B<-s>"
 msgid "B<--nocfprotection>, B<-b>"
-msgstr "B<--nostackprotector>, B<-s>"
+msgstr "B<--nocfprotection>, B<-b>"
 
 #. type: textblock
 #: ../scripts/hardening-check.pl:619
@@ -18121,10 +18083,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/mk-build-deps.pl:132
-#, fuzzy
-#| msgid "B<DEBUILD_PRESERVE_ENV>"
 msgid "B<DEB_BUILD_PROFILES>"
-msgstr "B<DEBUILD_PRESERVE_ENV>"
+msgstr "B<DEB_BUILD_PROFILES>"
 
 #. type: textblock
 #: ../scripts/mk-build-deps.pl:134
