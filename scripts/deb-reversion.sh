@@ -135,7 +135,7 @@ extract_deb_file() {
 }
 
 get_version() {
-  dpkg --info "$1" | sed -ne 's,^[[:space:]]Version: ,,p'
+  dpkg-deb -f "$1" Version
 }
 
 bump_version() {
@@ -188,7 +188,7 @@ change_version() {
 repack_file() {
   cd ..
   dpkg-deb -b package >/dev/null
-  debfile=$(dpkg-name package.deb | sed -e "s,.*['\`]\(.*\).,\1,")
+  debfile=$(DPKG_COLORS=never DPKG_NLS=0 dpkg-name package.deb | sed -e "s,.*['\`]\(.*\).,\1,")
   # if Package-Type: udeb is absent, dpkg-name can't rename into *.udeb,
   # so we're left to an extra rename afterwards:
   if [ "$DEB_TYPE" = udeb ]; then
