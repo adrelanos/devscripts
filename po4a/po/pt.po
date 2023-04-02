@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.22.2\n"
-"POT-Creation-Date: 2023-03-15 23:43+0100\n"
+"POT-Creation-Date: 2023-04-02 23:40+0200\n"
 "PO-Revision-Date: 2022-09-04 23:47+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -110,7 +110,7 @@ msgid "annotate-output - annotate program output with time and stream"
 msgstr "annotate-output - anota resultados de programa com hora e fluxo"
 
 #. type: SH
-#: ../scripts/annotate-output.1:4 ../scripts/archpath.1:4 ../scripts/bts.pl:208
+#: ../scripts/annotate-output.1:4 ../scripts/archpath.1:4 ../scripts/bts.pl:191
 #: ../scripts/build-rdeps.pl:26 ../scripts/chdist.pl:22
 #: ../scripts/checkbashisms.1:4 ../scripts/cowpoke.1:20 ../scripts/cvs-debc.1:4
 #: ../scripts/cvs-debi.1:4 ../scripts/cvs-debrelease.1:4
@@ -151,7 +151,7 @@ msgstr "B<annotate-output> [I<options>] I<program> [I<args> ...]"
 
 #. type: SH
 #: ../scripts/annotate-output.1:6 ../scripts/archpath.1:12
-#: ../scripts/bts.pl:212 ../scripts/build-rdeps.pl:30 ../scripts/chdist.pl:26
+#: ../scripts/bts.pl:195 ../scripts/build-rdeps.pl:30 ../scripts/chdist.pl:26
 #: ../scripts/checkbashisms.1:8 ../scripts/cowpoke.1:24 ../scripts/cvs-debc.1:6
 #: ../scripts/cvs-debi.1:6 ../scripts/cvs-debrelease.1:7
 #: ../scripts/cvs-debuild.1:7 ../scripts/dcmd.1:6 ../scripts/dd-list.1:26
@@ -196,7 +196,7 @@ msgstr ""
 "linha com a hora actual e O para stdout e E para stderr."
 
 #. type: SH
-#: ../scripts/annotate-output.1:11 ../scripts/bts.pl:264
+#: ../scripts/annotate-output.1:11 ../scripts/bts.pl:247
 #: ../scripts/build-rdeps.pl:46 ../scripts/chdist.pl:33
 #: ../scripts/checkbashisms.1:23 ../scripts/cowpoke.1:29
 #: ../scripts/cvs-debc.1:24 ../scripts/cvs-debi.1:28
@@ -339,7 +339,7 @@ msgstr ""
 "que o programa annotated pendurou, mas isso não aconteceu."
 
 #. type: SH
-#: ../scripts/annotate-output.1:47 ../scripts/bts.pl:4346
+#: ../scripts/annotate-output.1:47 ../scripts/bts.pl:4314
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379
 #: ../scripts/cvs-debc.1:58 ../scripts/cvs-debi.1:62
 #: ../scripts/cvs-debrelease.1:64 ../scripts/cvs-debuild.1:53
@@ -566,7 +566,7 @@ msgstr ""
 "Tracking System"
 
 #. type: textblock
-#: ../scripts/bts.pl:210
+#: ../scripts/bts.pl:193
 msgid ""
 "B<bts> [I<options>] I<command> [I<args>] [B<#>I<comment>] [B<.>|B<,> "
 "I<command> [I<args>] [B<#>I<comment>]] ..."
@@ -575,7 +575,7 @@ msgstr ""
 "I<command> [I<args>] [B<#>I<comment>]] ..."
 
 #. type: textblock
-#: ../scripts/bts.pl:214
+#: ../scripts/bts.pl:197
 msgid ""
 "This is a command line interface to the Debian Bug Tracking System (BTS), "
 "intended mainly for use by developers. It lets the BTS be manipulated using "
@@ -593,7 +593,7 @@ msgstr ""
 "páginas web e e-mails vindos do BTS."
 
 #. type: textblock
-#: ../scripts/bts.pl:222
+#: ../scripts/bts.pl:205
 msgid ""
 "In general, the command line interface is the same as what you would write "
 "in a mail to control@bugs.debian.org, just prefixed with \"bts\". For "
@@ -603,7 +603,7 @@ msgstr ""
 "mail para control@bugs.debian.org, apenas prefixado com \"bts\". Por exemplo:"
 
 #. type: verbatim
-#: ../scripts/bts.pl:226
+#: ../scripts/bts.pl:209
 #, no-wrap
 msgid ""
 " % bts severity 69042 normal\n"
@@ -617,7 +617,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/bts.pl:230
+#: ../scripts/bts.pl:213
 msgid ""
 "A few additional commands have been added for your convenience, and this "
 "program is less strict about what constitutes a valid bug number. For "
@@ -632,7 +632,7 @@ msgstr ""
 "caractere de comentário, assim você pode precisar de o citar!)"
 
 #. type: textblock
-#: ../scripts/bts.pl:236
+#: ../scripts/bts.pl:219
 msgid ""
 "Also, for your convenience, this program allows you to abbreviate commands "
 "to the shortest unique substring (similar to how cvs lets you abbreviate "
@@ -643,7 +643,7 @@ msgstr ""
 "lhe abreviar comandos), Assim compreende coisas como \"bts cl 85942\"."
 
 #. type: textblock
-#: ../scripts/bts.pl:240
+#: ../scripts/bts.pl:223
 msgid ""
 "It is also possible to include a comment in the mail sent to the BTS. If "
 "your shell does not strip out the comment in a command like \"bts severity "
@@ -662,7 +662,7 @@ msgstr ""
 "#85942 normal\" não será tratado como um comentário!)"
 
 #. type: textblock
-#: ../scripts/bts.pl:248
+#: ../scripts/bts.pl:231
 msgid ""
 "You can specify multiple commands by separating them with a single dot, "
 "rather like B<update-rc.d>; a single comma may also be used; all the "
@@ -678,7 +678,7 @@ msgstr ""
 "veja o comentário):"
 
 #. type: verbatim
-#: ../scripts/bts.pl:254
+#: ../scripts/bts.pl:237
 #, no-wrap
 msgid ""
 " % bts severity 95672 normal , merge 95672 95673 \\#they are the same!\n"
@@ -688,7 +688,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/bts.pl:256
+#: ../scripts/bts.pl:239
 msgid ""
 "The abbreviation \"it\" may be used to refer to the last mentioned bug "
 "number, so you could write:"
@@ -697,7 +697,7 @@ msgstr ""
 "em último, assim você pode escrever:"
 
 #. type: verbatim
-#: ../scripts/bts.pl:259
+#: ../scripts/bts.pl:242
 #, no-wrap
 msgid ""
 " % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\"\n"
@@ -707,7 +707,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/bts.pl:261
+#: ../scripts/bts.pl:244
 msgid ""
 "Please use this program responsibly, and do take our users into "
 "consideration."
@@ -716,7 +716,7 @@ msgstr ""
 "utilizadores em consideração."
 
 #. type: textblock
-#: ../scripts/bts.pl:266
+#: ../scripts/bts.pl:249
 msgid ""
 "B<bts> examines the B<devscripts> configuration files as described below.  "
 "Command line options override the configuration file settings, though."
@@ -726,12 +726,12 @@ msgstr ""
 "dos ficheiros de configuração."
 
 #. type: =item
-#: ../scripts/bts.pl:272
+#: ../scripts/bts.pl:255
 msgid "B<-o>, B<--offline>"
 msgstr "B<-o>, B<--offline>"
 
 #. type: textblock
-#: ../scripts/bts.pl:274
+#: ../scripts/bts.pl:257
 msgid ""
 "Make B<bts> use cached bugs for the B<show> and B<bugs> commands, if a cache "
 "is available for the requested data. See the B<cache> command, below for "
@@ -742,12 +742,12 @@ msgstr ""
 "B<cache> command, em baixo para informação sobre como definir uma cache."
 
 #. type: =item
-#: ../scripts/bts.pl:278
+#: ../scripts/bts.pl:261
 msgid "B<--online>, B<--no-offline>"
 msgstr "B<--online>, B<--no-offline>"
 
 #. type: textblock
-#: ../scripts/bts.pl:280
+#: ../scripts/bts.pl:263
 msgid ""
 "Opposite of B<--offline>; overrides any configuration file directive to work "
 "offline."
@@ -756,22 +756,22 @@ msgstr ""
 "configuração para trabalhar em offline."
 
 #. type: =item
-#: ../scripts/bts.pl:283
+#: ../scripts/bts.pl:266
 msgid "B<-n>, B<--no-action>"
 msgstr "B<-n>, B<--no-action>"
 
 #. type: textblock
-#: ../scripts/bts.pl:285
+#: ../scripts/bts.pl:268
 msgid "Do not send emails but print them to standard output."
 msgstr "Não envia os emails mas escreve-os na saída standard."
 
 #. type: =item
-#: ../scripts/bts.pl:287
+#: ../scripts/bts.pl:270
 msgid "B<--cache>, B<--no-cache>"
 msgstr "B<--cache>, B<--no-cache>"
 
 #. type: textblock
-#: ../scripts/bts.pl:289
+#: ../scripts/bts.pl:272
 msgid ""
 "Should we attempt to cache new versions of BTS pages when performing B<show>/"
 "B<bugs> commands? Default is to cache."
@@ -780,12 +780,12 @@ msgstr ""
 "comandos B<show>/B<bugs>? A predefinição é pôr em cache."
 
 #. type: =item
-#: ../scripts/bts.pl:292
+#: ../scripts/bts.pl:275
 msgid "B<--cache-mode=>{B<min>|B<mbox>|B<full>}"
 msgstr "B<--cache-mode=>{B<min>|B<mbox>|B<full>}"
 
 #. type: textblock
-#: ../scripts/bts.pl:294
+#: ../scripts/bts.pl:277
 msgid ""
 "When running a B<bts cache> command, should we only mirror the basic bug "
 "(B<min>), or should we also mirror the mbox version (B<mbox>), or should we "
@@ -799,12 +799,12 @@ msgstr ""
 "B<min>."
 
 #. type: =item
-#: ../scripts/bts.pl:300
+#: ../scripts/bts.pl:283
 msgid "B<--cache-delay=>I<seconds>"
 msgstr "B<--cache-delay=>I<seconds>"
 
 #. type: textblock
-#: ../scripts/bts.pl:302
+#: ../scripts/bts.pl:285
 msgid ""
 "Time in seconds to delay between each download, to avoid hammering the BTS "
 "web server. Default is 5 seconds."
@@ -813,12 +813,12 @@ msgstr ""
 "servidor web do BTS. A predefinição é 5 segundos."
 
 #. type: =item
-#: ../scripts/bts.pl:305
+#: ../scripts/bts.pl:288
 msgid "B<--mbox>"
 msgstr "B<--mbox>"
 
 #. type: textblock
-#: ../scripts/bts.pl:307
+#: ../scripts/bts.pl:290
 msgid ""
 "Open a mail reader to read the mbox corresponding to a given bug number for "
 "B<show> and B<bugs> commands."
@@ -827,12 +827,12 @@ msgstr ""
 "bug para os comandos B<show> e B<bugs>."
 
 #. type: =item
-#: ../scripts/bts.pl:310
+#: ../scripts/bts.pl:293
 msgid "B<--mailreader=>I<READER>"
 msgstr "B<--mailreader=>I<READER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:312
+#: ../scripts/bts.pl:295
 msgid ""
 "Specify the command to read the mbox.  Must contain a \"B<%s>\" string "
 "(unquoted!), which will be replaced by the name of the mbox file.  The "
@@ -847,12 +847,12 @@ msgstr ""
 "substituído por um único B<%> se for necessário.)"
 
 #. type: =item
-#: ../scripts/bts.pl:318
+#: ../scripts/bts.pl:301
 msgid "B<--cc-addr=>I<CC_EMAIL_ADDRESS>"
 msgstr "B<--cc-addr=>I<CC_EMAIL_ADDRESS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:320
+#: ../scripts/bts.pl:303
 msgid ""
 "Send carbon copies to a list of users. I<CC_EMAIL_ADDRESS> should be a comma-"
 "separated list of email addresses. Multiple options add more CCs."
@@ -862,12 +862,12 @@ msgstr ""
 "adicionam mais CCs."
 
 #. type: =item
-#: ../scripts/bts.pl:323
+#: ../scripts/bts.pl:306
 msgid "B<--use-default-cc>"
 msgstr "B<--use-default-cc>"
 
 #. type: textblock
-#: ../scripts/bts.pl:325
+#: ../scripts/bts.pl:308
 msgid ""
 "Add the addresses specified in the configuration file option "
 "B<BTS_DEFAULT_CC> to the list specified using B<--cc-addr>.  This is the "
@@ -878,12 +878,12 @@ msgstr ""
 "predefinição."
 
 #. type: =item
-#: ../scripts/bts.pl:329
+#: ../scripts/bts.pl:312
 msgid "B<--no-use-default-cc>"
 msgstr "B<--no-use-default-cc>"
 
 #. type: textblock
-#: ../scripts/bts.pl:331
+#: ../scripts/bts.pl:314
 msgid ""
 "Do not add addresses specified in B<BTS_DEFAULT_CC> to the carbon copy list."
 msgstr ""
@@ -891,12 +891,12 @@ msgstr ""
 "copy)."
 
 #. type: =item
-#: ../scripts/bts.pl:334 ../scripts/mass-bug.pl:112
+#: ../scripts/bts.pl:317 ../scripts/mass-bug.pl:112
 msgid "B<--sendmail=>I<SENDMAILCMD>"
 msgstr "B<--sendmail=>I<SENDMAILCMD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:336
+#: ../scripts/bts.pl:319
 msgid ""
 "Specify the B<sendmail> command.  The command will be split on white space "
 "and will not be passed to a shell.  Default is F</usr/sbin/sendmail>.  The "
@@ -913,13 +913,13 @@ msgstr ""
 "exemplo: B<--sendmail=\"/usr/sbin/mymailer -t\">."
 
 #. type: TP
-#: ../scripts/bts.pl:343 ../scripts/nmudiff.1:34
+#: ../scripts/bts.pl:326 ../scripts/nmudiff.1:34
 #, no-wrap
 msgid "B<--mutt>"
 msgstr "B<--mutt>"
 
 #. type: textblock
-#: ../scripts/bts.pl:345
+#: ../scripts/bts.pl:328
 msgid ""
 "Use B<mutt> for sending of mails. Default is not to use B<mutt>, except for "
 "some commands."
@@ -928,7 +928,7 @@ msgstr ""
 "excepto para alguns comandos."
 
 #. type: textblock
-#: ../scripts/bts.pl:348
+#: ../scripts/bts.pl:331
 msgid ""
 "Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment in "
 "order to use B<mutt> to send emails."
@@ -937,23 +937,23 @@ msgstr ""
 "de modo a usar B<mutt> para enviar emails."
 
 #. type: TP
-#: ../scripts/bts.pl:351 ../scripts/nmudiff.1:39
+#: ../scripts/bts.pl:334 ../scripts/nmudiff.1:39
 #, no-wrap
 msgid "B<--no-mutt>"
 msgstr "B<--no-mutt>"
 
 #. type: textblock
-#: ../scripts/bts.pl:353
+#: ../scripts/bts.pl:336
 msgid "Don't use B<mutt> for sending of mails."
 msgstr "Não usa B<mutt> para o envio de mails."
 
 #. type: =item
-#: ../scripts/bts.pl:355
+#: ../scripts/bts.pl:338
 msgid "B<--soap-timeout=>I<SECONDS>"
 msgstr "B<--soap-timeout=>I<SECONDS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:357
+#: ../scripts/bts.pl:340
 msgid ""
 "Specify a timeout for SOAP calls as used by the B<select> and B<status> "
 "commands."
@@ -962,12 +962,12 @@ msgstr ""
 "B<select> e B<status>."
 
 #. type: =item
-#: ../scripts/bts.pl:359
+#: ../scripts/bts.pl:342
 msgid "B<--smtp-host=>I<SMTPHOST>"
 msgstr "B<--smtp-host=>I<SMTPHOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:361
+#: ../scripts/bts.pl:344
 msgid ""
 "Specify an SMTP host.  If given, B<bts> will send mail by talking directly "
 "to this SMTP host rather than by invoking a B<sendmail> command."
@@ -976,7 +976,7 @@ msgstr ""
 "directamente com esta máquina SMTP em vez de invocar um comando B<sendmail>."
 
 #. type: textblock
-#: ../scripts/bts.pl:364
+#: ../scripts/bts.pl:347
 msgid ""
 "The host name may be followed by a colon (\":\") and a port number in order "
 "to use a port other than the default.  It may also begin with \"ssmtp://\" "
@@ -987,7 +987,7 @@ msgstr ""
 "com \"ssmtp://\" ou \"smtps://\" para indicar que deve ser usado SMTPS."
 
 #. type: textblock
-#: ../scripts/bts.pl:368
+#: ../scripts/bts.pl:351
 msgid ""
 "If SMTPS not specified, B<bts> will still try to use STARTTLS if it's "
 "advertised by the SMTP host."
@@ -996,7 +996,7 @@ msgstr ""
 "for anunciado pela máquina SMTP."
 
 #. type: textblock
-#: ../scripts/bts.pl:371
+#: ../scripts/bts.pl:354
 msgid ""
 "Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment in "
 "order to use direct SMTP connections to send emails."
@@ -1005,7 +1005,7 @@ msgstr ""
 "modo a se usar ligações SMTP directas para enviar emails."
 
 #. type: textblock
-#: ../scripts/bts.pl:374
+#: ../scripts/bts.pl:357
 msgid ""
 "Note that when sending directly via an SMTP host, specifying addresses in "
 "B<--cc-addr> or B<BTS_DEFAULT_CC> that the SMTP host will not relay will "
@@ -1016,7 +1016,7 @@ msgstr ""
 "fazer a máquina SMTP rejeitar o mail inteiro."
 
 #. type: textblock
-#: ../scripts/bts.pl:378
+#: ../scripts/bts.pl:361
 msgid ""
 "Note also that the use of the B<reassign> command may, when either B<--mutt> "
 "or B<--force-interactive> mode is enabled, lead to the automatic addition of "
@@ -1034,12 +1034,12 @@ msgstr ""
 "servidor SMTP para B<bts> sob as circunstâncias descritas neste parágrafo."
 
 #. type: =item
-#: ../scripts/bts.pl:385
+#: ../scripts/bts.pl:368
 msgid "B<--smtp-username=>I<USERNAME>, B<--smtp-password=>I<PASSWORD>"
 msgstr "B<--smtp-username=>I<USERNAME>, B<--smtp-password=>I<PASSWORD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:387
+#: ../scripts/bts.pl:370
 msgid ""
 "Specify the credentials to use when connecting to the SMTP server specified "
 "by B<--smtp-host>.  If the server does not require authentication then these "
@@ -1050,7 +1050,7 @@ msgstr ""
 "opções não devem ser usadas."
 
 #. type: textblock
-#: ../scripts/bts.pl:391
+#: ../scripts/bts.pl:374
 msgid ""
 "If a username is specified but not a password, B<bts> will prompt for the "
 "password before sending the mail."
@@ -1059,12 +1059,12 @@ msgstr ""
 "irá pedir a palavra passe antes de enviar o mail."
 
 #. type: =item
-#: ../scripts/bts.pl:394
+#: ../scripts/bts.pl:377
 msgid "B<--smtp-helo=>I<HELO>"
 msgstr "B<--smtp-helo=>I<HELO>"
 
 #. type: textblock
-#: ../scripts/bts.pl:396
+#: ../scripts/bts.pl:379
 msgid ""
 "Specify the name to use in the I<HELO> command when connecting to the SMTP "
 "server; defaults to the contents of the file F</etc/mailname>, if it exists."
@@ -1073,7 +1073,7 @@ msgstr ""
 "por predefinição usa o conteúdo do ficheiro F</etc/mailname>, se existir."
 
 #. type: textblock
-#: ../scripts/bts.pl:400
+#: ../scripts/bts.pl:383
 msgid ""
 "Note that some SMTP servers may reject the use of a I<HELO> which either "
 "does not resolve or does not appear to belong to the host using it."
@@ -1082,22 +1082,22 @@ msgstr ""
 "não resolve ou parece não pertencer à máquina que o usa."
 
 #. type: =item
-#: ../scripts/bts.pl:403
+#: ../scripts/bts.pl:386
 msgid "B<--bts-server>"
 msgstr "B<--bts-server>"
 
 #. type: textblock
-#: ../scripts/bts.pl:405
+#: ../scripts/bts.pl:388
 msgid "Use a debbugs server other than https://bugs.debian.org."
 msgstr "Usa um servidor debbugs diferente de https://bugs.debian.org."
 
 #. type: =item
-#: ../scripts/bts.pl:407
+#: ../scripts/bts.pl:390
 msgid "B<-f>, B<--force-refresh>"
 msgstr "B<-f>, B<--force-refresh>"
 
 #. type: textblock
-#: ../scripts/bts.pl:409
+#: ../scripts/bts.pl:392
 msgid ""
 "Download a bug report again, even if it does not appear to have changed "
 "since the last B<cache> command.  Useful if a B<--cache-mode=full> is "
@@ -1111,22 +1111,22 @@ msgstr ""
 "não tenham sido descarregados)."
 
 #. type: =item
-#: ../scripts/bts.pl:415
+#: ../scripts/bts.pl:398
 msgid "B<--no-force-refresh>"
 msgstr "B<--no-force-refresh>"
 
 #. type: textblock
-#: ../scripts/bts.pl:417
+#: ../scripts/bts.pl:400
 msgid "Suppress any configuration file B<--force-refresh> option."
 msgstr "Suprime qualquer opção B<--force-refresh> de ficheiro de configuração."
 
 #. type: =item
-#: ../scripts/bts.pl:419
+#: ../scripts/bts.pl:402
 msgid "B<--only-new>"
 msgstr "B<--only-new>"
 
 #. type: textblock
-#: ../scripts/bts.pl:421
+#: ../scripts/bts.pl:404
 msgid ""
 "Download only new bugs when caching. Do not check for updates in bugs we "
 "already have."
@@ -1135,12 +1135,12 @@ msgstr ""
 "actualizações nos bugs que já temos."
 
 #. type: =item
-#: ../scripts/bts.pl:424
+#: ../scripts/bts.pl:407
 msgid "B<--include-resolved>"
 msgstr "B<--include-resolved>"
 
 #. type: textblock
-#: ../scripts/bts.pl:426
+#: ../scripts/bts.pl:409
 msgid ""
 "When caching bug reports, include those that are marked as resolved.  This "
 "is the default behaviour."
@@ -1149,12 +1149,12 @@ msgstr ""
 "como resolvidos. Este é o comportamento predefinido."
 
 #. type: =item
-#: ../scripts/bts.pl:429
+#: ../scripts/bts.pl:412
 msgid "B<--no-include-resolved>"
 msgstr "B<--no-include-resolved>"
 
 #. type: textblock
-#: ../scripts/bts.pl:431
+#: ../scripts/bts.pl:414
 msgid ""
 "Reverse the behaviour of the previous option.  That is, do not cache bugs "
 "that are marked as resolved."
@@ -1163,12 +1163,12 @@ msgstr ""
 "marcados como resolvidos."
 
 #. type: =item
-#: ../scripts/bts.pl:434
+#: ../scripts/bts.pl:417
 msgid "B<--no-ack>"
 msgstr "B<--no-ack>"
 
 #. type: textblock
-#: ../scripts/bts.pl:436
+#: ../scripts/bts.pl:419
 msgid ""
 "Suppress acknowledgment mails from the BTS.  Note that this will only affect "
 "the copies of messages CCed to bugs, not those sent to the control bot."
@@ -1178,23 +1178,23 @@ msgstr ""
 "para o bot de controlo."
 
 #. type: =item
-#: ../scripts/bts.pl:440
+#: ../scripts/bts.pl:423
 msgid "B<--ack>"
 msgstr "B<--ack>"
 
 #. type: textblock
-#: ../scripts/bts.pl:442
+#: ../scripts/bts.pl:425
 msgid "Do not suppress acknowledgement mails.  This is the default behaviour."
 msgstr ""
 "Não suprime os mails de reconhecimento. Este é o comportamento predefinido."
 
 #. type: =item
-#: ../scripts/bts.pl:444 ../scripts/tagpending.pl:136
+#: ../scripts/bts.pl:427 ../scripts/tagpending.pl:136
 msgid "B<-i>, B<--interactive>"
 msgstr "B<-i>, B<--interactive>"
 
 #. type: textblock
-#: ../scripts/bts.pl:446
+#: ../scripts/bts.pl:429
 msgid ""
 "Before sending an e-mail to the control bot, display the content and allow "
 "it to be edited, or the sending cancelled."
@@ -1203,12 +1203,12 @@ msgstr ""
 "permite que este seja editado, ou o envio cancelado."
 
 #. type: =item
-#: ../scripts/bts.pl:449
+#: ../scripts/bts.pl:432
 msgid "B<--force-interactive>"
 msgstr "B<--force-interactive>"
 
 #. type: textblock
-#: ../scripts/bts.pl:451
+#: ../scripts/bts.pl:434
 msgid ""
 "Similar to B<--interactive>, with the exception that an editor is spawned "
 "before prompting for confirmation of the message to be sent."
@@ -1217,12 +1217,12 @@ msgstr ""
 "de pedir confirmação para a mensagem ser enviada."
 
 #. type: =item
-#: ../scripts/bts.pl:454
+#: ../scripts/bts.pl:437
 msgid "B<--no-interactive>"
 msgstr "B<--no-interactive>"
 
 #. type: textblock
-#: ../scripts/bts.pl:456
+#: ../scripts/bts.pl:439
 msgid ""
 "Send control e-mails without confirmation.  This is the default behaviour."
 msgstr ""
@@ -1230,12 +1230,12 @@ msgstr ""
 "predefinido."
 
 #. type: =item
-#: ../scripts/bts.pl:458 ../scripts/build-rdeps.pl:105 ../scripts/dget.pl:635
+#: ../scripts/bts.pl:441 ../scripts/build-rdeps.pl:105 ../scripts/dget.pl:635
 msgid "B<-q>, B<--quiet>"
 msgstr "B<-q>, B<--quiet>"
 
 #. type: textblock
-#: ../scripts/bts.pl:460
+#: ../scripts/bts.pl:443
 msgid ""
 "When running B<bts cache>, only display information about newly cached "
 "pages, not messages saying already cached.  If this option is specified "
@@ -1246,7 +1246,7 @@ msgstr ""
 "for especificada duas vezes, só gera mensagens de erro (para o stderr)."
 
 #. type: TP
-#: ../scripts/bts.pl:464 ../scripts/cvs-debrelease.1:57
+#: ../scripts/bts.pl:447 ../scripts/cvs-debrelease.1:57
 #: ../scripts/cvs-debuild.1:38 ../scripts/debc.1:95 ../scripts/debchange.1:390
 #: ../scripts/debclean.1:80 ../scripts/debdiff.1:166 ../scripts/debi.1:102
 #: ../scripts/debrelease.1:95 ../scripts/debsign.1:95 ../scripts/debuild.1:258
@@ -1259,7 +1259,7 @@ msgid "B<--no-conf>, B<--noconf>"
 msgstr "B<--no-conf>, B<--noconf>"
 
 #. type: Plain text
-#: ../scripts/bts.pl:466 ../scripts/cvs-debrelease.1:61 ../scripts/debc.1:99
+#: ../scripts/bts.pl:449 ../scripts/cvs-debrelease.1:61 ../scripts/debc.1:99
 #: ../scripts/debchange.1:394 ../scripts/debclean.1:84 ../scripts/debdiff.1:170
 #: ../scripts/debi.1:106 ../scripts/debrelease.1:99 ../scripts/debsign.1:99
 #: ../scripts/debuild.1:262 ../scripts/dpkg-depcheck.1:96
@@ -1274,12 +1274,12 @@ msgstr ""
 "primeira opção dada na linha de comandos."
 
 #. type: =head1
-#: ../scripts/bts.pl:830 ../scripts/chdist.pl:55 ../scripts/salsa.pl:59
+#: ../scripts/bts.pl:813 ../scripts/chdist.pl:55 ../scripts/salsa.pl:59
 msgid "COMMANDS"
 msgstr "COMANDOS"
 
 #. type: textblock
-#: ../scripts/bts.pl:832
+#: ../scripts/bts.pl:815
 msgid ""
 "For full details about the commands, see the BTS documentation.  L<https://"
 "www.debian.org/Bugs/server-control>"
@@ -1288,7 +1288,7 @@ msgstr ""
 "L<https://www.debian.org/Bugs/server-control>"
 
 #. type: =item
-#: ../scripts/bts.pl:837
+#: ../scripts/bts.pl:820
 msgid ""
 "B<show> [I<options>] [I<bug number> | I<package> | I<maintainer> | B<:> ] "
 "[I<opt>B<=>I<val> ...]"
@@ -1297,7 +1297,7 @@ msgstr ""
 "[I<opt>B<=>I<val> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:839
+#: ../scripts/bts.pl:822
 msgid ""
 "B<show> [I<options>] [B<src:>I<package> | B<from:>I<submitter>] "
 "[I<opt>B<=>I<val> ...]"
@@ -1306,7 +1306,7 @@ msgstr ""
 "[I<opt>B<=>I<val> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:841
+#: ../scripts/bts.pl:824
 msgid ""
 "B<show> [I<options>] [B<tag:>I<tag> | B<usertag:>I<tag> ] "
 "[I<opt>B<=>I<val> ...]"
@@ -1315,17 +1315,17 @@ msgstr ""
 "[I<opt>B<=>I<val> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:843
+#: ../scripts/bts.pl:826
 msgid "B<show> [B<release-critical> | B<release-critical/>... | B<RC>]"
 msgstr "B<show> [B<release-critical> | B<release-critical/>... | B<RC>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:845
+#: ../scripts/bts.pl:828
 msgid "This is a synonym for B<bts bugs>."
 msgstr "Isto é um sinónimo para B<bts bugs>."
 
 #. type: =item
-#: ../scripts/bts.pl:853
+#: ../scripts/bts.pl:836
 msgid ""
 "B<bugs> [I<options>] [I<bug_number> | I<package> | I<maintainer> | B<:> ] "
 "[I<opt>B<=>I<val> ...]"
@@ -1334,7 +1334,7 @@ msgstr ""
 "[I<opt>B<=>I<val> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:855
+#: ../scripts/bts.pl:838
 msgid ""
 "B<bugs> [I<options>] [B<src:>I<package> | B<from:>I<submitter>] "
 "[I<opt>B<=>I<val> ...]"
@@ -1343,7 +1343,7 @@ msgstr ""
 "[I<opt>B<=>I<val> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:857
+#: ../scripts/bts.pl:840
 msgid ""
 "B<bugs> [I<options>] [B<tag:>I<tag> | B<usertag:>I<tag> ] "
 "[I<opt>B<=>I<val> ...]"
@@ -1352,12 +1352,12 @@ msgstr ""
 "[I<opt>B<=>I<val> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:859
+#: ../scripts/bts.pl:842
 msgid "B<bugs> [B<release-critical> | B<release-critical/>... | B<RC>]"
 msgstr "B<bugs> [B<release-critical> | B<release-critical/>... | B<RC>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:861
+#: ../scripts/bts.pl:844
 msgid ""
 "Display the page listing the requested bugs in a web browser using sensible-"
 "browser(1)."
@@ -1366,7 +1366,7 @@ msgstr ""
 "sensible-browser(1)."
 
 #. type: textblock
-#: ../scripts/bts.pl:864
+#: ../scripts/bts.pl:847
 msgid ""
 "Options may be specified after the B<bugs> command in addition to or instead "
 "of options at the start of the command line: recognised options at this "
@@ -1383,17 +1383,17 @@ msgstr ""
 "existir cópia actualizada na cache local, será usada a versão em cache."
 
 #. type: textblock
-#: ../scripts/bts.pl:871
+#: ../scripts/bts.pl:854
 msgid "The meanings of the possible arguments are as follows:"
 msgstr "Os significados dos possíveis argumentos são os seguintes:"
 
 #. type: =item
-#: ../scripts/bts.pl:875
+#: ../scripts/bts.pl:858
 msgid "(none)"
 msgstr "(none)"
 
 #. type: textblock
-#: ../scripts/bts.pl:877
+#: ../scripts/bts.pl:860
 msgid ""
 "If nothing is specified, B<bts bugs> will display your bugs, assuming that "
 "either B<DEBEMAIL> or B<EMAIL> (examined in that order) is set to the "
@@ -1404,74 +1404,74 @@ msgstr ""
 "para o endereço de email apropriado."
 
 #. type: =item
-#: ../scripts/bts.pl:881
+#: ../scripts/bts.pl:864
 msgid "I<bug_number>"
 msgstr "I<bug_number>"
 
 #. type: textblock
-#: ../scripts/bts.pl:883
+#: ../scripts/bts.pl:866
 msgid "Display bug number I<bug_number>."
 msgstr "Mostra o número do bug I<bug_number>."
 
 #. type: =item
-#: ../scripts/bts.pl:885
+#: ../scripts/bts.pl:868
 msgid "I<package>"
 msgstr "I<package>"
 
 #. type: textblock
-#: ../scripts/bts.pl:887
+#: ../scripts/bts.pl:870
 msgid "Display the bugs for the package I<package>."
 msgstr "Mostra os bugs para o pacote I<package>."
 
 #. type: =item
-#: ../scripts/bts.pl:889
+#: ../scripts/bts.pl:872
 msgid "B<src:>I<package>"
 msgstr "B<src:>I<package>"
 
 #. type: textblock
-#: ../scripts/bts.pl:891
+#: ../scripts/bts.pl:874
 msgid "Display the bugs for the source package I<package>."
 msgstr "Mostra os bugs para o pacote fonte I<package>."
 
 #. type: =item
-#: ../scripts/bts.pl:893
+#: ../scripts/bts.pl:876
 msgid "I<maintainer>"
 msgstr "I<maintainer>"
 
 #. type: textblock
-#: ../scripts/bts.pl:895
+#: ../scripts/bts.pl:878
 msgid "Display the bugs for the maintainer email address I<maintainer>."
 msgstr ""
 "Mostra os bugs para para o endereço de email do maintainer I<maintainer> que "
 "é quem faz a manutenção do pacote."
 
 #. type: =item
-#: ../scripts/bts.pl:897
+#: ../scripts/bts.pl:880
 msgid "B<from:>I<submitter>"
 msgstr "B<from:>I<submitter>"
 
 #. type: textblock
-#: ../scripts/bts.pl:899
+#: ../scripts/bts.pl:882
 msgid "Display the bugs for the submitter email address I<submitter>."
 msgstr "Mostra os bugs para o endereço de email de quem submeteu I<submitter>."
 
 #. type: =item
-#: ../scripts/bts.pl:901
+#: ../scripts/bts.pl:884
 msgid "B<tag:>I<tag>"
 msgstr "B<tag:>I<tag>"
 
 #. type: textblock
-#: ../scripts/bts.pl:903
+#: ../scripts/bts.pl:886
 msgid "Display the bugs which are tagged with I<tag>."
 msgstr "Mostra os bugs que estão etiquetados com I<tag>."
 
 #. type: =item
-#: ../scripts/bts.pl:905
+#: ../scripts/bts.pl:888
 msgid "B<usertag:>I<tag>"
 msgstr "B<usertag:>I<tag>"
 
 #. type: textblock
-#: ../scripts/bts.pl:907
+#: ../scripts/bts.pl:890
 msgid ""
 "Display the bugs which are tagged with usertag I<tag>.  See the BTS "
 "documentation for more information on usertags.  This will require the use "
@@ -1482,12 +1482,12 @@ msgstr ""
 "o uso da opção B<users=>I<email>."
 
 #. type: =item
-#: ../scripts/bts.pl:911
+#: ../scripts/bts.pl:894
 msgid "B<:>"
 msgstr "B<:>"
 
 #. type: textblock
-#: ../scripts/bts.pl:913
+#: ../scripts/bts.pl:896
 msgid ""
 "Details of the bug tracking system itself, along with a bug-request page "
 "with more options than this script, can be found on https://bugs.debian."
@@ -1499,12 +1499,12 @@ msgstr ""
 "o comando 'bts bugs :' for usado."
 
 #. type: =item
-#: ../scripts/bts.pl:918
+#: ../scripts/bts.pl:901
 msgid "B<release-critical>, B<RC>"
 msgstr "B<release-critical>, B<RC>"
 
 #. type: textblock
-#: ../scripts/bts.pl:920
+#: ../scripts/bts.pl:903
 msgid ""
 "Display the front page of the release-critical pages on the BTS.  This is a "
 "synonym for https://bugs.debian.org/release-critical/index.html.  It is also "
@@ -1517,7 +1517,7 @@ msgstr ""
 "sinónimo de release-critical/other/all.html."
 
 #. type: textblock
-#: ../scripts/bts.pl:927
+#: ../scripts/bts.pl:910
 msgid ""
 "After the argument specifying what to display, you can optionally specify "
 "options to use to format the page or change what it displayed.  These are "
@@ -1535,7 +1535,7 @@ msgstr ""
 "relatório de bug."
 
 #. type: textblock
-#: ../scripts/bts.pl:934
+#: ../scripts/bts.pl:917
 msgid ""
 "If caching has been enabled (that is, B<--no-cache> has not been used, and "
 "B<BTS_CACHE> has not been set to B<no>), then any page requested by B<bts "
@@ -1560,7 +1560,7 @@ msgstr ""
 "descarga inicial, mesmo que tenha sido acedido entretanto."
 
 #. type: textblock
-#: ../scripts/bts.pl:945
+#: ../scripts/bts.pl:928
 msgid ""
 "Any other B<bts> commands following this on the command line will be "
 "executed after the browser has been exited."
@@ -1569,7 +1569,7 @@ msgstr ""
 "executados após o navegador ter terminado."
 
 #. type: textblock
-#: ../scripts/bts.pl:948
+#: ../scripts/bts.pl:931
 msgid ""
 "The desired browser can be specified and configured by setting the "
 "B<BROWSER> environment variable.  The conventions follow those defined by "
@@ -1582,7 +1582,7 @@ msgstr ""
 "relevante."
 
 #. type: textblock
-#: ../scripts/bts.pl:953
+#: ../scripts/bts.pl:936
 msgid ""
 "The value of B<BROWSER> may consist of a colon-separated series of browser "
 "command parts. These should be tried in order until one succeeds. Each "
@@ -1600,7 +1600,7 @@ msgstr ""
 "substituída por um único %."
 
 #. type: textblock
-#: ../scripts/bts.pl:961
+#: ../scripts/bts.pl:944
 msgid ""
 "Rationale: We need to be able to specify multiple browser commands so "
 "programs obeying this convention can do the right thing in either X or "
@@ -1620,23 +1620,23 @@ msgstr ""
 "na string."
 
 #. type: textblock
-#: ../scripts/bts.pl:969
+#: ../scripts/bts.pl:952
 msgid "For example, on most Linux systems a good thing to do would be:"
 msgstr ""
 "Por exemplo, na maioria dos sistemas Linux uma coisa boa a fazer seria:"
 
 #. type: textblock
-#: ../scripts/bts.pl:971
+#: ../scripts/bts.pl:954
 msgid "BROWSER='mozilla -raise -remote \"openURL(%s,new-window)\":links'"
 msgstr "BROWSER='mozilla -raise -remote \"openURL(%s,new-window)\":links'"
 
 #. type: =item
-#: ../scripts/bts.pl:1048
+#: ../scripts/bts.pl:1031
 msgid "B<select> [I<key>B<:>I<value> ...]"
 msgstr "B<select> [I<key>B<:>I<value> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1050
+#: ../scripts/bts.pl:1033
 msgid ""
 "Uses the SOAP interface to output a list of bugs which match the given "
 "selection requirements."
@@ -1645,78 +1645,78 @@ msgstr ""
 "requerimentos de selecção fornecidos."
 
 #. type: textblock
-#: ../scripts/bts.pl:1053
+#: ../scripts/bts.pl:1036
 msgid "The following keys are allowed, and may be given multiple times."
 msgstr "São aceites as seguinte chaves, e podem ser dadas várias vezes."
 
 #. type: =item
-#: ../scripts/bts.pl:1057 ../scripts/bts.pl:1932
+#: ../scripts/bts.pl:1040 ../scripts/bts.pl:1915
 #: ../scripts/who-permits-upload.pl:92
 msgid "B<package>"
 msgstr "B<package>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1059 ../scripts/bts.pl:1934
+#: ../scripts/bts.pl:1042 ../scripts/bts.pl:1917
 msgid "Binary package name."
 msgstr "Nome do pacote binário."
 
 #. type: =item
-#: ../scripts/bts.pl:1061 ../scripts/bts.pl:1936
+#: ../scripts/bts.pl:1044 ../scripts/bts.pl:1919
 msgid "B<source>"
 msgstr "B<source>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1063 ../scripts/bts.pl:1938
+#: ../scripts/bts.pl:1046 ../scripts/bts.pl:1921
 msgid "Source package name."
 msgstr "Nome do pacote fonte."
 
 #. type: =item
-#: ../scripts/bts.pl:1065
+#: ../scripts/bts.pl:1048
 msgid "B<maintainer>"
 msgstr "B<maintainer>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1067
+#: ../scripts/bts.pl:1050
 msgid "E-mail address of the maintainer."
 msgstr "Endereço de e-mail do maintainer."
 
 #. type: =item
-#: ../scripts/bts.pl:1069 ../scripts/bts.pl:1916
+#: ../scripts/bts.pl:1052 ../scripts/bts.pl:1899
 msgid "B<submitter>"
 msgstr "B<submitter>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1071 ../scripts/bts.pl:1918
+#: ../scripts/bts.pl:1054 ../scripts/bts.pl:1901
 msgid "E-mail address of the submitter."
 msgstr "Endereço de e-mail de quem submeteu."
 
 #. type: =item
-#: ../scripts/bts.pl:1073 ../scripts/bts.pl:1944
+#: ../scripts/bts.pl:1056 ../scripts/bts.pl:1927
 msgid "B<severity>"
 msgstr "B<severity>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1075 ../scripts/bts.pl:1946
+#: ../scripts/bts.pl:1058 ../scripts/bts.pl:1929
 msgid "Bug severity."
 msgstr "Severidade do bug."
 
 #. type: =item
-#: ../scripts/bts.pl:1077
+#: ../scripts/bts.pl:1060
 msgid "B<status>"
 msgstr "B<status>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1079
+#: ../scripts/bts.pl:1062
 msgid "Status of the bug.  One of B<open>, B<done>, or B<forwarded>."
 msgstr "Estado do bug. Um de B<open>, B<done>, ou B<forwarded>."
 
 #. type: =item
-#: ../scripts/bts.pl:1081 ../scripts/bts.pl:1940
+#: ../scripts/bts.pl:1064 ../scripts/bts.pl:1923
 msgid "B<tag>"
 msgstr "B<tag>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1083
+#: ../scripts/bts.pl:1066
 msgid ""
 "Tags applied to the bug. If B<users> is specified, may include usertags in "
 "addition to the standard tags."
@@ -1725,62 +1725,62 @@ msgstr ""
 "etiquetas de utilizador adicionalmente às etiquetas standard."
 
 #. type: =item
-#: ../scripts/bts.pl:1086 ../scripts/bts.pl:1948
+#: ../scripts/bts.pl:1069 ../scripts/bts.pl:1931
 msgid "B<owner>"
 msgstr "B<owner>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1088 ../scripts/bts.pl:1950
+#: ../scripts/bts.pl:1071 ../scripts/bts.pl:1933
 msgid "Bug's owner."
 msgstr "Dono do bug."
 
 #. type: =item
-#: ../scripts/bts.pl:1090
+#: ../scripts/bts.pl:1073
 msgid "B<correspondent>"
 msgstr "B<correspondent>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1092
+#: ../scripts/bts.pl:1075
 msgid "Address of someone who sent mail to the log."
 msgstr "Endereço de alguém que enviou mail para o relatório."
 
 #. type: =item
-#: ../scripts/bts.pl:1094 ../scripts/bts.pl:1952
+#: ../scripts/bts.pl:1077 ../scripts/bts.pl:1935
 msgid "B<affects>"
 msgstr "B<affects>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1096
+#: ../scripts/bts.pl:1079
 msgid "Bugs which affect this package."
 msgstr "Bugs que afectam este pacote."
 
 #. type: =item
-#: ../scripts/bts.pl:1098
+#: ../scripts/bts.pl:1081
 msgid "B<bugs>"
 msgstr "B<bugs>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1100
+#: ../scripts/bts.pl:1083
 msgid "List of bugs to search within."
 msgstr "Lista de bugs para procurar dentro."
 
 #. type: =item
-#: ../scripts/bts.pl:1102
+#: ../scripts/bts.pl:1085
 msgid "B<users>"
 msgstr "B<users>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1104
+#: ../scripts/bts.pl:1087
 msgid "Users to use when looking up usertags."
 msgstr "Utilizadores a usar quando procura por usertags."
 
 #. type: =item
-#: ../scripts/bts.pl:1106 ../scripts/bts.pl:1956
+#: ../scripts/bts.pl:1089 ../scripts/bts.pl:1939
 msgid "B<archive>"
 msgstr "B<archive>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1108 ../scripts/bts.pl:1958
+#: ../scripts/bts.pl:1091 ../scripts/bts.pl:1941
 msgid ""
 "Whether to search archived bugs or normal bugs; defaults to B<0> (i.e. only "
 "search normal bugs). As a special case, if archive is B<both>, both archived "
@@ -1791,7 +1791,7 @@ msgstr ""
 "for B<both>, são retornados tanto bugs arquivados como não arquivados."
 
 #. type: textblock
-#: ../scripts/bts.pl:1114
+#: ../scripts/bts.pl:1097
 msgid ""
 "For example, to select the set of bugs submitted by jrandomdeveloper@example."
 "com and tagged B<wontfix>, one would use"
@@ -1800,12 +1800,12 @@ msgstr ""
 "jrandomdeveloper@example.com e apontar a B<wontfix>, deverá ser usado"
 
 #. type: textblock
-#: ../scripts/bts.pl:1117
+#: ../scripts/bts.pl:1100
 msgid "bts select submitter:jrandomdeveloper@example.com tag:wontfix"
 msgstr "bts select submitter:jrandomdeveloper@example.com tag:wontfix"
 
 #. type: textblock
-#: ../scripts/bts.pl:1119 ../scripts/bts.pl:1970
+#: ../scripts/bts.pl:1102 ../scripts/bts.pl:1953
 msgid ""
 "If a key is used multiple times then the set of bugs selected includes those "
 "matching any of the supplied values; for example"
@@ -1815,18 +1815,18 @@ msgstr ""
 "exemplo"
 
 #. type: textblock
-#: ../scripts/bts.pl:1122
+#: ../scripts/bts.pl:1105
 msgid "bts select package:foo severity:wishlist severity:minor"
 msgstr "bts select package:foo severity:wishlist severity:minor"
 
 #. type: textblock
-#: ../scripts/bts.pl:1124
+#: ../scripts/bts.pl:1107
 msgid "returns all bugs of package foo with either wishlist or minor severity."
 msgstr ""
 "retorna todos os bugs do pacote foo seja com severidade wishlist ou minor."
 
 #. type: =item
-#: ../scripts/bts.pl:1137
+#: ../scripts/bts.pl:1120
 msgid ""
 "B<status> [I<bug> | B<file:>I<file> | B<fields:>I<field>[B<,>I<field> ...] | "
 "B<verbose>] ..."
@@ -1835,7 +1835,7 @@ msgstr ""
 "B<verbose>] ..."
 
 #. type: textblock
-#: ../scripts/bts.pl:1139
+#: ../scripts/bts.pl:1122
 msgid ""
 "Uses the SOAP interface to output status information for the given bugs (or "
 "as read from the listed files -- use B<-> to indicate STDIN)."
@@ -1845,18 +1845,18 @@ msgstr ""
 "STDIN)."
 
 #. type: textblock
-#: ../scripts/bts.pl:1142
+#: ../scripts/bts.pl:1125
 msgid "By default, all populated fields for a bug are displayed."
 msgstr ""
 "Por predefinição, são mostrados todos os campos preenchidos para um bug."
 
 #. type: textblock
-#: ../scripts/bts.pl:1144
+#: ../scripts/bts.pl:1127
 msgid "If B<verbose> is given, empty fields will also be displayed."
 msgstr "Se for dado <verbose>, são também mostrados os campos vazios."
 
 #. type: textblock
-#: ../scripts/bts.pl:1146
+#: ../scripts/bts.pl:1129
 msgid ""
 "If B<fields> is given, only those fields will be displayed.  No validity "
 "checking is performed on any specified fields."
@@ -1865,12 +1865,12 @@ msgstr ""
 "verificação de validade é executada em nenhum dos campos especificados."
 
 #. type: =item
-#: ../scripts/bts.pl:1218
+#: ../scripts/bts.pl:1201
 msgid "B<clone> I<bug> I<new_ID> [I<new_ID> ...]"
 msgstr "B<clone> I<bug> I<new_ID> [I<new_ID> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1220
+#: ../scripts/bts.pl:1203
 msgid ""
 "The B<clone> control command allows you to duplicate a I<bug> report. It is "
 "useful in the case where a single report actually indicates that multiple "
@@ -1886,12 +1886,12 @@ msgstr ""
 "novo ID."
 
 #. type: =item
-#: ../scripts/bts.pl:1270
+#: ../scripts/bts.pl:1253
 msgid "B<done> I<bug> [I<version>]"
 msgstr "B<done> I<bug> [I<version>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1272
+#: ../scripts/bts.pl:1255
 msgid ""
 "Mark a I<bug> as Done. This forces interactive mode since done messages "
 "should include an explanation why the bug is being closed.  You should "
@@ -1903,22 +1903,22 @@ msgstr ""
 "possível."
 
 #. type: =item
-#: ../scripts/bts.pl:1290
+#: ../scripts/bts.pl:1273
 msgid "B<reopen> I<bug> [I<submitter>]"
 msgstr "B<reopen> I<bug> [I<submitter>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1292
+#: ../scripts/bts.pl:1275
 msgid "Reopen a I<bug>, with optional I<submitter>."
 msgstr "Reabre um I<bug>, com I<submitter> opcional."
 
 #. type: =item
-#: ../scripts/bts.pl:1303
+#: ../scripts/bts.pl:1286
 msgid "B<archive> I<bug>"
 msgstr "B<archive> I<bug>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1305
+#: ../scripts/bts.pl:1288
 msgid ""
 "Archive a I<bug> that has previously been archived but is currently not.  "
 "The I<bug> must fulfill all of the requirements for archiving with the "
@@ -1929,49 +1929,49 @@ msgstr ""
 "excepção daqueles que são baseados em tempo."
 
 #. type: =item
-#: ../scripts/bts.pl:1317
+#: ../scripts/bts.pl:1300
 msgid "B<unarchive> I<bug>"
 msgstr "B<unarchive> I<bug>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1319
+#: ../scripts/bts.pl:1302
 msgid "Unarchive a I<bug> that is currently archived."
 msgstr "Desarquiva um I<bug> que está presentemente arquivado."
 
 #. type: =item
-#: ../scripts/bts.pl:1329
+#: ../scripts/bts.pl:1312
 msgid "B<retitle> I<bug> I<title>"
 msgstr "B<retitle> I<bug> I<title>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1331
+#: ../scripts/bts.pl:1314
 msgid "Change the I<title> of the I<bug>."
 msgstr "Muda o I<title> (título) do I<bug>."
 
 #. type: =item
-#: ../scripts/bts.pl:1344
+#: ../scripts/bts.pl:1327
 msgid "B<summary> I<bug> [I<messagenum>]"
 msgstr "B<summary> I<bug> [I<messagenum>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1346
+#: ../scripts/bts.pl:1329
 msgid "Select a message number that should be used as the summary of a I<bug>."
 msgstr ""
 "Seleciona um número de mensagem que deve ser usada como o sumário de um "
 "I<bug>."
 
 #. type: textblock
-#: ../scripts/bts.pl:1349
+#: ../scripts/bts.pl:1332
 msgid "If no message number is given, the summary is cleared."
 msgstr "Se nenhum número de mensagem for dado, o sumário é limpo."
 
 #. type: =item
-#: ../scripts/bts.pl:1360
+#: ../scripts/bts.pl:1343
 msgid "B<submitter> I<bug> [I<bug> ...] I<submitter-email>"
 msgstr "B<submitter> I<bug> [I<bug> ...] I<submitter-email>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1362
+#: ../scripts/bts.pl:1345
 msgid ""
 "Change the submitter address of a I<bug> or a number of bugs, with B<!> "
 "meaning `use the address on the current email as the new submitter address'."
@@ -1980,12 +1980,12 @@ msgstr ""
 "significar `usar o endereço em email actual como o novo endereço a usar'."
 
 #. type: =item
-#: ../scripts/bts.pl:1380
+#: ../scripts/bts.pl:1363
 msgid "B<reassign> I<bug> [I<bug> ...] I<package> [I<version>]"
 msgstr "B<reassign> I<bug> [I<bug> ...] I<package> [I<version>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1382
+#: ../scripts/bts.pl:1365
 msgid ""
 "Reassign a I<bug> or a number of bugs to a different I<package>.  The "
 "I<version> field is optional; see the explanation at L<https://www.debian."
@@ -1996,12 +1996,12 @@ msgstr ""
 "server-control>."
 
 #. type: =item
-#: ../scripts/bts.pl:1414
+#: ../scripts/bts.pl:1397
 msgid "B<found> I<bug> [I<version>]"
 msgstr "B<found> I<bug> [I<version>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1416
+#: ../scripts/bts.pl:1399
 msgid ""
 "Indicate that a I<bug> was found to exist in a particular package version.  "
 "Without I<version>, the list of fixed versions is cleared and the bug is "
@@ -2012,12 +2012,12 @@ msgstr ""
 "reaberto.."
 
 #. type: =item
-#: ../scripts/bts.pl:1434
+#: ../scripts/bts.pl:1417
 msgid "B<notfound> I<bug> I<version>"
 msgstr "B<notfound> I<bug> I<version>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1436
+#: ../scripts/bts.pl:1419
 msgid ""
 "Remove the record that I<bug> was encountered in the given version of the "
 "package to which it is assigned."
@@ -2026,12 +2026,12 @@ msgstr ""
 "qual foi atribuído."
 
 #. type: =item
-#: ../scripts/bts.pl:1449
+#: ../scripts/bts.pl:1432
 msgid "B<fixed> I<bug> I<version>"
 msgstr "B<fixed> I<bug> I<version>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1451
+#: ../scripts/bts.pl:1434
 msgid ""
 "Indicate that a I<bug> was fixed in a particular package version, without "
 "affecting the I<bug>'s open/closed status."
@@ -2040,12 +2040,12 @@ msgstr ""
 "afectar o estado do aberto/fechado do I<bug>."
 
 #. type: =item
-#: ../scripts/bts.pl:1463
+#: ../scripts/bts.pl:1446
 msgid "B<notfixed> I<bug> I<version>"
 msgstr "B<notfixed> I<bug> I<version>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1465
+#: ../scripts/bts.pl:1448
 msgid ""
 "Remove the record that a I<bug> was fixed in the given version of the "
 "package to which it is assigned."
@@ -2054,7 +2054,7 @@ msgstr ""
 "qual foi atribuído."
 
 #. type: textblock
-#: ../scripts/bts.pl:1468
+#: ../scripts/bts.pl:1451
 msgid ""
 "This is equivalent to the sequence of commands \"B<found> I<bug> "
 "I<version>\", \"B<notfound> I<bug> I<version>\"."
@@ -2063,24 +2063,24 @@ msgstr ""
 "\"B<notfound> I<bug> I<version>\"."
 
 #. type: =item
-#: ../scripts/bts.pl:1481
+#: ../scripts/bts.pl:1464
 msgid "B<block> I<bug> B<by>|B<with> I<bug> [I<bug> ...]"
 msgstr "B<block> I<bug> B<by>|B<with> I<bug> [I<bug> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1483
+#: ../scripts/bts.pl:1466
 msgid "Note that a I<bug> is blocked from being fixed by a set of other bugs."
 msgstr ""
 "Nota que um I<bug> fica bloqueado de ser corrigido por um conjunto de outros "
 "bugs."
 
 #. type: =item
-#: ../scripts/bts.pl:1503
+#: ../scripts/bts.pl:1486
 msgid "B<unblock> I<bug> B<by>|B<with> I<bug> [I<bug> ...]"
 msgstr "B<unblock> I<bug> B<by>|B<with> I<bug> [I<bug> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1505
+#: ../scripts/bts.pl:1488
 msgid ""
 "Note that a I<bug> is no longer blocked from being fixed by a set of other "
 "bugs."
@@ -2089,22 +2089,22 @@ msgstr ""
 "de outros bugs."
 
 #. type: =item
-#: ../scripts/bts.pl:1525
+#: ../scripts/bts.pl:1508
 msgid "B<merge> I<bug> I<bug> [I<bug> ...]"
 msgstr "B<merge> I<bug> I<bug> [I<bug> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1527
+#: ../scripts/bts.pl:1510
 msgid "Merge a set of bugs together."
 msgstr "Funde um conjunto de bugs juntamente."
 
 #. type: =item
-#: ../scripts/bts.pl:1544
+#: ../scripts/bts.pl:1527
 msgid "B<forcemerge> I<bug> I<bug> [I<bug> ...]"
 msgstr "B<forcemerge> I<bug> I<bug> [I<bug> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1546
+#: ../scripts/bts.pl:1529
 msgid ""
 "Forcibly merge a set of bugs together. The first I<bug> listed is the master "
 "bug, and its settings (those which must be equal in a normal B<merge>) are "
@@ -2115,27 +2115,27 @@ msgstr ""
 "normal) são atribuídas aos bugs listados a seguir."
 
 #. type: =item
-#: ../scripts/bts.pl:1565
+#: ../scripts/bts.pl:1548
 msgid "B<unmerge> I<bug>"
 msgstr "B<unmerge> I<bug>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1567
+#: ../scripts/bts.pl:1550
 msgid "Unmerge a I<bug>."
 msgstr "Desfaz a fusão de um I<bug>."
 
 #. type: =item
-#: ../scripts/bts.pl:1577
+#: ../scripts/bts.pl:1560
 msgid "B<tag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgstr "B<tag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:1579
+#: ../scripts/bts.pl:1562
 msgid "B<tags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgstr "B<tags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1581
+#: ../scripts/bts.pl:1564
 msgid ""
 "Set or unset a I<tag> on a I<bug>. The tag may either be the exact tag name "
 "or it may be abbreviated to any unique tag substring. (So using B<fixed> "
@@ -2153,7 +2153,7 @@ msgstr ""
 "bandeira B<=> seja usada, onde o comando"
 
 #. type: verbatim
-#: ../scripts/bts.pl:1588
+#: ../scripts/bts.pl:1571
 #, no-wrap
 msgid ""
 "  bts tags <bug> =\n"
@@ -2163,12 +2163,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/bts.pl:1590
+#: ../scripts/bts.pl:1573
 msgid "will remove all tags from the specified I<bug>."
 msgstr "irá remover todas as etiquetas do I<bug> especificado."
 
 #. type: textblock
-#: ../scripts/bts.pl:1592
+#: ../scripts/bts.pl:1575
 msgid ""
 "Adding/removing the B<security> tag will add \"team\\@security.debian.org\" "
 "to the Cc list of the control email."
@@ -2177,7 +2177,7 @@ msgstr ""
 "debian.org\" à lista Cc do email de controle."
 
 #. type: textblock
-#: ../scripts/bts.pl:1595
+#: ../scripts/bts.pl:1578
 msgid ""
 "The list of valid tags and their significance is available at L<https://www."
 "debian.org/Bugs/Developer#tags>. The current valid tags are:"
@@ -2187,7 +2187,7 @@ msgstr ""
 "válidas são:"
 
 #. type: textblock
-#: ../scripts/bts.pl:1599
+#: ../scripts/bts.pl:1582
 msgid ""
 "patch, wontfix, moreinfo, unreproducible, fixed, help, security, upstream, "
 "pending, d-i, confirmed, ipv6, lfs, fixed-upstream, l10n, newcomer, a11y, "
@@ -2198,7 +2198,7 @@ msgstr ""
 "ftbfs"
 
 #. type: textblock
-#: ../scripts/bts.pl:1603
+#: ../scripts/bts.pl:1586
 msgid ""
 "There is also a tag for each release of Debian since \"potato\". Note that "
 "this list may be out of date, see the website for the most up to date source."
@@ -2208,12 +2208,12 @@ msgstr ""
 "fonte mais atualizada."
 
 #. type: =item
-#: ../scripts/bts.pl:1688
+#: ../scripts/bts.pl:1671
 msgid "B<affects> I<bug> [B<+>|B<->|B<=>] I<package> [I<package> ...]"
 msgstr "B<affects> I<bug> [B<+>|B<->|B<=>] I<package> [I<package> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1690
+#: ../scripts/bts.pl:1673
 msgid ""
 "Indicates that a I<bug> affects a I<package> other than that against which "
 "it is filed, causing the I<bug> to be listed by default in the I<package> "
@@ -2231,7 +2231,7 @@ msgstr ""
 "comando"
 
 #. type: verbatim
-#: ../scripts/bts.pl:1696
+#: ../scripts/bts.pl:1679
 #, no-wrap
 msgid ""
 "  bts affects <bug> =\n"
@@ -2241,34 +2241,34 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/bts.pl:1698
+#: ../scripts/bts.pl:1681
 msgid "will remove all indications that I<bug> affects other packages."
 msgstr "irá remover todas as indicações em que o I<bug> afecta outros pacotes."
 
 #. type: =item
-#: ../scripts/bts.pl:1732
+#: ../scripts/bts.pl:1715
 msgid "B<user> I<email>"
 msgstr "B<user> I<email>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1734
+#: ../scripts/bts.pl:1717
 msgid "Specify a user I<email> address before using the B<usertags> command."
 msgstr ""
 "Especifica um endereço I<email> de utilizador antes de usar o comando "
 "B<usertags>."
 
 #. type: =item
-#: ../scripts/bts.pl:1751
+#: ../scripts/bts.pl:1734
 msgid "B<usertag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgstr "B<usertag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:1753
+#: ../scripts/bts.pl:1736
 msgid "B<usertags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgstr "B<usertags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1755
+#: ../scripts/bts.pl:1738
 msgid ""
 "Set or unset a user tag on a I<bug>. The I<tag> must be the exact tag name "
 "wanted; there are no defaults or checking of tag names.  Multiple tags may "
@@ -2283,7 +2283,7 @@ msgstr ""
 "de ser especificada, a menos que a bandeira B<=> seja usada, onde o comando"
 
 #. type: verbatim
-#: ../scripts/bts.pl:1761
+#: ../scripts/bts.pl:1744
 #, no-wrap
 msgid ""
 "  bts usertags <bug> =\n"
@@ -2293,17 +2293,17 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/bts.pl:1763
+#: ../scripts/bts.pl:1746
 msgid "will remove all user tags from the specified I<bug>."
 msgstr "irá remover todas as etiquetas de utilizador do I<bug> especificado."
 
 #. type: =item
-#: ../scripts/bts.pl:1793
+#: ../scripts/bts.pl:1776
 msgid "B<claim> I<bug> [I<claim>]"
 msgstr "B<claim> I<bug> [I<claim>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1795
+#: ../scripts/bts.pl:1778
 msgid ""
 "Record that you have claimed a I<bug> (e.g. for a bug squashing party).  "
 "I<claim> should be a unique token allowing the bugs you have claimed to be "
@@ -2314,7 +2314,7 @@ msgstr ""
 "reivindicou sejam identificados; é muitas vezes usado um endereço de e-mail."
 
 #. type: textblock
-#: ../scripts/bts.pl:1799 ../scripts/bts.pl:1819
+#: ../scripts/bts.pl:1782 ../scripts/bts.pl:1802
 msgid ""
 "If no I<claim> is specified, the environment variable B<DEBEMAIL> or "
 "B<EMAIL> (checked in that order) is used."
@@ -2323,22 +2323,22 @@ msgstr ""
 "ou B<EMAIL>."
 
 #. type: =item
-#: ../scripts/bts.pl:1815
+#: ../scripts/bts.pl:1798
 msgid "B<unclaim> I<bug> [I<claim>]"
 msgstr "B<unclaim> I<bug> [I<claim>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1817
+#: ../scripts/bts.pl:1800
 msgid "Remove the record that you have claimed a bug."
 msgstr "Remove o registo que você reivindicou um bug. "
 
 #. type: =item
-#: ../scripts/bts.pl:1835
+#: ../scripts/bts.pl:1818
 msgid "B<severity> I<bug> I<severity>"
 msgstr "B<severity> I<bug> I<severity>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1837
+#: ../scripts/bts.pl:1820
 msgid ""
 "Change the I<severity> of a I<bug>. Available severities are: B<wishlist>, "
 "B<minor>, B<normal>, B<important>, B<serious>, B<grave>, B<critical>. The "
@@ -2349,12 +2349,12 @@ msgstr ""
 "B<critical>. A severidade pode ser abreviada para qualquer substring única."
 
 #. type: =item
-#: ../scripts/bts.pl:1857
+#: ../scripts/bts.pl:1840
 msgid "B<forwarded> I<bug> I<address>"
 msgstr "B<forwarded> I<bug> I<address>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1859
+#: ../scripts/bts.pl:1842
 msgid ""
 "Mark the I<bug> as forwarded to the given I<address> (usually an email "
 "address or a URL for an upstream bug tracker)."
@@ -2363,22 +2363,22 @@ msgstr ""
 "endereço de email ou um URL para um seguidor de bugs do autor)."
 
 #. type: =item
-#: ../scripts/bts.pl:1879
+#: ../scripts/bts.pl:1862
 msgid "B<notforwarded> I<bug>"
 msgstr "B<notforwarded> I<bug>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1881
+#: ../scripts/bts.pl:1864
 msgid "Mark a I<bug> as not forwarded."
 msgstr "Marca um I<bug> como não reencaminhado."
 
 #. type: =item
-#: ../scripts/bts.pl:1891
+#: ../scripts/bts.pl:1874
 msgid "B<package> [I<package> ...]"
 msgstr "B<package> [I<package> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:1893
+#: ../scripts/bts.pl:1876
 msgid ""
 "The following commands will only apply to bugs against the listed "
 "I<package>s; this acts as a safety mechanism for the BTS.  If no packages "
@@ -2389,12 +2389,12 @@ msgstr ""
 "pacote estiver listado, esta verificação é desligada outra vez."
 
 #. type: =item
-#: ../scripts/bts.pl:1907
+#: ../scripts/bts.pl:1890
 msgid "B<limit> [I<key>[B<:>I<value>]] ..."
 msgstr "B<limit> [I<key>[B<:>I<value>]] ..."
 
 #. type: textblock
-#: ../scripts/bts.pl:1909
+#: ../scripts/bts.pl:1892
 msgid ""
 "The following commands will only apply to bugs which meet the specified "
 "criterion; this acts as a safety mechanism for the BTS.  If no I<value>s are "
@@ -2407,47 +2407,47 @@ msgstr ""
 "novo. Se nenhuma I<key>s for especificada, todos os limites são reiniciados."
 
 #. type: =item
-#: ../scripts/bts.pl:1920
+#: ../scripts/bts.pl:1903
 msgid "B<date>"
 msgstr "B<date>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1922
+#: ../scripts/bts.pl:1905
 msgid "Date the bug was submitted."
 msgstr "Data em que o bug foi submetido."
 
 #. type: =item
-#: ../scripts/bts.pl:1924
+#: ../scripts/bts.pl:1907
 msgid "B<subject>"
 msgstr "B<subject>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1926
+#: ../scripts/bts.pl:1909
 msgid "Subject of the bug."
 msgstr "Assunto do bug."
 
 #. type: =item
-#: ../scripts/bts.pl:1928
+#: ../scripts/bts.pl:1911
 msgid "B<msgid>"
 msgstr "B<msgid>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1930
+#: ../scripts/bts.pl:1913
 msgid "Message-id of the initial bug report."
 msgstr "Id de mensagem do relatório de bug inicial."
 
 #. type: textblock
-#: ../scripts/bts.pl:1942
+#: ../scripts/bts.pl:1925
 msgid "Tags applied to the bug."
 msgstr "Etiquetas aplicadas ao bug."
 
 #. type: textblock
-#: ../scripts/bts.pl:1954
+#: ../scripts/bts.pl:1937
 msgid "Bugs affecting this package."
 msgstr "Bugs que afectam este pacote."
 
 #. type: textblock
-#: ../scripts/bts.pl:1964
+#: ../scripts/bts.pl:1947
 msgid ""
 "For example, to limit the set of bugs affected by the subsequent control "
 "commands to those submitted by jrandomdeveloper@example.com and tagged "
@@ -2458,17 +2458,17 @@ msgstr ""
 "e etiquetados B<wontfix>, pode-se usar"
 
 #. type: textblock
-#: ../scripts/bts.pl:1968
+#: ../scripts/bts.pl:1951
 msgid "bts limit submitter:jrandomdeveloper@example.com tag:wontfix"
 msgstr "bts limit submitter:jrandomdeveloper@example.com tag:wontfix"
 
 #. type: textblock
-#: ../scripts/bts.pl:1973
+#: ../scripts/bts.pl:1956
 msgid "bts limit package:foo severity:wishlist severity:minor"
 msgstr "bts limit package:foo severity:wishlist severity:minor"
 
 #. type: textblock
-#: ../scripts/bts.pl:1975
+#: ../scripts/bts.pl:1958
 msgid ""
 "only applies the subsequent control commands to bugs of package foo with "
 "either B<wishlist> or B<minor> severity."
@@ -2477,12 +2477,12 @@ msgstr ""
 "severidade ou B<wishlist> ou B<minor>."
 
 #. type: =item
-#: ../scripts/bts.pl:2050
+#: ../scripts/bts.pl:2033
 msgid "B<owner> I<bug> I<owner-email>"
 msgstr "B<owner> I<bug> I<owner-email>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2052
+#: ../scripts/bts.pl:2035
 msgid ""
 "Change the \"owner\" address of a I<bug>, with B<!> meaning `use the address "
 "on the current email as the new owner address'."
@@ -2491,27 +2491,27 @@ msgstr ""
 "endereço do email actual como o endereço novo do dono'."
 
 #. type: textblock
-#: ../scripts/bts.pl:2055
+#: ../scripts/bts.pl:2038
 msgid "The owner of a bug accepts responsibility for dealing with it."
 msgstr "O dono de um bug aceita a responsabilidade de lidar com ele."
 
 #. type: =item
-#: ../scripts/bts.pl:2067
+#: ../scripts/bts.pl:2050
 msgid "B<noowner> I<bug>"
 msgstr "B<noowner> I<bug>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2069
+#: ../scripts/bts.pl:2052
 msgid "Mark a bug as having no \"owner\"."
 msgstr "Marca um bug como não tendo \"owner\" (dono)."
 
 #. type: =item
-#: ../scripts/bts.pl:2079
+#: ../scripts/bts.pl:2062
 msgid "B<subscribe> I<bug> [I<email>]"
 msgstr "B<subscribe> I<bug> [I<email>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2081
+#: ../scripts/bts.pl:2064
 msgid ""
 "Subscribe the given I<email> address to the specified I<bug> report.  If no "
 "email address is specified, the environment variable B<DEBEMAIL> or B<EMAIL> "
@@ -2525,7 +2525,7 @@ msgstr ""
 "endereço predefinido."
 
 #. type: textblock
-#: ../scripts/bts.pl:2086
+#: ../scripts/bts.pl:2069
 msgid ""
 "After executing this command, you will be sent a subscription confirmation "
 "to which you have to reply.  When subscribed to a bug report, you receive "
@@ -2538,12 +2538,12 @@ msgstr ""
 "para cancelar a subscrição."
 
 #. type: =item
-#: ../scripts/bts.pl:2109
+#: ../scripts/bts.pl:2092
 msgid "B<unsubscribe> I<bug> [I<email>]"
 msgstr "B<unsubscribe> I<bug> [I<email>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2111
+#: ../scripts/bts.pl:2094
 msgid ""
 "Unsubscribe the given email address from the specified bug report.  As with "
 "subscribe above, if no email address is specified, the environment variables "
@@ -2557,7 +2557,7 @@ msgstr ""
 "endereço de email, será usado o seu endereço predefinido."
 
 #. type: textblock
-#: ../scripts/bts.pl:2116
+#: ../scripts/bts.pl:2099
 msgid ""
 "After executing this command, you will be sent an unsubscription "
 "confirmation to which you have to reply. Use the B<subscribe> command to, "
@@ -2568,12 +2568,12 @@ msgstr ""
 "subscrever."
 
 #. type: =item
-#: ../scripts/bts.pl:2139
+#: ../scripts/bts.pl:2122
 msgid "B<reportspam> I<bug> ..."
 msgstr "B<reportspam> I<bug> ..."
 
 #. type: textblock
-#: ../scripts/bts.pl:2141
+#: ../scripts/bts.pl:2124
 msgid ""
 "The B<reportspam> command allows you to report a I<bug> report as containing "
 "spam.  It saves one from having to go to the bug web page to do so."
@@ -2583,17 +2583,17 @@ msgstr ""
 "fazer."
 
 #. type: =item
-#: ../scripts/bts.pl:2178
+#: ../scripts/bts.pl:2161
 msgid "B<spamreport> I<bug> ..."
 msgstr "B<spamreport> I<bug> ..."
 
 #. type: textblock
-#: ../scripts/bts.pl:2180
+#: ../scripts/bts.pl:2163
 msgid "B<spamreport> is a synonym for B<reportspam>."
 msgstr "B<spamreport> é um sinónimo de B<reportspam>."
 
 #. type: =item
-#: ../scripts/bts.pl:2188
+#: ../scripts/bts.pl:2171
 msgid ""
 "B<cache> [I<options>] [I<maint_email> | I<pkg> | B<src:>I<pkg> | B<from:"
 ">I<submitter>]"
@@ -2602,14 +2602,14 @@ msgstr ""
 ">I<submitter>]"
 
 #. type: =item
-#: ../scripts/bts.pl:2190
+#: ../scripts/bts.pl:2173
 msgid ""
 "B<cache> [I<options>] [B<release-critical> | B<release-critical/>... | B<RC>]"
 msgstr ""
 "B<cache> [I<options>] [B<release-critical> | B<release-critical/>... | B<RC>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2192
+#: ../scripts/bts.pl:2175
 msgid ""
 "Generate or update a cache of bug reports for the given email address or "
 "package. By default it downloads all bugs belonging to the email address in "
@@ -2633,12 +2633,12 @@ msgstr ""
 "B<XDG_CACHE_HOME> não estiver definido, em F<~/.cache/devscripts/bts/>."
 
 #. type: textblock
-#: ../scripts/bts.pl:2203
+#: ../scripts/bts.pl:2186
 msgid "You can use the cached bugs with the B<-o> switch. For example:"
 msgstr "Você pode usar os bugs em cache com o comutador B<-o>. Por exemplo:"
 
 #. type: verbatim
-#: ../scripts/bts.pl:2205
+#: ../scripts/bts.pl:2188
 #, no-wrap
 msgid ""
 "  bts -o bugs\n"
@@ -2650,7 +2650,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/bts.pl:2208
+#: ../scripts/bts.pl:2191
 msgid ""
 "Also, B<bts> will update the files in it in a piecemeal fashion as it "
 "downloads information from the BTS using the B<show> command. You might thus "
@@ -2665,7 +2665,7 @@ msgstr ""
 "frequentemente durante a semana."
 
 #. type: textblock
-#: ../scripts/bts.pl:2214
+#: ../scripts/bts.pl:2197
 msgid ""
 "Some options affect the behaviour of the B<cache> command.  The first is the "
 "setting of B<--cache-mode>, which controls how much B<bts> downloads of the "
@@ -2690,7 +2690,7 @@ msgstr ""
 "resolvidos devem ser descarregados durante a criação da cache."
 
 #. type: textblock
-#: ../scripts/bts.pl:2225
+#: ../scripts/bts.pl:2208
 msgid ""
 "Each of these is configurable from the configuration file, as described "
 "below.  They may also be specified after the B<cache> command as well as at "
@@ -2701,7 +2701,7 @@ msgstr ""
 "B<cache> assim como no inicio da linha de comandos."
 
 #. type: textblock
-#: ../scripts/bts.pl:2229
+#: ../scripts/bts.pl:2212
 msgid ""
 "Finally, B<-q> or B<--quiet> will suppress messages about caches being up-to-"
 "date, and giving the option twice will suppress all cache messages (except "
@@ -2712,7 +2712,7 @@ msgstr ""
 "mensagens de cache messages (excepto mensagens de erro)."
 
 #. type: textblock
-#: ../scripts/bts.pl:2233
+#: ../scripts/bts.pl:2216
 msgid ""
 "Beware of caching RC, though: it will take a LONG time! (With 1000+ RC bugs "
 "and a delay of 5 seconds between bugs, you're looking at a minimum of 1.5 "
@@ -2723,12 +2723,12 @@ msgstr ""
 "1,5 horas, e provavelmente muito mais do que isso.)"
 
 #. type: =item
-#: ../scripts/bts.pl:2368
+#: ../scripts/bts.pl:2351
 msgid "B<cleancache> I<package> | B<src:>I<package> | I<maintainer>"
 msgstr "B<cleancache> I<package> | B<src:>I<package> | I<maintainer>"
 
 #. type: =item
-#: ../scripts/bts.pl:2370
+#: ../scripts/bts.pl:2353
 msgid ""
 "B<cleancache from:>I<submitter> | B<tag:>I<tag> | B<usertag:>I<tag> | "
 "I<number> | B<ALL>"
@@ -2737,7 +2737,7 @@ msgstr ""
 "I<number> | B<ALL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2372
+#: ../scripts/bts.pl:2355
 msgid ""
 "Clean the cache for the specified I<package>, I<maintainer>, etc., as "
 "described above for the B<bugs> command, or clean the entire cache if B<ALL> "
@@ -2754,12 +2754,12 @@ msgstr ""
 "B<EMAIL>."
 
 #. type: =item
-#: ../scripts/bts.pl:2420
+#: ../scripts/bts.pl:2403
 msgid "B<listcachedbugs> [I<number>]"
 msgstr "B<listcachedbugs> [I<number>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2422
+#: ../scripts/bts.pl:2405
 msgid ""
 "List cached bug ids (intended to support bash completion). The optional "
 "number argument restricts the list to those bug ids that start with that "
@@ -2770,22 +2770,22 @@ msgstr ""
 "esse número."
 
 #. type: =item
-#: ../scripts/bts.pl:2454
+#: ../scripts/bts.pl:2437
 msgid "B<version>"
 msgstr "B<version>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2456
+#: ../scripts/bts.pl:2439
 msgid "Display version and copyright information."
 msgstr "Mostra informação de versão e copyright."
 
 #. type: =item
-#: ../scripts/bts.pl:2471
+#: ../scripts/bts.pl:2454
 msgid "B<help>"
 msgstr "B<help>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2473
+#: ../scripts/bts.pl:2456
 msgid ""
 "Display a short summary of commands, suspiciously similar to parts of this "
 "man page."
@@ -2794,19 +2794,19 @@ msgstr ""
 "manual."
 
 #. type: SH
-#: ../scripts/bts.pl:4220 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
+#: ../scripts/bts.pl:4188 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
 #: ../scripts/pts-subscribe.1:34
 #, no-wrap
 msgid "ENVIRONMENT VARIABLES"
 msgstr "VARIÁVEIS DE AMBIENTE"
 
 #. type: =item
-#: ../scripts/bts.pl:4224
+#: ../scripts/bts.pl:4192
 msgid "B<DEBEMAIL>"
 msgstr "B<DEBEMAIL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4226
+#: ../scripts/bts.pl:4194
 msgid ""
 "If this is set, the From: line in the email will be set to use this email "
 "address instead of your normal email address (as would be determined by "
@@ -2817,12 +2817,12 @@ msgstr ""
 "determinado por B<mail>)."
 
 #. type: =item
-#: ../scripts/bts.pl:4230
+#: ../scripts/bts.pl:4198
 msgid "B<DEBFULLNAME>"
 msgstr "B<DEBFULLNAME>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4232
+#: ../scripts/bts.pl:4200
 msgid ""
 "If B<DEBEMAIL> is set, B<DEBFULLNAME> is examined to determine the full name "
 "to use; if this is not set, B<bts> attempts to determine a name from your "
@@ -2833,12 +2833,12 @@ msgstr ""
 "determinar um nome a partir da sua entrada F<passwd>."
 
 #. type: =item
-#: ../scripts/bts.pl:4236
+#: ../scripts/bts.pl:4204
 msgid "B<BROWSER>"
 msgstr "B<BROWSER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4238
+#: ../scripts/bts.pl:4206
 msgid ""
 "If set, it specifies the browser to use for the B<show> and B<bugs> "
 "options.  See the description above."
@@ -2847,7 +2847,7 @@ msgstr ""
 "Veja a descrição em cima."
 
 #. type: SH
-#: ../scripts/bts.pl:4243 ../scripts/debc.1:102 ../scripts/debchange.1:405
+#: ../scripts/bts.pl:4211 ../scripts/debc.1:102 ../scripts/debchange.1:405
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
 #: ../scripts/debcommit.pl:104 ../scripts/debdiff.1:188 ../scripts/debi.1:109
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
@@ -2862,7 +2862,7 @@ msgid "CONFIGURATION VARIABLES"
 msgstr "VARIÁVEIS DE CONFIGURAÇÃO"
 
 #. type: textblock
-#: ../scripts/bts.pl:4245 ../scripts/debcommit.pl:106
+#: ../scripts/bts.pl:4213 ../scripts/debcommit.pl:106
 #: ../scripts/mass-bug.pl:143
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
@@ -2879,12 +2879,12 @@ msgstr ""
 "reconhecidas são:"
 
 #. type: =item
-#: ../scripts/bts.pl:4253
+#: ../scripts/bts.pl:4221
 msgid "B<BTS_OFFLINE>"
 msgstr "B<BTS_OFFLINE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4255
+#: ../scripts/bts.pl:4223
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--offline> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bugs> "
@@ -2897,12 +2897,12 @@ msgstr ""
 "cima para mais informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4260
+#: ../scripts/bts.pl:4228
 msgid "B<BTS_CACHE>"
 msgstr "B<BTS_CACHE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4262
+#: ../scripts/bts.pl:4230
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-cache> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bug> "
@@ -2915,12 +2915,12 @@ msgstr ""
 "B<show> em cima para mais informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4267
+#: ../scripts/bts.pl:4235
 msgid "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 msgstr "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 
 #. type: textblock
-#: ../scripts/bts.pl:4269
+#: ../scripts/bts.pl:4237
 msgid ""
 "How much of the BTS should we mirror when we are asked to cache something? "
 "Just the minimum, or also the mbox or the whole thing? The default is "
@@ -2934,12 +2934,12 @@ msgstr ""
 "Apenas tem efeito na cache. Veja o comando B<cache> para mais informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4275
+#: ../scripts/bts.pl:4243
 msgid "B<BTS_FORCE_REFRESH>"
 msgstr "B<BTS_FORCE_REFRESH>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4277
+#: ../scripts/bts.pl:4245
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--force-refresh> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -2952,12 +2952,12 @@ msgstr ""
 "informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4282
+#: ../scripts/bts.pl:4250
 msgid "B<BTS_MAIL_READER>"
 msgstr "B<BTS_MAIL_READER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4284
+#: ../scripts/bts.pl:4252
 msgid ""
 "If this is set, specifies a mail reader to use instead of B<mutt>.  Same as "
 "the B<--mailreader> command line option."
@@ -2966,13 +2966,13 @@ msgstr ""
 "B<mutt>. O mesmo que a opção de linha de comandos B<--mailreader>."
 
 #. type: TP
-#: ../scripts/bts.pl:4287 ../scripts/mass-bug.pl:151 ../scripts/nmudiff.1:117
+#: ../scripts/bts.pl:4255 ../scripts/mass-bug.pl:151 ../scripts/nmudiff.1:117
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4289 ../scripts/mass-bug.pl:153
+#: ../scripts/bts.pl:4257 ../scripts/mass-bug.pl:153
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of F</usr/"
 "sbin/sendmail>.  Same as the B<--sendmail> command line option."
@@ -2982,12 +2982,12 @@ msgstr ""
 "sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4292
+#: ../scripts/bts.pl:4260
 msgid "B<BTS_ONLY_NEW>"
 msgstr "B<BTS_ONLY_NEW>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4294
+#: ../scripts/bts.pl:4262
 msgid ""
 "Download only new bugs when caching. Do not check for updates in bugs we "
 "already have.  The default is B<no>.  Same as the B<--only-new> command line "
@@ -2998,12 +2998,12 @@ msgstr ""
 "de linha de comandos B<--only-new>."
 
 #. type: =item
-#: ../scripts/bts.pl:4298
+#: ../scripts/bts.pl:4266
 msgid "B<BTS_SMTP_HOST>"
 msgstr "B<BTS_SMTP_HOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4300
+#: ../scripts/bts.pl:4268
 msgid ""
 "If this is set, specifies an SMTP host to use for sending mail rather than "
 "using the B<sendmail> command.  Same as the B<--smtp-host> command line "
@@ -3014,7 +3014,7 @@ msgstr ""
 "comandos B<--smtp-host>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4304
+#: ../scripts/bts.pl:4272
 msgid ""
 "Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both "
 "are set, unless the B<--sendmail> option is used."
@@ -3023,12 +3023,12 @@ msgstr ""
 "estiverem definidas, a menos que seja usada a opção B<--sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4307
+#: ../scripts/bts.pl:4275
 msgid "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 msgstr "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4309
+#: ../scripts/bts.pl:4277
 msgid ""
 "If these options are set, then it is the same as the B<--smtp-username> and "
 "B<--smtp-password> options being used."
@@ -3037,22 +3037,22 @@ msgstr ""
 "smtp-username> e B<--smtp-password>."
 
 #. type: =item
-#: ../scripts/bts.pl:4312
+#: ../scripts/bts.pl:4280
 msgid "B<BTS_SMTP_HELO>"
 msgstr "B<BTS_SMTP_HELO>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4314
+#: ../scripts/bts.pl:4282
 msgid "Same as the B<--smtp-helo> command line option."
 msgstr "O mesmo que a opção de linha de comandos B<--smtp-helo>."
 
 #. type: =item
-#: ../scripts/bts.pl:4316
+#: ../scripts/bts.pl:4284
 msgid "B<BTS_INCLUDE_RESOLVED>"
 msgstr "B<BTS_INCLUDE_RESOLVED>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4318
+#: ../scripts/bts.pl:4286
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-include-resolved> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3065,12 +3065,12 @@ msgstr ""
 "informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4323
+#: ../scripts/bts.pl:4291
 msgid "B<BTS_SUPPRESS_ACKS>"
 msgstr "B<BTS_SUPPRESS_ACKS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4325
+#: ../scripts/bts.pl:4293
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--no-ack> command "
 "line parameter being used.  The default is B<no>."
@@ -3079,12 +3079,12 @@ msgstr ""
 "de linha de comandos B<--no-ack>. A predefinição é B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4328
+#: ../scripts/bts.pl:4296
 msgid "B<BTS_INTERACTIVE>"
 msgstr "B<BTS_INTERACTIVE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4330
+#: ../scripts/bts.pl:4298
 msgid ""
 "If this is set to B<yes> or B<force>, then it is the same as the B<--"
 "interactive> or B<--force-interactive> command line parameter being used.  "
@@ -3095,12 +3095,12 @@ msgstr ""
 "interactive>. A predefinição é B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4334
+#: ../scripts/bts.pl:4302
 msgid "B<BTS_DEFAULT_CC>"
 msgstr "B<BTS_DEFAULT_CC>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4336
+#: ../scripts/bts.pl:4304
 msgid ""
 "Specify a list of e-mail addresses to which a carbon copy of the generated e-"
 "mail to the control bot should automatically be sent."
@@ -3110,12 +3110,12 @@ msgstr ""
 "controle."
 
 #. type: =item
-#: ../scripts/bts.pl:4339
+#: ../scripts/bts.pl:4307
 msgid "B<BTS_SERVER>"
 msgstr "B<BTS_SERVER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4341
+#: ../scripts/bts.pl:4309
 msgid ""
 "Specify the name of a debbugs server which should be used instead of https://"
 "bugs.debian.org."
@@ -3124,7 +3124,7 @@ msgstr ""
 "https://bugs.debian.org."
 
 #. type: textblock
-#: ../scripts/bts.pl:4348
+#: ../scripts/bts.pl:4316
 msgid ""
 "Please see L<https://www.debian.org/Bugs/server-control> for more details on "
 "how to control the BTS using emails and L<https://www.debian.org/Bugs/> for "
@@ -3135,19 +3135,19 @@ msgstr ""
 "Bugs/> para mais informação sobre o BTS."
 
 #. type: textblock
-#: ../scripts/bts.pl:4352
+#: ../scripts/bts.pl:4320
 msgid "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 msgstr "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 
 #. type: =head1
-#: ../scripts/bts.pl:4354 ../scripts/chdist.pl:131 ../scripts/debsnap.1:146
+#: ../scripts/bts.pl:4322 ../scripts/chdist.pl:131 ../scripts/debsnap.1:146
 #: ../scripts/mass-bug.pl:559 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "COPYRIGHT"
 
 #. type: textblock
-#: ../scripts/bts.pl:4356
+#: ../scripts/bts.pl:4324
 msgid ""
 "This program is Copyright (C) 2001-2003 by Joey Hess <joeyh@debian.org>.  "
 "Many modifications have been made, Copyright (C) 2002-2005 Julian Gilbey "
@@ -3158,7 +3158,7 @@ msgstr ""
 "<jdg@debian.org> e Copyright (C) 2007 Josh Triplett <josh@freedesktop.org>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4361 ../scripts/chdist.pl:136 ../scripts/mass-bug.pl:563
+#: ../scripts/bts.pl:4329 ../scripts/chdist.pl:136 ../scripts/mass-bug.pl:563
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -13497,14 +13497,13 @@ msgstr "I<bts>(1)"
 msgid ""
 "A command-line tool for accessing the Debian Bug Tracking System, both to "
 "send mails to control@bts.debian.org and to access the web pages and SOAP "
-"interface of the BTS. [www-browser, libauthen-sasl-perl, libnet-smtps-perl, "
-"libsoap-lite-perl, liburi-perl, libwww-perl, bsd-mailx | mailx]"
+"interface of the BTS. [www-browser, libauthen-sasl-perl, libsoap-lite-perl, "
+"liburi-perl, libwww-perl, bsd-mailx | mailx]"
 msgstr ""
 "Uma ferramenta de linha de comandos para aceder ao Debian Bug Tracking "
 "System, tanto para enviar mails para control@bts.debian.org como para aceder "
 "às páginas web e interface SOAP do BTS. [www-browser, libauthen-sasl-perl, "
-"libnet-smtps-perl, libsoap-lite-perl, liburi-perl, libwww-perl, bsd-mailx | "
-"mailx]"
+"libsoap-lite-perl, liburi-perl, libwww-perl, bsd-mailx | mailx]"
 
 #. type: IP
 #: ../doc/devscripts.1:37
@@ -25244,11 +25243,11 @@ msgstr "B<oversionmangle=>I<rules>"
 msgid ""
 "Generate the version string I<< <oversion> >> of the source tarball I<< "
 "<spkg>_<oversion>.orig.tar.gz >> from I<< <uversion> >>.  This should be "
-"used to add a suffix such as B<+dfsg1> to a MUT package."
+"used to add a suffix such as B<+dfsg> to a MUT package."
 msgstr ""
 "Gera a string de versão I<< <oversion> >> do tarball fonte I<< "
 "<spkg>_<oversion>.orig.tar.gz >> a partir de I<< <uversion> >>.  Isto deve "
-"ser usado para adicionar um sufixo tal como B<+dfsg1> a um pacote MUT."
+"ser usado para adicionar um sufixo tal como B<+dfsg> a um pacote MUT."
 
 #. type: textblock
 #: ../scripts/uscan.pl:677
@@ -25334,25 +25333,25 @@ msgstr "Por exemplo, a primeira entrada de F<debian/changelog> é:"
 
 #. type: =item
 #: ../scripts/uscan.pl:717
-msgid "* I<< bar >> (B<3:2.03+dfsg1-4>) unstable; urgency=low"
-msgstr "* I<< bar >> (B<3:2.03+dfsg1-4>) unstable; urgency=low"
+msgid "* I<< bar >> (B<3:2.03+dfsg-4>) unstable; urgency=low"
+msgstr "* I<< bar >> (B<3:2.03+dfsg-4>) unstable; urgency=low"
 
 #. type: textblock
 #: ../scripts/uscan.pl:721
 msgid ""
 "then, the source package name is I<< bar >> and the last Debian package "
-"version is B<3:2.03+dfsg1-4>."
+"version is B<3:2.03+dfsg-4>."
 msgstr ""
 "então, se o nome de pacote fonte for I<< bar >> e a última versão de pacote "
-"Debian for B<3:2.03+dfsg1-4>."
+"Debian for B<3:2.03+dfsg-4>."
 
 #. type: textblock
 #: ../scripts/uscan.pl:724
 msgid ""
-"The last upstream version is normalized to B<2.03+dfsg1> by removing the "
+"The last upstream version is normalized to B<2.03+dfsg> by removing the "
 "epoch and the Debian revision."
 msgstr ""
-"A última versão de autor é normalizada para B<2.03+dfsg1> ao remover o epoch "
+"A última versão de autor é normalizada para B<2.03+dfsg> ao remover o epoch "
 "e a revisão Debian."
 
 #. type: textblock
@@ -25360,17 +25359,17 @@ msgstr ""
 msgid ""
 "If the B<dversionmangle> rule exists, the last upstream version is further "
 "normalized by applying this rule to it.  For example, if the last upstream "
-"version is B<2.03+dfsg1> indicating the source tarball is repackaged, the "
-"suffix B<+dfsg1> is removed by the string substitution B<s/\\+dfsg\\d*$//> "
-"to make the (dversionmangled) last upstream version B<2.03> and it is "
-"compared to the candidate upstream tarball versions such as B<2.03>, "
-"B<2.04>, ... found in the remote site.  Thus, set this rule as:"
+"version is B<2.03+dfsg> indicating the source tarball is repackaged, the "
+"suffix B<+dfsg> is removed by the string substitution B<s/\\+dfsg\\d*$//> to "
+"make the (dversionmangled) last upstream version B<2.03> and it is compared "
+"to the candidate upstream tarball versions such as B<2.03>, B<2.04>, ... "
+"found in the remote site.  Thus, set this rule as:"
 msgstr ""
 "Se a regra B<dversionmangle> existir, a última versão de autor é mais "
 "normalizada ao aplicar-lhe esta regra. Por exemplo, se a última versão de "
-"autor for B<2.03+dfsg1> o que indica que o tarball fonte foi re-empacotado, "
-"o sufixo B<+dfsg1> é removido pela string de substituição B<s/\\+dfsg\\d*$//"
-"> para fazer a última versão de autor (versão desmutilada) B<2.03> e é "
+"autor for B<2.03+dfsg> o que indica que o tarball fonte foi re-empacotado, o "
+"sufixo B<+dfsg> é removido pela string de substituição B<s/\\+dfsg\\d*$//> "
+"para fazer a última versão de autor (versão desmutilada) B<2.03> e é "
 "comparada com as versões de tarball de autor candidatas tais como B<2.03>, "
 "B<2.04>, ... encontradas no sítio remoto. Assim, define esta regra como:"
 
@@ -25688,13 +25687,13 @@ msgstr ""
 msgid ""
 "If the B<oversionmangle> rule exists, the source tarball version I<oversion> "
 "is generated from the downloaded upstream version I<uversion> by applying "
-"this rule. This rule is useful to add suffix such as B<+dfsg1> to the "
-"version of all the source packages of the MUT package for which the "
-"repacksuffix mechanism doesn't work."
+"this rule. This rule is useful to add suffix such as B<+dfsg> to the version "
+"of all the source packages of the MUT package for which the repacksuffix "
+"mechanism doesn't work."
 msgstr ""
 "Se a regra B<oversionmangle> existir, a versão de tarball fonte I<oversion> "
 "é gerada a partir da versão de autor descarregada I<uversion> ao aplicar-se "
-"esta regra. Esta regra é útil para adicionar um sufixo como B<+dfsg1> à "
+"esta regra. Esta regra é útil para adicionar um sufixo como B<+dfsg> à "
 "versão de todos os pacotes fonte do pacote MUT para o qual o mecanismo "
 "repacksuffix não funciona."
 
@@ -25767,19 +25766,19 @@ msgstr ""
 #: ../scripts/uscan.pl:909
 msgid ""
 "The removal of files is required if files are not DFSG-compliant.  For such "
-"case, B<+dfsg1> is used as I<suffix>."
+"case, B<+dfsg> is used as I<suffix>."
 msgstr ""
 "A remoção de ficheiros é necessária se os ficheiros não forem compatíveis "
-"com DFSG. Para tal caso, é usado B<+dfsg1> como I<suffix>."
+"com DFSG. Para tal caso, é usado B<+dfsg> como I<suffix>."
 
 #. type: textblock
 #: ../scripts/uscan.pl:912
 msgid ""
 "So the combined options are set as B<opts=\"dversionmangle=s/\\+dfsg\\d*$// ,"
-"repacksuffix=+dfsg1\">, instead."
+"repacksuffix=+dfsg\">, instead."
 msgstr ""
 "Portanto, ao invés, as opções combinadas são definidas como "
-"B<opts=\"dversionmangle=s/\\+dfsg\\d*$// ,repacksuffix=+dfsg1\">."
+"B<opts=\"dversionmangle=s/\\+dfsg\\d*$// ,repacksuffix=+dfsg\">."
 
 #. type: textblock
 #: ../scripts/uscan.pl:915
@@ -25788,8 +25787,8 @@ msgstr "Por exemplo, o tarball de origem re-empacotado pode ser:"
 
 #. type: =item
 #: ../scripts/uscan.pl:919
-msgid "* F<../bar_2.04+dfsg1.orig.tar.gz> (repackaged)"
-msgstr "* F<../bar_2.04+dfsg1.orig.tar.gz> (re-empacotado)"
+msgid "* F<../bar_2.04+dfsg.orig.tar.gz> (repackaged)"
+msgstr "* F<../bar_2.04+dfsg.orig.tar.gz> (re-empacotado)"
 
 #. type: textblock
 #: ../scripts/uscan.pl:925
@@ -26334,12 +26333,12 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"dversionmangle=s/\\+dfsg\\d*$//,repacksuffix=+dfsg1\" \\\n"
+"  opts=\"dversionmangle=s/\\+dfsg\\d*$//,repacksuffix=+dfsg\" \\\n"
 "  http://some.site.org/some/path/foobar-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"dversionmangle=s/\\+dfsg\\d*$//,repacksuffix=+dfsg1\" \\\n"
+"  opts=\"dversionmangle=s/\\+dfsg\\d*$//,repacksuffix=+dfsg\" \\\n"
 "  http://some.site.org/some/path/foobar-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
@@ -26476,11 +26475,11 @@ msgstr "sítio HTTP (oversionmangle, MUT)"
 #: ../scripts/uscan.pl:1153
 msgid ""
 "The option B<oversionmangle> can be used to mangle the version of the source "
-"tarball (B<.orig.tar.gz> and B<.orig-bar.tar.gz>).  For example, B<+dfsg1> "
+"tarball (B<.orig.tar.gz> and B<.orig-bar.tar.gz>).  For example, B<+dfsg> "
 "can be added to the upstream version as:"
 msgstr ""
 "A opção B<oversionmangle> pode ser usada para mutilar a versão do tarball "
-"fonte (B<.orig.tar.gz> e B<.orig-bar.tar.gz>). Por exemplo, B<+dfsg1> pode "
+"fonte (B<.orig.tar.gz> e B<.orig-bar.tar.gz>). Por exemplo, B<+dfsg> pode "
 "ser adicionado À versão do autor como:"
 
 #. type: verbatim
@@ -26488,7 +26487,7 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=oversionmangle=s/(.*)/$1+dfsg1/ \\\n"
+"  opts=oversionmangle=s/(.*)/$1+dfsg/ \\\n"
 "  http://example.com/~user/release/foo.html \\\n"
 "  files/foo-@ANY_VERSION@@ARCHIVE_EXT@ debian\n"
 "  opts=\"component=bar\" \\\n"
@@ -26497,7 +26496,7 @@ msgid ""
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=oversionmangle=s/(.*)/$1+dfsg1/ \\\n"
+"  opts=oversionmangle=s/(.*)/$1+dfsg/ \\\n"
 "  http://example.com/~user/release/foo.html \\\n"
 "  files/foo-@ANY_VERSION@@ARCHIVE_EXT@ debian\n"
 "  opts=\"component=bar\" \\\n"
