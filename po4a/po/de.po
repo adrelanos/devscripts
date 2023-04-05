@@ -16559,10 +16559,8 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/git-deborig.pl:81
-#, fuzzy
-#| msgid "git-archive(1), dgit-maint-merge(7)"
 msgid "git-archive(1), dgit-maint-merge(7), dgit-maint-debrebase(7)"
-msgstr "git-archive(1), dgit-maint-merge(7)"
+msgstr "git-archive(1), dgit-maint-merge(7), dgit-maint-debrebase(7)"
 
 #. type: textblock
 #: ../scripts/git-deborig.pl:85
@@ -17687,10 +17685,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/mass-bug.pl:98
-#, fuzzy
-#| msgid "B<--control>"
 msgid "B<--control=>I<COMMAND>"
-msgstr "B<--control>"
+msgstr "B<--control>=>I<BEFEHL>"
 
 #. type: textblock
 #: ../scripts/mass-bug.pl:100
@@ -18829,10 +18825,8 @@ msgstr "entspricht B<--delay 0>."
 
 #. type: TP
 #: ../scripts/nmudiff.1:76
-#, fuzzy, no-wrap
-#| msgid "B<--no-conf>, B<--noconf>"
 msgid "B<--no-pending>, B<--nopending>"
-msgstr "B<--no-conf>, B<--noconf>"
+msgstr "B<--no-pending>, B<--nopending>"
 
 #. type: Plain text
 #: ../scripts/nmudiff.1:79
@@ -18843,10 +18837,8 @@ msgstr "entpackt nicht den Original-Tarball."
 
 #. type: TP
 #: ../scripts/nmudiff.1:79
-#, fuzzy, no-wrap
-#| msgid "B<--no-delay>, B<--nodelay>"
 msgid "B<--non-dd>, B<--nondd>"
-msgstr "B<--no-delay>, B<--nodelay>"
+msgstr "B<--non-dd>, B<--nondd>"
 
 #. type: Plain text
 #: ../scripts/nmudiff.1:82
@@ -20521,10 +20513,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/sadt.pod:55
-#, fuzzy
-#| msgid "B<--nodate>, B<--no-date>"
 msgid "B<--run-autodep8>, B<--no-run-autodep8>"
-msgstr "B<--nodate>, B<--no-date>"
+msgstr "B<--run-autodep8>, B<--no-run-autodep8>"
 
 #. type: textblock
 #: ../scripts/sadt.pod:57
@@ -21139,10 +21129,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:262
-#, fuzzy
-#| msgid "B<--pristine>, B<-u>"
 msgid "B<pipeline>, B<schedule>"
-msgstr "B<--pristine>, B<-u>"
+msgstr ""
 
 #. type: textblock
 #: ../scripts/salsa.pl:264
@@ -21151,10 +21139,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:266
-#, fuzzy
-#| msgid "B<--pristine>, B<-u>"
 msgid "B<pipelines>, B<schedules>"
-msgstr "B<--pristine>, B<-u>"
+msgstr ""
 
 #. type: textblock
 #: ../scripts/salsa.pl:268
@@ -21872,10 +21858,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:595
-#, fuzzy
-#| msgid "B<--cache>, B<--no-cache>"
 msgid "B<--archived>, B<--no-archived>"
-msgstr "B<--cache>, B<--no-cache>"
+msgstr "B<--archived>, B<--no-archived>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:597
@@ -21897,10 +21881,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:609
-#, fuzzy
-#| msgid "B<--cache>, B<--no-cache>"
 msgid "B<--all>, B<--all-archived>"
-msgstr "B<--cache>, B<--no-cache>"
+msgstr "B<--all>, B<--all-archived>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:611
@@ -21958,10 +21940,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:634
-#, fuzzy
-#| msgid "B<--build>"
 msgid "B<--build-timeout>"
-msgstr "B<--build>"
+msgstr "B<--build-timeout>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:636
@@ -21988,10 +21968,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:644
-#, fuzzy
-#| msgid "B<--path>"
 msgid "B<--avatar-path>"
-msgstr "B<--path>"
+msgstr "B<--avatar-path>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:646
@@ -22031,10 +22009,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:659
-#, fuzzy
-#| msgid "B<--desc> B<--no-desc>"
 msgid "B<--desc>, B<--no-desc>"
-msgstr "B<--desc> B<--no-desc>"
+msgstr "B<--desc>, B<--no-desc>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:661
@@ -22113,10 +22089,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:692
-#, fuzzy
-#| msgid "B<--insecure>"
 msgid "B<--issues>"
-msgstr "B<--insecure>"
+msgstr "B<--issues>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:694
@@ -22131,10 +22105,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:698
-#, fuzzy
-#| msgid "B<--repl>"
 msgid "B<--repo>"
-msgstr "B<--repl>"
+msgstr "B<--repo>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:700
@@ -22149,10 +22121,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:704
-#, fuzzy
-#| msgid "B<--mbox>"
 msgid "B<--mr>"
-msgstr "B<--mbox>"
+msgstr "B<--mr>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:706
@@ -22167,10 +22137,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:710
-#, fuzzy
-#| msgid "B<--force>, B<-f>"
 msgid "B<--forks>, B<--forks-mr>"
-msgstr "B<--force>, B<-f>"
+msgstr "B<--forks>, B<--forks-mr>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:712
@@ -22185,10 +22153,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:716
-#, fuzzy
-#| msgid "B<--lts>"
 msgid "B<--lfs>"
-msgstr "B<--lts>"
+msgstr "B<--lfs>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:718
@@ -22202,10 +22168,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:722
-#, fuzzy
-#| msgid "B<package>"
 msgid "B<--packages>"
-msgstr "B<package>"
+msgstr "B<--packages>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:724
@@ -22221,10 +22185,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:728
-#, fuzzy
-#| msgid "B<--old>"
 msgid "B<--jobs>"
-msgstr "B<--old>"
+msgstr "B<--jobs>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:730
@@ -22239,10 +22201,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:734
-#, fuzzy
-#| msgid "B<--control>"
 msgid "B<--container>"
-msgstr "B<--control>"
+msgstr "B<--container>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:736
@@ -22258,10 +22218,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:740
-#, fuzzy
-#| msgid "B<--lts>"
 msgid "B<--analytics>"
-msgstr "B<--lts>"
+msgstr "B<--analytics>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:742
@@ -22277,10 +22235,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:746
-#, fuzzy
-#| msgid "B<--quiet>"
 msgid "B<--requirements>"
-msgstr "B<--quiet>"
+msgstr "B<--requirements>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:748
@@ -22296,10 +22252,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:752
-#, fuzzy
-#| msgid "B<--ack>"
 msgid "B<--wiki>"
-msgstr "B<--ack>"
+msgstr "B<--wiki>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:754
@@ -22314,10 +22268,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:758
-#, fuzzy
-#| msgid "B<--quiet>"
 msgid "B<--snippets>"
-msgstr "B<--quiet>"
+msgstr "B<--snippets>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:760
@@ -22333,10 +22285,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:764
-#, fuzzy
-#| msgid "B<--pasv>"
 msgid "B<--pages>"
-msgstr "B<--pasv>"
+msgstr "B<--pages>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:766
@@ -22351,10 +22301,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:770
-#, fuzzy
-#| msgid "B<--release>, B<-r>"
 msgid "B<--releases>"
-msgstr "B<--release>, B<-r>"
+msgstr "B<--releases>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:772
@@ -22370,10 +22318,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:776
-#, fuzzy
-#| msgid "B<--no-dehs>"
 msgid "B<--auto-devops>"
-msgstr "B<--no-dehs>"
+msgstr "B<--auto-devops>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:778
@@ -22388,10 +22334,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:782
-#, fuzzy
-#| msgid "B<--quiet>"
 msgid "B<--request-acc>"
-msgstr "B<--quiet>"
+msgstr "B<--request-acc>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:784
@@ -22575,10 +22519,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:857
-#, fuzzy
-#| msgid "B<--quiet>"
 msgid "B<--request-access>"
-msgstr "B<--quiet>"
+msgstr "B<--request-access>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:859
@@ -22650,10 +22592,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:894
-#, fuzzy
-#| msgid "B<--cleandebs>"
 msgid "B<--schedule-desc>"
-msgstr "B<--cleandebs>"
+msgstr "B<--schedule-desc>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:896
@@ -22662,10 +22602,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:898
-#, fuzzy
-#| msgid "B<--insecure>"
 msgid "B<--schedule-ref>"
-msgstr "B<--insecure>"
+msgstr "B<--schedule-ref>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:900
@@ -22674,10 +22612,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:902
-#, fuzzy
-#| msgid "B<--source-version>"
 msgid "B<--schedule-cron>"
-msgstr "B<--source-version>"
+msgstr "B<--schedule-cron>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:904
@@ -22686,10 +22622,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:906
-#, fuzzy
-#| msgid "B<--cache-file>"
 msgid "B<--schedule-tz>"
-msgstr "B<--cache-file>"
+msgstr "B<--schedule-tz>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:908
@@ -22698,10 +22632,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:910
-#, fuzzy
-#| msgid "B<--ignore-dirname>, B<--check-dirname>"
 msgid "B<--schedule-enable>, B<--schedule-disable>"
-msgstr "B<--ignore-dirname>, B<--check-dirname>"
+msgstr "B<--schedule-enable>, B<--schedule-disable>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:912
@@ -22710,10 +22642,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:914
-#, fuzzy
-#| msgid "B<--clean>"
 msgid "B<--schedule-run>"
-msgstr "B<--clean>"
+msgstr "B<--schedule-run>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:916
@@ -22723,10 +22653,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:918
-#, fuzzy
-#| msgid "B<--cache-file>"
 msgid "B<--schedule-delete>"
-msgstr "B<--cache-file>"
+msgstr "B<--schedule-delete>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:920
@@ -24545,10 +24473,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/uscan.pl:432
-#, fuzzy
-#| msgid "B<svnpath>"
 msgid "B<svn>"
-msgstr "B<svnpath>"
+msgstr "B<svn>"
 
 #. type: textblock
 #: ../scripts/uscan.pl:434
@@ -27823,10 +27749,8 @@ msgstr "zeigt detaillierte Informationen an."
 
 #. type: =item
 #: ../scripts/uscan.pl:1575
-#, fuzzy
-#| msgid "B<--debug>, B<-vv>"
 msgid "B<--extra-debug>, B<-vvv>"
-msgstr "B<--debug>, B<-vv>"
+msgstr "B<--extra-debug>, B<-vvv>"
 
 #. type: textblock
 #: ../scripts/uscan.pl:1577
@@ -28206,10 +28130,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/uscan.pl:1717
-#, fuzzy
-#| msgid "B<--host-arch>"
 msgid "B<--http-header>"
-msgstr "B<--host-arch>"
+msgstr "B<--http-header>"
 
 #. type: textblock
 #: ../scripts/uscan.pl:1719
@@ -28670,10 +28592,8 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/uscan.pl:1910
-#, fuzzy
-#| msgid "B<USCAN_SAFE>"
 msgid "B<USCAN_HTTP_HEADER>"
-msgstr "B<USCAN_SAFE>"
+msgstr "B<USCAN_HTTP_HEADER>"
 
 #. type: textblock
 #: ../scripts/uscan.pl:1912
