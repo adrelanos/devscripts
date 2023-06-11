@@ -30,6 +30,7 @@ setUp() {
     CHANGELOG="${SHUNIT_TMPDIR}/changelog"
     DEBFULLNAME="Raphaël Hertzog"
     DEBEMAIL="hertzog@debian.org"
+    unset UBUMAIL
     export DEBFULLNAME DEBEMAIL
 }
 
