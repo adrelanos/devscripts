@@ -519,7 +519,7 @@ for my $arg (@ARGV) {
         and $arg =~ /^([a-z0-9.+-:]{2,})(?:=([a-zA-Z0-9.:~+-]+))?$/) {
         my ($source, $version, $arch) = ($1, $2);
         ($source, $arch) = split(/:/, $source, 2);
-        my $cmd = "apt-cache showsrc $source";
+        my $cmd = "apt-cache showsrc --only-source $source";
         # unfortunately =version doesn't work here, and even if it did, was the
         # user referring to the source version or the binary version?  The code
         # assumes binary version.
