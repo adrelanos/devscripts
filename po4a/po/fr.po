@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
 "POT-Creation-Date: 2023-06-12 17:24+0200\n"
-"PO-Revision-Date: 2023-02-10 18:09+0400\n"
+"PO-Revision-Date: 2023-06-15 14:32+0400\n"
 "Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "Language: fr\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.2.2\n"
+"X-Generator: Poedit 3.3.1\n"
 
 #. type: TH
 #: ../scripts/annotate-output.1:1
@@ -3312,10 +3312,8 @@ msgstr "B<--only-main>"
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:64
-#, fuzzy
-#| msgid "Ignore contrib and non-free"
 msgid "Ignore contrib, non-free and non-free-firmware."
-msgstr "Ignorer contrib et non-free"
+msgstr "Ignorer contrib, non-free et non-free-firmware."
 
 #. type: =item
 #: ../scripts/build-rdeps.pl:66
@@ -3324,12 +3322,11 @@ msgstr "B<--exclude-component>"
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:68
-#, fuzzy
-#| msgid "Ignore the given component (e.g. main, contrib, non-free)."
 msgid ""
 "Ignore the given component (e.g. main, contrib, non-free, non-free-firmware)."
 msgstr ""
-"Ignorer les composantes indiquées (par exemple, main, contrib, non-free)."
+"Ignorer les composantes indiquées (par exemple, main, contrib, non-free, "
+"node-free-firmware)."
 
 #. type: =item
 #: ../scripts/build-rdeps.pl:70
@@ -3489,11 +3486,6 @@ msgstr "CONDITIONS D'EXÉCUTION"
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:126
-#, fuzzy
-#| msgid ""
-#| "The tool requires apt Sources files to be around for the checked "
-#| "components.  In the default case this means that in /var/lib/apt/lists "
-#| "files need to be around for main, contrib and non-free."
 msgid ""
 "The tool requires apt Sources files to be around for the checked "
 "components.  In the default case this means that in /var/lib/apt/lists files "
@@ -3501,7 +3493,7 @@ msgid ""
 msgstr ""
 "L'outil a besoin des fichiers Sources d'APT présents pour les composantes "
 "vérifiées. Par défaut, cela signifie que les fichiers de /var/lib/apt/lists "
-"doivent être présents pour main, contrib et non-free."
+"doivent être présents pour main, contrib, non-free et non-free-firmware."
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:130
@@ -3514,11 +3506,10 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:133
-#, fuzzy
-#| msgid "deb-src http://<mirror>/debian <dist> main contrib non-free"
 msgid ""
 "deb-src http://<mirror>/debian <dist> main contrib non-free non-free-firmware"
-msgstr "deb-src http://<miroir>/debian <dist> main contrib non-free"
+msgstr ""
+"deb-src http://<miroir>/debian <dist> main contrib non-free non-free-firmware"
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:135
@@ -10073,21 +10064,6 @@ msgstr "B<debi> [I<options>] [I<fichier_changes>] [I<paquet> ...]"
 # NOTE: presque identique
 #. type: Plain text
 #: ../scripts/debi.1:21
-#, fuzzy
-#| msgid ""
-#| "B<debi> figures out the current version of a package and installs it.  If "
-#| "a I<.changes> file is specified on the command line, the filename must "
-#| "end with I<.changes>, as this is how the program distinguishes it from "
-#| "package names.  If not, then B<debi> has to be called from within the "
-#| "source code directory tree.  In this case, it will look for the I<."
-#| "changes> file corresponding to the current package version (by "
-#| "determining the name and version number from the changelog, and the "
-#| "architecture in the same way as B<dpkg-buildpackage>(1) does).  It then "
-#| "runs B<debpkg -i> on every I<.deb> archive listed in the I<.changes> file "
-#| "to install them, assuming that all of the I<.deb> archives live in the "
-#| "same directory as the I<.changes> file.  Note that you probably don't "
-#| "want to run this program on a I<.changes> file relating to a different "
-#| "architecture after cross-compiling the package!"
 msgid ""
 "B<debi> figures out the current version of a package and installs it.  If a "
 "I<.changes> file is specified on the command line, the filename must end "
@@ -10107,32 +10083,24 @@ msgstr ""
 "doit se terminer par I<.changes>, puisque c'est comme cela que le programme "
 "le différencie d'un nom de paquet. Sinon, B<debi> doit être appelé depuis le "
 "répertoire du code source. Dans ce cas, il recherchera un fichier I<."
-"changes> correspondant à la version du paquet ; pour cela, il détermine le "
-"nom et la version grâce au fichier I<changelog>, et l'architecture est "
-"cherchée comme B<dpkg-buildpackage>(1) le ferait. Il installe ensuite avec "
-"B<debpkg -i> toutes les archives I<.deb> listées dans le fichier I<."
-"changes>, en supposant que toutes ces archives I<.deb> se trouvent dans le "
-"même répertoire que le fichier I<.changes>. Remarquez que vous ne voulez "
-"sûrement pas utiliser ce programme pour le fichier I<.changes> d'une autre "
-"architecture qui aurait été créé après intercompilation du paquet !"
+"changes> correspondant à la version du paquet (en déterminant le nom et la "
+"version grâce au fichier I<changelog>, et l'architecture est cherchée comme "
+"B<dpkg-buildpackage>(1) le fait). Il installe ensuite avec B<dpkg -i> toutes "
+"les archives I<.deb> listées dans le fichier I<.changes>, en supposant que "
+"toutes ces archives I<.deb> se trouvent dans le même répertoire que le "
+"fichier I<.changes>. Remarquez que vous ne voulez sûrement pas utiliser ce "
+"programme pour le fichier I<.changes> d'une autre architecture qui aurait "
+"été créé après intercompilation du paquet !"
 
 #. type: Plain text
 #: ../scripts/debi.1:28
-#, fuzzy
-#| msgid ""
-#| "Since installing a package requires root privileges, B<debi> calls "
-#| "B<debpkg> rather than B<dpkg> directly.  Thus B<debi> will only be useful "
-#| "if it is either being run as root or B<debpkg> can be run as root.  See "
-#| "B<debpkg>(1) for more details."
 msgid ""
 "Since installing a package requires root privileges, B<debi> will only be "
 "useful if it is either being run as root or B<dpkg> can be run as root."
 msgstr ""
 "Puisque l'installation d'un paquet nécessite les droits du superutilisateur, "
-"B<debi> appelle B<debpkg> plutôt que B<dpkg>. De ce fait, B<debi> ne pourra "
-"être utile que s'il est exécuté avec ces droits ou si B<debpkg> peut être "
-"exécuté en tant que superutilisateur. Veuillez consulter B<debpkg>(1) pour "
-"plus de détails."
+"B<debi> ne pourra être utile que s'il est exécuté avec les droits root ou si "
+"B<debpkg> peut être exécuté en tant que superutilisateur."
 
 # NOTE: presque identique
 #. type: Plain text
@@ -13995,14 +13963,6 @@ msgstr "B<debi>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:73
-#, fuzzy
-#| msgid ""
-#| "Installs the current package by using the setuid root debpkg script "
-#| "described below.  It assumes that the current package has just been built "
-#| "(for example by debuild), and the .deb lives in the parent directory, and "
-#| "will effectively run dpkg -i on the .deb.  The ability to install the "
-#| "package with a very short command is very useful when troubleshooting "
-#| "packages."
 msgid ""
 "Installs the current package by using dpkg.  It assumes that the current "
 "package has just been built (for example by debuild), and the .deb lives in "
@@ -14010,12 +13970,11 @@ msgid ""
 "ability to install the package with a very short command is very useful when "
 "troubleshooting packages."
 msgstr ""
-"Installe le paquet actuel en utilisant le script setuid-root debpkg décrit "
-"ci-dessous. Il suppose que le paquet actuel vient d'être construit (par "
-"exemple, par debuild) et que le fichier .deb se trouve dans le répertoire "
-"parent et qu'il exécutera effectivement dpkg -i sur le fichier .deb. La "
-"possibilité d'installer le package à l'aide d'une commande très courte est "
-"très utile lors du dépannage de packages."
+"Installe le paquet actuel en utilisant dpkg. Il suppose que le paquet actuel "
+"vient d'être construit (par exemple, par debuild) et que le fichier .deb se "
+"trouve dans le répertoire parent et qu'il exécutera effectivement dpkg -i "
+"sur le fichier .deb. La possibilité d'installer le package à l'aide d'une "
+"commande très courte est très utile lors du dépannage de packages."
 
 #. type: IP
 #: ../doc/devscripts.1:73
