@@ -2704,6 +2704,10 @@ sub send_mail {
         if ($smtpuser) {
             if (have_authen_sasl) {
                 $smtppass = getpass() if not $smtppass;
+                # Enforce STARTTLS; Net::SMTP will otherwise refuse auth() in
+                # the next step, and terminate the connection with FIN.
+                $smtp->starttls()
+                  or die "$progname: Could not upgrade with STARTTLS";
                 $smtp->auth($smtpuser, $smtppass)
                   or die
                   "$progname: failed to authenticate to $smtphost\n($@)\n";
