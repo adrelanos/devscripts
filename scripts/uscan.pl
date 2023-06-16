@@ -462,9 +462,9 @@ the "B<git describe --tags | sed s/-/./g>" command instead. For example, if the
 commit is the B<5>-th after the last tag B<v2.17.12> and its short hash is
 B<ged992511>, then the string is B<v2.17.12.5.ged992511> .  For this case, it is
 good idea to add B<uversionmangle=s/^/0.0~/> or B<uversionmangle=s/^v//> to make
-the upstream version string compatible with Debian.  B<uversionmangle=s/^v//>
-may work as well.  Please note that in order for B<pretty=describe> to function
-well, upstream need to avoid tagging with random alphabetic tags.
+the upstream version string compatible with Debian.  Please note that in order
+for B<pretty=describe> to function well, upstream need to avoid tagging with
+random alphabetic tags.
 
 The B<pretty=describe> forces to set B<gitmode=full> to make a full local clone
 of the repository automatically.
