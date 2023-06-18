@@ -286,7 +286,7 @@ F<debian/changelog> file.
 
 This is substituted by the legal upstream version regex (capturing).
 
-  [-_]?v?(\d[\-+\.:\~\da-zA-Z]*)
+  [-_]?[Vv]?(\d[\-+\.:\~\da-zA-Z]*)
 
 =item B<@ARCHIVE_EXT@>
 

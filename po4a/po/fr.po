@@ -24466,10 +24466,10 @@ msgstr ""
 #: ../scripts/uscan.pl:289
 #, no-wrap
 msgid ""
-"  [-_]?v?(\\d[\\-+\\.:\\~\\da-zA-Z]*)\n"
+"  [-_]?[Vv]?(\\d[\\-+\\.:\\~\\da-zA-Z]*)\n"
 "\n"
 msgstr ""
-"  [-_]?v?(\\d[\\-+\\.:\\~\\da-zA-Z]*)\n"
+"  [-_]?[Vv]?(\\d[\\-+\\.:\\~\\da-zA-Z]*)\n"
 "\n"
 
 #. type: =item
