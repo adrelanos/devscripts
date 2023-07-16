@@ -1,6 +1,7 @@
 {
 
     package MockRESTClient;
+    use JSON;
     use URI;
     use Moo;
     extends 'GitLab::API::v4::RESTClient';
