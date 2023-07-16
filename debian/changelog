@@ -3,6 +3,8 @@ devscripts (2.23.6) UNRELEASED; urgency=medium
   [ Yadd ]
   * fix salsa test (Closes: #1038486)
   * add dependency to libjson-perl
+  * salsa:
+    + add --retry-failed-pipelines option
 
  -- Benjamin Drung <bdrung@debian.org>  Sun, 16 Jul 2023 13:15:25 +0400
 

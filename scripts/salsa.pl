@@ -921,6 +921,16 @@ Delete B<--schedule-desc> pipeline schedule
 
 =back
 
+=head2 CI status options
+
+=over
+
+=item B<--retry-failed-pipelines>
+
+Ask to GitLab to retry pipelines that have failed.
+
+=back
+
 =head2 Merge requests options
 
 =over

@@ -21,7 +21,7 @@ foreach (qw(
     enable_remove_branch disable_remove_branch all_archived git_server_url
     schedule_desc schedule_ref schedule_cron schedule_tz
     schedule_enable schedule_disable schedule_run schedule_delete
-    avatar_path request_access
+    avatar_path request_access retry_failed_pipelines
     )
 ) {
     has $_ => (is => 'rw');
@@ -296,6 +296,9 @@ use constant keys => [
     ['schedule-disable!', 'SALSA_SCHEDULE_DISABLE', 'bool'],
     ['schedule-run!',     'SALSA_SCHEDULE_RUN',     'bool'],
     ['schedule-delete!',  'SALSA_SCHEDULE_DELETE',  'bool'],
+
+    # Last-CI options
+    ['retry-failed-pipelines', 'SALSA_RETRY_FAILED_PIPELINES', 'bool', 0],
 
     # Merge requests options
     ['mr-allow-squash!', 'SALSA_MR_ALLOW_SQUASH', 'bool', 1],
