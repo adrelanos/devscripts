@@ -26,6 +26,9 @@ devscripts (2.23.5) unstable; urgency=medium
   * rewrite annotate-output to avoid needing temporary directory/fifos
     (Closes: #919563)
 
+  [ Yadd ]
+  * fix salsa test (Closes: #1038486)
+
  -- Benjamin Drung <bdrung@debian.org>  Mon, 12 Jun 2023 17:33:27 +0200
 
 devscripts (2.23.4) unstable; urgency=medium
