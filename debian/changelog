@@ -1,3 +1,10 @@
+devscripts (2.23.6) UNRELEASED; urgency=medium
+
+  [ Yadd ]
+  * fix salsa test (Closes: #1038486)
+
+ -- Benjamin Drung <bdrung@debian.org>  Sun, 16 Jul 2023 13:15:25 +0400
+
 devscripts (2.23.5) unstable; urgency=medium
 
   [ Benjamin Drung ]
@@ -25,9 +32,6 @@ devscripts (2.23.5) unstable; urgency=medium
   [ Johannes Schauer Marin Rodrigues ]
   * rewrite annotate-output to avoid needing temporary directory/fifos
     (Closes: #919563)
-
-  [ Yadd ]
-  * fix salsa test (Closes: #1038486)
 
  -- Benjamin Drung <bdrung@debian.org>  Mon, 12 Jun 2023 17:33:27 +0200
 
