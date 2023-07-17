@@ -101,6 +101,7 @@ Recommends:
  libencode-locale-perl,
  libgit-wrapper-perl,
  libgitlab-api-v4-perl,
+ libjson-perl,
  liblist-compare-perl,
  libstring-shellquote-perl,
  libtry-tiny-perl,
