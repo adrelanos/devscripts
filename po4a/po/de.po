@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2023-06-12 17:24+0200\n"
+"POT-Creation-Date: 2023-08-17 18:45+0000\n"
 "PO-Revision-Date: 2020-04-25 23:04+0200\n"
 "Last-Translator: Chris Leick <c.leick@vollbio.de>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -336,7 +336,7 @@ msgstr ""
 "Programm sich aufgehängt hat, was aber nicht der Fall ist."
 
 #. type: SH
-#: ../scripts/annotate-output.1:47 ../scripts/bts.pl:4316
+#: ../scripts/annotate-output.1:47 ../scripts/bts.pl:4320
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379
 #: ../scripts/cvs-debc.1:58 ../scripts/cvs-debi.1:62
 #: ../scripts/cvs-debrelease.1:64 ../scripts/cvs-debuild.1:53
@@ -2848,19 +2848,19 @@ msgstr ""
 "dieser Handbuchseite."
 
 #. type: SH
-#: ../scripts/bts.pl:4190 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
+#: ../scripts/bts.pl:4194 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
 #: ../scripts/pts-subscribe.1:34
 #, no-wrap
 msgid "ENVIRONMENT VARIABLES"
 msgstr "UMGEBUNGSVARIABLEN"
 
 #. type: =item
-#: ../scripts/bts.pl:4194
+#: ../scripts/bts.pl:4198
 msgid "B<DEBEMAIL>"
 msgstr "B<DEBEMAIL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4196
+#: ../scripts/bts.pl:4200
 msgid ""
 "If this is set, the From: line in the email will be set to use this email "
 "address instead of your normal email address (as would be determined by "
@@ -2871,12 +2871,12 @@ msgstr ""
 "sie durch B<mail> festgelegt)."
 
 #. type: =item
-#: ../scripts/bts.pl:4200
+#: ../scripts/bts.pl:4204
 msgid "B<DEBFULLNAME>"
 msgstr "B<DEBFULLNAME>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4202
+#: ../scripts/bts.pl:4206
 msgid ""
 "If B<DEBEMAIL> is set, B<DEBFULLNAME> is examined to determine the full name "
 "to use; if this is not set, B<bts> attempts to determine a name from your "
@@ -2888,12 +2888,12 @@ msgstr ""
 "bestimmen."
 
 #. type: =item
-#: ../scripts/bts.pl:4206
+#: ../scripts/bts.pl:4210
 msgid "B<BROWSER>"
 msgstr "B<BROWSER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4208
+#: ../scripts/bts.pl:4212
 msgid ""
 "If set, it specifies the browser to use for the B<show> and B<bugs> "
 "options.  See the description above."
@@ -2902,7 +2902,7 @@ msgstr ""
 "B<bugs> verwendet wird. Lesen Sie die vorhergehende Beschreibung."
 
 #. type: SH
-#: ../scripts/bts.pl:4213 ../scripts/debc.1:102 ../scripts/debchange.1:405
+#: ../scripts/bts.pl:4217 ../scripts/debc.1:102 ../scripts/debchange.1:405
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
 #: ../scripts/debcommit.pl:104 ../scripts/debdiff.1:188 ../scripts/debi.1:108
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
@@ -2917,7 +2917,7 @@ msgid "CONFIGURATION VARIABLES"
 msgstr "KONFIGURATIONSVARIABLEN"
 
 #. type: textblock
-#: ../scripts/bts.pl:4215 ../scripts/debcommit.pl:106
+#: ../scripts/bts.pl:4219 ../scripts/debcommit.pl:106
 #: ../scripts/mass-bug.pl:143
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
@@ -2934,12 +2934,12 @@ msgstr ""
 "derzeit bekannten Variablen sind:"
 
 #. type: =item
-#: ../scripts/bts.pl:4223
+#: ../scripts/bts.pl:4227
 msgid "B<BTS_OFFLINE>"
 msgstr "B<BTS_OFFLINE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4225
+#: ../scripts/bts.pl:4229
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--offline> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bugs> "
@@ -2953,12 +2953,12 @@ msgstr ""
 "B<show>."
 
 #. type: =item
-#: ../scripts/bts.pl:4230
+#: ../scripts/bts.pl:4234
 msgid "B<BTS_CACHE>"
 msgstr "B<BTS_CACHE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4232
+#: ../scripts/bts.pl:4236
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-cache> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bug> "
@@ -2971,12 +2971,12 @@ msgstr ""
 "Informationen finden Sie wieder beim Befehl B<show> weiter oben."
 
 #. type: =item
-#: ../scripts/bts.pl:4237
+#: ../scripts/bts.pl:4241
 msgid "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 msgstr "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 
 #. type: textblock
-#: ../scripts/bts.pl:4239
+#: ../scripts/bts.pl:4243
 msgid ""
 "How much of the BTS should we mirror when we are asked to cache something? "
 "Just the minimum, or also the mbox or the whole thing? The default is "
@@ -2991,12 +2991,12 @@ msgstr ""
 "Zwischenspeicher. Weitere Informationen finden Sie beim Befehl B<cache>."
 
 #. type: =item
-#: ../scripts/bts.pl:4245
+#: ../scripts/bts.pl:4249
 msgid "B<BTS_FORCE_REFRESH>"
 msgstr "B<BTS_FORCE_REFRESH>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4247
+#: ../scripts/bts.pl:4251
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--force-refresh> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3009,12 +3009,12 @@ msgstr ""
 "Informationen finden Sie beim Befehl B<cache>."
 
 #. type: =item
-#: ../scripts/bts.pl:4252
+#: ../scripts/bts.pl:4256
 msgid "B<BTS_MAIL_READER>"
 msgstr "B<BTS_MAIL_READER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4254
+#: ../scripts/bts.pl:4258
 msgid ""
 "If this is set, specifies a mail reader to use instead of B<mutt>.  Same as "
 "the B<--mailreader> command line option."
@@ -3023,13 +3023,13 @@ msgstr ""
 "B<mutt> benutzt wird. Entspricht der Befehlszeilenoption B<--mailreader>."
 
 #. type: TP
-#: ../scripts/bts.pl:4257 ../scripts/mass-bug.pl:151 ../scripts/nmudiff.1:117
+#: ../scripts/bts.pl:4261 ../scripts/mass-bug.pl:151 ../scripts/nmudiff.1:117
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4259 ../scripts/mass-bug.pl:153
+#: ../scripts/bts.pl:4263 ../scripts/mass-bug.pl:153
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of F</usr/"
 "sbin/sendmail>.  Same as the B<--sendmail> command line option."
@@ -3039,12 +3039,12 @@ msgstr ""
 "B<--sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4262
+#: ../scripts/bts.pl:4266
 msgid "B<BTS_ONLY_NEW>"
 msgstr "B<BTS_ONLY_NEW>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4264
+#: ../scripts/bts.pl:4268
 msgid ""
 "Download only new bugs when caching. Do not check for updates in bugs we "
 "already have.  The default is B<no>.  Same as the B<--only-new> command line "
@@ -3055,12 +3055,12 @@ msgstr ""
 "Entspricht der Befehlszeilenoption B<--only-new>."
 
 #. type: =item
-#: ../scripts/bts.pl:4268
+#: ../scripts/bts.pl:4272
 msgid "B<BTS_SMTP_HOST>"
 msgstr "B<BTS_SMTP_HOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4270
+#: ../scripts/bts.pl:4274
 msgid ""
 "If this is set, specifies an SMTP host to use for sending mail rather than "
 "using the B<sendmail> command.  Same as the B<--smtp-host> command line "
@@ -3071,7 +3071,7 @@ msgstr ""
 "Befehlszeilenoption B<--smtp-host>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4274
+#: ../scripts/bts.pl:4278
 msgid ""
 "Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both "
 "are set, unless the B<--sendmail> option is used."
@@ -3081,12 +3081,12 @@ msgstr ""
 "sendmail> verwendet wird."
 
 #. type: =item
-#: ../scripts/bts.pl:4277
+#: ../scripts/bts.pl:4281
 msgid "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 msgstr "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4279
+#: ../scripts/bts.pl:4283
 msgid ""
 "If these options are set, then it is the same as the B<--smtp-username> and "
 "B<--smtp-password> options being used."
@@ -3095,22 +3095,22 @@ msgstr ""
 "username> und B<--smtp-password> benutzt würden."
 
 #. type: =item
-#: ../scripts/bts.pl:4282
+#: ../scripts/bts.pl:4286
 msgid "B<BTS_SMTP_HELO>"
 msgstr "B<BTS_SMTP_HELO>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4284
+#: ../scripts/bts.pl:4288
 msgid "Same as the B<--smtp-helo> command line option."
 msgstr "entspricht der Befehlszeilenoption B<--smtp-helo>."
 
 #. type: =item
-#: ../scripts/bts.pl:4286
+#: ../scripts/bts.pl:4290
 msgid "B<BTS_INCLUDE_RESOLVED>"
 msgstr "B<BTS_INCLUDE_RESOLVED>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4288
+#: ../scripts/bts.pl:4292
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-include-resolved> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3123,12 +3123,12 @@ msgstr ""
 "Befehl B<cache>."
 
 #. type: =item
-#: ../scripts/bts.pl:4293
+#: ../scripts/bts.pl:4297
 msgid "B<BTS_SUPPRESS_ACKS>"
 msgstr "B<BTS_SUPPRESS_ACKS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4295
+#: ../scripts/bts.pl:4299
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--no-ack> command "
 "line parameter being used.  The default is B<no>."
@@ -3137,12 +3137,12 @@ msgstr ""
 "Befehlszeilenparameter B<--no-ack> benutzt würde. Vorgabe ist B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4298
+#: ../scripts/bts.pl:4302
 msgid "B<BTS_INTERACTIVE>"
 msgstr "B<BTS_INTERACTIVE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4300
+#: ../scripts/bts.pl:4304
 msgid ""
 "If this is set to B<yes> or B<force>, then it is the same as the B<--"
 "interactive> or B<--force-interactive> command line parameter being used.  "
@@ -3153,12 +3153,12 @@ msgstr ""
 "würden. Vorgabe ist B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4304
+#: ../scripts/bts.pl:4308
 msgid "B<BTS_DEFAULT_CC>"
 msgstr "B<BTS_DEFAULT_CC>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4306
+#: ../scripts/bts.pl:4310
 msgid ""
 "Specify a list of e-mail addresses to which a carbon copy of the generated e-"
 "mail to the control bot should automatically be sent."
@@ -3167,12 +3167,12 @@ msgstr ""
 "Mail an den Steuer-Bot automatisch gesandt werden sollte."
 
 #. type: =item
-#: ../scripts/bts.pl:4309
+#: ../scripts/bts.pl:4313
 msgid "B<BTS_SERVER>"
 msgstr "B<BTS_SERVER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4311
+#: ../scripts/bts.pl:4315
 msgid ""
 "Specify the name of a debbugs server which should be used instead of https://"
 "bugs.debian.org."
@@ -3181,7 +3181,7 @@ msgstr ""
 "org benutzt werden soll."
 
 #. type: textblock
-#: ../scripts/bts.pl:4318
+#: ../scripts/bts.pl:4322
 msgid ""
 "Please see L<https://www.debian.org/Bugs/server-control> for more details on "
 "how to control the BTS using emails and L<https://www.debian.org/Bugs/> for "
@@ -3194,19 +3194,19 @@ msgstr ""
 
 # FIXME wrong order
 #. type: textblock
-#: ../scripts/bts.pl:4322
+#: ../scripts/bts.pl:4326
 msgid "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 msgstr "pts-subscribe(1), querybts(1), reportbug(1), devscripts.conf(5)"
 
 #. type: =head1
-#: ../scripts/bts.pl:4324 ../scripts/chdist.pl:131 ../scripts/debsnap.1:146
+#: ../scripts/bts.pl:4328 ../scripts/chdist.pl:131 ../scripts/debsnap.1:146
 #: ../scripts/mass-bug.pl:559 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "COPYRIGHT"
 
 #. type: textblock
-#: ../scripts/bts.pl:4326
+#: ../scripts/bts.pl:4330
 msgid ""
 "This program is Copyright (C) 2001-2003 by Joey Hess <joeyh@debian.org>.  "
 "Many modifications have been made, Copyright (C) 2002-2005 Julian Gilbey "
@@ -3218,7 +3218,7 @@ msgstr ""
 "(C) 2007 von Josh Triplett <josh@freedesktop.org>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4331 ../scripts/chdist.pl:136 ../scripts/mass-bug.pl:563
+#: ../scripts/bts.pl:4335 ../scripts/chdist.pl:136 ../scripts/mass-bug.pl:563
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -9895,7 +9895,7 @@ msgstr "zeigt diese Hilfenachricht und wird beendet."
 #. type: TP
 #: ../scripts/debdiff-apply.1:65 ../scripts/debsnap.1:42 ../scripts/sadt.pod:46
 #: ../doc/suspicious-source.1:38 ../scripts/tagpending.pl:106
-#: ../doc/wrap-and-sort.1:73
+#: ../doc/wrap-and-sort.1:78
 #, no-wrap
 msgid "B<-v>, B<--verbose>"
 msgstr "B<-v>, B<--verbose>"
@@ -10033,7 +10033,7 @@ msgstr ""
 #. type: SH
 #: ../scripts/debdiff-apply.1:105 ../scripts/debsnap.1:143
 #: ../doc/edit-patch.1:37 ../doc/suspicious-source.1:51 ../doc/what-patch.1:27
-#: ../doc/wrap-and-sort.1:98
+#: ../doc/wrap-and-sort.1:96
 #, no-wrap
 msgid "AUTHORS"
 msgstr "AUTOREN"
@@ -13689,6 +13689,12 @@ msgstr "I<bts>(1)"
 # SOAP = Simple Object Access Protocol
 #. type: Plain text
 #: ../doc/devscripts.1:37
+#, fuzzy
+#| msgid ""
+#| "A command-line tool for accessing the Debian Bug Tracking System, both to "
+#| "send mails to control@bts.debian.org and to access the web pages and SOAP "
+#| "interface of the BTS. [www-browser, libauthen-sasl-perl, libsoap-lite-"
+#| "perl, liburi-perl, libwww-perl, bsd-mailx | mailx]"
 msgid ""
 "A command-line tool for accessing the Debian Bug Tracking System, both to "
 "send mails to control@bts.debian.org and to access the web pages and SOAP "
@@ -22986,7 +22992,7 @@ msgstr ""
 "E<lt>bdrung@debian.orgE<gt> geschrieben."
 
 #. type: Plain text
-#: ../doc/suspicious-source.1:55 ../doc/wrap-and-sort.1:102
+#: ../doc/suspicious-source.1:55 ../doc/wrap-and-sort.1:100
 msgid "Both are released under the ISC license."
 msgstr "Beide wurden unter der ISC-Lizenz veröffentlicht."
 
@@ -30292,25 +30298,35 @@ msgstr ""
 "Nicht spezifizierte B<debhelper>(7)-Konfigurationsdateien werden auf das "
 "erste Paket angewendet."
 
+#. type: Plain text
+#: ../doc/wrap-and-sort.1:62
+#, fuzzy
+#| msgid ""
+#| "When sorting binary package paragraphs, leave the first one at the top."
+msgid ""
+"B<--no-keep-first> When sorting binary package paragraphs, do not treat the "
+"first package specially (opposite of --keep-first)"
+msgstr "Belässt, wenn Binärpaketabsätze sortiert werden, den ersten oben."
+
 #. type: TP
-#: ../doc/wrap-and-sort.1:57
+#: ../doc/wrap-and-sort.1:62
 #, no-wrap
 msgid "B<-n>, B<--no-cleanup>"
 msgstr "B<-n>, B<--no-cleanup>"
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:60
+#: ../doc/wrap-and-sort.1:65
 msgid "Do not remove trailing whitespaces."
 msgstr "entfernt nicht die abschließenden Leerräume."
 
 #. type: TP
-#: ../doc/wrap-and-sort.1:60
+#: ../doc/wrap-and-sort.1:65
 #, no-wrap
 msgid "B<-t>, B<--trailing-comma>"
 msgstr "B<-t>, B<--trailing-comma>"
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:65
+#: ../doc/wrap-and-sort.1:70
 msgid ""
 "Add a trailing comma at the end of the sorted fields.  This minimizes future "
 "differences in the VCS commits when additional dependencies are appended or "
@@ -30321,24 +30337,24 @@ msgstr ""
 "Abhängigkeiten angehängt oder entfernt werden."
 
 #. type: TP
-#: ../doc/wrap-and-sort.1:65
+#: ../doc/wrap-and-sort.1:70
 #, no-wrap
 msgid "B<-d >I<path>, B<--debian-directory=>I<path>"
 msgstr "B<-d >I<Pfad>, B<--debian-directory=>I<Pfad>"
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:68
+#: ../doc/wrap-and-sort.1:73
 msgid "Location of the I<debian> directory (default: I<./debian>)."
 msgstr "Speicherort des I<debian>-Verzeichnisses (Vorgabe: I<./debian>)."
 
 #. type: TP
-#: ../doc/wrap-and-sort.1:68
+#: ../doc/wrap-and-sort.1:73
 #, no-wrap
 msgid "B<-f >I<file>, B<--file=>I<file>"
 msgstr "B<-f >I<Datei>, B<--file=>I<Datei>"
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:73
+#: ../doc/wrap-and-sort.1:78
 msgid ""
 "Wrap and sort only the specified I<file>.  You can specify this parameter "
 "multiple times.  All supported files will be processed if no files are "
@@ -30349,18 +30365,18 @@ msgstr ""
 "alle unterstützten Dateien verarbeitet."
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:76
+#: ../doc/wrap-and-sort.1:81
 msgid "Print all files that are touched."
 msgstr "gibt alle Dateien aus, die angefasst wurden."
 
 #. type: TP
-#: ../doc/wrap-and-sort.1:76
+#: ../doc/wrap-and-sort.1:81
 #, no-wrap
 msgid "B<--max-line-length=>I<max_line_length>"
 msgstr "B<--max-line-length=>I<maximale_Zeilenlänge>"
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:80
+#: ../doc/wrap-and-sort.1:85
 msgid ""
 "Set the maximum allowed line length. Package lists in the Debian I<control> "
 "file that exceed this length limit will be wrapped."
@@ -30369,18 +30385,18 @@ msgstr ""
 "Datei, die diese Längenbeschränkung überschreiten, werden umgebrochen."
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:82
+#: ../doc/wrap-and-sort.1:87
 msgid "The default maximum line length is 79 characters."
 msgstr "Die voreingestellte maximale Zeilenlänge ist 79 Zeichen."
 
 #. type: TP
-#: ../doc/wrap-and-sort.1:82
+#: ../doc/wrap-and-sort.1:87
 #, no-wrap
 msgid "B<-N>, B<--dry-run>"
 msgstr "B<-N>, B<--dry-run>"
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:85
+#: ../doc/wrap-and-sort.1:90
 msgid ""
 "Do not modify any file, instead only print the files that would be modified."
 msgstr ""
@@ -30388,35 +30404,20 @@ msgstr ""
 "würden."
 
 #. type: TP
-#: ../doc/wrap-and-sort.1:86
+#: ../doc/wrap-and-sort.1:91
 #, no-wrap
 msgid "B<--experimental-rts-parser>"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:90
+#: ../doc/wrap-and-sort.1:95
 msgid ""
-"Enable the experimental round-trip safe parser.  When enabled, most comments "
-"in deb822 control will be preserved."
+"Temporary option accepted for compatibility with an experiment. It no longer "
+"does anything. Please remove any use of it."
 msgstr ""
 
 #. type: Plain text
-#: ../doc/wrap-and-sort.1:94
-msgid ""
-"The option is a temporary means to enable users to opt-in to this new "
-"experimental feature. The option will be removed once the new parser is "
-"mature enough and is ready to unconditionally replace the previous parser."
-msgstr ""
-
-#. type: Plain text
-#: ../doc/wrap-and-sort.1:97
-msgid ""
-"This option requires python-debian version 0.1.43 or later to work.  "
-"However, some features will require 0.1.44 or later."
-msgstr ""
-
-#. type: Plain text
-#: ../doc/wrap-and-sort.1:101
+#: ../doc/wrap-and-sort.1:99
 msgid ""
 "B<wrap-and-sort> and this manpage have been written by Benjamin Drung "
 "E<lt>bdrung@debian.orgE<gt>."
@@ -30568,3 +30569,8 @@ msgid ""
 msgstr ""
 "Diese Handbuchseite wurde für das Paket B<devscripts> durch den "
 "Paketbetreuer Julian Gilbey E<lt>jdg@debian.orgE<gt> geschrieben."
+
+#, fuzzy, no-wrap
+#~| msgid "I<debc>(1)"
+#~ msgid "I<debpkg>(1)"
+#~ msgstr "I<debc>(1)"

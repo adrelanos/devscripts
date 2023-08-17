@@ -391,6 +391,16 @@ def main():
         default=False,
     )
     parser.add_argument(
+        "--no-keep-first",
+        help="When sorting binary package paragraphs, do not treat the first"
+        " binary package specially. This may cause Unqualified debhelper"
+        " configuration files to be applied to a different package than"
+        " originally intended",
+        dest="keep_first",
+        action="store_false",
+        default=False,
+    )
+    parser.add_argument(
         "-n",
         "--no-cleanup",
         help="do not remove trailing whitespaces",
