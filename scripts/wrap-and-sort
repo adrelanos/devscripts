@@ -388,7 +388,7 @@ def main():
         " Unqualified debhelper configuration files are applied to the first package.",
         dest="keep_first",
         action="store_true",
-        default=False,
+        default=True,
     )
     parser.add_argument(
         "--no-keep-first",
@@ -398,7 +398,7 @@ def main():
         " originally intended",
         dest="keep_first",
         action="store_false",
-        default=False,
+        default=True,
     )
     parser.add_argument(
         "-n",
