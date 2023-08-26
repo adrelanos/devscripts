@@ -1,3 +1,12 @@
+devscripts (2.23.6+nmu1) UNRELEASED; urgency=medium
+
+  [ Nicholas D Steeves ]
+  * debsign: Override the gpg2 default to update trustdb at what may be an
+    inconvenient time, because an up-to-date trustdb is not needed for this
+    operation (Closes: Bug#1050387)
+
+ -- Nicholas D Steeves <sten@debian.org>  Thu, 24 Aug 2023 13:58:03 -0400
+
 devscripts (2.23.6) unstable; urgency=medium
 
   * Team upload
