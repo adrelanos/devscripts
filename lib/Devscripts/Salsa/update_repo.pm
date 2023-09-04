@@ -53,7 +53,8 @@ sub _update_repo {
                 { %$configparams, $self->desc($str) });
             # Set project avatar
             $self->api->edit_project_multipart($id,
-                { $self->desc_multipart($str) });
+                { $self->desc_multipart($str) })
+              if $self->config->avatar_path;
             # add hooks if needed
             $str =~ s#^.*/##;
             $self->add_hooks($id, $str);
