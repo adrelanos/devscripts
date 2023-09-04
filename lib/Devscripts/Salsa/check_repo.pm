@@ -113,13 +113,18 @@ sub _check_repo {
                 ds_verbose "Calculating local avatar checksum";
                 $md5_file = digest_file_hex($prms_multipart{avatar}, "MD5")
                   or die "$prms_multipart{avatar} failed md5: $!";
-                if ($project->{avatar_url}) {
+                if (    $project->{avatar_url}
+                    and $project->{visibility} eq "public") {
                     ds_verbose "Calculating remote avatar checksum";
                     $md5_url = _url_md5_hex($project->{avatar_url})
                       or die "$project->{avatar_url} failed md5: $!";
+                    # Will always force avatar if it can't detect
+                } elsif ($project->{avatar_url}) {
+                    ds_warn
+"$name has an avatar, but is set to $project->{visibility} project visibility thus unable to remotely check checksum";
                 }
                 push @err, "Will set the avatar to be: $prms_multipart{avatar}"
-                  if ($md5_file ne $md5_url);
+                  if (not length $md5_url or $md5_file ne $md5_url);
             }
         }
         # KGB
