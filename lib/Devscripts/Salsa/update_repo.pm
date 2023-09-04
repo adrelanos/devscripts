@@ -121,7 +121,8 @@ sub access_level {
     my ($self) = @_;
     my $user_id = $self->api->current_user()->{id};
     if ($self->group_id) {
-        my $tmp = $self->api->group_member($self->group_id, $user_id);
+        my $tmp = $self->api->all_group_members($self->group_id,
+            { user_ids => $user_id });
         unless ($tmp) {
             my $members
               = $self->api->paginator('all_group_members', $self->group_id,
@@ -132,7 +133,7 @@ sub access_level {
             ds_warn "You're not member of this group";
             return 0;
         }
-        return $tmp->{access_level};
+        return $tmp->[0]->{access_level};
     }
     return $GITLAB_ACCESS_LEVEL_OWNER;
 }
