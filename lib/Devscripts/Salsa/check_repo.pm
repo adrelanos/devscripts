@@ -17,7 +17,9 @@ sub check_repo {
 }
 
 sub _url_md5_hex {
-    my $res = LWP::UserAgent->new->get(shift());
+    my $url = shift;
+    my $ua  = LWP::UserAgent->new;
+    my $res = $ua->get($url, "User-Agent" => "Devscripts/2.22.3",);
     if (!$res->is_success) {
         return undef;
     }
