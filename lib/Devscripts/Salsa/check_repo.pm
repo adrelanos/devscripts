@@ -100,7 +100,7 @@ sub _check_repo {
           unless ($project->{visibility} eq "public");
         # Default branch
         if ($self->config->rename_head) {
-            push @err, "Default branch is $project->{default_branch}"
+            push @err, "Default branch: $project->{default_branch}"
               if ($project->{default_branch} ne $self->config->dest_branch);
         }
         # Webhooks (from Devscripts::Salsa::Hooks)
