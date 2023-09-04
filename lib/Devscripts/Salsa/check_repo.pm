@@ -96,7 +96,8 @@ sub _check_repo {
                 and (!defined($project->{$_}) or $project->{$_} ne $prms{$_}));
         }
         # only public projects are accepted
-        push @err, "private" unless ($project->{visibility} eq "public");
+        push @err, "Project visibility: $project->{visibility}"
+          unless ($project->{visibility} eq "public");
         # Default branch
         if ($self->config->rename_head) {
             push @err, "Default branch is $project->{default_branch}"
