@@ -90,7 +90,12 @@ sub _check_repo {
             remove_source_branch_after_merge
             ci_config_path)
         ) {
-            push @err, "$_ should be $prms{$_}"
+            my $helptext = '';
+            $helptext = ' (enabled)'
+              if (defined $prms{$_} and $prms{$_} eq 1);
+            $helptext = ' (disabled)'
+              if (defined $prms{$_} and $prms{$_} eq 0);
+            push @err, "$_ should be $prms{$_}$helptext"
               if (defined $prms{$_}
                 and (!defined($project->{$_}) or $project->{$_} ne $prms{$_}));
         }
