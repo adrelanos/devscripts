@@ -259,8 +259,6 @@ sub desc {
         "releases_access_level", "ENABLE_RELEASES", 1, \@res);
     _check_config($self->config->auto_devops,
         "auto_devops_enabled", "ENABLE_AUTO_DEVOPS", 0, \@res);
-    _check_config($self->config->request_acc,
-        "request_access_enabled", "ENABLE_REQUEST_ACC", 0, \@res);
 
     if ($self->config->disable_remove_branch) {
         push @res, remove_source_branch_after_merge => 0;

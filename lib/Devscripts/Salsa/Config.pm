@@ -11,7 +11,7 @@ extends 'Devscripts::Config';
 foreach (qw(
     all api_url cache_file command desc desc_pattern dest_branch rename_head
     disable_irker disable_kgb disable_tagpending irc_channel irker wiki
-    snippets pages releases auto_devops request_acc issues mr repo forks
+    snippets pages releases auto_devops request_access issues mr repo forks
     lfs packages jobs container analytics requirements irker_server_url
     irker_host irker_port kgb kgb_server_url kgb_options mr_allow_squash
     mr_desc mr_dst_branch mr_dst_project mr_remove_source_branch mr_src_branch
@@ -21,7 +21,7 @@ foreach (qw(
     enable_remove_branch disable_remove_branch all_archived git_server_url
     schedule_desc schedule_ref schedule_cron schedule_tz
     schedule_enable schedule_disable schedule_run schedule_delete
-    avatar_path request_access
+    avatar_path
     )
 ) {
     has $_ => (is => 'rw');
@@ -209,11 +209,6 @@ use constant keys => [
     [
         'auto-devops=s',
         'SALSA_ENABLE_AUTO_DEVOPS',
-        qr/y(es)?|true|enabled?|no?|false|disabled?/
-    ],
-    [
-        'request-acc=s',
-        'SALSA_ENABLE_REQUEST_ACC',
         qr/y(es)?|true|enabled?|no?|false|disabled?/
     ],
     [

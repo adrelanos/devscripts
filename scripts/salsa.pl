@@ -779,12 +779,6 @@ Set auto devops feature.
 
 C<.devscripts> values: B<SALSA_ENABLE_AUTO_DEVOPS> (yes/no, default: yes)
 
-=item B<--request-acc>
-
-Set request access feature.
-
-C<.devscripts> values: B<SALSA_ENABLE_REQUEST_ACC> (yes/no, default: yes)
-
 =item B<--enable-remove-source-branch>, B<--disable-remove-source-branch>
 
 Enable or disable deleting source branch option by default for all new merge
