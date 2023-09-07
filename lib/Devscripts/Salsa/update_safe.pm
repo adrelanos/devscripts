@@ -5,8 +5,8 @@ use strict;
 use Devscripts::Output;
 use Moo::Role;
 
-with 'Devscripts::Salsa::check_repo'; # check_projects
-with 'Devscripts::Salsa::update_repo'; # update_projects
+with 'Devscripts::Salsa::check_repo';     # check_projects
+with 'Devscripts::Salsa::update_repo';    # update_projects
 
 sub update_safe {
     my $self = shift;

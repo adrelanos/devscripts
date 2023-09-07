@@ -1,5 +1,5 @@
 # Updates projects
-package Devscripts::Salsa::update_repo; # update_projects
+package Devscripts::Salsa::update_repo;    # update_projects
 
 use strict;
 use Devscripts::Output;
@@ -14,7 +14,7 @@ sub update_repo {
     my ($self, @reponames) = @_;
     if ($ds_yes < 0 and $self->config->command eq 'update_repo') {
         ds_warn
-          "update_projects can't be launched when --info is set, use update_safe";
+"update_projects can't be launched when --info is set, use update_safe";
         return 1;
     }
     unless (@reponames or $self->config->all or $self->config->all_archived) {

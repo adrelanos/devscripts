@@ -1,5 +1,5 @@
 # Removes a user from a group
-package Devscripts::Salsa::del_user; # delete_user
+package Devscripts::Salsa::del_user;    # delete_user
 
 use strict;
 use Devscripts::Output;

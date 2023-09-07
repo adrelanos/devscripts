@@ -1,5 +1,5 @@
 # Lists projects of group/user
-package Devscripts::Salsa::list_repos; # list_projects
+package Devscripts::Salsa::list_repos;    # list_projects
 
 use strict;
 use Devscripts::Output;

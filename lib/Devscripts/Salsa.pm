@@ -48,22 +48,22 @@ use constant cmd_aliases => {
     update_projects => 'update_repo',
 
     # Catch possible typo (As able to-do multiple items at once)
-    list_user       => 'group',
-    check_project   => 'check_repo',
-    list_project    => 'list_repos',
-    update_project  => 'update_repo',
+    list_user      => 'group',
+    check_project  => 'check_repo',
+    list_project   => 'list_repos',
+    update_project => 'update_repo',
 
     # Abbreviation
-    co              => 'checkout',
-    ls              => 'list_repos',
-    mr              => 'merge_request',
-    mrs             => 'merge_requests',
-    schedule        => 'pipeline_schedule',
-    schedules       => 'pipeline_schedules',
+    co        => 'checkout',
+    ls        => 'list_repos',
+    mr        => 'merge_request',
+    mrs       => 'merge_requests',
+    schedule  => 'pipeline_schedule',
+    schedules => 'pipeline_schedules',
 
     # Legacy
-    search          => 'search_project',
-    search_repo     => 'search_project',
+    search      => 'search_project',
+    search_repo => 'search_project',
 };
 
 =head1 ACCESSORS

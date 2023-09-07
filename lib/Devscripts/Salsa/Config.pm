@@ -95,7 +95,7 @@ use constant keys => [
     # Output
     ['verbose!', 'SALSA_VERBOSE', sub { $verbose = 1 }],
     ['debug',    undef,           sub { $verbose = 2 }],
-    ['info|i',    'SALSA_INFO',      sub { info(-1, 'SALSA_INFO', @_) }],
+    ['info|i',   'SALSA_INFO',    sub { info(-1, 'SALSA_INFO', @_) }],
 
     # General GitLab
     ['user=s',     'SALSA_USER',     qr/^[\-\w]+$/],
@@ -156,11 +156,13 @@ use constant keys => [
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'environments=s', 'SALSA_ENABLE_ENVIRONMENTS',
+        'environments=s',
+        'SALSA_ENABLE_ENVIRONMENTS',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'feature-flags=s', 'SALSA_ENABLE_FEATURE_FLAGS',
+        'feature-flags=s',
+        'SALSA_ENABLE_FEATURE_FLAGS',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
@@ -252,7 +254,7 @@ use constant keys => [
         sub { $_[0]->enable($_[1], 'email', 'disable_email'); }
     ],
     ['email-recipient=s', 'SALSA_EMAIL_RECIPIENTS', undef, sub { [] }],
-    ['irc-channel|irc=s',     'SALSA_IRC_CHANNEL',      undef, sub { [] }],
+    ['irc-channel|irc=s', 'SALSA_IRC_CHANNEL',      undef, sub { [] }],
     [
         'irker!', undef,
         sub { !$_[1] or $_[0]->enable('yes', 'irker', 'disable_irker'); }
@@ -460,8 +462,8 @@ use constant rules => [
 ];
 
 sub usage {
-    # Source: ./scripts/salsa.pl:=head1 SYNOPSIS
-    #         ./lib/Devscripts/Salsa.pm:sub run -> $ ls ./lib/Devscripts/Salsa/*.pm
+# Source: ./scripts/salsa.pl:=head1 SYNOPSIS
+#         ./lib/Devscripts/Salsa.pm:sub run -> $ ls ./lib/Devscripts/Salsa/*.pm
     print <<END;
 usage: salsa <command> <parameters> <options>
 

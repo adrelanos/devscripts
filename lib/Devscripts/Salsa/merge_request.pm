@@ -6,7 +6,7 @@ use Devscripts::Output;
 use Dpkg::IPC;
 use Moo::Role;
 
-with 'Devscripts::Salsa::search_project'; # search_projects
+with 'Devscripts::Salsa::search_project';    # search_projects
 
 sub merge_request {
     my ($self, $dst_project, $dst_branch) = @_;

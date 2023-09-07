@@ -6,7 +6,7 @@ use Devscripts::Output;
 use Dpkg::IPC;
 use Moo::Role;
 
-with "Devscripts::Salsa::create_repo"; # create_project
+with "Devscripts::Salsa::create_repo";    # create_project
 
 sub push_repo {
     my ($self, $reponame) = @_;

@@ -1,5 +1,5 @@
 # Deletes a project
-package Devscripts::Salsa::del_repo; # delete_project
+package Devscripts::Salsa::del_repo;    # delete_project
 
 use strict;
 use Devscripts::Output;

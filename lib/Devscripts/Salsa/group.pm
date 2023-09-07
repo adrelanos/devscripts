@@ -1,5 +1,5 @@
 # Lists members of a group
-package Devscripts::Salsa::group; # list_users
+package Devscripts::Salsa::group;    # list_users
 
 use strict;
 use Devscripts::Output;

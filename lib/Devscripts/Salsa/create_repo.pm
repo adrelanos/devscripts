@@ -1,5 +1,5 @@
 # Creates project using name or path
-package Devscripts::Salsa::create_repo; # create_project
+package Devscripts::Salsa::create_repo;    # create_project
 
 use strict;
 use Devscripts::Output;
