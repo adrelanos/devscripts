@@ -41,10 +41,12 @@ foreach (qw(
 
 my $cacheDir;
 
-our @kgbOpt = qw(push_events issues_events confidential_issues_events
+our @kgbOpt = qw(
+  push_events issues_events confidential_issues_events
   confidential_comments_events merge_requests_events tag_push_events
   note_events job_events pipeline_events wiki_page_events
-  confidential_note_events enable_ssl_verification);
+  confidential_note_events enable_ssl_verification
+);
 
 BEGIN {
     $cacheDir = $ENV{XDG_CACHE_HOME} || $ENV{HOME} . '/.cache';
@@ -428,7 +430,7 @@ use constant rules => [
                 push @err, $o;
             }
         }
-        return (0, 'Unknown KGB options: ' . join(', ', @err))
+        return (0, "Unknown KGB options: " . join(', ', @err))
           if @err;
         return 1;
     },
