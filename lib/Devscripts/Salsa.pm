@@ -66,7 +66,7 @@ has config => (
 
 =cut
 
-# File cache to avoid polling Gitlab too much
+# File cache to avoid polling GitLab too much
 # (used to store ids, paths and names)
 has _cache => (
     is      => 'rw',

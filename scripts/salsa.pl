@@ -971,7 +971,7 @@ C<.devscripts> value: B<SALSA_MR_REMOVE_SOURCE_BRANCH> (yes/no)
 
 =back
 
-=head2 Options to manage other Gitlab instances
+=head2 Options to manage other GitLab instances
 
 =over
 
