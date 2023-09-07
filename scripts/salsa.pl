@@ -447,8 +447,8 @@ Change directory before launching command:
 
 =item B<--cache-file>
 
-File to store cached values. Default to B<~/.cache/salsa.json>. An empty value
-disables cache.
+File to store cached values. An empty value disables cache.
+Default: C<~/.cache/salsa.json>.
 
 C<.devscripts> value: B<SALSA_CACHE_FILE>
 
@@ -458,9 +458,10 @@ Disable cache usage. Same as B<--cache-file ''>
 
 =item B<--conf-file> or B<--conffile>
 
-Add or replace default configuration files (C</etc/devscripts.conf> and
-C<~/.devscripts>). This can only be used as the first option given on the
+Add or replace default configuration files.
+This can only be used as the first option given on the
 command-line.
+Default: C</etc/devscripts.conf> and C<~/.devscripts>.
 
 =over
 
@@ -552,7 +553,8 @@ C<.devscripts> value: B<SALSA_INFO> (yes/no)
 
 =item B<--path>
 
-Repository path. Default to group or user path.
+Repository path.
+Default to group or user path.
 
 C<.devscripts> value: B<SALSA_REPO_PATH>
 
@@ -597,7 +599,8 @@ C<.devscripts> value: B<SALSA_YES> (yes/no)
 
 Instead of looking to active projects, list or search in archived projects.
 Note that you can't have both archived and unarchived projects in the same
-request. Default: no I<(ie --no-archived)>.
+request.
+Default: no I<(ie --no-archived)>.
 
 C<.devscripts> value: B<SALSA_ARCHIVED> (yes/no)
 
@@ -657,7 +660,8 @@ C<.devscripts> value: B<SALSA_AVATAR_PATH>
 
 =item B<--ci-config-path>
 
-Configure configuration file path of GitLab CI. Default: empty.
+Configure configuration file path of GitLab CI.
+Default: empty.
 Example:
 
   salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts
@@ -672,9 +676,10 @@ C<.devscripts> value: B<SALSA_DESC> (yes/no)
 
 =item B<--desc-pattern>
 
-Project's description pattern. Default to "Debian package %p". "%p" is replaced by
-project's name, while "%P" is replaced by project' name given in command (may contains
-full path).
+Project's description pattern. "%p" is replaced by project's name,
+while "%P" is replaced by project's name given in command
+(may contains full path).
+Default: "Debian package %p".
 
 C<.devscripts> value: B<SALSA_DESC_PATTERN>
 
@@ -854,13 +859,15 @@ C<.devscripts> values: B<SALSA_IRKER> (yes/ignore/no, default: ignore)
 
 =item B<--irker-host>
 
-Irker host. Default: ruprecht.snow-crash.org.
+Irker host.
+Default: ruprecht.snow-crash.org.
 
 C<.devscripts> value: B<SALSA_IRKER_HOST>
 
 =item B<--irker-port>
 
-Irker port. Default: empty (default value).
+Irker port.
+Default: empty (default value).
 
 C<.devscripts> value: B<SALSA_IRKER_PORT>
 
@@ -872,9 +879,10 @@ C<.devscripts> value: B<SALSA_KGB> (yes/ignore/no, default: ignore)
 
 =item B<--kgb-options>
 
-List of KGB enabled options (comma separated). Default: issues_events,
-merge_requests_events, note_events, pipeline_events, push_events,
-tag_push_events, wiki_page_events, enable_ssl_verification
+List of KGB enabled options (comma separated).
+Default: issues_events, merge_requests_events, note_events,
+pipeline_events, push_events, tag_push_events, wiki_page_events,
+enable_ssl_verification
 
   $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \
     --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification'
@@ -888,9 +896,10 @@ C<.devscripts> value: B<SALSA_KGB_OPTIONS>
 
 =item B<--no-fail>
 
-Don't stop on error when using B<update_projects> with B<--all> or B<--all-archived>.
+Don't stop on error when using B<update_projects> with B<--all> or B<--all-archived>
+when set to yes.
 
-C<.devscripts> value: B<SALSA_NO_FAIL> (yes/no)
+C<.devscripts> value: B<SALSA_NO_FAIL> (yes/no, default: no)
 
 =item B<--rename-head>, B<--no-rename-head>
 
@@ -903,13 +912,13 @@ C<.devscripts> value: B<SALSA_RENAME_HEAD> (yes/no)
 
 =item B<--source-branch>
 
-Default "master".
+Default: "master".
 
 C<.devscripts> value: B<SALSA_SOURCE_BRANCH>
 
 =item B<--dest-branch>
 
-Default "debian/master".
+Default: "debian/master".
 
 C<.devscripts> value: B<SALSA_DEST_BRANCH>
 
@@ -943,11 +952,13 @@ Cron schedule. Example:
 
 =item B<--schedule-tz>
 
-Time zone to run cron schedule. Default: UTC.
+Time zone to run cron schedule.
+Default: UTC.
 
 =item B<--schedule-enable>, B<--schedule-disable>
 
-Enable/disable the pipeline schedule to run. Default: disabled.
+Enable/disable the pipeline schedule to run.
+Default: disabled.
 
 =item B<--schedule-run>
 
@@ -966,11 +977,13 @@ Delete B<--schedule-desc> pipeline schedule.
 
 =item B<--mr-title>
 
-Title for merge request. Default: last commit title.
+Title for merge request.
+Default: last commit title.
 
 =item B<--mr-desc>
 
-Description of new MR. Default:
+Description of new MR.
+Default:
 
 =over
 
@@ -982,24 +995,28 @@ Description of new MR. Default:
 
 =item B<--mr-dst-branch> (or second command line argument)
 
-Destination branch. Default to "master".
+Destination branch.
+Default: "master".
 
 =item B<--mr-dst-project> (or first command line argument)
 
-Destination project. Default: project from which the current project was
-forked; or, if not found, "upstream" value found using
-B<git remote --verbose show>; or using source project.
+Destination project.
+Default: project from which the current project was forked; or,
+if not found, "upstream" value found using B<git remote --verbose show>;
+or using source project.
 
 If B<--mr-dst-project> is set to B<same>, salsa will use source project as
 destination.
 
 =item B<--mr-src-branch>
 
-Source branch. Default: current branch.
+Source branch.
+Default: current branch.
 
 =item B<--mr-src-project>
 
-Source project. Default: current project found using
+Source project.
+Default: current project found using
 B<git remote --verbose show>.
 
 =item B<--mr-allow-squash>, B<--no-mr-allow-squash>
@@ -1010,7 +1027,8 @@ C<.devscripts> value: B<SALSA_MR_ALLOW_SQUASH> (yes/no)
 
 =item B<--mr-remove-source-branch>, B<--no-mr-remove-source-branch>
 
-Remove source branch if merge request is accepted. Default: no.
+Remove source branch if merge request is accepted.
+Default: no.
 
 C<.devscripts> value: B<SALSA_MR_REMOVE_SOURCE_BRANCH> (yes/no)
 
@@ -1022,31 +1040,32 @@ C<.devscripts> value: B<SALSA_MR_REMOVE_SOURCE_BRANCH> (yes/no)
 
 =item B<--api-url>
 
-GitLab API. Default: L<https://salsa.debian.org/api/v4>.
+GitLab API.
+Default: L<https://salsa.debian.org/api/v4>.
 
 C<.devscripts> value: B<SALSA_API_URL>
 
 =item B<--git-server-url>
 
-Default to "git@salsa.debian.org:".
+Default: "git@salsa.debian.org:".
 
 C<.devscripts> value: B<SALSA_GIT_SERVER_URL>
 
 =item B<--irker-server-url>
 
-Default to "ircs://irc.oftc.net:6697/".
+Default: "ircs://irc.oftc.net:6697/".
 
 C<.devscripts> value: B<SALSA_IRKER_SERVER_URL>
 
 =item B<--kgb-server-url>
 
-Default to L<https://kgb.debian.net/webhook/?channel=>.
+Default: L<https://kgb.debian.net/webhook/?channel=>.
 
 C<.devscripts> value: B<SALSA_KGB_SERVER_URL>
 
 =item B<--tagpending-server-url>
 
-Default to L<https://webhook.salsa.debian.org/tagpending/>.
+Default: L<https://webhook.salsa.debian.org/tagpending/>.
 
 C<.devscripts> value: B<SALSA_TAGPENDING_SERVER_URL>
 
