@@ -641,8 +641,7 @@ C<.devscripts> value: B<SALSA_SKIP_FILE>
 =item B<--build-timeout>
 
 The maximum amount of time, in seconds, that a job can run.
-
-Default: 3600 (60 minutes)
+Default: 3600 (60 minutes).
 
   salsa update_safe myrepo --build-timeout 3600
 
@@ -657,7 +656,8 @@ C<.devscripts> value: B<SALSA_AVATAR_PATH>
 
 =item B<--ci-config-path>
 
-Configure configuration file path of GitLab CI. Default: empty. Example:
+Configure configuration file path of GitLab CI. Default: empty.
+Example:
 
   salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts
 
@@ -906,7 +906,9 @@ Branch or tag name that is triggered.
 
 =item B<--schedule-cron>
 
-Cron schedule, for example: 0 1 * * *.
+Cron schedule. Example:
+
+  0 1 * * *.
 
 =item B<--schedule-tz>
 
@@ -918,7 +920,8 @@ Enable/disable the pipeline schedule to run. Default: disabled.
 
 =item B<--schedule-run>
 
-Trigger B<--schedule-desc> scheduled pipeline to run immediately. Default:
+Trigger B<--schedule-desc> scheduled pipeline to run immediately.
+Default: false.
 
 =item B<--schedule-delete>
 
