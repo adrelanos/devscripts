@@ -1,5 +1,5 @@
-# Updates repositories
-package Devscripts::Salsa::update_repo;
+# Updates projects
+package Devscripts::Salsa::update_repo; # update_projects
 
 use strict;
 use Devscripts::Output;
@@ -14,19 +14,19 @@ sub update_repo {
     my ($self, @reponames) = @_;
     if ($ds_yes < 0 and $self->config->command eq 'update_repo') {
         ds_warn
-          "update_repo can't be launched when -i is set, use update_safe";
+          "update_projects can't be launched when --info is set, use update_safe";
         return 1;
     }
     unless (@reponames or $self->config->all or $self->config->all_archived) {
-        ds_warn "Usage $0 update_repo <--all|--all-archived|names>";
+        ds_warn "Usage $0 update_projects <--all|--all-archived|names>";
         return 1;
     }
     if (@reponames and $self->config->all) {
-        ds_warn "--all with a reponame makes no sense";
+        ds_warn "--all with a project name makes no sense";
         return 1;
     }
     if (@reponames and $self->config->all_archived) {
-        ds_warn "--all-archived with a reponame makes no sense";
+        ds_warn "--all-archived with a project name makes no sense";
         return 1;
     }
     return $self->_update_repo(@reponames);
@@ -40,7 +40,7 @@ sub _update_repo {
     # visibility can be modified only by group owners
     $configparams->{visibility} = 'public'
       if $self->access_level >= $GITLAB_ACCESS_LEVEL_OWNER;
-    # get repo list using Devscripts::Salsa::Repo
+    # get project list using Devscripts::Salsa::Repo
     my @repos = $self->get_repo($prompt, @reponames);
     return @repos unless (ref $repos[0]);    # get_repo returns 1 when fails
     foreach my $repo (@repos) {
@@ -64,7 +64,7 @@ sub _update_repo {
             if ($self->config->no_fail) {
                 ds_verbose $@;
                 ds_warn
-"update_repo has failed for $str. Use --verbose to see errors\n";
+"update_projects has failed for $str. Use --verbose to see errors\n";
                 next;
             } else {
                 ds_warn $@;

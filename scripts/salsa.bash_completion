@@ -19,6 +19,7 @@ _salsa_completion () {
     opts+=" --conf-file --no-conf"
 # Source: ./lib/Devscripts/Salsa/Config.pm:use constant keys
 # Note: '<VALUE>!' == '--<VALUE> --no-<VALUE>', '<SHORT>|<LONG>'
+# Headings: $ grep '^    #' ./lib/Devscripts/Salsa/Config.pm
     # General salsa
     opts+=" --chdir --cache-file --no-cache --path"
     # Responses
@@ -64,18 +65,23 @@ _salsa_completion () {
 
 # Source: ./lib/Devscripts/Salsa.pm:sub run -> $ ls ./lib/Devscripts/Salsa/*.pm
 # Skipping: Config Hooks Repo -> `with "Devscripts::Salsa::<VALUE>";`
+#           Then filter from: ./lib/Devscripts/Salsa.pm:use constant cmd_aliases -> Preferred terminology
     local commands=""
-# Headings source: $ ls grep '^=head' ./scripts/salsa.pl
+# Headings: $ grep '^=head' ./scripts/salsa.pl
     # Managing users and groups
-    commands+=" add_user del_user join group list_groups search_group"
-    commands+=" search_user update_user whoami"
-    # Managing repositories
-    commands+=" check_repo checkout co create_repo del_repo fork forks push"
-    commands+=" list_repos ls last_ci_status pipes pipelines schedules pipe pipeline schedule"
-    commands+=" merge_request merge_requests mr mrs protect_branch protected_branches"
-    commands+=" push_repo rename_branch update_repo search search_project update_safe ci"
+    commands+=" add_user join list_groups update_user whoami"
+    # Managing projects
+    commands+=" checkout fork forks last_ci_status merge_request"
+    commands+=" merge_requests pipeline_schedule pipeline_schedules"
+    commands+=" protect_branch protected_branches push push_repo"
+    commands+=" rename_branch update_safe"
     # Other
     commands+=" purge_cache"
+
+# Aliases source: ./lib/Devscripts/Salsa.pm:use constant cmd_aliases -> Preferred terminology
+    commands+=" check_projects create_project delete_project delete_user"
+    commands+=" list_projects list_users search_groups search_projects "
+    commands+=" search_users update_projects"
 
     # Disable completion for the arguments which require variables afterwards
     case "${prev}" in

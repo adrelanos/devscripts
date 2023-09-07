@@ -1,5 +1,5 @@
-# Parses repo to check if parameters are well set
-package Devscripts::Salsa::check_repo;
+# Parses project to check if parameters are well set
+package Devscripts::Salsa::check_repo; # check_projects
 
 use strict;
 use Devscripts::Output;
@@ -31,18 +31,18 @@ sub _check_repo {
     my $res = 0;
     my @fail;
     unless (@reponames or $self->config->all or $self->config->all_archived) {
-        ds_warn "Usage $0 check_repo <--all|--all-archived|names>";
+        ds_warn "Usage $0 check_projects <--all|--all-archived|names>";
         return 1;
     }
     if (@reponames and $self->config->all) {
-        ds_warn "--all with a reponame makes no sense";
+        ds_warn "--all with a project name makes no sense";
         return 1;
     }
     if (@reponames and $self->config->all_archived) {
-        ds_warn "--all-archived with a reponame makes no sense";
+        ds_warn "--all-archived with a project name makes no sense";
         return 1;
     }
-    # Get repo list from Devscripts::Salsa::Repo
+    # Get project list from Devscripts::Salsa::Repo
     my @repos = $self->get_repo(0, @reponames);
     return @repos unless (ref $repos[0]);
     foreach my $repo (@repos) {

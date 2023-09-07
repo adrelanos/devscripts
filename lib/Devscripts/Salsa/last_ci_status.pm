@@ -17,11 +17,11 @@ sub last_ci_status {
         return 1;
     }
     if (@repos and $self->config->all) {
-        ds_warn "--all with a reponame makes no sense";
+        ds_warn "--all with a project name makes no sense";
         return 1;
     }
     if (@repos and $self->config->all_archived) {
-        ds_warn "--all-archived with a reponame makes no sense";
+        ds_warn "--all-archived with a project name makes no sense";
         return 1;
     }
     # If --all is asked, launch all projects
