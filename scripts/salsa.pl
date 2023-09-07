@@ -62,14 +62,6 @@ contains:
 
 =over
 
-=item B<join>
-
-Request access to a group.
-
-  salsa join js-team
-  salsa join --group js-team
-  salsa join --group-id 1234
-
 =item B<add_user>
 
 Add a user to a group.
@@ -87,6 +79,14 @@ Remove a user from a group
 
   salsa --group js-team del_user foouser
   salsa --group-id=1234 del_user foouser
+
+=item B<join>
+
+Request access to a group.
+
+  salsa join js-team
+  salsa join --group js-team
+  salsa join --group-id 1234
 
 =item B<list_groups>
 
@@ -689,47 +689,17 @@ If recipient value contains "%p", it is replaced by project name.
 C<.devscripts> value: B<SALSA_EMAIL_RECIPIENTS> (use spaces to separate
 multiples recipients)
 
-=item B<--issues>
+=item B<--analytics>
 
-Set issues feature with permissions.
+Set analytics feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_ISSUES> (yes/private/no, default: yes)
+C<.devscripts> values: B<SALSA_ENABLE_ANALYTICS> (yes/private/no, default: yes)
 
-=item B<--repo>
+=item B<--auto-devops>
 
-Set repository feature with permissions.
+Set auto devops feature.
 
-C<.devscripts> values: B<SALSA_ENABLE_REPO> (yes/private/no, default: yes)
-
-=item B<--mr>
-
-Set merge requests feature with permissions.
-
-C<.devscripts> values: B<SALSA_ENABLE_MR> (yes/private/no, default: yes)
-
-=item B<--forks>, B<--forks-mr>
-
-Set forking a repository feature with permissions.
-
-C<.devscripts> values: B<SALSA_ENABLE_FORKS> (yes/private/no, default: yes)
-
-=item B<--lfs>
-
-Set Large File Storage (LFS) feature.
-
-C<.devscripts> values: B<SALSA_ENABLE_LFS> (yes/no, default: yes)
-
-=item B<--packages>
-
-Set packages feature.
-
-C<.devscripts> values: B<SALSA_ENABLE_PACKAGING> (yes/no, default: yes)
-
-=item B<--jobs>
-
-Set jobs feature with permissions.
-
-C<.devscripts> values: B<SALSA_ENABLE_JOBS> (yes/private/no, default: yes)
+C<.devscripts> values: B<SALSA_ENABLE_AUTO_DEVOPS> (yes/no, default: yes)
 
 =item B<--container>
 
@@ -737,29 +707,41 @@ Set container feature with permissions.
 
 C<.devscripts> values: B<SALSA_ENABLE_CONTAINER> (yes/private/no, default: yes)
 
-=item B<--analytics>
+=item B<--forks>
 
-Set analytics feature with permissions.
+Set forking a repository feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_ANALYTICS> (yes/private/no, default: yes)
+C<.devscripts> values: B<SALSA_ENABLE_FORKS> (yes/private/no, default: yes)
 
-=item B<--requirements>
+=item B<--issues>
 
-Set requirements feature with permissions.
+Set issues feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_REQUIREMENTS> (yes/private/no, default: yes)
+C<.devscripts> values: B<SALSA_ENABLE_ISSUES> (yes/private/no, default: yes)
 
-=item B<--wiki>
+=item B<--jobs>
 
-Set wiki feature with permissions.
+Set jobs feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_WIKI> (yes/private/no, default: yes)
+C<.devscripts> values: B<SALSA_ENABLE_JOBS> (yes/private/no, default: yes)
 
-=item B<--snippets>
+=item B<--lfs>
 
-Set snippets feature with permissions.
+Set Large File Storage (LFS) feature.
 
-C<.devscripts> values: B<SALSA_ENABLE_SNIPPETS> (yes/private/no, default: yes)
+C<.devscripts> values: B<SALSA_ENABLE_LFS> (yes/no, default: yes)
+
+=item B<--mr>
+
+Set merge requests feature with permissions.
+
+C<.devscripts> values: B<SALSA_ENABLE_MR> (yes/private/no, default: yes)
+
+=item B<--packages>
+
+Set packages feature.
+
+C<.devscripts> values: B<SALSA_ENABLE_PACKAGES> (yes/no, default: yes)
 
 =item B<--pages>
 
@@ -773,18 +755,42 @@ Set releases feature with permissions.
 
 C<.devscripts> values: B<SALSA_ENABLE_RELEASES> (yes/private/no, default: yes)
 
-=item B<--auto-devops>
-
-Set auto devops feature.
-
-C<.devscripts> values: B<SALSA_ENABLE_AUTO_DEVOPS> (yes/no, default: yes)
-
 =item B<--enable-remove-source-branch>, B<--disable-remove-source-branch>
 
 Enable or disable deleting source branch option by default for all new merge
 requests.
 
 C<.devscripts> values: B<SALSA_REMOVE_SOURCE_BRANCH> (yes/no, default: yes)
+
+=item B<--repo>
+
+Set repository feature with permissions.
+
+C<.devscripts> values: B<SALSA_ENABLE_REPO> (yes/private/no, default: yes)
+
+=item B<--request-access>
+
+Allow users to request member access.
+
+C<.devscripts> value: B<SALSA_REQUEST_ACCESS> (yes/no)
+
+=item B<--requirements>
+
+Set requirements feature with permissions.
+
+C<.devscripts> values: B<SALSA_ENABLE_REQUIREMENTS> (yes/private/no, default: yes)
+
+=item B<--snippets>
+
+Set snippets feature with permissions.
+
+C<.devscripts> values: B<SALSA_ENABLE_SNIPPETS> (yes/private/no, default: yes)
+
+=item B<--wiki>
+
+Set wiki feature with permissions.
+
+C<.devscripts> values: B<SALSA_ENABLE_WIKI> (yes/private/no, default: yes)
 
 =item B<--irc-channel>
 
@@ -847,12 +853,6 @@ C<.devscripts> value: B<SALSA_KGB_OPTIONS>
 Don't stop on error when using B<update_repo> with B<--all> or B<--all-archived>.
 
 C<.devscripts> value: B<SALSA_NO_FAIL> (yes/no)
-
-=item B<--request-access>
-
-Allow users to request member access.
-
-C<.devscripts> value: B<SALSA_REQUEST_ACCESS> (yes/no)
 
 =item B<--rename-head>, B<--no-rename-head>
 

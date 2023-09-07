@@ -225,51 +225,52 @@ sub desc {
     if ($self->config->build_timeout) {
         push @res, build_timeout => $self->config->build_timeout;
     }
+    if ($self->config->ci_config_path) {
+        push @res, ci_config_path => $self->config->ci_config_path;
+    }
 
     # Parameter: config value, key name, config name, has private
-    _check_config($self->config->issues, "issues_access_level",
-        "ENABLE_ISSUES", 1, \@res);
-    _check_config($self->config->repo, "repository_access_level",
-        "ENABLE_REPO", 1, \@res);
-    _check_config($self->config->mr, "merge_requests_access_level",
-        "ENABLE_MR", 1, \@res);
-    _check_config($self->config->forks, "forking_access_level",
-        "ENABLE_FORKS", 1, \@res);
-    _check_config($self->config->lfs, "lfs_enabled", "ENABLE_LFS", 0, \@res);
-    _check_config($self->config->packages,
-        "packages_enabled", "ENABLE_PACKAGES", 0, \@res);
-    _check_config($self->config->jobs, "builds_access_level", "ENABLE_JOBS",
-        1, \@res);
+    _check_config($self->config->analytics,
+        "analytics_access_level", "ENABLE_ANALYTICS", 1, \@res);
+    _check_config($self->config->auto_devops,
+        "auto_devops_enabled", "ENABLE_AUTO_DEVOPS", 0, \@res);
     _check_config(
         $self->config->container,
         "container_registry_access_level",
         "ENABLE_CONTAINER", 1, \@res
     );
-    _check_config($self->config->analytics,
-        "analytics_access_level", "ENABLE_ANALYTICS", 1, \@res);
-    _check_config($self->config->requirements,
-        "requirements_access_level", "ENABLE_REQUIREMENTS", 1, \@res);
-    _check_config($self->config->wiki, "wiki_access_level", "ENABLE_WIKI", 1,
-        \@res);
-    _check_config($self->config->snippets,
-        "snippets_access_level", "ENABLE_SNIPPETS", 1, \@res);
+    _check_config($self->config->forks, "forking_access_level",
+        "ENABLE_FORKS", 1, \@res);
+    _check_config($self->config->issues, "issues_access_level",
+        "ENABLE_ISSUES", 1, \@res);
+# Renamed terminology, kept for legacy: jobs == builds_access_level (ENABLE_JOBS -> ENABLE_BUILD)
+    _check_config($self->config->jobs, "builds_access_level", "ENABLE_JOBS",
+        1, \@res);
+    _check_config($self->config->lfs, "lfs_enabled", "ENABLE_LFS", 0, \@res);
+    _check_config($self->config->mr, "merge_requests_access_level",
+        "ENABLE_MR", 1, \@res);
+    _check_config($self->config->packages,
+        "packages_enabled", "ENABLE_PACKAGES", 0, \@res);
     _check_config($self->config->pages, "pages_access_level", "ENABLE_PAGES",
         1, \@res);
     _check_config($self->config->releases,
         "releases_access_level", "ENABLE_RELEASES", 1, \@res);
-    _check_config($self->config->auto_devops,
-        "auto_devops_enabled", "ENABLE_AUTO_DEVOPS", 0, \@res);
-    _check_config($self->config->request_access,
-        "request_access_enabled", "REQUEST_ACCESS", 0, \@res);
     _check_config(
         $self->config->disable_remove_branch,
         "remove_source_branch_after_merge",
         "REMOVE_SOURCE_BRANCH", 0, \@res
     );
+    _check_config($self->config->repo, "repository_access_level",
+        "ENABLE_REPO", 1, \@res);
+    _check_config($self->config->request_access,
+        "request_access_enabled", "REQUEST_ACCESS", 0, \@res);
+    _check_config($self->config->requirements,
+        "requirements_access_level", "ENABLE_REQUIREMENTS", 1, \@res);
+    _check_config($self->config->snippets,
+        "snippets_access_level", "ENABLE_SNIPPETS", 1, \@res);
+    _check_config($self->config->wiki, "wiki_access_level", "ENABLE_WIKI", 1,
+        \@res);
 
-    if ($self->config->ci_config_path) {
-        push @res, ci_config_path => $self->config->ci_config_path;
-    }
     return @res;
 }
 
