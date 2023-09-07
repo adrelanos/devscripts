@@ -154,7 +154,7 @@ configured with found errors.
 
 =item B<checkout> or B<co>
 
-Clone a repository in current dir. If directory already
+Clone a repository in current directory. If the directory already
 exists, update local repository.
 
   salsa --user yadd co devscripts
