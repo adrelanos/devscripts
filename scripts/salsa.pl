@@ -75,7 +75,7 @@ maintainer, owner.
 
 =item B<del_user>
 
-Remove a user from a group
+Remove a user from a group.
 
   salsa --group js-team del_user foouser
   salsa --group-id=1234 del_user foouser
@@ -127,7 +127,7 @@ maintainer, owner.
 
 =item B<whoami>
 
-Gives information on the token owner
+Gives information on the token owner.
 
   salsa whoami
 
@@ -238,7 +238,7 @@ falling back, to the "origin" remote:
 =item B<ls> or B<list_repos>
 
 Shows projects owned by user or group. If second
-argument exists, search only matching projects
+argument exists, search only matching projects.
 
   salsa --group js-team list_repos
   salsa --user yadd list_repos foo*
@@ -261,7 +261,7 @@ STDERR. Then you can easily see only failures using:
 
 =item B<pipeline>, B<schedule>
 
-Control pipeline schedule
+Control pipeline schedule.
 
 =item B<pipelines>, B<schedules>
 
@@ -283,7 +283,7 @@ Other example:
 
   salsa mr --mr-dst-project debian/foo --mr-dst-branch debian/master
 
-or simply
+Or simply:
 
   salsa mr debian/foo debian/master
 
@@ -313,7 +313,7 @@ See B<--mr-*> options for more.
 
 =item B<merge_requests>, B<mrs>
 
-List opened merge requests for project(s)
+List opened merge requests for project(s).
 
   salsa mrs qa/qa debian/devscripts
 
@@ -355,7 +355,7 @@ Protect/unprotect a branch.
 
 =item B<protected_branches>
 
-List protected branches
+List protected branches:
 
   salsa --group js-team protected_branches node-mongodb
 
@@ -442,7 +442,7 @@ Empty local cache.
 
 =item B<-C>, B<--chdir>
 
-Change directory before launching command
+Change directory before launching command:
 
   salsa -C ~/debian co debian/libapache2-mod-fcgid
 
@@ -486,7 +486,7 @@ given on the command-line.
 
 =item B<--debug>
 
-Enable debugging output
+Enable debugging output.
 
 =item B<--group>
 
@@ -539,7 +539,7 @@ or
 
   alias jsteam_admin="salsa --conf-file ~/.js.conf
 
-then you can fix B<SALSA_GROUP_ID> in C<~/.js.conf>
+then you can fix B<SALSA_GROUP_ID> in C<~/.js.conf>.
 
 =item B<--help>: displays this manpage
 
@@ -800,7 +800,7 @@ B<--irker>.
 B<Important>: channel must not include the first "#". If salsa finds a channel
 starting with "#", it will consider that the channel starts with 2 "#"!
 
-C<.devscript> value: B<SALSA_IRC_CHANNEL>.
+C<.devscript> value: B<SALSA_IRC_CHANNEL>
 
 Multiple values must be space separated.
 
@@ -810,19 +810,19 @@ and will ignore this value.
 
 =item B<--irker>, B<--no-irker>, B<--disable-irker>
 
-Enable, ignore or disable Irker service
+Enable, ignore or disable Irker service.
 
 C<.devscripts> values: B<SALSA_IRKER> (yes/ignore/no, default: ignore)
 
 =item B<--irker-host>
 
-Irker host. Default: ruprecht.snow-crash.org
+Irker host. Default: ruprecht.snow-crash.org.
 
 C<.devscripts> value: B<SALSA_IRKER_HOST>
 
 =item B<--irker-port>
 
-Irker port. Default: empty (default value)
+Irker port. Default: empty (default value).
 
 C<.devscripts> value: B<SALSA_IRKER_PORT>
 
@@ -899,11 +899,11 @@ Cron schedule, for example: 0 1 * * *.
 
 =item B<--schedule-tz>
 
-Time zone to run cron schedule. Default: UTC
+Time zone to run cron schedule. Default: UTC.
 
 =item B<--schedule-enable>, B<--schedule-disable>
 
-Enable/disable the pipeline schedule to run. Default: disabled
+Enable/disable the pipeline schedule to run. Default: disabled.
 
 =item B<--schedule-run>
 
@@ -911,7 +911,7 @@ Trigger B<--schedule-desc> scheduled pipeline to run immediately. Default:
 
 =item B<--schedule-delete>
 
-Delete B<--schedule-desc> pipeline schedule
+Delete B<--schedule-desc> pipeline schedule.
 
 =back
 
@@ -983,25 +983,25 @@ C<.devscripts> value: B<SALSA_API_URL>
 
 =item B<--git-server-url>
 
-Default to "git@salsa.debian.org:"
+Default to "git@salsa.debian.org:".
 
 C<.devscripts> value: B<SALSA_GIT_SERVER_URL>
 
 =item B<--irker-server-url>
 
-Default to "ircs://irc.oftc.net:6697/"
+Default to "ircs://irc.oftc.net:6697/".
 
 C<.devscripts> value: B<SALSA_IRKER_SERVER_URL>
 
 =item B<--kgb-server-url>
 
-Default to L<https://kgb.debian.net/webhook/?channel=>
+Default to L<https://kgb.debian.net/webhook/?channel=>.
 
 C<.devscripts> value: B<SALSA_KGB_SERVER_URL>
 
 =item B<--tagpending-server-url>
 
-Default to L<https://webhook.salsa.debian.org/tagpending/>
+Default to L<https://webhook.salsa.debian.org/tagpending/>.
 
 C<.devscripts> value: B<SALSA_TAGPENDING_SERVER_URL>
 
@@ -1053,4 +1053,3 @@ along with this program.  If not, see L<http://www.gnu.org/licenses/>.
 use Devscripts::Salsa;
 
 exit Devscripts::Salsa->new->run;
-
