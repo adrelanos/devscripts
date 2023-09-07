@@ -102,7 +102,7 @@ Show group members.
 
 =item B<search_group>
 
-Search for a group using given string. Shows group id and other
+Search for a group using given string. Shows group ID and other
 information.
 
   salsa search_group perl-team
@@ -111,7 +111,7 @@ information.
 
 =item B<search_user>
 
-Search for a user using given string. Shows user id and other information.
+Search for a user using given string. Shows user ID and other information.
 
   salsa search_user yadd
 
@@ -137,7 +137,7 @@ Gives information on the token owner
 
 One of C<--group>, C<--group-id>, C<--user> or C<--user-id> is required to
 manage repositories. If both are set, salsa warns and only
-C<--user>/C<--user-id> is used. If none is given, salsa uses current user id
+C<--user>/C<--user-id> is used. If none is given, salsa uses current user ID
 I<(token owner)>.
 
 =over
@@ -390,7 +390,7 @@ You can use B<--no-fail>, B<--all> and B<--all-archived> options here.
 
 =item B<search>, B<search_project>, B<search_repo>
 
-Search for a project using given string. Shows name, owner id and other
+Search for a project using given string. Shows name, owner ID and other
 information.
 
   salsa search devscripts
@@ -523,7 +523,7 @@ To enable bash completion for your alias, add this in your .bashrc file:
 
 =item B<--group-id>
 
-Group id to use. Use C<salsa search_group name> to find it.
+Group ID to use. Use C<salsa search_group name> to find it.
 
 C<.devscripts> value: B<SALSA_GROUP_ID>
 
@@ -566,13 +566,13 @@ File to find token (see above).
 =item B<--user>
 
 Username to use. If neither B<--group>, B<--group-id>, B<--user> or B<--user-id>
-is set, salsa uses current user id (corresponding to salsa private token).
+is set, salsa uses current user ID (corresponding to salsa private token).
 
 =item B<--user-id>
 
-User id to use. Use C<salsa search_user name> to find one. If neither
+User ID to use. Use C<salsa search_user name> to find one. If neither
 B<--group>, B<--group-id>, B<--user> or B<--user-id> is set, salsa uses current
-user id (corresponding to salsa private token).
+user ID (corresponding to salsa private token).
 
 C<.devscripts> value: B<SALSA_USER_ID>
 
