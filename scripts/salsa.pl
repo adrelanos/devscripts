@@ -326,7 +326,7 @@ Protect/unprotect a branch.
 
 =over
 
-=item Set protection
+=item Protect
 
   #                                    project      branch merge push
   salsa --group js-team protect_branch node-mongodb master m     d
@@ -541,7 +541,9 @@ or
 
 then you can fix B<SALSA_GROUP_ID> in C<~/.js.conf>.
 
-=item B<--help>: displays this manpage
+=item B<--help>
+
+Displays this manpage.
 
 =item B<-i>, B<--info>
 
@@ -614,16 +616,21 @@ include active and archived projects.
 
 =over
 
-=item B<--skip>: ignore project with B<--all> or B<--all-achived>. Example:
+=item B<--skip>
+
+Ignore project with B<--all> or B<--all-achived>. Example:
 
   salsa update_repo --tagpending --all --skip qa --skip devscripts
 
-C<.devscripts> value: B<SALSA_SKIP>. To set multiples values, use spaces.
-Example
+To set multiples values, use spaces. Example:
 
   SALSA_SKIP=qa devscripts
 
-=item B<--skip-file>: ignore projects in this file (1 project per line)
+C<.devscripts> value: B<SALSA_SKIP>
+
+=item B<--skip-file>
+
+Ignore projects in this file (1 project per line).
 
   salsa update_repo --tagpending --all --skip-file ~/.skip
 
@@ -863,11 +870,15 @@ C<.devscripts> value: B<SALSA_RENAME_HEAD> (yes/no)
 
 =over
 
-=item B<--source-branch>: default "master"
+=item B<--source-branch>
+
+Default "master".
 
 C<.devscripts> value: B<SALSA_SOURCE_BRANCH>
 
-=item B<--dest-branch>: default "debian/master"
+=item B<--dest-branch>
+
+Default "debian/master".
 
 C<.devscripts> value: B<SALSA_DEST_BRANCH>
 
