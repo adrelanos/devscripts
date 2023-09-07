@@ -144,7 +144,7 @@ I<(token owner)>.
 
 =item B<check_repo>
 
-Verify that repo(s) are well configured. It works exactly like B<update_repo>
+Verify that repositories are well configured. It works exactly like B<update_repo>
 except that it does not modify anything but just lists projects not well
 configured with found errors.
 
@@ -154,8 +154,8 @@ configured with found errors.
 
 =item B<checkout> or B<co>
 
-Clone repo in current dir. If directory already
-exists, update local repo.
+Clone a repository in current dir. If directory already
+exists, update local repository.
 
   salsa --user yadd co devscripts
   salsa --group js-team co node-mongodb
@@ -374,7 +374,7 @@ B<push_repo> executes the following steps:
 
 =item launches B<create_repo>;
 
-=item pushes local repo.
+=item pushes local repository.
 
 =back
 
@@ -399,8 +399,8 @@ information.
 
 =item B<update_repo>
 
-Configure repo(s) using parameters given to command line.
-A repo name has to be given unless B<--all> or B<--all-archived> is set. Prefer to use
+Configure repositories using parameters given to command line.
+A repository name has to be given unless B<--all> or B<--all-archived> is set. Prefer to use
 B<update_safe>.
 
   salsa --user yadd --tagpending --kgb --irc=devscripts update_repo test
@@ -553,7 +553,7 @@ C<.devscripts> value: B<SALSA_INFO> (yes/no)
 
 =item B<--path>
 
-Repo path. Default to group or user path.
+Repository path. Default to group or user path.
 
 C<.devscripts> value: B<SALSA_REPO_PATH>
 
@@ -590,7 +590,7 @@ C<.devscripts> value: B<SALSA_YES> (yes/no)
 
 =back
 
-=head2 List/search repo options
+=head2 List/search repository options
 
 =over
 
@@ -604,7 +604,7 @@ C<.devscripts> value: B<SALSA_ARCHIVED> (yes/no)
 
 =back
 
-=head2 Update/create repo options
+=head2 Update/create repository options
 
 =over
 
@@ -665,14 +665,14 @@ C<.devscripts> value: B<SALSA_CI_CONFIG_PATH>
 
 =item B<--desc>, B<--no-desc>
 
-Configure repo description using pattern given in B<desc-pattern>
+Configure a repository description using pattern given in B<desc-pattern>.
 
 C<.devscripts> value: B<SALSA_DESC> (yes/no)
 
 =item B<--desc-pattern>
 
-Repo description pattern. Default to "Debian package %p". "%p" is replaced by
-repo name, while "%P" is replaced by repo name given in command (may contains
+Repository description pattern. Default to "Debian package %p". "%p" is replaced by
+repository name, while "%P" is replaced by repository name given in command (may contains
 full path).
 
 C<.devscripts> value: B<SALSA_DESC_PATTERN>
