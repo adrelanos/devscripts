@@ -90,12 +90,13 @@ Request access to a group.
 
 =item B<list_groups>
 
-List sub groups of current one if group is set, groups of current user
-else.
+List the subgroups for current group if group is set, otherwise
+will do the current user.
 
 =item B<group>
 
 Show group members.
+Note, this does not include inherited or invited.
 
   salsa --group js-team group
   salsa --group-id 1234 group
@@ -117,7 +118,7 @@ Search for a user using given string. Shows user ID and other information.
 
 =item B<update_user>
 
-Update user role in a group.
+Update a user's role in a group.
 
   salsa --group-id 1234 update_user guest foouser
   salsa --group js-team update_user maintainer 1245
@@ -245,7 +246,7 @@ argument exists, search only matching projects.
 
 =item B<last_ci_status> or B<ci>
 
-Displays last continuous integration result. Use B<--verbose> to see
+Displays the last continuous integration result. Use B<--verbose> to see
 URL of pipeline when result isn't B<success>. Unless B<--no-fail> is set,
 B<salsa last_ci_status> will stop on first "failed" status.
 
@@ -279,7 +280,7 @@ I<(branch "master")>. You just have to launch this in source directory:
 
   salsa mr
 
-Other example:
+Another example:
 
   salsa mr --mr-dst-project debian/foo --mr-dst-branch debian/master
 
