@@ -615,7 +615,7 @@ include active and archived projects.
 
 =over
 
-=item B<--skip>
+=item B<--skip>, B<--no-skip>
 
 Ignore project with B<--all> or B<--all-achived>. Example:
 
@@ -624,6 +624,8 @@ Ignore project with B<--all> or B<--all-achived>. Example:
 To set multiples values, use spaces. Example:
 
   SALSA_SKIP=qa devscripts
+
+Using B<--no-skip> will ignore any projects to be skipped and include them.
 
 C<.devscripts> value: B<SALSA_SKIP>
 
