@@ -437,15 +437,29 @@ use constant rules => [
 ];
 
 sub usage {
+    # Source: ./scripts/salsa.pl:=head1 SYNOPSIS
+    #         ./lib/Devscripts/Salsa.pm:sub run -> $ ls ./lib/Devscripts/Salsa/*.pm
     print <<END;
 usage: salsa <command> <parameters> <options>
 
-Most used commands:
-  - checkout, co: clone repo in current dir
-  - fork        : fork a project
-  - mr          : create a merge request
-  - push_repo   : push local git repo to upstream repository
-  - whoami      : gives information on the token owner
+Most used commands for managing users and groups:
+  - add_user       : Add a user to a group
+  - delete_user    : Remove a user from a group
+  - search_groups  : Search for a group using given string
+  - search_users   : Search for a user using given string
+  - update_user    : Update a user's role in a group
+  - whoami         : Gives information on the token owner
+
+Most used commands for managing repositories:
+  - checkout       : Clone a project's repository in current directory
+  - fork           : Fork a project
+  - last_ci_status : Displays the last continuous integration result
+  - mr             : Creates a merge request
+  - schedules      : Lists current pipeline schedule items
+  - push_repo      : Push local git repository to upstream repository
+  - search_projects: Search for a project using given string
+  - update_projects: Configure project(s) configuration
+  - update_safe    : Shows differences before running update_projects
 
 See salsa(1) manpage for more.
 END

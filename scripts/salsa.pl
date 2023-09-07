@@ -6,26 +6,24 @@ salsa - tool to manipulate salsa projects, repositories and group members
 
 =head1 SYNOPSIS
 
-  # salsa <command> <args>
-  salsa whoami
-  salsa search_projects devscripts
-  salsa search_projects qa/qa
-  salsa search_groups js-team
+  # salsa <command> <parameters> <options>
+  salsa add_user developer foobar --group-id 2665
+  salsa delete_user foobar --group js-team
   salsa search_groups perl-team/modules
+  salsa search_projects qa/qa
   salsa search_users yadd
+  salsa update_user maintainer foobar --group js-team
+  salsa whoami
+  salsa checkout node-mongodb --group js-team
+  salsa fork salsa fork --group js-team user/node-foo
+  salsa last_ci_status js-team/nodejs
+  salsa pipelines js-team/nodejs
+  salsa mr debian/foo debian/master
   salsa push_repo . --group js-team --kgb --irc devscripts --tagpending
   salsa update_projects node-mongodb --group js-team --disable-kgb --desc \
         --desc-pattern "Package %p"
-  salsa update_projects js-team/node-mongodb --kgb --irc debian-js
   salsa update_safe --all --desc --desc-pattern "Debian package %p" \
         --group js-team
-  salsa checkout node-mongodb --group js-team
-  salsa checkout js-team/node-mongodb
-  salsa add_user developer foobar --group-id 2665
-  salsa update_user maintainer foobar --group js-team
-  salsa delete_user foobar --group js-team
-  salsa last_ci_status js-team/nodejs
-  salsa pipeline_schedules js-team/nodejs
 
 =head1 DESCRIPTION
 
