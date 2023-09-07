@@ -85,7 +85,7 @@ _salsa_completion () {
       --path) ;&
       --group-id) ;&
       --user-id)
-	  COMPREPLY=()
+      COMPREPLY=()
         ;;
       *)
         if [[ "$cur" == -* ]]; then
@@ -93,7 +93,7 @@ _salsa_completion () {
         else
             COMPREPLY=( $( compgen -W "$commands" -- $cur ) )
         fi
-	;;
+    ;;
     esac
     return 0
 }
