@@ -713,11 +713,29 @@ Set container feature with permissions.
 
 C<.devscripts> values: B<SALSA_ENABLE_CONTAINER> (yes/private/no, default: yes)
 
+=item B<--environments>
+
+Set environments feature with permissions.
+
+C<.devscripts> value: B<SALSA_ENABLE_ENVIRONMENTS> (yes/private/no, default: yes)
+
+=item B<--feature-flags>
+
+Set feature flags feature with permissions.
+
+C<.devscripts> value: B<SALSA_ENABLE_FEATURE_FLAGS> (yes/private/no, default: yes)
+
 =item B<--forks>
 
 Set forking a project feature with permissions.
 
 C<.devscripts> values: B<SALSA_ENABLE_FORKS> (yes/private/no, default: yes)
+
+=item B<--infrastructure>
+
+Set infrastructure feature with permissions.
+
+C<.devscripts> value: B<SALSA_ENABLE_INFRASTRUCTURE> (yes/private/no, default: yes)
 
 =item B<--issues>
 
@@ -742,6 +760,12 @@ C<.devscripts> values: B<SALSA_ENABLE_LFS> (yes/no, default: yes)
 Set merge requests feature with permissions.
 
 C<.devscripts> values: B<SALSA_ENABLE_MR> (yes/private/no, default: yes)
+
+=item B<--monitor>
+
+Set monitor feature with permissions.
+
+C<.devscripts> value: B<SALSA_ENABLE_MONITOR> (yes/private/no, default: yes)
 
 =item B<--packages>
 
@@ -785,6 +809,12 @@ C<.devscripts> value: B<SALSA_REQUEST_ACCESS> (yes/no)
 Set requirements feature with permissions.
 
 C<.devscripts> values: B<SALSA_ENABLE_REQUIREMENTS> (yes/private/no, default: yes)
+
+=item B<--security-compliance>
+
+Enable or disabled Security and Compliance feature.
+
+C<.devscripts> value: B<SALSA_ENABLE_SECURITY_COMPLIANCE> (yes/no)
 
 =item B<--snippets>
 

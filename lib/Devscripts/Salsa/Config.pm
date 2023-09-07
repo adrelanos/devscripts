@@ -17,8 +17,9 @@ foreach (qw(
     chdir cache_file no_cache path yes no_fail verbose debug
     user user_id group group_id token token_file
     all all_archived archived skip skip_file no_skip
-    analytics auto_devops container forks issues jobs lfs mr packages
-    pages releases repo request_access requirements snippets wiki
+    analytics auto_devops container environments feature_flags forks
+    infrastructure issues jobs lfs monitor mr packages pages releases
+    repo request_access requirements security_compliance snippets wiki
     avatar_path desc desc_pattern
     email disable_email email_recipient
     irc_channel
@@ -155,7 +156,20 @@ use constant keys => [
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
+        'environments=s', 'SALSA_ENABLE_ENVIRONMENTS',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+    ],
+    [
+        'feature-flags=s', 'SALSA_ENABLE_FEATURE_FLAGS',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+    ],
+    [
         'forks=s', 'SALSA_ENABLE_FORKS',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+    ],
+    [
+        'infrastructure=s',
+        'SALSA_ENABLE_INFRASTRUCTURE',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
@@ -170,6 +184,10 @@ use constant keys => [
     [
         'lfs=s', 'SALSA_ENABLE_LFS',
         qr/y(es)?|true|enabled?|1|no?|false|disabled?|0/
+    ],
+    [
+        'monitor=s', 'SALSA_ENABLE_MONITOR',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
         'mr=s', 'SALSA_ENABLE_MR',
@@ -199,6 +217,11 @@ use constant keys => [
     [
         'requirements=s',
         'SALSA_ENABLE_REQUIREMENTS',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+    ],
+    [
+        'security-compliance=s',
+        'SALSA_ENABLE_SECURITY_COMPLIANCE',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [

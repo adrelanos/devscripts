@@ -239,8 +239,14 @@ sub desc {
         "container_registry_access_level",
         "ENABLE_CONTAINER", 1, \@res
     );
+    _check_config($self->config->environments,
+        "environments_access_level", "ENABLE_ENVIRONMENTS", 1, \@res);
+    _check_config($self->config->feature_flags,
+        "feature_flags_access_level", "ENABLE_FEATURE_FLAGS", 1, \@res);
     _check_config($self->config->forks, "forking_access_level",
         "ENABLE_FORKS", 1, \@res);
+    _check_config($self->config->infrastructure,
+        "infrastructure_access_level", "ENABLE_INFRASTRUCTURE", 1, \@res);
     _check_config($self->config->issues, "issues_access_level",
         "ENABLE_ISSUES", 1, \@res);
 # Renamed terminology, kept for legacy: jobs == builds_access_level (ENABLE_JOBS -> ENABLE_BUILD)
@@ -249,6 +255,8 @@ sub desc {
     _check_config($self->config->lfs, "lfs_enabled", "ENABLE_LFS", 0, \@res);
     _check_config($self->config->mr, "merge_requests_access_level",
         "ENABLE_MR", 1, \@res);
+    _check_config($self->config->monitor,
+        "monitor_access_level", "ENABLE_MONITOR", 1, \@res);
     _check_config($self->config->packages,
         "packages_enabled", "ENABLE_PACKAGES", 0, \@res);
     _check_config($self->config->pages, "pages_access_level", "ENABLE_PAGES",
@@ -266,6 +274,11 @@ sub desc {
         "request_access_enabled", "REQUEST_ACCESS", 0, \@res);
     _check_config($self->config->requirements,
         "requirements_access_level", "ENABLE_REQUIREMENTS", 1, \@res);
+    _check_config(
+        $self->config->security_compliance,
+        "security_and_compliance_access_level",
+        "ENABLE_SECURITY_COMPLIANCE", 1, \@res
+    );
     _check_config($self->config->snippets,
         "snippets_access_level", "ENABLE_SNIPPETS", 1, \@res);
     _check_config($self->config->wiki, "wiki_access_level", "ENABLE_WIKI", 1,

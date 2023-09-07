@@ -1,5 +1,5 @@
-# Parses project to check if parameters are well set
-package Devscripts::Salsa::check_repo; # check_projects
+# Parses repo to check if parameters are well set
+package Devscripts::Salsa::check_repo;
 
 use strict;
 use Devscripts::Output;
@@ -31,18 +31,18 @@ sub _check_repo {
     my $res = 0;
     my @fail;
     unless (@reponames or $self->config->all or $self->config->all_archived) {
-        ds_warn "Usage $0 check_projects <--all|--all-archived|names>";
+        ds_warn "Usage $0 check_repo <--all|--all-archived|names>";
         return 1;
     }
     if (@reponames and $self->config->all) {
-        ds_warn "--all with a project name makes no sense";
+        ds_warn "--all with a reponame makes no sense";
         return 1;
     }
     if (@reponames and $self->config->all_archived) {
-        ds_warn "--all-archived with a project name makes no sense";
+        ds_warn "--all-archived with a reponame makes no sense";
         return 1;
     }
-    # Get project list from Devscripts::Salsa::Repo
+    # Get repo list from Devscripts::Salsa::Repo
     my @repos = $self->get_repo(0, @reponames);
     return @repos unless (ref $repos[0]);
     foreach my $repo (@repos) {
@@ -76,10 +76,14 @@ sub _check_repo {
             builds_access_level
             ci_config_path
             container_registry_access_level
+            environments_access_level
+            feature_flags_access_level
             forking_access_level
+            infrastructure_access_level
             issues_access_level
             lfs_enabled
             merge_requests_access_level
+            monitor_access_level
             packages_enabled
             pages_access_level
             releases_access_level
@@ -87,6 +91,7 @@ sub _check_repo {
             repository_access_level
             request_access_enabled
             requirements_access_level
+            security_and_compliance_access_level
             snippets_access_level
             wiki_access_level
             )
