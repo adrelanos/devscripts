@@ -8,20 +8,32 @@ use Moo;
 extends 'Devscripts::Config';
 
 # Declare accessors for each option
+# Source  : ./lib/Devscripts/Salsa/Config.pm:use constant keys
+#           command & private_token
+# Skipping: info
+# Note    : [Salsa = GitLab] jobs = builds, info = prompt, token = private_token
 foreach (qw(
-    all api_url cache_file command desc desc_pattern dest_branch rename_head
-    disable_irker disable_kgb disable_tagpending irc_channel irker wiki
-    snippets pages releases auto_devops request_access issues mr repo forks
-    lfs packages jobs container analytics requirements irker_server_url
-    irker_host irker_port kgb kgb_server_url kgb_options mr_allow_squash
-    mr_desc mr_dst_branch mr_dst_project mr_remove_source_branch mr_src_branch
-    mr_src_project mr_title no_fail path private_token skip source_branch
-    group group_id user user_id tagpending tagpending_server_url email
-    email_recipient disable_email ci_config_path archived build_timeout
-    enable_remove_branch disable_remove_branch all_archived git_server_url
-    schedule_desc schedule_ref schedule_cron schedule_tz
-    schedule_enable schedule_disable schedule_run schedule_delete
-    avatar_path
+    command private_token
+    chdir cache_file no_cache path yes no_fail verbose debug
+    user user_id group group_id token token_file
+    all all_archived archived skip skip_file no_skip
+    analytics auto_devops container forks issues jobs lfs mr packages
+    pages releases repo request_access requirements snippets wiki
+    avatar_path desc desc_pattern
+    email disable_email email_recipient
+    irc_channel
+    irker disable_irker irker_host irker_port
+    kgb disable_kgb kgb_options
+    tagpending disable_tagpending
+    rename_head source_branch dest_branch
+    enable_remove_branch disable_remove_branch
+    build_timeout ci_config_path
+    schedule_desc schedule_ref schedule_cron schedule_tz schedule_enable
+    schedule_disable schedule_run schedule_delete
+    mr_allow_squash mr_desc mr_dst_branch mr_dst_project
+    mr_remove_source_branch mr_src_branch mr_src_project mr_title
+    api_url git_server_url irker_server_url kgb_server_url
+    tagpending_server_url
     )
 ) {
     has $_ => (is => 'rw');
@@ -40,8 +52,7 @@ BEGIN {
 
 # Options
 use constant keys => [
-
-    # General options
+    # General salsa
     [
         'C|chdir=s', undef,
         sub { return (chdir($_[1]) ? 1 : (0, "$_[1] doesn't exist")) }
@@ -63,8 +74,6 @@ use constant keys => [
             return 1;
         }
     ],
-    ['debug',  undef,        sub { $verbose = 2 }],
-    ['info|i', 'SALSA_INFO', sub { info(-1, 'SALSA_INFO', @_) }],
     [
         'path=s',
         'SALSA_REPO_PATH',
@@ -75,6 +84,19 @@ use constant keys => [
             return /^[\w\d\-]+$/ ? 1 : (0, "Bad path $_");
         }
     ],
+
+    # Responses
+    ['yes!',    'SALSA_YES',     sub { info(1, "SALSA_YES", @_) }],
+    ['no-fail', 'SALSA_NO_FAIL', 'bool'],
+
+    # Output
+    ['verbose!', 'SALSA_VERBOSE', sub { $verbose = 1 }],
+    ['debug',    undef,           sub { $verbose = 2 }],
+    ['info|i',    'SALSA_INFO',      sub { info(-1, 'SALSA_INFO', @_) }],
+
+    # General GitLab
+    ['user=s',     'SALSA_USER',     qr/^[\-\w]+$/],
+    ['user-id=s',  'SALSA_USER_ID',  qr/^\d+$/],
     ['group=s',    'SALSA_GROUP',    qr/^[\/\-\w]+$/],
     ['group-id=s', 'SALSA_GROUP_ID', qr/^\d+$/],
     ['token',      'SALSA_TOKEN',    sub { $_[0]->private_token($_[1]) }],
@@ -97,15 +119,12 @@ use constant keys => [
             }
         }
     ],
-    ['user=s',    'SALSA_USER',    qr/^[\-\w]+$/],
-    ['user-id=s', 'SALSA_USER_ID', qr/^\d+$/],
-    ['verbose',   'SALSA_VERBOSE', sub { $verbose = 1 }],
-    ['yes!',      'SALSA_YES',     sub { info(1, "SALSA_YES", @_) },],
 
-    # Update/create repo options
+    # List/search
     ['all'],
     ['all-archived'],
-    ['skip=s', 'SALSA_SKIP', undef, sub { [] }],
+    ['archived!', 'SALSA_ARCHIVED', 'bool', 0],
+    ['skip=s',    'SALSA_SKIP',     undef,  sub { [] }],
     [
         'skip-file=s',
         'SALSA_SKIP_FILE',
@@ -118,46 +137,19 @@ use constant keys => [
         }
     ],
     ['no-skip', undef, sub { $_[0]->skip([]); $_[0]->skip_file(undef); }],
-    ['build-timeout=s',  'SALSA_BUILD_TIMEOUT',  qr/^\d+$/, '3600'],
-    ['ci-config-path=s', 'SALSA_CI_CONFIG_PATH', qr/\./],
-    ['desc!',            'SALSA_DESC',           'bool'],
-    ['desc-pattern=s',   'SALSA_DESC_PATTERN',   qr/\w/, 'Debian package %p'],
+
+    # Features
     [
-        'enable-remove-source-branch!',
-        undef,
-        sub {
-            !$_[1]
-              or $_[0]
-              ->enable('yes', 'enable_remove_branch', 'disable_remove_branch');
-        }
-    ],
-    [
-        'disable-remove-source-branch!',
-        undef,
-        sub {
-            !$_[1]
-              or $_[0]
-              ->enable('no', 'enable_remove_branch', 'disable_remove_branch');
-        }
-    ],
-    [
-        undef,
-        'SALSA_REMOVE_SOURCE_BRANCH',
-        sub {
-            $_[0]
-              ->enable($_[1], 'enable_remove_branch', 'disable_remove_branch');
-        }
-    ],
-    [
-        'issues=s', 'SALSA_ENABLE_ISSUES',
+        'analytics=s', 'SALSA_ENABLE_ANALYTICS',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'repo=s', 'SALSA_ENABLE_REPO',
-        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+        'auto-devops=s',
+        'SALSA_ENABLE_AUTO_DEVOPS',
+        qr/y(es)?|true|enabled?|1|no?|false|disabled?|0/
     ],
     [
-        'mr=s', 'SALSA_ENABLE_MR',
+        'container=s', 'SALSA_ENABLE_CONTAINER',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
@@ -165,38 +157,25 @@ use constant keys => [
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'lfs=s', 'SALSA_ENABLE_LFS',
-        qr/y(es)?|true|enabled?|no?|false|disabled?/
+        'issues=s', 'SALSA_ENABLE_ISSUES',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
-    [
-        'packages=s',
-        'SALSA_ENABLE_PACKAGES',
-        qr/y(es)?|true|enabled?|no?|false|disabled?/
-    ],
+# Renamed terminology, kept for legacy: jobs == builds_access_level (ENABLE_JOBS -> ENABLE_BUILD)
     [
         'jobs=s', 'SALSA_ENABLE_JOBS',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'container=s', 'SALSA_ENABLE_CONTAINER',
+        'lfs=s', 'SALSA_ENABLE_LFS',
+        qr/y(es)?|true|enabled?|1|no?|false|disabled?|0/
+    ],
+    [
+        'mr=s', 'SALSA_ENABLE_MR',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'analytics=s', 'SALSA_ENABLE_ANALYTICS',
-        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
-    ],
-    [
-        'requirements=s',
-        'SALSA_ENABLE_REQUIREMENTS',
-        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
-    ],
-    [
-        'wiki=s', 'SALSA_ENABLE_WIKI',
-        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
-    ],
-    [
-        'snippets=s', 'SALSA_ENABLE_SNIPPETS',
-        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+        'packages=s', 'SALSA_ENABLE_PACKAGES',
+        qr/y(es)?|true|enabled?|1|no?|false|disabled?|0/
     ],
     [
         'pages=s', 'SALSA_ENABLE_PAGES',
@@ -207,10 +186,34 @@ use constant keys => [
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
     [
-        'auto-devops=s',
-        'SALSA_ENABLE_AUTO_DEVOPS',
-        qr/y(es)?|true|enabled?|no?|false|disabled?/
+        'repo=s', 'SALSA_ENABLE_REPO',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
     ],
+    [
+        'request-access=s',
+        'SALSA_REQUEST_ACCESS',
+        qr/y(es)?|true|enabled?|1|no?|false|disabled?|0/
+    ],
+    [
+        'requirements=s',
+        'SALSA_ENABLE_REQUIREMENTS',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+    ],
+    [
+        'snippets=s', 'SALSA_ENABLE_SNIPPETS',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+    ],
+    [
+        'wiki=s', 'SALSA_ENABLE_WIKI',
+        qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+    ],
+
+    # Branding
+    ['avatar-path=s',  'SALSA_AVATAR_PATH',  undef],
+    ['desc!',          'SALSA_DESC',         'bool'],
+    ['desc-pattern=s', 'SALSA_DESC_PATTERN', qr/\w/, 'Debian package %p'],
+
+    # Notification
     [
         'email!', undef,
         sub { !$_[1] or $_[0]->enable('yes', 'email', 'disable_email'); }
@@ -223,8 +226,8 @@ use constant keys => [
         undef, 'SALSA_EMAIL',
         sub { $_[0]->enable($_[1], 'email', 'disable_email'); }
     ],
-    ['email-recipient=s', 'SALSA_EMAIL_RECIPIENTS', undef, sub { [] },],
-    ['irc-channel|irc=s', 'SALSA_IRC_CHANNEL',      undef, sub { [] }],
+    ['email-recipient=s', 'SALSA_EMAIL_RECIPIENTS', undef, sub { [] }],
+    ['irc-channel|irc=s',     'SALSA_IRC_CHANNEL',      undef, sub { [] }],
     [
         'irker!', undef,
         sub { !$_[1] or $_[0]->enable('yes', 'irker', 'disable_irker'); }
@@ -256,12 +259,6 @@ use constant keys => [
           . 'note_events,pipeline_events,wiki_page_events,'
           . 'enable_ssl_verification'
     ],
-
-    ['no-fail',         'SALSA_NO_FAIL',       'bool'],
-    ['rename-head!',    'SALSA_RENAME_HEAD',   'bool'],
-    ['avatar-path=s',   'SALSA_AVATAR_PATH',   undef],
-    ['source-branch=s', 'SALSA_SOURCE_BRANCH', undef, 'master'],
-    ['dest-branch=s',   'SALSA_DEST_BRANCH',   undef, 'debian/master'],
     [
         'tagpending!',
         undef,
@@ -282,17 +279,38 @@ use constant keys => [
         sub { $_[0]->enable($_[1], 'tagpending', 'disable_tagpending'); }
     ],
 
-    # Pipeline schedules options
-    ['schedule-desc=s',   'SALSA_SCHEDULE_DESC', qr/\w/],
-    ['schedule-ref=s',    'SALSA_SCHEDULE_REF'],
-    ['schedule-cron=s',   'SALSA_SCHEDULE_CRON'],
-    ['schedule-tz=s',     'SALSA_SCHEDULE_TZ'],
-    ['schedule-enable!',  'SALSA_SCHEDULE_ENABLE',  'bool'],
-    ['schedule-disable!', 'SALSA_SCHEDULE_DISABLE', 'bool'],
-    ['schedule-run!',     'SALSA_SCHEDULE_RUN',     'bool'],
-    ['schedule-delete!',  'SALSA_SCHEDULE_DELETE',  'bool'],
+    # Branch
+    ['rename-head!',    'SALSA_RENAME_HEAD',   'bool'],
+    ['source-branch=s', 'SALSA_SOURCE_BRANCH', undef, 'master'],
+    ['dest-branch=s',   'SALSA_DEST_BRANCH',   undef, 'debian/master'],
+    [
+        'enable-remove-source-branch!',
+        undef,
+        sub {
+            !$_[1]
+              or $_[0]
+              ->enable('yes', 'enable_remove_branch', 'disable_remove_branch');
+        }
+    ],
+    [
+        'disable-remove-source-branch!',
+        undef,
+        sub {
+            !$_[1]
+              or $_[0]
+              ->enable('no', 'enable_remove_branch', 'disable_remove_branch');
+        }
+    ],
+    [
+        undef,
+        'SALSA_REMOVE_SOURCE_BRANCH',
+        sub {
+            $_[0]
+              ->enable($_[1], 'enable_remove_branch', 'disable_remove_branch');
+        }
+    ],
 
-    # Merge requests options
+    # Merge requests
     ['mr-allow-squash!', 'SALSA_MR_ALLOW_SQUASH', 'bool', 1],
     ['mr-desc=s'],
     ['mr-dst-branch=s', undef, undef, 'master'],
@@ -302,7 +320,21 @@ use constant keys => [
     ['mr-src-project=s'],
     ['mr-title=s'],
 
-    # Options to manage other Gitlab instances
+    # CI
+    ['build-timeout=s',  'SALSA_BUILD_TIMEOUT',  qr/^\d+$/, '3600'],
+    ['ci-config-path=s', 'SALSA_CI_CONFIG_PATH', qr/\./],
+
+    # Pipeline schedules
+    ['schedule-desc=s',   'SALSA_SCHEDULE_DESC', qr/\w/],
+    ['schedule-ref=s',    'SALSA_SCHEDULE_REF'],
+    ['schedule-cron=s',   'SALSA_SCHEDULE_CRON'],
+    ['schedule-tz=s',     'SALSA_SCHEDULE_TZ'],
+    ['schedule-enable!',  'SALSA_SCHEDULE_ENABLE',  'bool'],
+    ['schedule-disable!', 'SALSA_SCHEDULE_DISABLE', 'bool'],
+    ['schedule-run!',     'SALSA_SCHEDULE_RUN',     'bool'],
+    ['schedule-delete!',  'SALSA_SCHEDULE_DELETE',  'bool'],
+
+    # Manage other GitLab instances
     [
         'api-url=s',    'SALSA_API_URL',
         qr#^https?://#, 'https://salsa.debian.org/api/v4'
@@ -325,15 +357,6 @@ use constant keys => [
         qr'^https?://',
         'https://webhook.salsa.debian.org/tagpending/'
     ],
-
-    [
-        'request-access=s',
-        'SALSA_REQUEST_ACCESS',
-        qr/y(es)?|true|enabled?|1|no?|false|disabled?|0/
-    ],
-
-    # List/search options
-    ['archived!', 'SALSA_ARCHIVED', 'bool', 0],
 ];
 
 # Consistency rules
