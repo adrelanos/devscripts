@@ -706,19 +706,19 @@ multiples recipients)
 
 Set analytics feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_ANALYTICS> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_ANALYTICS> (yes/private/no, default: yes)
 
 =item B<--auto-devops>
 
 Set auto devops feature.
 
-C<.devscripts> values: B<SALSA_ENABLE_AUTO_DEVOPS> (yes/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_AUTO_DEVOPS> (yes/no, default: yes)
 
 =item B<--container>
 
 Set container feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_CONTAINER> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_CONTAINER> (yes/private/no, default: yes)
 
 =item B<--environments>
 
@@ -736,7 +736,7 @@ C<.devscripts> value: B<SALSA_ENABLE_FEATURE_FLAGS> (yes/private/no, default: ye
 
 Set forking a project feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_FORKS> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_FORKS> (yes/private/no, default: yes)
 
 =item B<--infrastructure>
 
@@ -748,25 +748,25 @@ C<.devscripts> value: B<SALSA_ENABLE_INFRASTRUCTURE> (yes/private/no, default: y
 
 Set issues feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_ISSUES> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_ISSUES> (yes/private/no, default: yes)
 
 =item B<--jobs>
 
 Set jobs feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_JOBS> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_JOBS> (yes/private/no, default: yes)
 
 =item B<--lfs>
 
 Set Large File Storage (LFS) feature.
 
-C<.devscripts> values: B<SALSA_ENABLE_LFS> (yes/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_LFS> (yes/no, default: yes)
 
 =item B<--mr>
 
 Set merge requests feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_MR> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_MR> (yes/private/no, default: yes)
 
 =item B<--monitor>
 
@@ -778,32 +778,32 @@ C<.devscripts> value: B<SALSA_ENABLE_MONITOR> (yes/private/no, default: yes)
 
 Set packages feature.
 
-C<.devscripts> values: B<SALSA_ENABLE_PACKAGES> (yes/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_PACKAGES> (yes/no, default: yes)
 
 =item B<--pages>
 
 Set pages feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_PAGES> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_PAGES> (yes/private/no, default: yes)
 
 =item B<--releases>
 
 Set releases feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_RELEASES> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_RELEASES> (yes/private/no, default: yes)
 
 =item B<--enable-remove-source-branch>, B<--disable-remove-source-branch>
 
 Enable or disable deleting source branch option by default for all new merge
 requests.
 
-C<.devscripts> values: B<SALSA_REMOVE_SOURCE_BRANCH> (yes/no, default: yes)
+C<.devscripts> value: B<SALSA_REMOVE_SOURCE_BRANCH> (yes/no, default: yes)
 
 =item B<--repo>
 
 Set the project's repository feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_REPO> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_REPO> (yes/private/no, default: yes)
 
 =item B<--request-access>
 
@@ -815,7 +815,7 @@ C<.devscripts> value: B<SALSA_REQUEST_ACCESS> (yes/no)
 
 Set requirements feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_REQUIREMENTS> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_REQUIREMENTS> (yes/private/no, default: yes)
 
 =item B<--security-compliance>
 
@@ -827,13 +827,13 @@ C<.devscripts> value: B<SALSA_ENABLE_SECURITY_COMPLIANCE> (yes/no)
 
 Set snippets feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_SNIPPETS> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_SNIPPETS> (yes/private/no, default: yes)
 
 =item B<--wiki>
 
 Set wiki feature with permissions.
 
-C<.devscripts> values: B<SALSA_ENABLE_WIKI> (yes/private/no, default: yes)
+C<.devscripts> value: B<SALSA_ENABLE_WIKI> (yes/private/no, default: yes)
 
 =item B<--irc-channel>
 
@@ -855,7 +855,7 @@ and will ignore this value.
 
 Enable, ignore or disable Irker service.
 
-C<.devscripts> values: B<SALSA_IRKER> (yes/ignore/no, default: ignore)
+C<.devscripts> value: B<SALSA_IRKER> (yes/ignore/no, default: ignore)
 
 =item B<--irker-host>
 
