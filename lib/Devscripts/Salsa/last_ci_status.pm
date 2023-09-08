@@ -33,7 +33,10 @@ sub last_ci_status {
         unless ($pipelines and @$pipelines) {
             ds_warn "No pipelines for $repo";
             $ret++;
-            return 1 unless $self->config->no_fail;
+            unless ($self->config->no_fail) {
+                ds_verbose "Use --no-fail to continue";
+                return 1;
+            }
         } else {
             my $status = $pipelines->[0]->{status};
             if ($status eq OK) {

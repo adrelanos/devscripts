@@ -60,16 +60,14 @@ sub _update_repo {
             $self->add_hooks($id, $str);
         };
         if ($@) {
+            ds_warn "update_projects has failed for $str\n";
+            ds_verbose $@;
             $res++;
-            if ($self->config->no_fail) {
-                ds_verbose $@;
-                ds_warn
-"update_projects has failed for $str. Use --verbose to see errors\n";
-                next;
-            } else {
-                ds_warn $@;
+            unless ($self->config->no_fail) {
+                ds_verbose "Use --no-fail to continue";
                 return 1;
             }
+            next;
         } elsif ($self->config->rename_head) {
             # 1 - creates new branch if --rename-head
             my $project = $self->api->project($id);
@@ -97,16 +95,14 @@ sub _update_repo {
                     }
                 };
                 if ($@) {
+                    ds_warn "Branch rename has failed for $str\n";
+                    ds_verbose $@;
                     $res++;
-                    if ($self->config->no_fail) {
-                        ds_verbose $@;
-                        ds_warn
-"Branch rename has failed for $str. Use --verbose to see errors\n";
-                        next;
-                    } else {
-                        ds_warn $@;
+                    unless ($self->config->no_fail) {
+                        ds_verbose "Use --no-fail to continue";
                         return 1;
                     }
+                    next;
                 }
             } else {
                 ds_verbose "Head already renamed for $str";

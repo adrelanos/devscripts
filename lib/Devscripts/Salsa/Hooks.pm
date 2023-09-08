@@ -48,6 +48,7 @@ sub add_hooks {
                 if ($@) {
                     ds_warn "Fail to add KGB hook: $@";
                     if (!$self->config->no_fail) {
+                        ds_verbose "Use --no-fail to continue";
                         return 1;
                     }
                 }
@@ -137,6 +138,7 @@ sub add_hooks {
                 if ($@) {
                     ds_warn "Fail to add Tagpending hook: $@";
                     if (!$self->config->no_fail) {
+                        ds_verbose "Use --no-fail to continue";
                         return 1;
                     }
                 }
@@ -294,11 +296,11 @@ sub desc_multipart {
         my $str = $self->config->avatar_path;
         $str =~ s/%p/$repo/g;
         unless (-r $str) {
-            if (!$self->config->no_fail) {
-                ds_error("Unable to find: $str");
+            ds_warn "Unable to find: $str";
+            unless ($self->config->no_fail) {
+                ds_verbose "Use --no-fail to continue";
                 exit 1;
             }
-            ds_warn "Unable to find: $str";
         } else {
             # avatar_path (salsa) -> avatar (GitLab API)
             push @res, avatar => $str;

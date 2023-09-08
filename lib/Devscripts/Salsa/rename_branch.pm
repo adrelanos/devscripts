@@ -27,16 +27,13 @@ sub rename_branch {
             $self->api->delete_branch($id, $self->config->source_branch);
         };
         if ($@) {
-            $res++;
-            if ($self->config->no_fail) {
-                ds_verbose $@;
-                ds_warn
-"Branch rename has failed for $_->[1]. Use --verbose to see errors\n";
-                next;
-            } else {
-                ds_warn $@;
+            ds_warn "Branch rename has failed for $_->[1]\n";
+            ds_verbose $@;
+            unless ($self->config->no_fail) {
+                ds_verbose "Use --no-fail to continue";
                 return 1;
             }
+            next;
         }
     }
     return $res;

@@ -41,12 +41,12 @@ sub checkout {
                 nocheck    => 1,
             );
             if ($?) {
+                $res++;
                 if ($self->config->no_fail) {
-                    print STDERR "gbp pull fails in $_, "
-                      . "continuing since --no-fail is set\n";
-                    $res++;
+                    print STDERR "gbp pull fails in $_\n";
                 } else {
                     ds_warn "gbp pull failed in $_\n";
+                    ds_verbose "Use --no-fail to continue";
                     return 1;
                 }
             }
@@ -61,12 +61,12 @@ sub checkout {
                 nocheck    => 1,
             );
             if ($?) {
+                $res++;
                 if ($self->config->no_fail) {
-                    print STDERR "gbp clone fails in $_, "
-                      . "continuing since --no-fail is set\n";
-                    $res++;
+                    print STDERR "gbp clone fails in $_\n";
                 } else {
                     ds_warn "gbp clone failed for $_\n";
+                    ds_verbose "Use --no-fail to continue";
                     return 1;
                 }
             }
