@@ -823,6 +823,12 @@ Enable or disabled Security and Compliance feature.
 
 C<.devscripts> value: B<SALSA_ENABLE_SECURITY_COMPLIANCE> (yes/no)
 
+=item B<--service-desk>
+
+Allow service desk feature.
+
+C<.devscripts> value: B<SALSA_ENABLE_SERVICE_DESK> (yes/no)
+
 =item B<--snippets>
 
 Set snippets feature with permissions.

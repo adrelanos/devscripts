@@ -19,7 +19,8 @@ foreach (qw(
     all all_archived archived skip skip_file no_skip
     analytics auto_devops container environments feature_flags forks
     infrastructure issues jobs lfs monitor mr packages pages releases
-    repo request_access requirements security_compliance snippets wiki
+    repo request_access requirements security_compliance service_desk snippets
+    wiki
     avatar_path desc desc_pattern
     email disable_email email_recipient
     irc_channel
@@ -225,6 +226,11 @@ use constant keys => [
         'security-compliance=s',
         'SALSA_ENABLE_SECURITY_COMPLIANCE',
         qr/y(es)?|true|enabled?|private|no?|false|disabled?/
+    ],
+    [
+        'service-desk=s',
+        'SALSA_ENABLE_SERVICE_DESK',
+        qr/y(es)?|true|enabled?|1|no?|false|disabled?|0/
     ],
     [
         'snippets=s', 'SALSA_ENABLE_SNIPPETS',

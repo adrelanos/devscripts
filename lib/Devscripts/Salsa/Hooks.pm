@@ -281,6 +281,8 @@ sub desc {
         "security_and_compliance_access_level",
         "ENABLE_SECURITY_COMPLIANCE", 1, \@res
     );
+    _check_config($self->config->service_desk,
+        "service_desk_enabled", "ENABLE_SERVICE_DESK", 0, \@res);
     _check_config($self->config->snippets,
         "snippets_access_level", "ENABLE_SNIPPETS", 1, \@res);
     _check_config($self->config->wiki, "wiki_access_level", "ENABLE_WIKI", 1,

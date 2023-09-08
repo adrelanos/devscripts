@@ -92,6 +92,7 @@ sub _check_repo {
             request_access_enabled
             requirements_access_level
             security_and_compliance_access_level
+            service_desk_enabled
             snippets_access_level
             wiki_access_level
             )

@@ -34,9 +34,9 @@ _salsa_completion () {
     # Features
     opts+=" --analytics --auto-devops --container --environments"
     opts+=" --feature-flags --forks --infrastructure --issues --jobs --lfs"
-    opts+=" --monitor --mr --packages --pages --releases --repo"
-    opts+=" --request-access --requirements --security-compliance --snippets"
-    opts+=" --wiki"
+    opts+=" --monitor --mr --packages --pages --releases --repo --service-desk"
+    opts+=" --request-access --requirements --security-compliance "
+    opts+=" --snippets --wiki"
     # Branding
     opts+=" --avatar-path --desc --no-desc --desc-pattern"
     # Notification
