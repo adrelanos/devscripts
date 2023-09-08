@@ -16,6 +16,10 @@ sub rename_branch {
     foreach (@repos) {
         my $id  = $_->[0];
         my $str = $_->[1];
+        if (!$id) {
+            ds_warn "Branch rename has failed for $str (missing ID)\n";
+            return 1;
+        }
         ds_verbose "Configuring $str";
         my $project = $self->api->project($id);
         eval {
