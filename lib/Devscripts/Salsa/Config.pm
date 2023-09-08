@@ -405,8 +405,7 @@ use constant rules => [
     sub {
         if (    ($_[0]->group or $_[0]->group_id)
             and ($_[0]->user_id or $_[0]->user)) {
-            ds_warn(
-                "Both --user-id and --group-id are set, ignore --group-id");
+            ds_warn "Both --user-id and --group-id are set, ignore --group-id";
             $_[0]->group(undef);
             $_[0]->group_id(undef);
         }
@@ -414,14 +413,14 @@ use constant rules => [
     },
     sub {
         if ($_[0]->group and $_[0]->group_id) {
-            ds_warn("Both --group-id and --group are set, ignore --group");
+            ds_warn "Both --group-id and --group are set, ignore --group";
             $_[0]->group(undef);
         }
         return 1;
     },
     sub {
         if ($_[0]->user and $_[0]->user_id) {
-            ds_warn("Both --user-id and --user are set, ignore --user");
+            ds_warn "Both --user-id and --user are set, ignore --user";
             $_[0]->user(undef);
         }
         return 1;
