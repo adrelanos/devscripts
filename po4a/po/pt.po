@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.22.2\n"
-"POT-Creation-Date: 2023-08-17 18:45+0000\n"
+"POT-Creation-Date: 2023-09-16 13:24+0000\n"
 "PO-Revision-Date: 2022-09-04 23:47+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -13579,10 +13579,10 @@ msgstr "I<cvs-debuild>(1)"
 #: ../doc/devscripts.1:51
 msgid ""
 "A wrapper for cvs-buildpackage to use debuild as its package building "
-"program. [cvs-buildpackage, fakeroot, lintian, gnupg |gnupg2]"
+"program. [cvs-buildpackage, lintian, gnupg |gnupg2]"
 msgstr ""
 "Um invólucro para cvs-buildpackage para usar debuild como o seu programa de "
-"compilação de pacotes. [cvs-buildpackage, fakeroot, lintian, gnupg |gnupg2]"
+"compilação de pacotes. [cvs-buildpackage, lintian, gnupg |gnupg2]"
 
 #. type: IP
 #: ../doc/devscripts.1:51
@@ -13686,14 +13686,14 @@ msgid ""
 "below the current directory, and if requested, also remove all files that "
 "were generated from these source trees (that is .deb, .dsc and .changes "
 "files).  It will keep the .diffs and original files, though, so that the "
-"binaries and other files can be rebuilt if necessary. [fakeroot]*"
+"binaries and other files can be rebuilt if necessary. *"
 msgstr ""
 "Limpa uma árvore fonte Debian. O Debclean irá limpar árvores de fontes "
 "Debian abaixo do directório actual, e se for pedido, também remove todos os "
 "ficheiros que foram gerados a partir destas árvores fonte (isto é, "
 "ficheiros .deb, .dsc e .changes). No entanto irá manter os .diffs e os "
 "ficheiros originais, para que os binários e outros ficheiros possam ser re-"
-"compilados se necessário. [fakeroot]*"
+"compilados se necessário. *"
 
 #. type: IP
 #: ../doc/devscripts.1:65
@@ -13936,16 +13936,23 @@ msgstr "I<debuild>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.1:89
+#, fuzzy
+#| msgid ""
+#| "A wrapper for building a package (i.e., dpkg-buildpackage) to avoid "
+#| "problems with insufficient permissions and wrong paths etc. Debuild will "
+#| "set up the proper environment for building a package. Debuild will use "
+#| "the fakeroot program to build the package by default, but can be "
+#| "instructed to use any other gain-root command, or can even be installed "
+#| "setuid root.  Debuild can also be used to run various of the debian/rules "
+#| "operations with the same root-gaining procedure. Debuild will also run "
+#| "lintian to check that the package does not have any major policy "
+#| "violations. [lintian, gnupg | gnupg2]*"
 msgid ""
 "A wrapper for building a package (i.e., dpkg-buildpackage) to avoid problems "
 "with insufficient permissions and wrong paths etc. Debuild will set up the "
-"proper environment for building a package. Debuild will use the fakeroot "
-"program to build the package by default, but can be instructed to use any "
-"other gain-root command, or can even be installed setuid root.  Debuild can "
-"also be used to run various of the debian/rules operations with the same "
-"root-gaining procedure. Debuild will also run lintian to check that the "
-"package does not have any major policy violations. [fakeroot, lintian, gnupg "
-"| gnupg2]*"
+"proper environment for building a package. Debuild will also run lintian to "
+"check that the package does not have any major policy violations. [lintian, "
+"gnupg | gnupg2]*"
 msgstr ""
 "Um invólucro para compilar um pacote (isto é., dpkg-buildpackage) para "
 "evitar problemas com permissões insuficientes e caminhos errados etc. O "
@@ -13955,7 +13962,7 @@ msgstr ""
 "até ser instalado com setuid root. O Debuild pode também ser usado para "
 "correr várias das operações debian/rules com o mesmo procedimento de obter "
 "root. O Debuild irá também correr o lintian para verificar que o pacote não "
-"tem grandes violações de política. [fakeroot, lintian, gnupg | gnupg2]*"
+"tem grandes violações de política. [lintian, gnupg | gnupg2]*"
 
 #. type: IP
 #: ../doc/devscripts.1:89

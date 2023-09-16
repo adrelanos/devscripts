@@ -54,7 +54,7 @@ And now, in alphabetical order, the scripts:
   ssh-client]
 
 - cvs-debuild: A wrapper for cvs-buildpackage to use debuild as its package
-  building program. [cvs-buildpackage, fakeroot, lintian, gnupg |gnupg2]
+  building program. [cvs-buildpackage, lintian, gnupg |gnupg2]
 
 - dcmd: run a given command replacing the name of a .changes or .dsc file
   with each of the files referenced therein. *
@@ -78,8 +78,7 @@ And now, in alphabetical order, the scripts:
   source trees below the current directory, and if requested, also remove
   all files that were generated from these source trees (that is .deb, .dsc
   and .changes files).  It will keep the .diffs and original files, though,
-  so that the binaries and other files can be rebuilt if necessary.
-  [fakeroot]*
+  so that the binaries and other files can be rebuilt if necessary. *
 
 - debcommit: Commits changes to cvs, darcs, svn, svk, tla, bzr, git, or hg,
   using new entries in debian/changelog as the commit message. Also supports
@@ -147,7 +146,7 @@ And now, in alphabetical order, the scripts:
   avoid problems with insufficient permissions and wrong paths etc.
   Debuild will set up the proper environment for building a package.
   Debuild will also run lintian to check that the package does not
-  have any major policy violations. [fakeroot, lintian, gnupg | gnupg2]*
+  have any major policy violations. [lintian, gnupg | gnupg2]*
 
 - deb-janitor: command-line client for interacting with the Debian Janitor.
 
