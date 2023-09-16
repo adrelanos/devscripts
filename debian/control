@@ -74,7 +74,6 @@ Architecture: all
 Multi-Arch: foreign
 Depends:
  dpkg-dev (>= 1.18.19),
- fakeroot,
  file,
  gnupg | gnupg2,
  gpgv | gpgv2,
