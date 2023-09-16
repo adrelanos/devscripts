@@ -320,7 +320,14 @@ def wrap_and_sort(args):
     for control_file in control_files:
         if args.verbose:
             print(control_file)
-        control = WrapAndSortControl(control_file, args)
+        try:
+            control = WrapAndSortControl(control_file, args)
+        except ValueError as e:
+            print(
+                f"W: Could not parse {control_file} as a Deb822 file: {str(e.args[0])}",
+                file=sys.stderr,
+            )
+            continue
         if args.cleanup:
             control.strip_trailing_whitespace_on_save = True
         control.wrap_and_sort()
