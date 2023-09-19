@@ -346,7 +346,7 @@ sub project2id {
         eval { $res = $self->api->project($project)->{id}; };
         if ($@) {
             ds_debug $@;
-            ds_warn "Project $project not found:";
+            ds_warn "Project $project not found";
             return undef;
         }
     }

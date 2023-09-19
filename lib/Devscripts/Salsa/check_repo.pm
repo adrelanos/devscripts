@@ -46,15 +46,15 @@ sub _check_repo {
     my @repos = $self->get_repo(0, @reponames);
     return @repos unless (ref $repos[0]);
     foreach my $repo (@repos) {
-        my ($id, $name) = @$repo;
-        ds_debug "Checking $name ($id)";
         my @err;
+        my ($id, $name) = @$repo;
         my $project = eval { $self->api->project($id) };
         unless ($project) {
             ds_debug $@;
             ds_warn "Project $name not found";
             next;
         }
+        ds_debug "Checking $name ($id)";
         # check description
         my %prms           = $self->desc($name);
         my %prms_multipart = $self->desc_multipart($name);
@@ -96,10 +96,11 @@ sub _check_repo {
                 and (!defined($project->{$_}) or $project->{$_} ne $prms{$_}));
         }
         # only public projects are accepted
-        push @err, "private" unless ($project->{visibility} eq "public");
+        push @err, "Project visibility: $project->{visibility}"
+          unless ($project->{visibility} eq "public");
         # Default branch
         if ($self->config->rename_head) {
-            push @err, "Default branch is $project->{default_branch}"
+            push @err, "Default branch: $project->{default_branch}"
               if ($project->{default_branch} ne $self->config->dest_branch);
         }
         # Webhooks (from Devscripts::Salsa::Hooks)

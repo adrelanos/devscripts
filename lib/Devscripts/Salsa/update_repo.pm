@@ -44,9 +44,9 @@ sub _update_repo {
     my @repos = $self->get_repo($prompt, @reponames);
     return @repos unless (ref $repos[0]);    # get_repo returns 1 when fails
     foreach my $repo (@repos) {
-        ds_verbose "Configuring $repo->[1]";
         my $id  = $repo->[0];
         my $str = $repo->[1];
+        ds_verbose "Configuring $str";
         eval {
             # apply new parameters
             $self->api->edit_project($id,
@@ -64,7 +64,7 @@ sub _update_repo {
             if ($self->config->no_fail) {
                 ds_verbose $@;
                 ds_warn
-"update_repo has failed for $repo->[1]. Use --verbose to see errors\n";
+"update_repo has failed for $str. Use --verbose to see errors\n";
                 next;
             } else {
                 ds_warn $@;
@@ -101,7 +101,7 @@ sub _update_repo {
                     if ($self->config->no_fail) {
                         ds_verbose $@;
                         ds_warn
-"Branch rename has failed for $repo->[1]. Use --verbose to see errors\n";
+"Branch rename has failed for $str. Use --verbose to see errors\n";
                         next;
                     } else {
                         ds_warn $@;
