@@ -193,17 +193,17 @@ sub _check_config {
         if ($can_be_private) {
             if ($_ eq "private") {
                 push @$res_ref, $key_name => "private";
-            } elsif (qr/y(es)?|true|enabled?/) {
+            } elsif ($_ =~ qr/y(es)?|true|enabled?/) {
                 push @$res_ref, $key_name => "enabled";
-            } elsif (qr/no?|false|disabled?/) {
+            } elsif ($_ =~ qr/no?|false|disabled?/) {
                 push @$res_ref, $key_name => "disabled";
             } else {
                 print "error with SALSA_$config_name";
             }
         } else {
-            if (qr/y(es)?|true|enabled?/) {
+            if ($_ =~ qr/y(es)?|true|enabled?/) {
                 push @$res_ref, $key_name => 1;
-            } elsif (qr/no?|false|disabled?/) {
+            } elsif ($_ =~ qr/no?|false|disabled?/) {
                 push @$res_ref, $key_name => 0;
             } else {
                 print "error with SALSA_$config_name";
@@ -259,23 +259,16 @@ sub desc {
         "releases_access_level", "ENABLE_RELEASES", 1, \@res);
     _check_config($self->config->auto_devops,
         "auto_devops_enabled", "ENABLE_AUTO_DEVOPS", 0, \@res);
-    _check_config($self->config->request_acc,
-        "request_access_enabled", "ENABLE_REQUEST_ACC", 0, \@res);
+    _check_config($self->config->request_access,
+        "request_access_enabled", "REQUEST_ACCESS", 0, \@res);
+    _check_config(
+        $self->config->disable_remove_branch,
+        "remove_source_branch_after_merge",
+        "REMOVE_SOURCE_BRANCH", 0, \@res
+    );
 
-    if ($self->config->disable_remove_branch) {
-        push @res, remove_source_branch_after_merge => 0;
-    } elsif ($self->config->enable_remove_branch) {
-        push @res, remove_source_branch_after_merge => 1;
-    }
     if ($self->config->ci_config_path) {
         push @res, ci_config_path => $self->config->ci_config_path;
-    }
-    if ($self->config->request_access) {
-        if ($self->config->request_access =~ qr/y(es)?|true|enabled?|1/) {
-            push @res, request_access_enabled => 1;
-        } else {
-            push @res, request_access_enabled => 0;
-        }
     }
     return @res;
 }
