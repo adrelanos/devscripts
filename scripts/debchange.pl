@@ -465,7 +465,7 @@ fatal
   + ($opt_stable ? 1 : 0)
   + ($opt_l ? 1 : 0) > 1;
 
-if ($opt_s) {
+if ($opt_s || $opt_lts) {
     $opt_u = "high";
 }
 

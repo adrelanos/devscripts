@@ -30,6 +30,9 @@ devscripts (2.23.7) UNRELEASED; urgency=medium
     + Improve some salsa messages
     + Drop --request-acc, duplicate of --request-access
 
+  [ Sean Whitton ]
+  * debchange: For --lts uploads, use urgency=high.
+
  -- Yadd <yadd@debian.org>  Tue, 19 Sep 2023 05:43:52 +0400
 
 devscripts (2.23.6) unstable; urgency=medium
