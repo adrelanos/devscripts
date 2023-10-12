@@ -317,7 +317,7 @@ use constant keys => [
     ],
     [
         'kgb-server-url=s', 'SALSA_KGB_SERVER_URL',
-        qr'^https?://',     'http://kgb.debian.net:9418/webhook/?channel='
+        qr'^https?://',     'https://kgb.debian.net/webhook/?channel='
     ],
     [
         'tagpending-server-url=s',

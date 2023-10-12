@@ -995,7 +995,7 @@ C<.devscripts> value: B<SALSA_IRKER_SERVER_URL>
 
 =item B<--kgb-server-url>
 
-Default to L<http://kgb.debian.net:9418/webhook/?channel=>
+Default to L<https://kgb.debian.net/webhook/?channel=>
 
 C<.devscripts> value: B<SALSA_KGB_SERVER_URL>
 
