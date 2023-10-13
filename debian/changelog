@@ -40,6 +40,9 @@ devscripts (2.23.7) UNRELEASED; urgency=medium
   [ Damyan Ivanov ]
   * new default KGB webhook URL (https)
 
+  [ Yadd ]
+  * Update French translation
+
  -- Yadd <yadd@debian.org>  Fri, 13 Oct 2023 06:39:35 +0400
 
 devscripts (2.23.6) unstable; urgency=medium
