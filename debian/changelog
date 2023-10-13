@@ -29,11 +29,18 @@ devscripts (2.23.7) UNRELEASED; urgency=medium
     + List members including inherited
     + Improve some salsa messages
     + Drop --request-acc, duplicate of --request-access
+    + Update doc and comments
+    + Add ENVIRONMENTS, FEATURE_FLAGS, INFRASTRUCTURE, MONITOR & SECURITY_COMPLIANCE
+    + Add ENABLE_SERVICE_DESK
 
   [ Sean Whitton ]
   * debchange: For --lts uploads, use urgency=high.
+  * debchange: add FIXME
 
- -- Yadd <yadd@debian.org>  Tue, 19 Sep 2023 05:43:52 +0400
+  [ Damyan Ivanov ]
+  * new default KGB webhook URL (https)
+
+ -- Yadd <yadd@debian.org>  Fri, 13 Oct 2023 06:39:35 +0400
 
 devscripts (2.23.6) unstable; urgency=medium
 
