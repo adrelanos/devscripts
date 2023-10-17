@@ -284,10 +284,16 @@ sub collect_files {
         my $ctrl = Dpkg::Control->new(type => CTRL_UNKNOWN);
         if (!$ctrl->parse($targets, 'apt-get indextargets')) {
             next;
+        } else {
+            debug "index targets stanza parsed";
+            print STDERR $ctrl if ($opt_debug);
         }
+
         # Only need Sources/Packages stanzas
         if (   $ctrl->{'Created-By'} ne 'Packages'
             && $ctrl->{'Created-By'} ne 'Sources') {
+            debug qq("Created-By: $ctrl->{'Created-By'}" )
+              . qq(not Packages/Sources\n);
             next;
         }
 
@@ -298,6 +304,8 @@ sub collect_files {
             my $invalid_component = '(?:'
               . join('|', map { "\Q$_\E" } @opt_exclude_components) . ')';
             if ($ctrl->{Component} =~ m/$invalid_component/) {
+                debug qq("Component: $ctrl->{Component}" )
+                  . qq(not $invalid_component\n);
                 next;
             }
         }
@@ -305,13 +313,20 @@ sub collect_files {
         # And the provided distribution
         if (   !exists $ctrl->{Suite}
             || !exists $ctrl->{Codename}) {
+            debug "no Suite or no Codename\n";
             next;
         } elsif ($opt_distribution) {
             if (   $ctrl->{Suite} !~ m/\Q$opt_distribution\E/
                 && $ctrl->{Codename} !~ m/\Q$opt_distribution\E/) {
+                debug qq("Suite: $ctrl->{Suite}" and )
+                  . qq("Codename: $ctrl->{Codename}" )
+                  . qq(not $opt_distribution\n);
                 next;
             }
         } elsif ($opt_develonly && !is_devel_release($ctrl)) {
+            debug qq("Suite: $ctrl->{Suite}" and )
+              . qq("Codename: $ctrl->{Codename}" )
+              . qq(not devel release\n);
             next;
         }
 
@@ -324,7 +339,12 @@ sub collect_files {
             debug "Added source file: $ctrl->{Filename}";
         } else {
             $ref->{ $ctrl->{Architecture} } = $ctrl->{Filename};
+            debug "Added $ctrl->{Architecture} packages "
+              . "file: $ctrl->{Filename}";
         }
+
+        print STDERR "\n"
+          if $opt_debug;
     }
     close($targets);
 
