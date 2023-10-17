@@ -85,6 +85,13 @@ Run B<apt-file> inside I<DIST>
 
 Run B<apt-rdepends> inside I<DIST>
 
+=item B<build-rdeps> I<DIST> [...]
+
+Run B<build-rdeps> inside I<DIST>.
+When the I<DIST> origin and suite/codename
+differ from the system origin and suite/codename
+then they need to be set using B<build-rdeps> options.
+
 =item B<aptitude> I<DIST> [...]
 
 Run B<aptitude> inside I<DIST>
@@ -724,6 +731,8 @@ if ($command eq 'create') {
     apt_file(@ARGV);
 } elsif ($command eq 'apt-rdepends') {
     aptcmd('apt-rdepends', @ARGV);
+} elsif ($command eq 'build-rdeps') {
+    aptcmd('build-rdeps', @ARGV);
 } elsif ($command eq 'aptitude') {
     aptcmd('aptitude', @ARGV);
 } elsif ($command eq 'bin2src') {
