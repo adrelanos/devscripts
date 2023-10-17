@@ -23,6 +23,11 @@ chdist - script to easily play with several distributions
 
 B<chdist> [I<options>] [I<command>] [I<command parameters>]
 
+B<chdist> [I<options>] I<DIST> I<command> [I<command parameters>]
+
+The second syntax is accepted when the I<DIST> does not match
+one of the known commands from the list below (see L</COMMANDS>).
+
 =head1 DESCRIPTION
 
 B<chdist> is a rewrite of what used to be known as 'MultiDistroTools'
