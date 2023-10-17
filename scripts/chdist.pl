@@ -27,6 +27,8 @@ B<chdist> [I<options>] I<DIST> I<command> [I<command parameters>]
 
 The second syntax is accepted when the I<DIST> does not match
 one of the known commands from the list below (see L</COMMANDS>).
+Then the I<command> may be any program available on the system
+and anything based on apt will be using the I<DIST> apt data.
 
 =head1 DESCRIPTION
 
@@ -761,14 +763,22 @@ if ($command eq 'create') {
 } elsif ($command eq 'list') {
     list;
 } else {
-    my $dist = $command;
-    my $dir  = "$datadir/$dist";
-    if (-d $dir && !$recursed) {
-        splice @ARGV, 1, 0, $dist;
-        $recursed = 1;
-        goto MAIN;
-    } elsif ($dist && !$recursed) {
-        dist_check($dist);
+    my $dist = $recursed ? shift @ARGV : $command;
+    $command = $recursed ? $command : shift @ARGV;
+    if ($dist) {
+        my $dir = "$datadir/$dist";
+        if (-d $dir) {
+            if (!$recursed) {
+                unshift @ARGV, $dist;
+                unshift @ARGV, $command;
+                $recursed = 1;
+                goto MAIN;
+            } else {
+                aptcmd($command, $dist, @ARGV);
+            }
+        } else {
+            dist_check($dist);
+        }
     } else {
         usage(1);
     }
