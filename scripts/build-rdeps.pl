@@ -231,7 +231,7 @@ sub test_ceve {
 
 sub is_devel_release {
     my $ctrl = shift;
-    if (get_current_vendor() eq 'Debian') {
+    if ($opt_origin eq 'Debian') {
         return $ctrl->{Suite} eq 'unstable' || $ctrl->{Codename} eq 'sid';
     } else {
         return $ctrl->{Suite} eq 'devel';
