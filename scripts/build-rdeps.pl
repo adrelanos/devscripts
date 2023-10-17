@@ -159,7 +159,7 @@ my $opt_maintainer;
 my $opt_mainonly;
 my $opt_develonly = 0;
 my $opt_distribution;
-my $opt_origin = 'Debian';
+my $opt_origin = get_current_vendor();
 my @opt_exclude_components;
 my $opt_buildarch;
 my $opt_hostarch;
