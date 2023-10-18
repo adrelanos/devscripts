@@ -735,6 +735,9 @@ if ($command eq 'create') {
     aptcmd('build-rdeps', @ARGV);
 } elsif ($command eq 'aptitude') {
     aptcmd('aptitude', @ARGV);
+} elsif ($command eq 'synaptic') {
+    $ENV{PATH} .= ':/usr/sbin';
+    aptcmd('synaptic', @ARGV);
 } elsif ($command eq 'bin2src') {
     bin2src(@ARGV);
 } elsif ($command eq 'src2bin') {
