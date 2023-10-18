@@ -708,6 +708,7 @@ sub parseFile {
 my $recursed = 0;
 MAIN:
 my $command = shift @ARGV;
+usage(1) unless $command;
 if ($command eq 'create') {
     dist_create(@ARGV);
 } elsif ($command eq 'apt') {
