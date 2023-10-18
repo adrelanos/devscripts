@@ -210,6 +210,11 @@ EOT
     version;
 }
 
+sub debug {
+    my $msg = shift;
+    print STDERR "DEBUG: $msg\n" if $opt_debug;
+}
+
 sub test_ceve {
     return $ceve_compatible if defined $ceve_compatible;
 
@@ -217,13 +222,12 @@ sub test_ceve {
     # ceve version
     system('dose-ceve -T debsrc debsrc:///dev/null > /dev/null 2>&1');
     if ($? == -1) {
-        print STDERR "DEBUG: dose-ceve cannot be executed: $!\n"
-          if ($opt_debug);
+        debug "dose-ceve cannot be executed: $!";
         $ceve_compatible = 0;
     } elsif ($? == 0) {
         $ceve_compatible = 1;
     } else {
-        print STDERR "DEBUG: dose-ceve is too old\n" if ($opt_debug);
+        debug 'dose-ceve is too old';
         $ceve_compatible = 0;
     }
     return $ceve_compatible;
@@ -254,8 +258,7 @@ sub indextargets {
         push(@cmd, 'Component: main');
     }
 
-    print STDERR 'DEBUG: Running ' . join(' ', map { "'$_'" } @cmd) . "\n"
-      if $opt_debug;
+    debug 'Running ' . join(' ', map { "'$_'" } @cmd);
     return @cmd;
 }
 
@@ -318,8 +321,7 @@ sub collect_files {
 
         if ($ctrl->{'Created-By'} eq 'Sources') {
             $ref->{sources} = $ctrl->{Filename};
-            print STDERR "DEBUG: Added source file: $ctrl->{Filename}\n"
-              if $opt_debug;
+            debug "Added source file: $ctrl->{Filename}";
         } else {
             $ref->{ $ctrl->{Architecture} } = $ctrl->{Filename};
         }
@@ -356,8 +358,7 @@ sub findreversebuilddeps {
         push(@ceve_cmd, "--deb-drop-b-d-indep") if ($opt_noarchall);
         push(@ceve_cmd, "--deb-drop-b-d-arch")  if ($opt_noarchany);
         my %sources;
-        print STDERR 'DEBUG: executing: ' . join(' ', @ceve_cmd)
-          if ($opt_debug);
+        debug 'executing: ' . join(' ', @ceve_cmd);
         open(SOURCES, '-|', @ceve_cmd);
         while (<SOURCES>) {
             next unless s/^Package:\s+//;
@@ -452,7 +453,7 @@ if (!$package) {
     die "$progname: missing argument. expecting packagename\n";
 }
 
-print STDERR "DEBUG: Package => $package\n" if ($opt_debug);
+debug "Package => $package";
 
 if ($opt_hostarch) {
     if ($opt_without_ceve) {
@@ -505,18 +506,17 @@ if ($use_ceve) {
         $opt_buildarch = `dpkg-architecture --query DEB_BUILD_ARCH`;
         chomp $opt_buildarch;
     }
-    print STDERR "DEBUG: running with dose-ceve resolver\n" if ($opt_debug);
-    print STDERR "DEBUG: buildarch=$opt_buildarch hostarch=$opt_hostarch\n"
-      if ($opt_debug);
+    debug 'running with dose-ceve resolver';
+    debug "buildarch=$opt_buildarch hostarch=$opt_hostarch";
 } else {
-    print STDERR "DEBUG: running with old resolver\n" if ($opt_debug);
+    debug 'running with old resolver';
 }
 
 if ($opt_update) {
-    print STDERR "DEBUG: Updating apt-cache before search\n" if ($opt_debug);
+    debug 'Updating apt-cache before search';
     my @cmd;
     if ($opt_sudo) {
-        print STDERR "DEBUG: Using sudo to become root\n" if ($opt_debug);
+        debug 'Using sudo to become root';
         push(@cmd, 'sudo');
     }
     push(@cmd, 'apt-get', 'update');
