@@ -300,7 +300,10 @@ sub collect_files {
         }
 
         # And the provided distribution
-        if ($opt_distribution) {
+        if (   !exists $ctrl->{Suite}
+            || !exists $ctrl->{Codename}) {
+            next;
+        } elsif ($opt_distribution) {
             if (   $ctrl->{Suite} !~ m/\Q$opt_distribution\E/
                 && $ctrl->{Codename} !~ m/\Q$opt_distribution\E/) {
                 next;
