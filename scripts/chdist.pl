@@ -777,7 +777,11 @@ if ($command eq 'create') {
                 aptcmd($command, $dist, @ARGV);
             }
         } else {
-            dist_check($dist);
+            if ($command eq 'create') {
+                dist_create($dist, @ARGV);
+            } else {
+                dist_check($dist);
+            }
         }
     } else {
         usage(1);
