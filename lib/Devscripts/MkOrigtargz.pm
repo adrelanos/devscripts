@@ -477,7 +477,7 @@ sub make_orig_targz {
     if ($zipfile_deleted) {
         uscan_msg_raw ", and removed the original file";
     }
-    print ".\n";
+    uscan_msg_raw ".\n";
     return 0;
 }
 
