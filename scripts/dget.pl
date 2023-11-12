@@ -362,19 +362,20 @@ sub apt_get {
     my %dir;
     tie %dir, "IO::Dir", "/etc/apt/sources.list.d";
     foreach (keys %dir) {
-        next unless /\.list$/;
+        next unless /\.list$|\.sources$/;
         push @sources, "/etc/apt/sources.list.d/$_";
     }
 
-    foreach my $source (@sources) {
-        $apt = IO::File->new($source) or die "$source: $!";
-        while (<$apt>) {
-            if (/^\s*deb\s*(?:\[[^]]*\]\s*)?($host_re\b)/) {
-                $repositories{$1} = 1;
-            }
+    $apt
+      = IO::File->new(
+"LC_ALL=C apt-get indextargets 'Identifier: Packages' --format '\$(BASE_URI)' |"
+      ) or die "$!";
+    while (<$apt>) {
+        if (/^($host_re)/) {
+            $repositories{$1} = 1;
         }
-        close $apt;
     }
+    close $apt;
     unless (%repositories) {
         die "no repository found in /etc/apt/sources.list or sources.list.d";
     }
@@ -741,5 +742,5 @@ of the License, or (at your option) any later version.
 
 =head1 SEE ALSO
 
-B<apt-get>(1), B<curl>(1), B<debcheckout>(1), B<debdiff>(1), B<dpkg-source>(1), 
+B<apt-get>(1), B<curl>(1), B<debcheckout>(1), B<debdiff>(1), B<dpkg-source>(1),
 B<wget>(1)
