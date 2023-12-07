@@ -209,6 +209,9 @@ testEncoding() {
     success "-s \"LTS Security upload\""
     verifyMaintainer "dch --lts"
 
+    success "--sloppy \"Backports upload\""
+    verifyMaintainer "dch --sloppy"
+
     success "--bpo \"Backports upload\""
     verifyMaintainer "dch --bpo"
 
@@ -236,6 +239,8 @@ testEmptyMessage() {
 
     verifyEntryLines "--security ''"
 
+    verifyEntryLines "--sloppy ''"
+
     verifyEntryLines "--bpo ''"
 
     verifyEntryLines "--team ''"
@@ -259,6 +264,7 @@ testGuessedDistribution() {
     verifyGuessedDistribution experimental -i experimental
     verifyGuessedDistribution bookworm-backports -i bookworm-backports
     verifyGuessedDistribution trixie -i trixie
+    verifyGuessedDistribution unstable --sloppy bullseye-backports-sloppy
     verifyGuessedDistribution unstable --bpo bookworm-backports
     verifyGuessedDistribution unstable --stable bookworm
 }
