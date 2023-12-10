@@ -14,8 +14,6 @@
 
 set -eu
 
-PROGNAME=${0##*/}
-
 handler() {
 	while IFS= read -r line; do
 		printf "%s %s: %s\n" "$($1)" "$2" "$line"
@@ -27,7 +25,7 @@ handler() {
 
 usage() {
 	echo \
-"Usage: $PROGNAME [options] program [args ...]
+"Usage: ${0##*/} [options] program [args ...]
   Run program and annotate STDOUT/STDERR with a timestamp.
 
   Options:
