@@ -63,7 +63,7 @@ while [ -n "${1-}" ]; do
 	esac
 done
 
-if [ $# -lt 1 ]; then
+if [ "$#" -lt 1 ]; then
 	usage
 	exit 1
 fi
@@ -87,10 +87,10 @@ echo Started "$@" | handler I
     {
       {
         {
-          "$@" 2>&1 1>&4 3>&- 4>&-; echo $? >&2;
+          "$@" 2>&1 1>&4 3>&- 4>&-; echo "$?" >&2;
         } | handler E >&3;
       } 4>&1 | handler O >&3;
     } 2>&1;
   } | { read -r xs; exit "$xs"; };
 } 3>&1 && {         echo "Finished with exitcode 0"    | handler I; exit 0;    } \
-       || { err=$?; echo "Finished with exitcode $err" | handler I; exit $err; }
+       || { err="$?"; echo "Finished with exitcode $err" | handler I; exit "$err"; }
