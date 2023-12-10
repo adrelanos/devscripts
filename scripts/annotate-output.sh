@@ -37,22 +37,23 @@ define_handler_with_plain_prefix() {
 }
 
 usage() {
-	echo \
-"Usage: ${0##*/} [OPTIONS ...] [--] PROGRAM [ARGS ...]
+	printf \
+'Usage: %s [OPTIONS ...] [--] PROGRAM [ARGS ...]
   Executes PROGRAM with ARGS as arguments and prepends printed lines with a
-  format string, a stream indicator and \`: \`.
+  format string, a stream indicator and `: `.
 
   Options:
    +FORMAT                  - A format string that may use the conversion
-                              specifiers from the \`date\`(1)-utility.
+                              specifiers from the `date`(1)-utility.
                               The printed string is separated from the following
                               stream indicator by a single space.
-                              Defaults to \`%H:%M:%S\`.
+                              Defaults to `%%H:%%M:%%S`.
    --raw-date-format FORMAT - A format string that may use the conversion
-                              specifiers from the \`date\`(1)-utility.
+                              specifiers from the `date`(1)-utility.
                               The printed string is not separated from the
                               following stream indicator.
-   -h, --help               - Display this help message."
+   -h, --help               - Display this help message.
+' "${0##*/}"
 }
 
 FMT="+%H:%M:%S "
@@ -94,7 +95,7 @@ case "$FMT" in
 	*) FMT="${FMT#+}"; define_handler_with_plain_prefix;;
 esac
 
-echo Started "$@" | handler I
+{ printf 'Started'; printf ' %s' "$@"; printf '\n'; } | handler I
 
 # The following block redirects FD 2 (stderr) to FD 1 (stdout) which is then
 # processed by the stderr handler. It redirects FD 1 (stdout) to FD 4 such
@@ -108,10 +109,10 @@ echo Started "$@" | handler I
     {
       {
         {
-          "$@" 2>&1 1>&4 3>&- 4>&-; echo "$?" >&2;
+          "$@" 2>&1 1>&4 3>&- 4>&-; printf "$?\n" >&2;
         } | handler E >&3;
       } 4>&1 | handler O >&3;
     } 2>&1;
   } | { read -r xs; exit "$xs"; };
-} 3>&1 && {         echo "Finished with exitcode 0"    | handler I; exit 0;    } \
-       || { err="$?"; echo "Finished with exitcode $err" | handler I; exit "$err"; }
+} 3>&1 && {         printf 'Finished with exitcode 0\n'    | handler I; exit 0;    } \
+       || { err="$?"; printf "Finished with exitcode $err\n" | handler I; exit "$err"; }
