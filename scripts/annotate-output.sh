@@ -14,14 +14,17 @@
 
 set -eu
 
-handler() {
-	while IFS= read -r line; do
-		printf "%s %s: %s\n" "$($1)" "$2" "$line"
-	done
-	if [ -n "$line" ]; then
-		printf "%s %s: %s" "$($1)" "$2" "$line"
-	fi
+define_handler() {
+	handler() {
+		while IFS= read -r line; do
+			printf "%s %s: %s\n" "$($1)" "$2" "$line"
+		done
+		if [ -n "$line" ]; then
+			printf "%s %s: %s" "$($1)" "$2" "$line"
+		fi
+	}
 }
+define_handler
 
 usage() {
 	echo \
