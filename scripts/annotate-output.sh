@@ -53,7 +53,7 @@ while [ -n "${1-}" ]; do
 		FMT="$1 "
 		shift
 		;;
-	-h|-help|--help)
+	-h|--help)
 		usage
 		exit 0
 		;;
