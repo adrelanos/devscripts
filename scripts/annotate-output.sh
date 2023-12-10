@@ -17,10 +17,10 @@ set -eu
 define_handler_with_date_conversion_specifiers() {
 	handler() {
 		while IFS= read -r line; do
-			printf "%s %s: %s\n" "$(date "$FMT")" "$2" "$line"
+			printf "%s %s: %s\n" "$(date "$FMT")" "$1" "$line"
 		done
 		if [ -n "$line" ]; then
-			printf "%s %s: %s" "$(date "$FMT")" "$2" "$line"
+			printf "%s %s: %s" "$(date "$FMT")" "$1" "$line"
 		fi
 	}
 }
@@ -28,10 +28,10 @@ define_handler_with_date_conversion_specifiers() {
 define_handler_with_plain_prefix() {
 	handler() {
 		while IFS= read -r line; do
-			printf "%s %s: %s\n" "$FMT" "$2" "$line"
+			printf "%s %s: %s\n" "$FMT" "$1" "$line"
 		done
 		if [ -n "$line" ]; then
-			printf "%s %s: %s" "$FMT" "$2" "$line"
+			printf "%s %s: %s" "$FMT" "$1" "$line"
 		fi
 	}
 }
@@ -68,16 +68,12 @@ if [ $# -lt 1 ]; then
 	exit 1
 fi
 
-# shellcheck disable=SC2317
-plainfmt() { printf "%s" "$FMT"; }
-# shellcheck disable=SC2317
-datefmt() { date "$FMT"; }
 case "$FMT" in
-	*%*) formatter=datefmt; define_handler_with_date_conversion_specifiers;;
-	*) formatter=plainfmt; FMT="${FMT#+}"; define_handler_with_plain_prefix;;
+	*%*) define_handler_with_date_conversion_specifiers;;
+	*) FMT="${FMT#+}"; define_handler_with_plain_prefix;;
 esac
 
-echo Started "$@" | handler $formatter I
+echo Started "$@" | handler I
 
 # The following block redirects FD 2 (stderr) to FD 1 (stdout) which is then
 # processed by the stderr handler. It redirects FD 1 (stdout) to FD 4 such
@@ -93,11 +89,11 @@ err=0
       {
         {
           "$@" 2>&1 1>&4 3>&- 4>&-; echo $? >&2;
-        } | handler $formatter E >&3;
-      } 4>&1 | handler $formatter O >&3;
+        } | handler E >&3;
+      } 4>&1 | handler O >&3;
     } 2>&1;
   } | { read -r xs; exit "$xs"; };
 } 3>&1 || err=$?
 
-echo "Finished with exitcode $err" | handler $formatter I
+echo "Finished with exitcode $err" | handler I
 exit $err
