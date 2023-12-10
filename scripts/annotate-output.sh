@@ -38,12 +38,17 @@ define_handler_with_plain_prefix() {
 
 usage() {
 	echo \
-"Usage: ${0##*/} [options] program [args ...]
-  Run program and annotate STDOUT/STDERR with a timestamp.
+"Usage: ${0##*/} [OPTIONS ...] PROGRAM [ARGS ...]
+  Executes PROGRAM with ARGS as arguments and prepends printed lines with a
+  format string, a stream indicator and \`: \`.
 
   Options:
-   +FORMAT    - Controls the timestamp format as per date(1)
-   -h, --help - Show this message"
+   +FORMAT    - A format string that may use the conversion specifiers from the
+                \`date\`(1)-utility.
+                The printed string is separated from the following stream
+                indicator by a single space.
+                Defaults to \`%H:%M:%S\`.
+   -h, --help - Display this help message."
 }
 
 FMT="+%H:%M:%S "
