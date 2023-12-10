@@ -65,7 +65,7 @@ done
 
 if [ "$#" -lt 1 ]; then
 	usage
-	exit 1
+	exit 127
 fi
 
 case "$FMT" in
