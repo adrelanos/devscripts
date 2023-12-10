@@ -14,26 +14,31 @@
 
 set -eu
 
+# TODO: Switch from using `/usr/bin/printf` to the (likely built-in) `printf`
+#       once POSIX has standardised `%q` for that
+#       (see https://austingroupbugs.net/view.php?id=1771) and `dash`
+#       implemented it.
+
 define_handler_with_date_conversion_specifiers() {
-	handler() {
+	eval " handler() {
 		while IFS= read -r line; do
-			printf "%s%s: %s\n" "$(date "$FMT")" "$1" "$line"
+			printf \"%s%s: %s\\n\" \"\$(date $(/usr/bin/printf '%q' "$1") )\" \"\$1\" \"\$line\"
 		done
-		if [ -n "$line" ]; then
-			printf "%s%s: %s" "$(date "$FMT")" "$1" "$line"
+		if [ -n \"\$line\" ]; then
+			printf \"%s%s: %s\" \"\$(date $(/usr/bin/printf '%q' "$1") )\" \"\$1\" \"\$line\"
 		fi
-	}
+	}"
 }
 
 define_handler_with_plain_prefix() {
-	handler() {
+	eval " handler() {
 		while IFS= read -r line; do
-			printf "%s%s: %s\n" "$FMT" "$1" "$line"
+			printf \"%s%s: %s\\n\" $(/usr/bin/printf '%q' "$1") \"\$1\" \"\$line\"
 		done
-		if [ -n "$line" ]; then
-			printf "%s%s: %s" "$FMT" "$1" "$line"
+		if [ -n \"\$line\" ]; then
+			printf \"%s%s: %s\" $(/usr/bin/printf '%q' "$1") \"\$1\" \"\$line\"
 		fi
-	}
+	}"
 }
 
 usage() {
@@ -56,11 +61,15 @@ usage() {
 ' "${0##*/}"
 }
 
-FMT="+%H:%M:%S "
+define_handler_with_date_conversion_specifiers "+%H:%M:%S "
 while [ -n "${1-}" ]; do
 	case "$1" in
+	+*%*)
+		define_handler_with_date_conversion_specifiers "$1 "
+		shift
+		;;
 	+*)
-		FMT="$1 "
+		define_handler_with_plain_prefix "${1#+} "
 		shift
 		;;
 	--raw-date-format)
@@ -68,7 +77,10 @@ while [ -n "${1-}" ]; do
 			printf '%s: The `--raw-date-format`-option requires an argument.\n' "${0##*/}" >&2
 			exit 125
 		fi
-		FMT="+$2"
+		case "$2" in
+			*%*) define_handler_with_date_conversion_specifiers "+$2";;
+			*) define_handler_with_plain_prefix "${2#+}";;
+		esac
 		shift 2
 		;;
 	-h|--help)
@@ -89,11 +101,6 @@ if [ "$#" -lt 1 ]; then
 	printf '%s: No program to be executed was specified.\n' "${0##*/}" >&2
 	exit 127
 fi
-
-case "$FMT" in
-	*%*) define_handler_with_date_conversion_specifiers;;
-	*) FMT="${FMT#+}"; define_handler_with_plain_prefix;;
-esac
 
 { printf 'Started'; printf ' %s' "$@"; printf '\n'; } | handler I
 
