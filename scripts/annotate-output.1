@@ -2,17 +2,27 @@
 .SH NAME
 annotate-output \- annotate program output with time and stream
 .SH SYNOPSIS
-\fBannotate\-output\fR [\fIoptions\fR] \fIprogram\fR [\fIargs\fR ...]
+\fBannotate\-output\fR [\fIoptions\fR ...] \fIprogram\fR [\fIargs\fR ...]
 .SH DESCRIPTION
-\fBannotate\-output\fR will execute the specified program, while
-prepending every line with the current time and O for stdout and E for
-stderr.
+\fBannotate\-output\fR executes \fIprogram\fR with \fIargs\fR as arguments
+and prepends printed lines with a format string followed by an indicator
+for the stream on which the line was printed followed by a colon and a
+single space.
+.br
+The stream indicators are \fBI\fR for information from
+\fBannotate\-output\fR as well as \fBO\fR for STDOUT and \fBE\fR for STDERR
+from \fIprogram\fR.
+
 
 .SH OPTIONS
 .TP
 \fB+FORMAT\fR
-Controls the timestamp format, as per \fBdate\fR(1).  Defaults to
-"%H:%M:%S".
+A format string that may use the conversion specifiers from the
+\fBdate\fR(1)-utility. The printed string is separated from the following
+stream indicator by a single space. May be overridden by later options that
+specify the format string.
+.br
+Defaults to "%H:%M:%S".
 .TP
 \fB\-h\fR, \fB\-\-help\fR
 Display a help message.
@@ -44,26 +54,26 @@ $ annotate-output make
 .fi
 
 .SH BUGS
-Since stdout and stderr are processed in parallel, it can happen that
-some lines received on stdout will show up before later-printed stderr
+Since STDOUT and STDERR are processed in parallel, it can happen that
+some lines received on STDOUT will show up before later-printed STDERR
 lines (and vice-versa).
 
 This is unfortunately very hard to fix with the current annotation
 strategy.  A fix would involve switching to PTRACE'ing the process.
-Giving nice a (much) higher priority over the executed program could
+Giving nice a (much) higher priority over \fIprogram\fR could
 however cause this behaviour to show up less frequently.
 
-The program does not work as well when the output is not linewise.  In
-particular, when an interactive program asks for input, the question
-might not be shown until after you have answered it.  This will give
-the impression that the annotated program has hung, while it has not.
+\fBannotate\-output\fR does not work as well when the output is not
+linewise.  In particular, when an interactive \fIprogram\fR asks for input,
+the question might not be shown until after you have answered it.  This
+will give the impression that \fIprogram\fR has hung, while it has not.
 
 .SH "SEE ALSO"
 \fBdate\fR(1)
 
 .SH SUPPORT
-This program is community-supported (meaning: you'll need to fix it
-yourself).  Patches are however appreciated, as is any feedback
+\fBannotate\-output\fR is community-supported (meaning: you'll need to fix
+it yourself).  Patches are however appreciated, as is any feedback
 (positive or negative).
 
 .SH AUTHOR
