@@ -14,17 +14,27 @@
 
 set -eu
 
-define_handler() {
+define_handler_with_date_conversion_specifiers() {
 	handler() {
 		while IFS= read -r line; do
-			printf "%s %s: %s\n" "$($1)" "$2" "$line"
+			printf "%s %s: %s\n" "$(date "$FMT")" "$2" "$line"
 		done
 		if [ -n "$line" ]; then
-			printf "%s %s: %s" "$($1)" "$2" "$line"
+			printf "%s %s: %s" "$(date "$FMT")" "$2" "$line"
 		fi
 	}
 }
-define_handler
+
+define_handler_with_plain_prefix() {
+	handler() {
+		while IFS= read -r line; do
+			printf "%s %s: %s\n" "$FMT" "$2" "$line"
+		done
+		if [ -n "$line" ]; then
+			printf "%s %s: %s" "$FMT" "$2" "$line"
+		fi
+	}
+}
 
 usage() {
 	echo \
@@ -63,8 +73,8 @@ plainfmt() { printf "%s" "$FMT"; }
 # shellcheck disable=SC2317
 datefmt() { date "$FMT"; }
 case "$FMT" in
-	*%*) formatter=datefmt;;
-	*) formatter=plainfmt; FMT="${FMT#+}";;
+	*%*) formatter=datefmt; define_handler_with_date_conversion_specifiers;;
+	*) formatter=plainfmt; FMT="${FMT#+}"; define_handler_with_plain_prefix;;
 esac
 
 echo Started "$@" | handler $formatter I
