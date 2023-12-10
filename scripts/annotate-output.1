@@ -15,7 +15,21 @@ Controls the timestamp format, as per \fBdate\fR(1).  Defaults to
 "%H:%M:%S".
 .TP
 \fB\-h\fR, \fB\-\-help\fR
-Display a help message and exit successfully.
+Display a help message.
+
+.SH EXIT STATUS
+If \fIprogram\fR is invoked, the exit status of \fBannotate\-output\fR
+shall be the exit status of \fIprogram\fR; otherwise,
+\fBannotate\-output\fR shall exit with one of the following values:
+.TP
+0
+\fB\-h\fR or \fB\-\-help\fR was used.
+.TP
+126
+\fIprogram\fR was found but could not be invoked.
+.TP
+127
+\fIprogram\fR could not be found or was not specified.
 
 .SH EXAMPLE
 
