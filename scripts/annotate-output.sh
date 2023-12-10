@@ -82,7 +82,6 @@ echo Started "$@" | handler I
 # captured to produce the correct exit status as the last step of the pipe.
 # Both the stdout and stderr handler output to FD 3 such that after exiting
 # with the correct exit code, FD 3 can be redirected to FD 1 (stdout).
-err=0
 {
   {
     {
@@ -93,7 +92,5 @@ err=0
       } 4>&1 | handler O >&3;
     } 2>&1;
   } | { read -r xs; exit "$xs"; };
-} 3>&1 || err=$?
-
-echo "Finished with exitcode $err" | handler I
-exit $err
+} 3>&1 && {         echo "Finished with exitcode 0"    | handler I; exit 0;    } \
+       || { err=$?; echo "Finished with exitcode $err" | handler I; exit $err; }
