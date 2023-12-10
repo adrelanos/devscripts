@@ -38,7 +38,7 @@ define_handler_with_plain_prefix() {
 
 usage() {
 	echo \
-"Usage: ${0##*/} [OPTIONS ...] PROGRAM [ARGS ...]
+"Usage: ${0##*/} [OPTIONS ...] [--] PROGRAM [ARGS ...]
   Executes PROGRAM with ARGS as arguments and prepends printed lines with a
   format string, a stream indicator and \`: \`.
 
@@ -73,6 +73,10 @@ while [ -n "${1-}" ]; do
 	-h|--help)
 		usage
 		exit 0
+		;;
+	--)
+		shift
+		break
 		;;
 	*)
 		break
