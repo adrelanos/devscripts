@@ -17,10 +17,10 @@ set -eu
 define_handler_with_date_conversion_specifiers() {
 	handler() {
 		while IFS= read -r line; do
-			printf "%s %s: %s\n" "$(date "$FMT")" "$1" "$line"
+			printf "%s%s: %s\n" "$(date "$FMT")" "$1" "$line"
 		done
 		if [ -n "$line" ]; then
-			printf "%s %s: %s" "$(date "$FMT")" "$1" "$line"
+			printf "%s%s: %s" "$(date "$FMT")" "$1" "$line"
 		fi
 	}
 }
@@ -28,10 +28,10 @@ define_handler_with_date_conversion_specifiers() {
 define_handler_with_plain_prefix() {
 	handler() {
 		while IFS= read -r line; do
-			printf "%s %s: %s\n" "$FMT" "$1" "$line"
+			printf "%s%s: %s\n" "$FMT" "$1" "$line"
 		done
 		if [ -n "$line" ]; then
-			printf "%s %s: %s" "$FMT" "$1" "$line"
+			printf "%s%s: %s" "$FMT" "$1" "$line"
 		fi
 	}
 }
@@ -46,11 +46,11 @@ usage() {
    -h, --help - Show this message"
 }
 
-FMT="+%H:%M:%S"
+FMT="+%H:%M:%S "
 while [ -n "${1-}" ]; do
 	case "$1" in
 	+*)
-		FMT="$1"
+		FMT="$1 "
 		shift
 		;;
 	-h|-help|--help)
