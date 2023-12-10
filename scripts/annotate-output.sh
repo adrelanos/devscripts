@@ -69,7 +69,7 @@ while [ -n "${1-}" ]; do
 done
 
 if [ "$#" -lt 1 ]; then
-	usage
+	printf '%s: No program to be executed was specified.\n' "${0##*/}" >&2
 	exit 127
 fi
 
