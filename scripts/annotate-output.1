@@ -24,6 +24,12 @@ specify the format string.
 .br
 Defaults to "%H:%M:%S".
 .TP
+\fB--raw-date-format\fR \fIFORMAT\fR
+A format string that may use the conversion specifiers from the
+\fBdate\fR(1)-utility. There is no separator between the printed string and
+the following stream indicator. May be overridden by later options that
+specify the format string.
+.TP
 \fB\-h\fR, \fB\-\-help\fR
 Display a help message.
 
@@ -34,6 +40,9 @@ shall be the exit status of \fIprogram\fR; otherwise,
 .TP
 0
 \fB\-h\fR or \fB\-\-help\fR was used.
+.TP
+125
+An error occurred in \fBannotate\-output\fR.
 .TP
 126
 \fIprogram\fR was found but could not be invoked.

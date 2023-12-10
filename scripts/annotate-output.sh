@@ -43,12 +43,16 @@ usage() {
   format string, a stream indicator and \`: \`.
 
   Options:
-   +FORMAT    - A format string that may use the conversion specifiers from the
-                \`date\`(1)-utility.
-                The printed string is separated from the following stream
-                indicator by a single space.
-                Defaults to \`%H:%M:%S\`.
-   -h, --help - Display this help message."
+   +FORMAT                  - A format string that may use the conversion
+                              specifiers from the \`date\`(1)-utility.
+                              The printed string is separated from the following
+                              stream indicator by a single space.
+                              Defaults to \`%H:%M:%S\`.
+   --raw-date-format FORMAT - A format string that may use the conversion
+                              specifiers from the \`date\`(1)-utility.
+                              The printed string is not separated from the
+                              following stream indicator.
+   -h, --help               - Display this help message."
 }
 
 FMT="+%H:%M:%S "
@@ -57,6 +61,14 @@ while [ -n "${1-}" ]; do
 	+*)
 		FMT="$1 "
 		shift
+		;;
+	--raw-date-format)
+		if [ "$#" -lt 2 ]; then
+			printf '%s: The `--raw-date-format`-option requires an argument.\n' "${0##*/}" >&2
+			exit 125
+		fi
+		FMT="+$2"
+		shift 2
 		;;
 	-h|--help)
 		usage
