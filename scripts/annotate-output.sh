@@ -113,6 +113,6 @@ esac
         } | handler E >&3;
       } 4>&1 | handler O >&3;
     } 2>&1;
-  } | { read -r xs; exit "$xs"; };
+  } | { IFS= read -r xs; exit "$xs"; };
 } 3>&1 && {         printf 'Finished with exitcode 0\n'    | handler I; exit 0;    } \
        || { err="$?"; printf "Finished with exitcode $err\n" | handler I; exit "$err"; }
