@@ -44,20 +44,23 @@ define_handler_with_plain_prefix() {
 usage() {
 	printf \
 'Usage: %s [OPTIONS ...] [--] PROGRAM [ARGS ...]
-  Executes PROGRAM with ARGS as arguments and prepends printed lines with a
-  format string, a stream indicator and `: `.
+Executes PROGRAM with ARGS as arguments and prepends printed lines with a format
+string, a stream indicator and `: `.
 
-  Options:
-   +FORMAT                  - A format string that may use the conversion
-                              specifiers from the `date`(1)-utility.
-                              The printed string is separated from the following
-                              stream indicator by a single space.
-                              Defaults to `%%H:%%M:%%S`.
-   --raw-date-format FORMAT - A format string that may use the conversion
-                              specifiers from the `date`(1)-utility.
-                              The printed string is not separated from the
-                              following stream indicator.
-   -h, --help               - Display this help message.
+Options:
+ +FORMAT
+  A format string that may use the conversion specifiers from the `date`(1)-
+  utility.
+  The printed string is separated from the following stream indicator by a
+  single space.
+  Defaults to `%%H:%%M:%%S`.
+--raw-date-format FORMAT
+  A format string that may use the conversion specifiers from the `date`(1)-
+  utility.
+  The printed string is not separated from the following stream indicator.
+ -h
+--help
+  Display this help message.
 ' "${0##*/}"
 }
 
