@@ -65,20 +65,27 @@ $ annotate-output make
 21:43:19 I: Finished with exitcode 2
 .fi
 
-.SH BUGS
+.SH CAVEATS AND BUGS
 Since STDOUT and STDERR are processed in parallel, it can happen that
 some lines received on STDOUT will show up before later-printed STDERR
 lines (and vice-versa).
-
+.br
 This is unfortunately very hard to fix with the current annotation
 strategy.  A fix would involve switching to PTRACE'ing the process.
 Giving nice a (much) higher priority over \fIprogram\fR could
 however cause this behaviour to show up less frequently.
 
-\fBannotate\-output\fR does not work as well when the output is not
-linewise.  In particular, when an interactive \fIprogram\fR asks for input,
-the question might not be shown until after you have answered it.  This
-will give the impression that \fIprogram\fR has hung, while it has not.
+\fBannotate\-output\fR expects \fIprogram\fR to output (text) lines (as
+specified by POSIX) to STDOUT and STDERR.
+.br
+In particular, it leads to undefined behaviour when lines are printed that
+contain NUL bytes.  It further may lead to undefined behaviour when lines
+are printed that contain bytes that do not form valid characters in the
+current locale.
+
+When an interactive \fIprogram\fR asks for input, the question might not be
+shown until after you have answered it.  This will give the impression that
+\fIprogram\fR has hung, while it has not.
 
 .SH "SEE ALSO"
 \fBdate\fR(1)
