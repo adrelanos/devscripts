@@ -104,13 +104,13 @@ fi
 
 { printf 'Started'; printf ' %s' "$@"; printf '\n'; } | handler I
 
-# The following block redirects FD 2 (stderr) to FD 1 (stdout) which is then
-# processed by the stderr handler. It redirects FD 1 (stdout) to FD 4 such
-# that it can later be moved to FD 1 (stdout) and handled by the stdout handler.
-# The exit status of the program gets written to FD 2 (stderr) which is then
+# The following block redirects FD 2 (STDERR) to FD 1 (STDOUT) which is then
+# processed by the STDERR handler. It redirects FD 1 (STDOUT) to FD 4 such
+# that it can later be moved to FD 1 (STDOUT) and handled by the STDOUT handler.
+# The exit status of the program gets written to FD 2 (STDERR) which is then
 # captured to produce the correct exit status as the last step of the pipe.
-# Both the stdout and stderr handler output to FD 3 such that after exiting
-# with the correct exit code, FD 3 can be redirected to FD 1 (stdout).
+# Both the STDOUT and STDERR handler output to FD 3 such that after exiting
+# with the correct exit code, FD 3 can be redirected to FD 1 (STDOUT).
 {
   {
     {
