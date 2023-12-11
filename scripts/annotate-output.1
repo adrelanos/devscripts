@@ -87,6 +87,23 @@ When an interactive \fIprogram\fR asks for input, the question might not be
 shown until after you have answered it.  This will give the impression that
 \fIprogram\fR has hung, while it has not.
 
+\fBannotate\-output\fR is implemented as a script in the Shell Command
+Language. Shells typically set various (shell) variables when started and
+may set the `export` attribute on some of them. They further initialise
+(shell) variables from their own environment (as set by the caller of the
+shell respectively the caller of \fBannotate\-output\fR) and set the
+`export` attribute on them.
+.br
+It follows from this, that when the caller of \fBannotate\-output\fR wants
+to set the environment (variables) of \fIprogram\fR, they may get
+overridden or additional ones may get added by the shell.
+.br
+Further, environment variables are in principle allowed to have names (for
+example `.`) that are not valid shell variable names. POSIX does not
+specify whether or not such environment variables are exported to programs
+invoked from the shell. No assumptions can thus be made on whether such
+environment variables will be exported correctly or at all to \fIprogram\fR.
+
 .SH "SEE ALSO"
 \fBdate\fR(1)
 
