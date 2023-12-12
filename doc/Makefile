@@ -8,9 +8,9 @@ clean:
 # There is a slight chance this gets called twice, once here from here and once
 # from ../po4a/Makefile. Treat files with care.
 PID := $(shell echo $$$$-$$PPID)
-devscripts.1: devscripts.1.in ../README genmanpage.pl
+devscripts.1: devscripts.1.in ../README.md genmanpage.pl
 	cat $< > $@.tmp.$(PID)
-	cat ../README | \
+	cat ../README.md | \
 		awk '/^- annotate-output/,/^  mailing lists./'|sed -e '/^[[:space:]]*$$/d' -e 's/^/ /g' | \
 		perl genmanpage.pl \
 		>> $@.tmp.$(PID)
