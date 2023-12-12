@@ -12,7 +12,6 @@ Depends:
  libjson-perl,
  libtest-output-perl,
  libwww-perl,
- mozilla-devscripts,
  python3-debian,
  python3-pyftpdlib,
  shunit2,
