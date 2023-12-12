@@ -16,6 +16,7 @@ Depends:
  python3-pyftpdlib,
  shunit2,
  subversion,
+ unzip,
  wdiff,
  zip,
  zstd,
