@@ -249,4 +249,13 @@ testSpecialCharacterMaintainer() {
     success "-a \"Some change\""
 }
 
+testCustomDate() {
+    custom_date="Tue, 23 Jun 2023 12:34:56 +0530"
+    rm -f "$CHANGELOG"
+    success "--create -D unstable --package test-package -v 1.0-1 \"First upload\""
+    success "-i \"Second upload\" --date \"$custom_date\""
+    entry_date=$(dpkg-parsechangelog -l"$CHANGELOG" -SDate)
+    assertEquals "Changelog entry date" "$custom_date" "$entry_date"
+}
+
 . shunit2
