@@ -110,7 +110,8 @@ And now, in alphabetical order, the scripts:
   to re-create a chroot from the past, for example to reproduce a bug. The
   tool is also used by debrebuild to build a package in a chroot with build
   dependencies in the same version as recorded in the buildinfo file.
-  [apt-utils, dpkg-dev, equivs, mmdebstrap, python3-pycurl]
+  [apt-utils, equivs, mmdebstrap, python3-debian, python3-pycurl,
+  python3-requests]
 
 - debrelease: A wrapper around dupload or dput which figures out which
   version to upload, and then calls dupload or dput to actually perform
