@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
 "POT-Creation-Date: 2023-12-12 21:06+0100\n"
-"PO-Revision-Date: 2023-10-13 14:51+0400\n"
+"PO-Revision-Date: 2023-12-28 18:15+0400\n"
 "Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "Language: fr\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Poedit 3.3.2\n"
+"X-Generator: Poedit 3.4.1\n"
 
 #. type: TH
 #: ../scripts/annotate-output.1:1
@@ -3322,15 +3322,15 @@ msgstr "Ignorer contrib, non-free et non-free-firmware."
 
 #. type: =item
 #: ../scripts/build-rdeps.pl:66
-#, fuzzy
-#| msgid "B<--only-new>"
 msgid "B<--only-devel>"
-msgstr "B<--only-new>"
+msgstr "B<--only-devel>"
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:68
 msgid "Consider only development distributions (e.g. unstable, sid)."
 msgstr ""
+"Ne considérez que les distributions en développement (c'est à dire unstable, "
+"sid)."
 
 #. type: =item
 #: ../scripts/build-rdeps.pl:70
@@ -4843,7 +4843,7 @@ msgstr "Les tableaux bash sont initialisés un utilisant le format suivant :"
 #: ../scripts/cowpoke.1:292
 #, no-wrap
 msgid "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
-msgstr "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"valeur\" \"--opt=val\" \"etc.\" )\n"
+msgstr "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
 
 #. type: TP
 #: ../scripts/cowpoke.1:293
@@ -18093,12 +18093,6 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/mk-origtargz.pl:53
-#, fuzzy
-#| msgid ""
-#| "The archive type for B<zip> is detected by \"B<file --dereference --brief "
-#| "--mime-type>\" command.  So any B<zip> type archives such as B<jar> are "
-#| "treated in the same way.  The B<xpi> archive is detected by its extension "
-#| "and is handled properly using the B<xpi-unpack> command."
 msgid ""
 "The archive type for B<zip> is detected by \"B<file --dereference --brief --"
 "mime-type>\" command.  So any B<zip> type archives such as B<jar> and B<xpi> "
@@ -18106,9 +18100,7 @@ msgid ""
 msgstr ""
 "Le type d'archive de B<zip> est identifié par la commande \"B<file --"
 "dereference --brief --mime-type>\". Ainsi, toutes les archives de type "
-"B<zip> telles que B<jar> sont traitées de la même manière. Les archives "
-"B<xpi> sont détectées par leur extension et traitées correctement avec la "
-"commande B<xpi-unpack>."
+"B<zip> telles que B<jar> et B<xpi> sont traitées de la même manière."
 
 #. type: textblock
 #: ../scripts/mk-origtargz.pl:57
@@ -24947,17 +24939,6 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:460
-#, fuzzy
-#| msgid ""
-#| "When B<pretty=describe> is used, the upstream version string is the "
-#| "output of the \"B<git describe --tags | sed s/-/./g>\" command instead. "
-#| "For example, if the commit is the B<5>-th after the last tag B<v2.17.12> "
-#| "and its short hash is B<ged992511>, then the string is B<v2.17.12.5."
-#| "ged992511> .  For this case, it is good idea to add B<uversionmangle=s/"
-#| "^/0.0~/> or B<uversionmangle=s/^v//> to make the upstream version string "
-#| "compatible with Debian.  B<uversionmangle=s/^v//> may work as well.  "
-#| "Please note that in order for B<pretty=describe> to function well, "
-#| "upstream need to avoid tagging with random alphabetic tags."
 msgid ""
 "When B<pretty=describe> is used, the upstream version string is the output "
 "of the \"B<git describe --tags | sed s/-/./g>\" command instead. For "
@@ -24969,13 +24950,12 @@ msgid ""
 "upstream need to avoid tagging with random alphabetic tags."
 msgstr ""
 "Lorsque B<pretty=describe> est utilisé, la chaîne de version amont est la "
-"sortie de la commande \"B<git describe --tags | sed s/-/./g>\"requi à la "
-"place. Par exemple, si l'envoi (commit) est le B<cinquième> après la "
-"dernière étiquette B<v2.17.12> et son empreinte courte est B<ged992511>, "
-"alors, la chaîne est B<v2.17.12.5.ged992511>. Dans ce cas, c'est une bonne "
-"idée d'ajouter B<uversionmangle=s/^/0.0~/> ou B<uversionmangle=s/^v//> pour "
-"rendre la chaîne de la version amont compatible avec Debian. "
-"B<uversionmangle=s/^v//> peut aussi bien fonctionner. Veuillez noter qu'afin "
+"sortie de la commande \"B<git describe --tags | sed s/-/./g>\". Par exemple, "
+"si l'envoi (commit) est le B<cinq>uième après la dernière étiquette "
+"B<v2.17.12> et son empreinte courte est B<ged992511>, alors, la chaîne est "
+"B<v2.17.12.5.ged992511>. Dans ce cas, c'est une bonne idée d'ajouter "
+"B<uversionmangle=s/^/0.0~/> ou B<uversionmangle=s/^v//> pour rendre la "
+"chaîne de la version amont compatible avec Debian. Veuillez noter qu'afin "
 "que B<pretty=describe> fonctionne bien, l'amont doit éviter d'étiqueter avec "
 "des étiquettes alphabétiques aléatoires."
 
@@ -27046,16 +27026,14 @@ msgid ""
 "upstream releases properly named tarballs on their releases page, you can "
 "search for the browser download URL (API key F<browser_download_url>):"
 msgstr ""
+"Pour les projets hébergés par GitHub, il est possible l'API des tags ou "
+"releases. Si la communauté amont a correctement nommé ses paquets sur sa "
+"page de téléchargement, il est possible de chercher l'URL de téléchargement "
+"(clef API F<browser_download_url>):"
 
 #. type: verbatim
 #: ../scripts/uscan.pl:1250
-#, fuzzy, no-wrap
-#| msgid ""
-#| "  version=4\n"
-#| "  opts=\"searchmode=plain\" \\\n"
-#| "   https://registry.npmjs.org/aes-js \\\n"
-#| "   https://registry.npmjs.org/aes-js/-/aes-js-@ANY_VERSION@@ARCHIVE_EXT@\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "  version=4\n"
 "  opts=\"searchmode=plain\" \\\n"
@@ -27065,18 +27043,12 @@ msgid ""
 msgstr ""
 "  version=4\n"
 "  opts=\"searchmode=plain\" \\\n"
-"   https://registry.npmjs.org/aes-js \\\n"
-"   https://registry.npmjs.org/aes-js/-/aes-js-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"      https://api.github.com/repos/<user>/<project>/releases?per_page=100 \\\n"
+"      https://github.com/<user>/<project>/releases/download/[^/]+/@PACKAGE@-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: textblock
 #: ../scripts/uscan.pl:1255
-#, fuzzy
-#| msgid ""
-#| "For GitHub based projects, you can use the tags or releases page.  The "
-#| "archive URL uses only the version as the filename.  You can rename the "
-#| "downloaded upstream tarball from into the standard F<< <project>-"
-#| "<version>.tar.gz >> using B<filenamemangle>:"
 msgid ""
 "If the release page only contains the auto-generated tar.gz source code "
 "tarball, search for the tarball URL (API key F<tarball_url>). The tarball "
@@ -27084,20 +27056,15 @@ msgid ""
 "upstream tarball into the standard F<< <project>-<version>.tar.gz >> using "
 "B<filenamemangle>:"
 msgstr ""
-"Pour les projets hébergés sur GitHub, il est possible d'utiliser la page "
-"d'étiquettes ou de versions. L’URL de l’archive utilise seulement la version "
-"comme nom de fichier. Il est possible renommer l'archive amont téléchargée "
-"au format standard F<< <project>-<version>.tar.gz >> avec B<filenamemangle> :"
+"Si la page amont ne contient que des archives de code source auto-générées, "
+"recherche l'URL de l'archive (clef API F<tarball_url>). L’URL de l’archive "
+"utilise seulement la version comme nom de fichier. Il est possible renommer "
+"l'archive amont téléchargée au format standard F<< <project>-<version>.tar."
+"gz >> avec B<filenamemangle> :"
 
 #. type: verbatim
 #: ../scripts/uscan.pl:1260
-#, fuzzy, no-wrap
-#| msgid ""
-#| "  version=4\n"
-#| "  opts=\"filenamemangle=s%(?:.*?)?v?@ANY_VERSION@(@ARCHIVE_EXT@)%@PACKAGE@-$1$2%\" \\\n"
-#| "      https://github.com/<user>/<project>/tags \\\n"
-#| "      (?:.*?/)?v?@ANY_VERSION@@ARCHIVE_EXT@\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "  version=4\n"
 "  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain\" \\\n"
@@ -27106,9 +27073,9 @@ msgid ""
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%(?:.*?)?v?@ANY_VERSION@(@ARCHIVE_EXT@)%@PACKAGE@-$1$2%\" \\\n"
-"      https://github.com/<user>/<project>/tags \\\n"
-"      (?:.*?/)?v?@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain\" \\\n"
+"      https://api.github.com/repos/<user>/<project>/releases?per_page=100 \\\n"
+"      https://api.github.com/repos/<user>/<project>/tarball/@ANY_VERSION@\n"
 "\n"
 
 #. type: textblock
@@ -27116,16 +27083,12 @@ msgstr ""
 msgid ""
 "If there are no upstream releases, you can query the equivalent tags page:"
 msgstr ""
+"S'il n'y a pas de releases amont, on peut interroger la page équivalentes ds "
+"tags :"
 
 #. type: verbatim
 #: ../scripts/uscan.pl:1267
-#, fuzzy, no-wrap
-#| msgid ""
-#| "  version=4\n"
-#| "  opts=\"filenamemangle=s%(?:.*?)?v?@ANY_VERSION@(@ARCHIVE_EXT@)%@PACKAGE@-$1$2%\" \\\n"
-#| "      https://github.com/<user>/<project>/tags \\\n"
-#| "      (?:.*?/)?v?@ANY_VERSION@@ARCHIVE_EXT@\n"
-#| "\n"
+#, no-wrap
 msgid ""
 "  version=4\n"
 "  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain\" \\\n"
@@ -27134,9 +27097,9 @@ msgid ""
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%(?:.*?)?v?@ANY_VERSION@(@ARCHIVE_EXT@)%@PACKAGE@-$1$2%\" \\\n"
-"      https://github.com/<user>/<project>/tags \\\n"
-"      (?:.*?/)?v?@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain\" \\\n"
+"      https://api.github.com/repos/<user>/<project>/tags?per_page=100 \\\n"
+"      https://api.github.com/repos/<user>/<project>/tarball/refs/tags/@ANY_VERSION@\n"
 "\n"
 
 #. type: textblock
@@ -27146,6 +27109,8 @@ msgid ""
 "B<uversionmangle> option: F<uversionmangle=s/(a|alpha|b|beta|c|dev|pre|rc)/"
 "~$1/>"
 msgstr ""
+"S'il y a des archives alpha/beta, il est conseillé utiliser l'option "
+"B<uversionmangle> : F<uversionmangle=s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>"
 
 #. type: =head2
 #: ../scripts/uscan.pl:1275
@@ -28530,21 +28495,14 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:1822
-#, fuzzy
-#| msgid ""
-#| "The unzip package must be installed in order to repack zip and jar "
-#| "archives, the mozilla-devscripts package must be installed to repack xpi "
-#| "archives, the xz-utils package must be installed to repack lzma or xz tar "
-#| "archives, and zstd must be installed to repack zstd archives."
 msgid ""
 "The unzip package must be installed in order to repack zip, jar, and xpi "
 "archives, the xz-utils package must be installed to repack lzma or xz tar "
 "archives, and zstd must be installed to repack zstd archives."
 msgstr ""
-"Le paquet B<unzip> doit être installé pour rempaqueter les archives zip et "
-"jar, le paquet mozilla-devscripts pour les archives xpi, et le paquet B<xz-"
-"utils> pour les archives tar compressées avec lzma ou xz et le paquet "
-"B<zstd> pour les archives zstd."
+"Le paquet unzip doit être installé pour rempaqueter les archives zip et jar "
+"et les archives xpi, et le paquet xz-utils pour les archives tar compressées "
+"avec lzma ou xz et le paquet zstd pour les archives zstd."
 
 #. type: =item
 #: ../scripts/uscan.pl:1826
