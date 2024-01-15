@@ -423,6 +423,7 @@ EOF
     foreach my $keyring (
         qw(debian-archive-keyring.gpg
         debian-archive-removed-keys.gpg
+        kali-archive-keyring.gpg
         ubuntu-archive-keyring.gpg
         ubuntu-archive-removed-keys.gpg)
     ) {
