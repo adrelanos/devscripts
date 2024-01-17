@@ -228,6 +228,10 @@ Copyright: 1998, Roderick Schertler <roderick@argon.org>
  1999-2002, Julian Gilbey <jdg@debian.org>
 License: GPL-2+
 
+Files: scripts/debftbfs
+Copyright: 2024 Johannes Schauer Marin Rodrigues <josch@debian.org>
+License: Expat
+
 Files: scripts/getbuildlog.*
 Copyright: 2008, Frank S. Thomas <fst@debian.org>
 License: GPL-2+

@@ -45,6 +45,7 @@ PKGNAMES := \
 GEN_MAN1S += \
 	deb-why-removed.1 \
 	debbisect.1 \
+	debftbfs.1 \
 	debootsnap.1 \
 	debrebuild.1 \
 	debrepro.1 \
@@ -110,6 +111,14 @@ test_py: devscripts/__init__.py
 debbisect.1: debbisect
 	help2man \
 		--name="bisect snapshot.debian.org" \
+		--version-string=$(VERSION) \
+		--no-info \
+		--no-discard-stderr \
+		./$< >$@
+
+debftbfs.1: debftbfs
+	help2man \
+		--name="list packages that have FTBFS bugs filed" \
 		--version-string=$(VERSION) \
 		--no-info \
 		--no-discard-stderr \

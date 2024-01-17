@@ -52,6 +52,7 @@ scripts/debclean
 scripts/debcommit
 scripts/debcommit.1
 scripts/debdiff
+scripts/debftbfs.1
 scripts/debi
 scripts/debootsnap.1
 scripts/debpkg

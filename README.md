@@ -99,6 +99,10 @@ And now, in alphabetical order, the scripts:
   that old patches still apply to newer versions of those packages.
   [python3-debian, python3-unidiff, quilt]
 
+- debftbfs: list source packages which have FTBFS bugs filed against them
+  and print them with the bug number and title.
+  [postgresql-client, python3-debian, python3-debianbts]
+
 - debi: Installs the current package by using dpkg.  It assumes that the
   current package has just been built (for example by debuild), and the .deb
   lives in the parent directory, and will effectively run dpkg -i on the .deb.

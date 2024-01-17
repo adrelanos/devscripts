@@ -148,6 +148,7 @@ Suggests:
  piuparts,
  postgresql-client,
  pristine-lfs,
+ python3-debianbts,
  python3-pycurl,
  quilt,
  ratt,
