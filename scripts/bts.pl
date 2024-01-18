@@ -1137,6 +1137,7 @@ sub bts_status {
     my @bugs;
     my $showempty = 0;
     my %field;
+    my @field;
     for my $bug (@args) {
         if (looks_like_number($bug)) {
             push @bugs, $bug;
@@ -1159,6 +1160,7 @@ sub bts_status {
         } elsif ($bug =~ m{^fields:(.+)}) {
             my $fields = $1;
             for my $field (split /,/, $fields) {
+                push @field, (lc $field) unless exists $field{$field};
                 $field{ lc $field } = 1;
             }
             $showempty = 1;
@@ -1175,9 +1177,14 @@ sub bts_status {
     for my $bug (keys %{$bugs}) {
         print "\n" if not $first;
         $first = 0;
-        my @keys = grep { $_ ne 'bug_num' }
-          keys %{ $bugs->{$bug} };
-        for my $key ('bug_num', @keys) {
+        my @keys;
+        if (%field) {
+          @keys = @field;
+        } else {
+          @keys = grep { $_ ne 'bug_num' } (sort (keys %{ $bugs->{$bug} }));
+          unshift @keys, 'bug_num';
+        }
+        for my $key (@keys) {
             if (%field) {
                 next unless exists $field{$key};
             }
