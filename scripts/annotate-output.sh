@@ -105,6 +105,7 @@ if [ "$#" -lt 1 ]; then
 	exit 127
 fi
 
+printf 'I: annotate-output %s\n' '###VERSION###'
 { printf 'Started'; /usr/bin/printf ' %q' "$@"; printf '\n'; } | handler I
 
 # The following block redirects FD 2 (STDERR) to FD 1 (STDOUT) which is then
