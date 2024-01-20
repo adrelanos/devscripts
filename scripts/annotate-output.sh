@@ -105,7 +105,7 @@ if [ "$#" -lt 1 ]; then
 	exit 127
 fi
 
-{ printf 'Started'; printf ' %s' "$@"; printf '\n'; } | handler I
+{ printf 'Started'; /usr/bin/printf ' %q' "$@"; printf '\n'; } | handler I
 
 # The following block redirects FD 2 (STDERR) to FD 1 (STDOUT) which is then
 # processed by the STDERR handler. It redirects FD 1 (STDOUT) to FD 4 such
