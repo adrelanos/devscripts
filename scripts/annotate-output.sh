@@ -19,6 +19,12 @@ set -eu
 #       (see https://austingroupbugs.net/view.php?id=1771) and `dash`
 #       implemented it.
 
+define_get_prefix() {
+	eval " get_prefix() {
+		/usr/bin/printf '%q' $(/usr/bin/printf '%q' "$1")
+	}"
+}
+
 define_handler_with_date_conversion_specifiers() {
 	eval " handler() {
 		while IFS= read -r line; do
@@ -28,6 +34,7 @@ define_handler_with_date_conversion_specifiers() {
 			printf '%s%s: %s' \"\$(date $(/usr/bin/printf '%q' "$1") )\" \"\$1\" \"\$line\"
 		fi
 	}"
+	define_get_prefix "${1#+}"
 }
 
 define_handler_with_plain_prefix() {
@@ -39,6 +46,7 @@ define_handler_with_plain_prefix() {
 			printf '%s%s: %s' $(/usr/bin/printf '%q' "$1") \"\$1\" \"\$line\"
 		fi
 	}"
+	define_get_prefix "$1"
 }
 
 usage() {
@@ -106,6 +114,9 @@ if [ "$#" -lt 1 ]; then
 fi
 
 printf 'I: annotate-output %s\n' '###VERSION###'
+printf 'I: prefix='
+get_prefix
+printf '\n'
 { printf 'Started'; /usr/bin/printf ' %q' "$@"; printf '\n'; } | handler I
 
 # The following block redirects FD 2 (STDERR) to FD 1 (STDOUT) which is then
