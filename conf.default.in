@@ -151,6 +151,14 @@
 #
 # No variables currently
 
+##### deb2apptainer
+#
+# No variables currently
+
+##### deb2docker
+#
+# No variables currently
+
 ##### debc
 #
 # debc recognises the DEBRELEASE_DEBS_DIR variable; see debrelease

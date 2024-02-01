@@ -41,6 +41,8 @@ scripts/deb-reversion
 scripts/deb-reversion.1
 scripts/deb-why-removed
 scripts/deb-why-removed.1
+scripts/deb2apptainer
+scripts/deb2docker
 scripts/debbisect.1
 scripts/debc
 scripts/debchange

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.22.2\n"
-"POT-Creation-Date: 2023-12-12 21:06+0100\n"
+"POT-Creation-Date: 2024-02-02 00:42+0400\n"
 "PO-Revision-Date: 2022-09-04 23:47+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -73,13 +73,14 @@ msgstr "DEBIAN"
 #: ../scripts/checkbashisms.1:2 ../scripts/cowpoke.1:18 ../scripts/cvs-debc.1:2
 #: ../scripts/cvs-debi.1:2 ../scripts/cvs-debrelease.1:2
 #: ../scripts/cvs-debuild.1:2 ../scripts/dcmd.1:2 ../scripts/dd-list.1:18
-#: ../scripts/debc.1:2 ../scripts/debchange.1:2 ../scripts/debcheckout.pl:24
+#: ../scripts/deb2apptainer.1:3 ../scripts/deb2docker.1:3 ../scripts/debc.1:2
+#: ../scripts/debchange.1:2 ../scripts/debcheckout.pl:24
 #: ../scripts/debclean.1:2 ../scripts/debcommit.pl:3 ../scripts/debdiff.1:2
 #: ../scripts/debdiff-apply.1:17 ../scripts/debi.1:2 ../scripts/debrepro.pod:1
 #: ../scripts/debrelease.1:2 ../scripts/deb-why-removed.pl:196
 #: ../scripts/debrsign.1:2 ../scripts/debsign.1:2 ../scripts/debsnap.1:3
 #: ../scripts/debuild.1:2 ../scripts/desktop2menu.pl:24
-#: ../scripts/dep3changelog.1:2 ../doc/devscripts.1:2 ../scripts/dget.pl:565
+#: ../scripts/dep3changelog.1:2 ../doc/devscripts.1:2 ../scripts/dget.pl:566
 #: ../scripts/diff2patches.1:2 ../scripts/dpkg-depcheck.1:2
 #: ../scripts/dpkg-genbuilddeps.1:2 ../doc/edit-patch.1:2
 #: ../scripts/dscextract.1:2 ../scripts/dscverify.1:2
@@ -114,13 +115,14 @@ msgstr "annotate-output - anota resultados de programa com hora e fluxo"
 #: ../scripts/checkbashisms.1:4 ../scripts/cowpoke.1:20 ../scripts/cvs-debc.1:4
 #: ../scripts/cvs-debi.1:4 ../scripts/cvs-debrelease.1:4
 #: ../scripts/cvs-debuild.1:4 ../scripts/dcmd.1:4 ../scripts/dd-list.1:21
-#: ../scripts/debc.1:4 ../scripts/debchange.1:4 ../scripts/debcheckout.pl:28
+#: ../scripts/deb2apptainer.1:7 ../scripts/deb2docker.1:6 ../scripts/debc.1:4
+#: ../scripts/debchange.1:4 ../scripts/debcheckout.pl:28
 #: ../scripts/debclean.1:4 ../scripts/debcommit.pl:7 ../scripts/debdiff.1:4
 #: ../scripts/debdiff-apply.1:20 ../scripts/debi.1:4 ../scripts/debrepro.pod:5
 #: ../scripts/debrelease.1:4 ../scripts/deb-why-removed.pl:200
 #: ../scripts/debrsign.1:4 ../scripts/debsign.1:4 ../scripts/debsnap.1:6
 #: ../scripts/debuild.1:4 ../scripts/desktop2menu.pl:28
-#: ../scripts/dep3changelog.1:4 ../scripts/dget.pl:569
+#: ../scripts/dep3changelog.1:4 ../scripts/dget.pl:570
 #: ../scripts/dpkg-depcheck.1:4 ../scripts/dpkg-genbuilddeps.1:4
 #: ../doc/edit-patch.1:6 ../scripts/dscextract.1:4 ../scripts/dscverify.1:4
 #: ../scripts/getbuildlog.1:4 ../scripts/git-deborig.pl:24
@@ -153,14 +155,15 @@ msgstr "B<annotate-output> [I<options>] I<program> [I<args> ...]"
 #: ../scripts/checkbashisms.1:8 ../scripts/cowpoke.1:24 ../scripts/cvs-debc.1:6
 #: ../scripts/cvs-debi.1:6 ../scripts/cvs-debrelease.1:7
 #: ../scripts/cvs-debuild.1:7 ../scripts/dcmd.1:6 ../scripts/dd-list.1:26
-#: ../scripts/debc.1:6 ../scripts/debchange.1:8 ../scripts/debcheckout.pl:40
+#: ../scripts/deb2apptainer.1:11 ../scripts/deb2docker.1:10 ../scripts/debc.1:6
+#: ../scripts/debchange.1:8 ../scripts/debcheckout.pl:40
 #: ../scripts/debclean.1:6 ../scripts/debcommit.pl:11 ../scripts/debdiff.1:15
 #: ../scripts/debdiff-apply.1:27 ../scripts/debi.1:6 ../scripts/debrepro.pod:9
 #: ../scripts/debrelease.1:6 ../scripts/deb-reversion.dbk:82
 #: ../scripts/deb-why-removed.pl:204 ../scripts/debrsign.1:7
 #: ../scripts/debsign.1:6 ../scripts/debsnap.1:14 ../scripts/debuild.1:10
 #: ../scripts/desktop2menu.pl:34 ../scripts/dep3changelog.1:6
-#: ../doc/devscripts.1:4 ../scripts/dget.pl:579 ../scripts/diff2patches.1:10
+#: ../doc/devscripts.1:4 ../scripts/dget.pl:580 ../scripts/diff2patches.1:10
 #: ../scripts/dpkg-depcheck.1:6 ../scripts/dpkg-genbuilddeps.1:6
 #: ../doc/edit-patch.1:11 ../scripts/dscextract.1:6 ../scripts/dscverify.1:6
 #: ../scripts/getbuildlog.1:8 ../scripts/git-deborig.pl:28
@@ -198,15 +201,16 @@ msgstr ""
 #: ../scripts/checkbashisms.1:23 ../scripts/cowpoke.1:29
 #: ../scripts/cvs-debc.1:24 ../scripts/cvs-debi.1:28
 #: ../scripts/cvs-debrelease.1:21 ../scripts/cvs-debuild.1:32
-#: ../scripts/dcmd.1:15 ../scripts/dd-list.1:58 ../scripts/debc.1:64
-#: ../scripts/debchange.1:149 ../scripts/debcheckout.pl:68
-#: ../scripts/debclean.1:63 ../scripts/debcommit.pl:19 ../scripts/debdiff.1:52
+#: ../scripts/dcmd.1:15 ../scripts/dd-list.1:58 ../scripts/deb2apptainer.1:23
+#: ../scripts/deb2docker.1:22 ../scripts/debc.1:64 ../scripts/debchange.1:149
+#: ../scripts/debcheckout.pl:68 ../scripts/debclean.1:63
+#: ../scripts/debcommit.pl:19 ../scripts/debdiff.1:52
 #: ../scripts/debdiff-apply.1:61 ../scripts/debi.1:64
 #: ../scripts/debrepro.pod:92 ../scripts/debrelease.1:56
 #: ../scripts/deb-reversion.dbk:128 ../scripts/deb-why-removed.pl:209
 #: ../scripts/debrsign.1:30 ../scripts/debsign.1:39 ../scripts/debsnap.1:26
 #: ../scripts/debuild.1:256 ../scripts/dep3changelog.1:15
-#: ../scripts/dget.pl:620 ../scripts/diff2patches.1:16
+#: ../scripts/dget.pl:621 ../scripts/diff2patches.1:16
 #: ../scripts/dpkg-depcheck.1:15 ../scripts/dscextract.1:14
 #: ../scripts/dscverify.1:17 ../scripts/getbuildlog.1:24
 #: ../scripts/git-deborig.pl:47 ../scripts/grep-excuses.1:14
@@ -244,7 +248,7 @@ msgstr ""
 #. type: TP
 #: ../scripts/annotate-output.1:16 ../scripts/chdist.pl:37
 #: ../scripts/dd-list.1:59 ../scripts/debcheckout.pl:96
-#: ../scripts/debdiff-apply.1:62 ../scripts/debsnap.1:73 ../scripts/dget.pl:680
+#: ../scripts/debdiff-apply.1:62 ../scripts/debsnap.1:73 ../scripts/dget.pl:681
 #: ../scripts/dpkg-depcheck.1:96 ../scripts/getbuildlog.1:25
 #: ../scripts/mk-build-deps.pl:111 ../scripts/rmadison.pl:305
 #: ../scripts/sadt.pod:64 ../doc/suspicious-source.1:35 ../doc/what-patch.1:17
@@ -340,7 +344,8 @@ msgstr ""
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379
 #: ../scripts/cvs-debc.1:58 ../scripts/cvs-debi.1:62
 #: ../scripts/cvs-debrelease.1:64 ../scripts/cvs-debuild.1:53
-#: ../scripts/dcmd.1:107 ../scripts/debc.1:125 ../scripts/debchange.1:482
+#: ../scripts/dcmd.1:107 ../scripts/deb2apptainer.1:106
+#: ../scripts/deb2docker.1:96 ../scripts/debc.1:125 ../scripts/debchange.1:482
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
 #: ../scripts/debcommit.pl:954 ../scripts/debdiff.1:251
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
@@ -348,7 +353,7 @@ msgstr ""
 #: ../scripts/deb-reversion.dbk:247 ../scripts/deb-why-removed.pl:247
 #: ../scripts/debrsign.1:66 ../scripts/debsign.1:132 ../scripts/debsnap.1:138
 #: ../scripts/debuild.1:447 ../scripts/dep3changelog.1:28
-#: ../scripts/dget.pl:742 ../scripts/diff2patches.1:45
+#: ../scripts/dget.pl:743 ../scripts/diff2patches.1:45
 #: ../scripts/dpkg-depcheck.1:118 ../scripts/dpkg-genbuilddeps.1:30
 #: ../scripts/dscverify.1:78 ../scripts/git-deborig.pl:79
 #: ../scripts/grep-excuses.1:61 ../scripts/hardening-check.pl:680
@@ -389,7 +394,7 @@ msgstr ""
 
 #. type: SH
 #: ../scripts/annotate-output.1:55 ../scripts/archpath.1:54
-#: ../scripts/build-rdeps.pl:554 ../scripts/checkbashisms.1:74
+#: ../scripts/build-rdeps.pl:577 ../scripts/checkbashisms.1:74
 #: ../scripts/cowpoke.1:385 ../scripts/cvs-debc.1:63 ../scripts/cvs-debi.1:67
 #: ../scripts/cvs-debrelease.1:68 ../scripts/cvs-debuild.1:58
 #: ../scripts/dcmd.1:110 ../scripts/dd-list.1:107 ../scripts/debc.1:129
@@ -399,7 +404,7 @@ msgstr ""
 #: ../scripts/debrelease.1:136 ../scripts/deb-reversion.dbk:292
 #: ../scripts/debrsign.1:70 ../scripts/debsign.1:144 ../scripts/debuild.1:459
 #: ../scripts/desktop2menu.pl:52 ../scripts/dep3changelog.1:26
-#: ../scripts/dget.pl:734 ../scripts/diff2patches.1:48
+#: ../scripts/dget.pl:735 ../scripts/diff2patches.1:48
 #: ../scripts/dpkg-genbuilddeps.1:36 ../scripts/dscextract.1:32
 #: ../scripts/dscverify.1:83 ../scripts/getbuildlog.1:41
 #: ../scripts/git-deborig.pl:83 ../scripts/grep-excuses.1:63
@@ -1223,7 +1228,7 @@ msgstr ""
 "predefinido."
 
 #. type: =item
-#: ../scripts/bts.pl:441 ../scripts/build-rdeps.pl:109 ../scripts/dget.pl:635
+#: ../scripts/bts.pl:441 ../scripts/build-rdeps.pl:109 ../scripts/dget.pl:636
 msgid "B<-q>, B<--quiet>"
 msgstr "B<-q>, B<--quiet>"
 
@@ -2844,7 +2849,7 @@ msgstr ""
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
 #: ../scripts/debcommit.pl:104 ../scripts/debdiff.1:188 ../scripts/debi.1:108
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
-#: ../scripts/debsign.1:105 ../scripts/debuild.1:327 ../scripts/dget.pl:690
+#: ../scripts/debsign.1:105 ../scripts/debuild.1:327 ../scripts/dget.pl:691
 #: ../scripts/dpkg-depcheck.1:102 ../scripts/dscverify.1:43
 #: ../scripts/grep-excuses.1:46 ../scripts/mass-bug.pl:141
 #: ../scripts/nmudiff.1:92 ../scripts/plotchangelog.1:106
@@ -3478,14 +3483,14 @@ msgstr ""
 "e corra apt-get update logo após ou use a opção update desta ferramenta."
 
 #. type: =head1
-#: ../scripts/build-rdeps.pl:546 ../scripts/debcommit.pl:943
+#: ../scripts/build-rdeps.pl:569 ../scripts/debcommit.pl:943
 #: ../scripts/desktop2menu.pl:43 ../scripts/namecheck.pl:30
 #: ../scripts/svnpath.pl:92 ../scripts/transition-check.pl:72
 msgid "LICENSE"
 msgstr "LICENÇA"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:548
+#: ../scripts/build-rdeps.pl:571
 msgid ""
 "This code is copyright by Patrick Schoenfeld <schoenfeld@debian.org>, all "
 "rights reserved.  This program comes with ABSOLUTELEY NO WARRANTY.  You are "
@@ -3498,7 +3503,7 @@ msgstr ""
 "General Public License, versão 2 ou posterior."
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:556
+#: ../scripts/build-rdeps.pl:579
 msgid "Patrick Schoenfeld <schoenfeld@debian.org>"
 msgstr "Patrick Schoenfeld <schoenfeld@debian.org>"
 
@@ -4975,7 +4980,8 @@ msgstr ""
 "actualização (ou criação) da raiz de compilação."
 
 #. type: =head1
-#: ../scripts/cowpoke.1:369 ../scripts/origtargz.pl:85
+#: ../scripts/cowpoke.1:369 ../scripts/deb2apptainer.1:64
+#: ../scripts/deb2docker.1:61 ../scripts/origtargz.pl:85
 #: ../scripts/rmadison.pl:396
 #, no-wrap
 msgid "NOTES"
@@ -5781,8 +5787,9 @@ msgid "Reverse output order."
 msgstr "Reverte a ordem dos resultados."
 
 #. type: =head1
-#: ../scripts/dcmd.1:75 ../scripts/debsnap.1:109 ../scripts/debuild.1:404
-#: ../scripts/dget.pl:719 ../scripts/getbuildlog.1:31 ../scripts/rc-alert.1:96
+#: ../scripts/dcmd.1:75 ../scripts/deb2apptainer.1:88
+#: ../scripts/deb2docker.1:78 ../scripts/debsnap.1:109 ../scripts/debuild.1:404
+#: ../scripts/dget.pl:720 ../scripts/getbuildlog.1:31 ../scripts/rc-alert.1:96
 #: ../scripts/who-permits-upload.pl:139
 #, no-wrap
 msgid "EXAMPLES"
@@ -6117,7 +6124,7 @@ msgstr ""
 "pacotes fonte)."
 
 #. type: TP
-#: ../scripts/dd-list.1:103 ../scripts/dget.pl:684 ../scripts/getbuildlog.1:28
+#: ../scripts/dd-list.1:103 ../scripts/dget.pl:685 ../scripts/getbuildlog.1:28
 #, no-wrap
 msgid "B<-V>, B<--version>"
 msgstr "B<-V>, B<--version>"
@@ -6137,6 +6144,434 @@ msgstr "Lars Wirzenius E<lt>liw@iki.fiE<gt>"
 #: ../scripts/dd-list.1:110
 msgid "Joey Hess E<lt>joeyh@debian.orgE<gt>"
 msgstr "Joey Hess E<lt>joeyh@debian.orgE<gt>"
+
+#. type: TH
+#: ../scripts/deb2apptainer.1:1
+#, no-wrap
+msgid "DEB2APPTAINER"
+msgstr ""
+
+#. type: TH
+#: ../scripts/deb2apptainer.1:1 ../scripts/deb2docker.1:1
+#, no-wrap
+msgid "February 2024"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:7
+msgid ""
+"\\f[B]deb2apptainer\\f[R] - Build a Singulrity/Apptainer image with given "
+"Debian packages\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:11
+msgid ""
+"\\f[B]deb2apptainer\\f[R] [-hB][-c CMD][-f FROM][-n NAME][-o DIR][-s SCRIPT] "
+"\\f[I]packages\\&...\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:20
+msgid ""
+"\\f[B]deb2apptainer\\f[R] is a simple script which takes as input a list of "
+"Debian packages and generates automatically a Singulrity/Apptainer container "
+"including these packages.  A set of \\f[I]freedesktop.org\\f[R] desktop "
+"launchers are also generated based on the .desktop and icon files found in "
+"the packages.  In addition, a desktop launcher is created to start the "
+"container in a Terminal.\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:23 ../scripts/deb2docker.1:22
+msgid ""
+"This tool is suited for deploying applications as containers, as well as for "
+"testing Debian packages in a sadbox."
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:24 ../scripts/deb2docker.1:23
+#, no-wrap
+msgid "\\f[B]-B\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:28 ../scripts/deb2docker.1:27
+msgid ""
+"do NOT build the image (default is to build).  A \\f[V]build\\f[R] script is "
+"generated in the DIR target directory.\\fR"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:28 ../scripts/deb2docker.1:27
+#, no-wrap
+msgid "\\f[B]-c EXEC\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:31 ../scripts/deb2docker.1:30
+msgid "Command to run in the container (default to \\f[V]/bin/bash\\f[R]).\\fR"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:31 ../scripts/deb2docker.1:30
+#, no-wrap
+msgid "\\f[B]-f FROM\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:34 ../scripts/deb2docker.1:33
+msgid "Distribution is to be used (default to \\f[V]debian:stable\\f[R]).\\fR"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:34 ../scripts/deb2docker.1:33
+#, no-wrap
+msgid "\\f[B]-h\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:37 ../scripts/deb2docker.1:36
+#, fuzzy
+#| msgid "show this help and exit"
+msgid "Show this help"
+msgstr "mostra esta ajuda e termina"
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:37 ../scripts/deb2docker.1:36
+#, no-wrap
+msgid "\\f[B]-n NAME\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:40 ../scripts/deb2docker.1:39
+msgid "Name of the image (default is built from the package list)."
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:40 ../scripts/deb2docker.1:39
+#, no-wrap
+msgid "\\f[B]-o DIR\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:43 ../scripts/deb2docker.1:42
+msgid "Use given directory DIR for the build (default is in /tmp)."
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:43 ../scripts/deb2docker.1:42
+#, no-wrap
+msgid "\\f[B]-s SCRIPT\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:46 ../scripts/deb2docker.1:45
+msgid "Execute the given SCRIPT during the container build."
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:46 ../scripts/deb2docker.1:45
+#, no-wrap
+msgid "\\f[B]packages\\&...\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:49 ../scripts/deb2docker.1:48
+msgid ""
+"The package list can be any Debian package, as well as local .deb files."
+msgstr ""
+
+#. type: SH
+#: ../scripts/deb2apptainer.1:49 ../scripts/deb2docker.1:48
+#: ../scripts/deb-why-removed.pl:235 ../scripts/debsnap.1:130
+#: ../scripts/diff2patches.1:28
+#, no-wrap
+msgid "FILES"
+msgstr "FICHEIROS"
+
+#. type: IP
+#: ../scripts/deb2apptainer.1:50 ../scripts/deb2apptainer.1:52
+#: ../scripts/deb2apptainer.1:54 ../scripts/deb2apptainer.1:56
+#: ../scripts/deb2apptainer.1:58 ../scripts/deb2apptainer.1:60
+#: ../scripts/deb2apptainer.1:62 ../scripts/deb2apptainer.1:91
+#: ../scripts/deb2apptainer.1:93 ../scripts/deb2docker.1:49
+#: ../scripts/deb2docker.1:51 ../scripts/deb2docker.1:53
+#: ../scripts/deb2docker.1:55 ../scripts/deb2docker.1:57
+#: ../scripts/deb2docker.1:59 ../scripts/deb2docker.1:64
+#: ../scripts/deb2docker.1:66 ../scripts/deb2docker.1:81
+#: ../scripts/deb2docker.1:83
+#, no-wrap
+msgid "\\[bu]"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:52 ../scripts/deb2docker.1:51
+msgid "DIR/README"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:54
+msgid "DIR/image.def"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:56
+msgid "DIR/image.sif"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:58 ../scripts/deb2docker.1:55
+msgid "DIR/launchers/"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:60 ../scripts/deb2docker.1:57
+msgid "DIR/icons/"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:62 ../scripts/deb2docker.1:59
+msgid "DIR/build"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:64 ../scripts/deb2docker.1:61
+msgid "DIR/start"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:67
+msgid "You obviously require to have \\f[V]apptainer\\f[R] installed.\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:70
+msgid ""
+"Get the Debian package at: - https://apptainer.org/docs/admin/main/"
+"installation.html#install-debian-packages"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:73
+msgid ""
+"Usual commands typically used to handle Apptainer/Singularity containers are:"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:73 ../scripts/deb2docker.1:72
+#, no-wrap
+msgid "\\f[B]build\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:76
+msgid "apptainer build image.sif"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:76
+#, no-wrap
+msgid "\\f[B]run\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:79
+msgid "apptainer run image.sif"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:79
+#, no-wrap
+msgid "\\f[B]info\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:82
+msgid "apptainer inspect image.sif"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:82
+#, no-wrap
+msgid "\\f[B]header\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:85
+msgid "apptainer sif header image.sif"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:85
+#, no-wrap
+msgid "\\f[B]data\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:88
+msgid "apptainer sif list image.sif"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:89
+#, no-wrap
+msgid "Create a Singulrity/Apptainer container with package \\f[V]x11-apps\\f[R] in directory \\f[V]/tmp/xeyes\\f[R], and launch \\f[V]xeyes\\f[R]:\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:93
+msgid "deb2apptainer -o /tmp/xeyes x11-apps"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:95 ../scripts/deb2docker.1:85
+msgid "/tmp/xeyes/start xeyes"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:99 ../scripts/deb2docker.1:89
+msgid ""
+"A Desktop launcher is created as /tmp/xeyes/launchers/x11-apps-terminal."
+"desktop"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2apptainer.1:100
+#, no-wrap
+msgid "Create a Singulrity/Apptainer container with \\f[V]x11-apps\\f[R] and \\f[V]meshlab\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:103
+msgid "deb2apptainer x11-apps meshlab"
+msgstr ""
+
+#. type: SH
+#: ../scripts/deb2apptainer.1:103 ../scripts/deb2apptainer.1:110
+#: ../scripts/deb2docker.1:93 ../scripts/deb2docker.1:100
+#: ../scripts/debdiff-apply.1:105 ../scripts/debsnap.1:143
+#: ../doc/edit-patch.1:37 ../doc/suspicious-source.1:51 ../doc/what-patch.1:27
+#: ../doc/wrap-and-sort.1:96
+#, no-wrap
+msgid "AUTHORS"
+msgstr "AUTORES"
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:106 ../scripts/deb2docker.1:96
+msgid "Emmanuel Farhi (emmanuel.farhi\\[at]synchrotron-soleil.fr)"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:110
+msgid ""
+"deb2docker(1), distrobox-create(1), distrobox-enter(1), docker(1), "
+"apptainer(1)"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:111 ../scripts/deb2docker.1:101
+msgid "Emmanuel Farhi."
+msgstr ""
+
+#. type: TH
+#: ../scripts/deb2docker.1:1
+#, no-wrap
+msgid "DEB2DOCKER"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:6
+msgid ""
+"\\f[B]deb2docker\\f[R] - Build a Docker image with given Debian packages\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:10
+msgid ""
+"\\f[B]deb2docker\\f[R] [-hB][-c CMD][-f FROM][-n NAME][-o DIR][-s SCRIPT] "
+"\\f[I]packages\\&...\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:19
+msgid ""
+"\\f[B]deb2docker\\f[R] is a simple script which takes as input a list of "
+"Debian packages and generates automatically a Docker container including "
+"these packages.  A set of \\f[I]freedesktop.org\\f[R] desktop launchers are "
+"also generated based on the .desktop and icon files found in the packages.  "
+"In addition, a desktop launcher is created to start the container in a "
+"Terminal.\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:53
+msgid "DIR/Dockerfile"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2docker.1:62
+#, no-wrap
+msgid "You need of course to have Docker installed and be part of the \\f[V]docker\\f[R] group:\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:66
+msgid "sudo apt install docker.io"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:68
+msgid "sudo usermod -aG docker $USER\\[ga]"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:70
+msgid ""
+"You may have to manually configure Docker to pass a proxy configuration."
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:72
+msgid "Usual commands typically used to handle Docker containers are:"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:78
+msgid ""
+"docker build \\[en]rm Dockerfile \\f[B]run\\f[R] docker run \\[en]rm -it "
+"NAME \\f[B]clean\\f[R] docker rmi NAME \\f[B]clean ALL\\f[R] docker system "
+"prune -a\\fR"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2docker.1:79
+#, no-wrap
+msgid "Create a Docker container with package \\f[V]x11-apps\\f[R] in directory \\f[V]/tmp/xeyes\\f[R], and launch \\f[V]xeyes\\f[R]:\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:83
+msgid "deb2docker -o /tmp/xeyes x11-apps"
+msgstr ""
+
+#. type: TP
+#: ../scripts/deb2docker.1:90
+#, no-wrap
+msgid "Create a Docker container with \\f[V]x11-apps\\f[R] and \\f[V]meshlab\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:93
+msgid "deb2docker x11-apps meshlab"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2docker.1:100
+msgid ""
+"deb2apptainer(1), distrobox-create(1), distrobox-enter(1), docker(1), "
+"apptainer(1)"
+msgstr ""
 
 #. type: TH
 #: ../scripts/debc.1:1
@@ -8608,7 +9043,7 @@ msgstr ""
 "Edita a mensagem de envio gerada no seu editor favorito antes de a enviar."
 
 #. type: TP
-#: ../scripts/debcommit.pl:71 ../scripts/dget.pl:624
+#: ../scripts/debcommit.pl:71 ../scripts/dget.pl:625
 #: ../scripts/dpkg-depcheck.1:16
 #, no-wrap
 msgid "B<-a>, B<--all>"
@@ -9850,14 +10285,6 @@ msgstr ""
 "Extrai o .dsc para este directório, o qual não será limpo após o B<debdiff-"
 "apply>(1) terminar. Se não fornecido, então será extraído para um directório "
 "temporário."
-
-#. type: SH
-#: ../scripts/debdiff-apply.1:105 ../scripts/debsnap.1:143
-#: ../doc/edit-patch.1:37 ../doc/suspicious-source.1:51 ../doc/what-patch.1:27
-#: ../doc/wrap-and-sort.1:96
-#, no-wrap
-msgid "AUTHORS"
-msgstr "AUTORES"
 
 #. type: Plain text
 #: ../scripts/debdiff-apply.1:108
@@ -11230,13 +11657,6 @@ msgstr "Mostra uma mensagem de ajuda e termina."
 #: ../scripts/deb-why-removed.pl:231
 msgid "Show the program version."
 msgstr "Mostra a versão do programa."
-
-#. type: SH
-#: ../scripts/deb-why-removed.pl:235 ../scripts/debsnap.1:130
-#: ../scripts/diff2patches.1:28
-#, no-wrap
-msgid "FILES"
-msgstr "FICHEIROS"
 
 #. type: =item
 #: ../scripts/deb-why-removed.pl:239
@@ -14018,24 +14438,48 @@ msgstr ""
 
 #. type: IP
 #: ../doc/devscripts.1:95
+#, fuzzy, no-wrap
+#| msgid "I<debi>(1)"
+msgid "I<deb2apptainer>(1)"
+msgstr "I<debi>(1)"
+
+#. type: Plain text
+#: ../doc/devscripts.1:97
+msgid "build a Singularity/Apptainer image with given Debian packages."
+msgstr ""
+
+#. type: IP
+#: ../doc/devscripts.1:97
+#, fuzzy, no-wrap
+#| msgid "I<debc>(1)"
+msgid "I<deb2docker>(1)"
+msgstr "I<debc>(1)"
+
+#. type: Plain text
+#: ../doc/devscripts.1:99
+msgid "build a docker image with given Debian packages. [docker.io]"
+msgstr ""
+
+#. type: IP
+#: ../doc/devscripts.1:99
 #, no-wrap
 msgid "I<dep3changelog>(1)"
 msgstr "I<dep3changelog>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:97
+#: ../doc/devscripts.1:101
 msgid "generate a changelog entry from a DEP3-style patch header."
 msgstr ""
 "gera uma entrada changelog a partir dum cabeçalho de patch estilo DEP3."
 
 #. type: IP
-#: ../doc/devscripts.1:97
+#: ../doc/devscripts.1:101
 #, no-wrap
 msgid "I<desktop2menu>(1)"
 msgstr "I<desktop2menu>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:99
+#: ../doc/devscripts.1:103
 msgid ""
 "given a freedesktop.org desktop file, generate a skeleton for a menu file. "
 "[libfile-desktopentry-perl]"
@@ -14044,13 +14488,13 @@ msgstr ""
 "ficheiro de menu. [libfile-desktopentry-perl]"
 
 #. type: IP
-#: ../doc/devscripts.1:99
+#: ../doc/devscripts.1:103
 #, no-wrap
 msgid "I<dget>(1)"
 msgstr "I<dget>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:101
+#: ../doc/devscripts.1:105
 msgid ""
 "Downloads Debian source and binary packages. Point at a .changes or .dsc to "
 "download all references files. Specify a package name to download it from "
@@ -14061,13 +14505,13 @@ msgstr ""
 "para o descarregar do repositório apt configurado. [wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.1:101
+#: ../doc/devscripts.1:105
 #, no-wrap
 msgid "I<diff2patches>(1)"
 msgstr "I<diff2patches>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:103
+#: ../doc/devscripts.1:107
 msgid ""
 "extracts patches from a .diff.gz file placing them under debian/ or, if "
 "present, debian/patches. [patchutils]"
@@ -14076,13 +14520,13 @@ msgstr ""
 "presente, debian/patches. [patchutils]"
 
 #. type: IP
-#: ../doc/devscripts.1:103
+#: ../doc/devscripts.1:107
 #, no-wrap
 msgid "I<dpkg-depcheck, dpkg-genbuilddeps>(1)"
 msgstr "I<dpkg-depcheck, dpkg-genbuilddeps>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:105
+#: ../doc/devscripts.1:109
 msgid ""
 "Runs a specified command (such as debian/rules build) or dpkg-buildpackage, "
 "respectively, to determine the packages used during the build process.  This "
@@ -14097,24 +14541,24 @@ msgstr ""
 "control. [build-essential, strace]"
 
 #. type: IP
-#: ../doc/devscripts.1:105
+#: ../doc/devscripts.1:109
 #, no-wrap
 msgid "I<dscextract>(1)"
 msgstr "I<dscextract>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:107
+#: ../doc/devscripts.1:111
 msgid "extract a single file from a Debian source package. [patchutils]"
 msgstr "extrai um ficheiro único de um pacote fonte Debian. [patchutils]"
 
 #. type: IP
-#: ../doc/devscripts.1:107
+#: ../doc/devscripts.1:111
 #, no-wrap
 msgid "I<dscverify>(1)"
 msgstr "I<dscverify>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:109
+#: ../doc/devscripts.1:113
 msgid ""
 "check the signature and MD5 sums of a dsc file against the most current "
 "Debian keyring on your system. [gnupg | gnupg2, debian-keyring]"
@@ -14123,13 +14567,13 @@ msgstr ""
 "Debian mais actual no seu sistema. [gnupg | gnupg2, debian-keyring]"
 
 #. type: IP
-#: ../doc/devscripts.1:109
+#: ../doc/devscripts.1:113
 #, no-wrap
 msgid "I<edit-patch>(1)"
 msgstr "I<edit-patch>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:111
+#: ../doc/devscripts.1:115
 msgid ""
 "add/edit a patch for a source package and commit the changes. [quilt | "
 "dpatch | cdbs]"
@@ -14138,26 +14582,26 @@ msgstr ""
 "| dpatch | cdbs]"
 
 #. type: IP
-#: ../doc/devscripts.1:111
+#: ../doc/devscripts.1:115
 #, no-wrap
 msgid "I<getbuildlog>(1)"
 msgstr "I<getbuildlog>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:113
+#: ../doc/devscripts.1:117
 msgid "download package build logs from Debian auto-builders. [wget]"
 msgstr ""
 "descarrega relatórios de compilação de pacotes de auto-compiladores Debian. "
 "[wget]"
 
 #. type: IP
-#: ../doc/devscripts.1:113
+#: ../doc/devscripts.1:117
 #, no-wrap
 msgid "I<git-deborig>(1)"
 msgstr "I<git-deborig>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:115
+#: ../doc/devscripts.1:119
 msgid ""
 "try to produce Debian orig.tar using git-archive(1). [libdpkg-perl, libgit-"
 "wrapper-perl, liblist-compare-perl, libstring-shellquote-perl, libtry-tiny-"
@@ -14168,13 +14612,13 @@ msgstr ""
 "perl]"
 
 #. type: IP
-#: ../doc/devscripts.1:115
+#: ../doc/devscripts.1:119
 #, no-wrap
 msgid "I<grep-excuses>(1)"
 msgstr "I<grep-excuses>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:117
+#: ../doc/devscripts.1:121
 msgid ""
 "grep britney's excuses to find out what is happening to your packages. "
 "[libdbd-pg-perl, libterm-size-perl, libyaml-syck-perl, wget, w3m]"
@@ -14184,36 +14628,36 @@ msgstr ""
 "wget, w3m]"
 
 #. type: IP
-#: ../doc/devscripts.1:117
+#: ../doc/devscripts.1:121
 #, no-wrap
 msgid "I<hardening-check>(1)"
 msgstr "I<hardening-check>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:119
+#: ../doc/devscripts.1:123
 msgid "report the hardening characteristics of a set of binaries."
 msgstr ""
 "reporta as características de endurecimento de um conjunto de binários."
 
 #. type: IP
-#: ../doc/devscripts.1:119
+#: ../doc/devscripts.1:123
 #, no-wrap
 msgid "I<list-unreleased>(1)"
 msgstr "I<list-unreleased>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:121
+#: ../doc/devscripts.1:125
 msgid "searches for packages marked UNRELEASED in their changelog."
 msgstr "procura pacotes marcados UNRELEASED no seu changelog."
 
 #. type: IP
-#: ../doc/devscripts.1:121
+#: ../doc/devscripts.1:125
 #, no-wrap
 msgid "I<ltnu (Long Time No Upload)>(1)"
 msgstr "I<ltnu (Long Time No Upload)>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:123
+#: ../doc/devscripts.1:127
 msgid ""
 "List all uploads of packages by the given uploader or maintainer and display "
 "them ordered by the last upload of that package, oldest uploads first."
@@ -14223,35 +14667,35 @@ msgstr ""
 "primeiro lugar."
 
 #. type: IP
-#: ../doc/devscripts.1:123
+#: ../doc/devscripts.1:127
 #, no-wrap
 msgid "I<manpage-alert>(1)"
 msgstr "I<manpage-alert>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:125
+#: ../doc/devscripts.1:129
 msgid "locate binaries without corresponding manpages. [man-db]"
 msgstr "localiza binários sem manuais correspondentes. [man-db]"
 
 #. type: IP
-#: ../doc/devscripts.1:125
+#: ../doc/devscripts.1:129
 #, no-wrap
 msgid "I<mass-bug>(1)"
 msgstr "I<mass-bug>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:127
+#: ../doc/devscripts.1:131
 msgid "mass-file bug reports. [bsd-mailx | mailx]"
 msgstr "gera ficheiro-em-massa de relatórios de bugs. [bsd-mailx | mailx]"
 
 #. type: IP
-#: ../doc/devscripts.1:127
+#: ../doc/devscripts.1:131
 #, no-wrap
 msgid "I<mergechanges>(1)"
 msgstr "I<mergechanges>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:129
+#: ../doc/devscripts.1:133
 msgid ""
 "merge .changes files from the same release but built on different "
 "architectures."
@@ -14260,13 +14704,13 @@ msgstr ""
 "arquitecturas diferentes."
 
 #. type: IP
-#: ../doc/devscripts.1:129
+#: ../doc/devscripts.1:133
 #, no-wrap
 msgid "I<mk-build-deps>(1)"
 msgstr "I<mk-build-deps>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:131
+#: ../doc/devscripts.1:135
 msgid ""
 "Given a package name and/or control file, generate a binary package which "
 "may be installed to satisfy the build-dependencies of the given package. "
@@ -14277,13 +14721,13 @@ msgstr ""
 "de um determinado pacote. [equivs]"
 
 #. type: IP
-#: ../doc/devscripts.1:131
+#: ../doc/devscripts.1:135
 #, no-wrap
 msgid "I<mk-origtargz>(1)"
 msgstr "I<mk-origtargz>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:133
+#: ../doc/devscripts.1:137
 msgid ""
 "Rename upstream tarball, optionally changing the compression and removing "
 "unwanted files. [libfile-which-perl, unzip, xz-utils, file]"
@@ -14293,24 +14737,24 @@ msgstr ""
 "file]"
 
 #. type: IP
-#: ../doc/devscripts.1:133
+#: ../doc/devscripts.1:137
 #, no-wrap
 msgid "I<namecheck>(1)"
 msgstr "I<namecheck>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:135
+#: ../doc/devscripts.1:139
 msgid "Check project names are not already taken."
 msgstr "Verifica se os nomes de projetos não estão já tomados."
 
 #. type: IP
-#: ../doc/devscripts.1:135
+#: ../doc/devscripts.1:139
 #, no-wrap
 msgid "I<nmudiff>(1)"
 msgstr "I<nmudiff>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:137
+#: ../doc/devscripts.1:141
 msgid ""
 "prepare a diff of this version (presumably an NMU against the previously "
 "released version (as per the changelog) and submit the diff to the BTS. "
@@ -14321,13 +14765,13 @@ msgstr ""
 "[patchutils, mutt]"
 
 #. type: IP
-#: ../doc/devscripts.1:137
+#: ../doc/devscripts.1:141
 #, no-wrap
 msgid "I<origtargz>(1)"
 msgstr "I<origtargz>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:139
+#: ../doc/devscripts.1:143
 msgid ""
 "fetch the orig tarball of a Debian package from various sources, and unpack "
 "it. [pristine-tar, pristine-lfs]"
@@ -14336,13 +14780,13 @@ msgstr ""
 "desempacota-o. [pristine-tar, pristine-lfs]"
 
 #. type: IP
-#: ../doc/devscripts.1:139
+#: ../doc/devscripts.1:143
 #, no-wrap
 msgid "I<plotchangelog>(1)"
 msgstr "I<plotchangelog>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:141
+#: ../doc/devscripts.1:145
 msgid ""
 "display information from a changelog graphically using gnuplot. [libtimedate-"
 "perl, gnuplot]"
@@ -14351,13 +14795,13 @@ msgstr ""
 "[libtimedate-perl, gnuplot]"
 
 #. type: IP
-#: ../doc/devscripts.1:141
+#: ../doc/devscripts.1:145
 #, no-wrap
 msgid "I<pts-subscribe>(1)"
 msgstr "I<pts-subscribe>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:143
+#: ../doc/devscripts.1:147
 msgid ""
 "subscribe to the PTS (Package Tracking System) for a limited period of time. "
 "[bsd-mailx | mailx, at]"
@@ -14366,25 +14810,25 @@ msgstr ""
 "[bsd-mailx | mailx, at]"
 
 #. type: IP
-#: ../doc/devscripts.1:143
+#: ../doc/devscripts.1:147
 #, no-wrap
 msgid "I<rc-alert>(1)"
 msgstr "I<rc-alert>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:145
+#: ../doc/devscripts.1:149
 msgid "list installed packages which have release-critical bugs. [wget | curl]"
 msgstr ""
 "lista pacotes instalados com bugs críticos-de-lançamento. [wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.1:145
+#: ../doc/devscripts.1:149
 #, no-wrap
 msgid "I<reproducible-check>(1)"
 msgstr "I<reproducible-check>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:147
+#: ../doc/devscripts.1:151
 msgid ""
 "reports on the reproducible status of installed packages. For more details "
 "please see E<lt>https://reproducible-builds.orgE<gt>."
@@ -14393,13 +14837,13 @@ msgstr ""
 "detalhes por favor veja E<lt>https://reproducible-builds.orgE<gt>."
 
 #. type: IP
-#: ../doc/devscripts.1:147
+#: ../doc/devscripts.1:151
 #, no-wrap
 msgid "I<rmadison>(1)"
 msgstr "I<rmadison>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:149
+#: ../doc/devscripts.1:153
 msgid ""
 "remotely query the Debian archive database about packages. [liburi-perl, "
 "wget | curl]"
@@ -14408,24 +14852,24 @@ msgstr ""
 "[liburi-perl, wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.1:149
+#: ../doc/devscripts.1:153
 #, no-wrap
 msgid "I<sadt>(1)"
 msgstr "I<sadt>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:151
+#: ../doc/devscripts.1:155
 msgid "run DEP-8 tests. [python3-debian, autodep8]"
 msgstr "corre testes DEP-8. [python3-debian, autodep8]"
 
 #. type: IP
-#: ../doc/devscripts.1:151
+#: ../doc/devscripts.1:155
 #, no-wrap
 msgid "I<salsa>(1)"
 msgstr "I<salsa>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:153
+#: ../doc/devscripts.1:157
 msgid ""
 "manipulates salsa.debian.org repositories and users [libgitlab-api-v4-perl]"
 msgstr ""
@@ -14433,13 +14877,13 @@ msgstr ""
 "perl]"
 
 #. type: IP
-#: ../doc/devscripts.1:153
+#: ../doc/devscripts.1:157
 #, no-wrap
 msgid "I<suspicious-source>(1)"
 msgstr "I<suspicious-source>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:155
+#: ../doc/devscripts.1:159
 msgid ""
 "output a list of files which are not common source files. [python3-magic]"
 msgstr ""
@@ -14447,13 +14891,13 @@ msgstr ""
 "[python3-magic]"
 
 #. type: IP
-#: ../doc/devscripts.1:155
+#: ../doc/devscripts.1:159
 #, no-wrap
 msgid "I<svnpath>(1)"
 msgstr "I<svnpath>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:157
+#: ../doc/devscripts.1:161
 msgid ""
 "Prints the path to the Subversion repository of a Subversion checkout. Also "
 "supports calculating the paths for branches and tags in a repository "
@@ -14465,13 +14909,13 @@ msgstr ""
 "svn. [subversion]"
 
 #. type: IP
-#: ../doc/devscripts.1:157
+#: ../doc/devscripts.1:161
 #, no-wrap
 msgid "I<tagpending>(1)"
 msgstr "I<tagpending>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:159
+#: ../doc/devscripts.1:163
 msgid ""
 "runs from a Debian source tree and tags bugs that are to be closed in the "
 "latest changelog as pending. [libsoap-lite-perl]"
@@ -14480,13 +14924,13 @@ msgstr ""
 "fechados no último changelog como pendentes. [libsoap-lite-perl]"
 
 #. type: IP
-#: ../doc/devscripts.1:159
+#: ../doc/devscripts.1:163
 #, no-wrap
 msgid "I<transition-check>(1)"
 msgstr "I<transition-check>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:161
+#: ../doc/devscripts.1:165
 msgid ""
 "Check a list of source packages for involvement in transitions for which "
 "uploads to unstable are currently blocked. [libwww-perl, libyaml-syck-perl]"
@@ -14496,13 +14940,13 @@ msgstr ""
 "libyaml-syck-perl]"
 
 #. type: IP
-#: ../doc/devscripts.1:161
+#: ../doc/devscripts.1:165
 #, no-wrap
 msgid "I<uscan>(1)"
 msgstr "I<uscan>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:163
+#: ../doc/devscripts.1:167
 msgid ""
 "Automatically scan for and download upstream updates.  Uscan can also call a "
 "program such as uupdate to attempt to update the Debianised version based on "
@@ -14524,13 +14968,13 @@ msgstr ""
 "utils]*"
 
 #. type: IP
-#: ../doc/devscripts.1:163
+#: ../doc/devscripts.1:167
 #, no-wrap
 msgid "I<uupdate>(1)"
 msgstr "I<uupdate>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:165
+#: ../doc/devscripts.1:169
 msgid ""
 "Update the package with an archive or patches from an upstream author.  This "
 "will be of help if you have to update your package.  It will try to apply "
@@ -14542,37 +14986,37 @@ msgstr ""
 "[patch]"
 
 #. type: IP
-#: ../doc/devscripts.1:165
+#: ../doc/devscripts.1:169
 #, no-wrap
 msgid "I<what-patch>(1)"
 msgstr "I<what-patch>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:167
+#: ../doc/devscripts.1:171
 msgid ""
 "determine what patch system, if any, a source package is using. [patchutils]"
 msgstr ""
 "determina qual sistema de patch um pacote fonte usa, se algum. [patchutils]"
 
 #. type: IP
-#: ../doc/devscripts.1:167
+#: ../doc/devscripts.1:171
 #, no-wrap
 msgid "I<whodepends>(1)"
 msgstr "I<whodepends>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:169
+#: ../doc/devscripts.1:173
 msgid "check which maintainers' packages depend on a package."
 msgstr "verifica quais pacotes de maintainer dependem de um pacote."
 
 #. type: IP
-#: ../doc/devscripts.1:169
+#: ../doc/devscripts.1:173
 #, no-wrap
 msgid "I<who-permits-upload>(1)"
 msgstr "I<who-permits-upload>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:171
+#: ../doc/devscripts.1:175
 msgid ""
 "Retrieve information about Debian Maintainer access control lists. [gnupg | "
 "gnupg2, libencode-locale-perl, libwww-perl, debian-keyring]"
@@ -14581,13 +15025,13 @@ msgstr ""
 "Debian. [gnupg | gnupg2, libencode-locale-perl, libwww-perl, debian-keyring]"
 
 #. type: IP
-#: ../doc/devscripts.1:171
+#: ../doc/devscripts.1:175
 #, no-wrap
 msgid "I<who-uploads>(1)"
 msgstr "I<who-uploads>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:173
+#: ../doc/devscripts.1:177
 msgid ""
 "determine the most recent uploaders of a package to the Debian archive. "
 "[gnupg | gnupg2, debian-keyring, debian-maintainers, wget]"
@@ -14596,26 +15040,26 @@ msgstr ""
 "[gnupg | gnupg2, debian-keyring, debian-maintainers, wget]"
 
 #. type: IP
-#: ../doc/devscripts.1:173
+#: ../doc/devscripts.1:177
 #, no-wrap
 msgid "I<wnpp-alert>(1)"
 msgstr "I<wnpp-alert>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:175
+#: ../doc/devscripts.1:179
 msgid ""
 "list installed packages which are orphaned or up for adoption. [wget | curl]"
 msgstr ""
 "lista pacotes instalados que estão órfãos ou para adoção. [wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.1:175
+#: ../doc/devscripts.1:179
 #, no-wrap
 msgid "I<wnpp-check>(1)"
 msgstr "I<wnpp-check>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:177
+#: ../doc/devscripts.1:181
 msgid ""
 "check whether there is an open request for packaging or intention to package "
 "bug for a package. [wget | curl]"
@@ -14624,35 +15068,35 @@ msgstr ""
 "empacotar para um pacote. [wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.1:177
+#: ../doc/devscripts.1:181
 #, no-wrap
 msgid "I<wrap-and-sort>(1)"
 msgstr "I<wrap-and-sort>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.1:178
+#: ../doc/devscripts.1:182
 msgid "wrap long lines and sort items in packaging files. [python3-debian]"
 msgstr ""
 "embrulha linhas longas e ordena itens em ficheiros de empacotamento. "
 "[python3-debian]"
 
 #. type: textblock
-#: ../scripts/dget.pl:567
+#: ../scripts/dget.pl:568
 msgid "dget - Download Debian source and binary packages"
 msgstr "dget - Descarrega pacotes Debian fonte e binários"
 
 #. type: =item
-#: ../scripts/dget.pl:573
+#: ../scripts/dget.pl:574
 msgid "B<dget> [I<options>] I<URL> ..."
 msgstr "B<dget> [I<options>] I<URL> ..."
 
 #. type: =item
-#: ../scripts/dget.pl:575
+#: ../scripts/dget.pl:576
 msgid "B<dget> [I<options>] [B<--all>] I<package>[B<=>I<version>] ..."
 msgstr "B<dget> [I<options>] [B<--all>] I<package>[B<=>I<version>] ..."
 
 #. type: textblock
-#: ../scripts/dget.pl:581
+#: ../scripts/dget.pl:582
 msgid ""
 "B<dget> downloads Debian packages.  In the first form, B<dget> fetches the "
 "requested URLs.  If this is a .dsc or .changes file, then B<dget> acts as a "
@@ -14668,7 +15112,7 @@ msgstr ""
 "desempacotada pelo B<dpkg-source>."
 
 #. type: textblock
-#: ../scripts/dget.pl:588
+#: ../scripts/dget.pl:589
 msgid ""
 "In the second form, B<dget> downloads a I<binary> package (i.e., a I<.deb> "
 "file) from the Debian mirror configured in /etc/apt/sources.list(.d).  "
@@ -14687,7 +15131,7 @@ msgstr ""
 "I<package> a partir do resultado de C<apt-cache showsrc package>."
 
 #. type: textblock
-#: ../scripts/dget.pl:597
+#: ../scripts/dget.pl:598
 msgid ""
 "In both cases dget is capable of getting several packages and/or URLs at "
 "once."
@@ -14696,7 +15140,7 @@ msgstr ""
 "vez."
 
 #. type: textblock
-#: ../scripts/dget.pl:600
+#: ../scripts/dget.pl:601
 msgid ""
 "(Note that I<.udeb> packages used by debian-installer are located in "
 "separate packages files from I<.deb> packages. In order to use I<.udebs> "
@@ -14709,7 +15153,7 @@ msgstr ""
 "ficheiro packages para I<component>/I<debian-installer>)."
 
 #. type: textblock
-#: ../scripts/dget.pl:605
+#: ../scripts/dget.pl:606
 msgid ""
 "Before downloading files listed in .dsc and .changes files, and before "
 "downloading binary packages, B<dget> checks to see whether any of these "
@@ -14732,7 +15176,7 @@ msgstr ""
 "de descarga usados são B<curl> e B<wget>, procurados por esta ordem."
 
 #. type: textblock
-#: ../scripts/dget.pl:615
+#: ../scripts/dget.pl:616
 msgid ""
 "B<dget> was written to make it easier to retrieve source packages from the "
 "web for sponsor uploads.  For checking the package with B<debdiff>, the last "
@@ -14745,7 +15189,7 @@ msgstr ""
 "versão fonte via B<apt-get source> I<package>."
 
 #. type: textblock
-#: ../scripts/dget.pl:626
+#: ../scripts/dget.pl:627
 msgid ""
 "Interpret I<package> as a source package name, and download all binaries as "
 "found in the output of \"apt-cache showsrc I<package>\".  If I<package> is "
@@ -14759,27 +15203,27 @@ msgstr ""
 "\"Arch: $arch\"."
 
 #. type: =item
-#: ../scripts/dget.pl:631
+#: ../scripts/dget.pl:632
 msgid "B<-b>, B<--backup>"
 msgstr "B<-b>, B<--backup>"
 
 #. type: textblock
-#: ../scripts/dget.pl:633
+#: ../scripts/dget.pl:634
 msgid "Move files that would be overwritten to I<./backup>."
 msgstr "Move ficheiros que seriam sobrepostos para I<./backup>."
 
 #. type: textblock
-#: ../scripts/dget.pl:637
+#: ../scripts/dget.pl:638
 msgid "Suppress B<wget>/B<curl> non-error output."
 msgstr "Suprime os resultados não-erro de B<wget>/B<curl>."
 
 #. type: =item
-#: ../scripts/dget.pl:639 ../scripts/origtargz.pl:134
+#: ../scripts/dget.pl:640 ../scripts/origtargz.pl:134
 msgid "B<-d>, B<--download-only>"
 msgstr "B<-d>, B<--download-only>"
 
 #. type: textblock
-#: ../scripts/dget.pl:641
+#: ../scripts/dget.pl:642
 msgid ""
 "Do not run B<dpkg-source -x> on the downloaded source package.  This can "
 "only be used with the first method of calling B<dget>."
@@ -14788,12 +15232,12 @@ msgstr ""
 "usado com o primeiro método de chamar B<dget>."
 
 #. type: =item
-#: ../scripts/dget.pl:644
+#: ../scripts/dget.pl:645
 msgid "B<-x>, B<--extract>"
 msgstr "B<-x>, B<--extract>"
 
 #. type: textblock
-#: ../scripts/dget.pl:646
+#: ../scripts/dget.pl:647
 msgid ""
 "Run B<dpkg-source -x> on the downloaded source package to unpack it.  This "
 "option is the default and can only be used with the first method of calling "
@@ -14804,12 +15248,12 @@ msgstr ""
 "chamar o B<dget>."
 
 #. type: =item
-#: ../scripts/dget.pl:650
+#: ../scripts/dget.pl:651
 msgid "B<-u>, B<--allow-unauthenticated>"
 msgstr "B<-u>, B<--allow-unauthenticated>"
 
 #. type: textblock
-#: ../scripts/dget.pl:652
+#: ../scripts/dget.pl:653
 msgid ""
 "Do not attempt to verify the integrity of downloaded source packages using "
 "B<dscverify>."
@@ -14818,22 +15262,22 @@ msgstr ""
 "B<dscverify>."
 
 #. type: =item
-#: ../scripts/dget.pl:655
+#: ../scripts/dget.pl:656
 msgid "B<--build>"
 msgstr "B<--build>"
 
 #. type: textblock
-#: ../scripts/dget.pl:657
+#: ../scripts/dget.pl:658
 msgid "Run B<dpkg-buildpackage -b -uc> on the downloaded source package."
 msgstr "Corre B<dpkg-buildpackage -b -uc> no pacote fonte descarregado."
 
 #. type: =item
-#: ../scripts/dget.pl:659
+#: ../scripts/dget.pl:660
 msgid "B<--path> I<DIR>[B<:>I<DIR> ...]"
 msgstr "B<--path> I<DIR>[B<:>I<DIR> ...]"
 
 #. type: textblock
-#: ../scripts/dget.pl:661
+#: ../scripts/dget.pl:662
 msgid ""
 "In addition to I</var/cache/apt/archives>, B<dget> uses the colon-separated "
 "list given as argument to B<--path> to find files with a matching md5sum.  "
@@ -14855,39 +15299,39 @@ msgstr ""
 "como: \"--path /srv/pbuilder/result --path /home/cb/UploadQueue\"."
 
 #. type: =item
-#: ../scripts/dget.pl:672
+#: ../scripts/dget.pl:673
 msgid "B<-k>, B<--insecure>"
 msgstr "B<-k>, B<--insecure>"
 
 #. type: textblock
-#: ../scripts/dget.pl:674
+#: ../scripts/dget.pl:675
 msgid "Allow SSL connections to untrusted hosts."
 msgstr "Permite ligações SSL a máquinas não-de-confiança."
 
 #. type: =item
-#: ../scripts/dget.pl:676 ../scripts/salsa.pl:455
+#: ../scripts/dget.pl:677 ../scripts/salsa.pl:455
 msgid "B<--no-cache>"
 msgstr "B<--no-cache>"
 
 #. type: textblock
-#: ../scripts/dget.pl:678
+#: ../scripts/dget.pl:679
 msgid "Bypass server-side HTTP caches by sending a B<Pragma: no-cache> header."
 msgstr ""
 "Ultrapassa caches HTTP do lado-servidor ao enviar um cabeçalho B<Pragma: no-"
 "cache>."
 
 #. type: textblock
-#: ../scripts/dget.pl:682
+#: ../scripts/dget.pl:683
 msgid "Show a help message."
 msgstr "Mostra uma mensagem de ajuda."
 
 #. type: textblock
-#: ../scripts/dget.pl:686
+#: ../scripts/dget.pl:687
 msgid "Show version information."
 msgstr "Mostra informação de versão."
 
 #. type: textblock
-#: ../scripts/dget.pl:692
+#: ../scripts/dget.pl:693
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
 "sourced by a shell in that order to set configuration variables.  Command "
@@ -14903,12 +15347,12 @@ msgstr ""
 "reconhecida é:"
 
 #. type: =item
-#: ../scripts/dget.pl:700
+#: ../scripts/dget.pl:701
 msgid "B<DGET_PATH>"
 msgstr "B<DGET_PATH>"
 
 #. type: textblock
-#: ../scripts/dget.pl:702
+#: ../scripts/dget.pl:703
 msgid ""
 "This can be set to a colon-separated list of directories in which to search "
 "for files in addition to the default I</var/cache/apt/archives>.  It has the "
@@ -14920,12 +15364,12 @@ msgstr ""
 "comandos B<--path>. Não está definido por predefinição."
 
 #. type: =item
-#: ../scripts/dget.pl:707
+#: ../scripts/dget.pl:708
 msgid "B<DGET_UNPACK>"
 msgstr "B<DGET_UNPACK>"
 
 #. type: textblock
-#: ../scripts/dget.pl:709
+#: ../scripts/dget.pl:710
 msgid ""
 "Set to 'no' to disable extracting downloaded source packages.  Default is "
 "'yes'."
@@ -14934,12 +15378,12 @@ msgstr ""
 "descarregados. A predefinição é 'yes'."
 
 #. type: =item
-#: ../scripts/dget.pl:712
+#: ../scripts/dget.pl:713
 msgid "B<DGET_VERIFY>"
 msgstr "B<DGET_VERIFY>"
 
 #. type: textblock
-#: ../scripts/dget.pl:714
+#: ../scripts/dget.pl:715
 msgid ""
 "Set to 'no' to disable checking signatures of downloaded source packages.  "
 "Default is 'yes'."
@@ -14948,7 +15392,7 @@ msgstr ""
 "fonte descarregados. A predefinição é 'yes'."
 
 #. type: textblock
-#: ../scripts/dget.pl:721
+#: ../scripts/dget.pl:722
 msgid ""
 "Download all I<.deb> files for the previous version of a package and run "
 "B<debdiff> on them:"
@@ -14957,7 +15401,7 @@ msgstr ""
 "correr B<debdiff> neles:"
 
 #. type: verbatim
-#: ../scripts/dget.pl:724
+#: ../scripts/dget.pl:725
 #, no-wrap
 msgid ""
 "  dget --all mypackage=1.2-1\n"
@@ -14969,17 +15413,17 @@ msgstr ""
 "\n"
 
 #. type: =head1
-#: ../scripts/dget.pl:727
+#: ../scripts/dget.pl:728
 msgid "BUGS AND COMPATIBILITY"
 msgstr "BUGS E COMPATIBILIDADE"
 
 #. type: textblock
-#: ../scripts/dget.pl:729
+#: ../scripts/dget.pl:730
 msgid "B<dget> I<package> should be implemented in B<apt-get install -d>."
 msgstr "B<dget> I<package> deve ser implementado em B<apt-get install -d>."
 
 #. type: textblock
-#: ../scripts/dget.pl:731
+#: ../scripts/dget.pl:732
 msgid ""
 "Before devscripts version 2.10.17, the default was not to extract the "
 "downloaded source. Set DGET_UNPACK=no to revert to the old behaviour."
@@ -14989,7 +15433,7 @@ msgstr ""
 "comportamento."
 
 #. type: textblock
-#: ../scripts/dget.pl:736
+#: ../scripts/dget.pl:737
 msgid ""
 "This program is Copyright (C) 2005-2013 by Christoph Berg <myon@debian."
 "org>.  Modifications are Copyright (C) 2005-06 by Julian Gilbey <jdg@debian."
@@ -15000,7 +15444,7 @@ msgstr ""
 "org>."
 
 #. type: textblock
-#: ../scripts/dget.pl:739 ../scripts/tagpending.pl:434
+#: ../scripts/dget.pl:740 ../scripts/tagpending.pl:434
 msgid ""
 "This program is licensed under the terms of the GPL, either version 2 of the "
 "License, or (at your option) any later version."
@@ -15009,7 +15453,7 @@ msgstr ""
 "ou (por sua opção) qualquer versão posterior."
 
 #. type: textblock
-#: ../scripts/dget.pl:744
+#: ../scripts/dget.pl:745
 msgid ""
 "B<apt-get>(1), B<curl>(1), B<debcheckout>(1), B<debdiff>(1), B<dpkg-"
 "source>(1), B<wget>(1)"

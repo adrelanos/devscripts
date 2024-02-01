@@ -130,6 +130,7 @@ Suggests:
  debhelper,
  diffoscope,
  disorderfs,
+ docker.io,
  dose-extra (>= 4.0),
  duck,
  elpa-devscripts,

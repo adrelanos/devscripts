@@ -1,0 +1,111 @@
+.TH "DEB2APPTAINER" "1" "February 2024" "" ""
+.hy
+.SH NAME
+.PP
+\f[B]deb2apptainer\f[R] - Build a Singulrity/Apptainer image with given
+Debian packages
+.SH SYNOPSIS
+.PP
+\f[B]deb2apptainer\f[R] [-hB][-c CMD][-f FROM][-n NAME][-o DIR][-s
+SCRIPT] \f[I]packages\&...\f[R]
+.SH DESCRIPTION
+.PP
+\f[B]deb2apptainer\f[R] is a simple script which takes as input a list
+of Debian packages and generates automatically a Singulrity/Apptainer
+container including these packages.
+A set of \f[I]freedesktop.org\f[R] desktop launchers are also generated
+based on the .desktop and icon files found in the packages.
+In addition, a desktop launcher is created to start the container in a
+Terminal.
+.PP
+This tool is suited for deploying applications as containers, as well as
+for testing Debian packages in a sadbox.
+.SH OPTIONS
+.TP
+\f[B]-B\f[R]
+do NOT build the image (default is to build).
+A \f[V]build\f[R] script is generated in the DIR target directory.
+.TP
+\f[B]-c EXEC\f[R]
+Command to run in the container (default to \f[V]/bin/bash\f[R]).
+.TP
+\f[B]-f FROM\f[R]
+Distribution is to be used (default to \f[V]debian:stable\f[R]).
+.TP
+\f[B]-h\f[R]
+Show this help
+.TP
+\f[B]-n NAME\f[R]
+Name of the image (default is built from the package list).
+.TP
+\f[B]-o DIR\f[R]
+Use given directory DIR for the build (default is in /tmp).
+.TP
+\f[B]-s SCRIPT\f[R]
+Execute the given SCRIPT during the container build.
+.TP
+\f[B]packages\&...\f[R]
+The package list can be any Debian package, as well as local .deb files.
+.SH FILES
+.IP \[bu] 2
+DIR/README
+.IP \[bu] 2
+DIR/image.def
+.IP \[bu] 2
+DIR/image.sif
+.IP \[bu] 2
+DIR/launchers/
+.IP \[bu] 2
+DIR/icons/
+.IP \[bu] 2
+DIR/build
+.IP \[bu] 2
+DIR/start
+.SH NOTES
+.PP
+You obviously require to have \f[V]apptainer\f[R] installed.
+.PP
+Get the Debian package at: -
+https://apptainer.org/docs/admin/main/installation.html#install-debian-packages
+.PP
+Usual commands typically used to handle Apptainer/Singularity containers
+are:
+.TP
+\f[B]build\f[R]
+apptainer build image.sif
+.TP
+\f[B]run\f[R]
+apptainer run image.sif
+.TP
+\f[B]info\f[R]
+apptainer inspect image.sif
+.TP
+\f[B]header\f[R]
+apptainer sif header image.sif
+.TP
+\f[B]data\f[R]
+apptainer sif list image.sif
+.SH EXAMPLES
+.TP
+Create a Singulrity/Apptainer container with package \f[V]x11-apps\f[R] in directory \f[V]/tmp/xeyes\f[R], and launch \f[V]xeyes\f[R]:
+.IP \[bu] 2
+deb2apptainer -o /tmp/xeyes x11-apps
+.IP \[bu] 2
+/tmp/xeyes/start xeyes
+.RS
+.PP
+A Desktop launcher is created as
+/tmp/xeyes/launchers/x11-apps-terminal.desktop
+.RE
+.TP
+Create a Singulrity/Apptainer container with \f[V]x11-apps\f[R] and \f[V]meshlab\f[R]
+deb2apptainer x11-apps meshlab
+.SH AUTHORS
+.PP
+Emmanuel Farhi (emmanuel.farhi\[at]synchrotron-soleil.fr)
+.SH SEE ALSO
+.PP
+deb2docker(1), distrobox-create(1), distrobox-enter(1), docker(1),
+apptainer(1)
+.SH AUTHORS
+Emmanuel Farhi.

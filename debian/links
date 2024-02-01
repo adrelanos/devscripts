@@ -1,6 +1,7 @@
 /usr/bin/cvs-debi				/usr/bin/cvs-debc
 /usr/bin/debchange				/usr/bin/dch
 /usr/bin/debi					/usr/bin/debc
+/usr/bin/deb2apptainer				/usr/bin/deb2singularity
 /usr/bin/pts-subscribe				/usr/bin/pts-unsubscribe
 /usr/share/devscripts/conf.default		/usr/share/doc/devscripts/devscripts.conf.ex
 /usr/share/man/de/man1/debchange.1.gz		/usr/share/man/de/man1/dch.1.gz

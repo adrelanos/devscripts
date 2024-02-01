@@ -23,6 +23,8 @@ COMPL_DIR := $(shell pkg-config --variable=completionsdir bash-completion)
 PKGNAMES := \
 	build-rdeps \
 	dd-list \
+	deb2apptainer \
+	deb2docker \
 	debcheckout \
 	debsnap \
 	dget \

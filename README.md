@@ -156,6 +156,11 @@ And now, in alphabetical order, the scripts:
 - deb-why-removed: shows the reason a package was removed from the archive.
   [libdpkg-perl]
 
+- deb2apptainer: build a Singularity/Apptainer image with given Debian
+  packages.
+
+- deb2docker: build a docker image with given Debian packages. [docker.io]
+
 - dep3changelog: generate a changelog entry from a DEP3-style patch header.
 
 - desktop2menu: given a freedesktop.org desktop file, generate a skeleton

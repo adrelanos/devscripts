@@ -124,6 +124,11 @@ Files: scripts/cowpoke.sh
 Copyright: 2007-2014, Ron <ron@debian.org>
 License: GPL-2+
 
+Files: scripts/deb2apptainer.*
+ scripts/deb2docker.*
+Copyright: 2023 Emmanuel Farhi <emmanuel.farhi@synchrotron-soleil.fr>
+License: GPL-3
+
 Files: scripts/dcmd.sh
 Copyright: 2008, Romain Francoise <rfrancoise@debian.org>
  2008, Christoph Berg <myon@debian.org>
