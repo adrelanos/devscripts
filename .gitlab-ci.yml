@@ -20,6 +20,7 @@ unstable:
 #  <<: *test
 #  image: debian:testing
 
-ubuntu-devel:
-  <<: *test
-  image: ubuntu:devel
+# python-flake8 fails since python 3.11 -> 3.12
+#ubuntu-devel:
+#  <<: *test
+#  image: ubuntu:devel
