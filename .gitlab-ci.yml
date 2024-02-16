@@ -15,10 +15,9 @@ unstable:
   <<: *test
   image: debian:unstable
 
-# python-flake8 >= 6.1.0-1 needs to migrate to testing
-#testing:
-#  <<: *test
-#  image: debian:testing
+testing:
+  <<: *test
+  image: debian:testing
 
 # python-flake8 fails since python 3.11 -> 3.12
 #ubuntu-devel:
