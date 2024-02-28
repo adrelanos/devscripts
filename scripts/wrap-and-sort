@@ -396,7 +396,7 @@ def main():
     parser.add_argument(
         "-b",
         "--sort-binary-packages",
-        help="Sort binary package paragraphs by name",
+        help="sort binary package paragraphs by name",
         dest="sort_binary_packages",
         action=argparse.BooleanOptionalAction,
         default=False,
@@ -404,8 +404,7 @@ def main():
     parser.add_argument(
         "-k",
         "--keep-first",
-        help="When sorting binary package paragraphs, leave the first one at the top."
-        " Unqualified debhelper configuration files are applied to the first package.",
+        help="when sorting binary packages, leave the first one at the top",
         dest="keep_first",
         action=argparse.BooleanOptionalAction,
         default=True,
@@ -413,7 +412,7 @@ def main():
     parser.add_argument(
         "-n",
         "--cleanup",
-        help="Remove trailing whitespaces",
+        help="remove trailing whitespaces",
         dest="cleanup",
         action=argparse.BooleanOptionalAction,
         default=True,
@@ -441,7 +440,7 @@ def main():
         dest="files",
         action="append",
         default=[],
-        help="Wrap and sort only the specified file.",
+        help="wrap and sort only the specified file",
     )
     parser.add_argument(
         "-v",
