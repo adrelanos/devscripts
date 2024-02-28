@@ -378,7 +378,7 @@ def main():
     parser.add_argument(
         "-a",
         "--wrap-always",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
         default=False,
         help="wrap lists even if they do not exceed the line length limit",
     )
@@ -386,9 +386,8 @@ def main():
         "-s",
         "--short-indent",
         dest="short_indent",
-        help="only indent wrapped lines by one space"
-        " (default is in-line with the field name)",
-        action="store_true",
+        help="only indent wrapped lines by one space",
+        action=argparse.BooleanOptionalAction,
         default=False,
     )
     parser.add_argument(
@@ -396,7 +395,7 @@ def main():
         "--sort-binary-packages",
         help="Sort binary package paragraphs by name",
         dest="sort_binary_packages",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
         default=False,
     )
     parser.add_argument(
@@ -405,25 +404,15 @@ def main():
         help="When sorting binary package paragraphs, leave the first one at the top."
         " Unqualified debhelper configuration files are applied to the first package.",
         dest="keep_first",
-        action="store_true",
-        default=True,
-    )
-    parser.add_argument(
-        "--no-keep-first",
-        help="When sorting binary package paragraphs, do not treat the first"
-        " binary package specially. This may cause Unqualified debhelper"
-        " configuration files to be applied to a different package than"
-        " originally intended",
-        dest="keep_first",
-        action="store_false",
+        action=argparse.BooleanOptionalAction,
         default=True,
     )
     parser.add_argument(
         "-n",
-        "--no-cleanup",
-        help="do not remove trailing whitespaces",
+        "--cleanup",
+        help="Remove trailing whitespaces",
         dest="cleanup",
-        action="store_false",
+        action=argparse.BooleanOptionalAction,
         default=True,
     )
     parser.add_argument(
@@ -431,7 +420,7 @@ def main():
         "--trailing-comma",
         help="add trailing comma",
         dest="trailing_comma",
-        action="store_true",
+        action=argparse.BooleanOptionalAction,
         default=False,
     )
     parser.add_argument(
