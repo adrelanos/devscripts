@@ -471,11 +471,7 @@ def main():
         dest="rts_parser",
         action="store_true",
         default=False,
-        help="Use the round-safe parser, which can preserve most comments. The option"
-        " is here to opt-in to using while the feature matures. Some options are not"
-        " available with this feature. Note this option will eventually be removed."
-        " Please do not include it in scripts / functionality that requires backwards"
-        " compatibility",
+        help=argparse.SUPPRESS,
     )
 
     args = parser.parse_args()
