@@ -86,6 +86,18 @@ SUPPORTED_FILES = (
     "tests/control",
 )
 
+BUILD_SYSTEMS = (
+    "cdbs",
+    "debhelper-compat",
+    "debhelper",
+    "debputy",
+    "dh-.*",
+    "dpkg-build-api",
+    "dpkg-dev",
+)
+
+BUILD_SYSTEMS_RE = re.compile("(" + "|".join(BUILD_SYSTEMS) + ")")
+
 
 def erase_and_write(file_ob, data):
     """When a file is opened via r+ mode, replaces its content with data"""
@@ -312,9 +324,17 @@ def sort_list(unsorted_list):
 
 
 def _sort_packages_key(package):
-    # Sort dependencies starting with a "real" package name before ones starting
-    # with a substvar
-    return 0 if re.match("[a-z0-9]", package) else 1, package
+    if re.match(BUILD_SYSTEMS_RE, package):
+        # Sort build-system related packages first.
+        group_order = -1
+    elif not re.match("[a-z0-9]", package):
+        # Sort dependencies without a "real" package name (e.g. substvars)
+        # last.
+        group_order = 1
+    else:
+        group_order = 0
+
+    return (group_order, package)
 
 
 def wrap_and_sort(args):
