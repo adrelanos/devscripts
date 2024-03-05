@@ -44,6 +44,10 @@ prepare_and_run_wrap_and_sort() {
   assertPasses diff -Nuarp "${WORK_DIR}/wrap-and-sort/${TEST_NAME}/out" "${TEST_DIR}"
 }
 
+test_build_system_first() {
+  prepare_and_run_wrap_and_sort 'build-system-first' -sat
+}
+
 test_install_comments() {
   prepare_and_run_wrap_and_sort 'install-comments'
 }
