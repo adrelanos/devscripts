@@ -1440,6 +1440,18 @@ automatically generated version string.
 By default, B<uscan> generates the new upstream version by appending the
 revision number to "0.0~svn". This can later be changed using B<uversionmangle>.
 
+=head2 Fossil
+
+For Fossil based projects, the tarball URL can be deduced from the taglist page.
+
+  version=4
+  opts=" \
+    searchmode=plain, \
+    filenamemangle=s/timeline\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/, \
+    downloadurlmangle=s#/timeline\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar.gz?r=$1#" \
+    http://grammalecte.net:8080/taglist \
+    /timeline\?t=@ANY_VERSION@
+
 =head1 COPYRIGHT FILE EXAMPLES
 
 Here is an example for the F<debian/copyright> file which initiates automatic
