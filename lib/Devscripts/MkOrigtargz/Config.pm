@@ -173,25 +173,24 @@ use constant rules => [
                   . $self->upstream_comp
                   . " upstream archives.\n")
               unless (which $prog);
-        } elsif ($self->upstream =~ tar_regex) {
-            $self->upstream_type('tar');
-            if ($self->upstream =~ /\.tar$/) {
-                $self->upstream_comp('');
-            } else {
-                unless (
-                    $self->upstream_comp(
-                        compression_guess_from_file($self->upstream))
-                ) {
-                    return (0,
-                        "Unknown compression used in $self->{upstream}");
-                }
-            }
         } else {
-            # TODO: Should we ignore the name and only look at what file knows?
-            return (0,
-                    'Parameter '
-                  . $self->upstream
-                  . ' does not look like a tar archive or a zip file.');
+            if ($self->upstream =~ /\.tar$/ and $mime eq 'tar') {
+                $self->upstream_type('tar');
+                $self->upstream_comp('');
+            } elsif ($mime) {
+                $self->upstream_type('tar');
+                $self->upstream_comp($mime);
+                unless ($self->upstream =~ tar_regex) {
+                    return (1,
+                            'Parameter '
+                          . $self->upstream
+                          . ' does not have a file extension, guessed a tarball compressed with '
+                          . $self->upstream_comp
+                          . '.');
+                }
+            } else {
+                return (0, "Unknown compression used in $self->{upstream}");
+            }
         }
         return 1;
     },
