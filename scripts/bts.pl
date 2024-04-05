@@ -1179,10 +1179,10 @@ sub bts_status {
         $first = 0;
         my @keys;
         if (%field) {
-          @keys = @field;
+            @keys = @field;
         } else {
-          @keys = grep { $_ ne 'bug_num' } (sort (keys %{ $bugs->{$bug} }));
-          unshift @keys, 'bug_num';
+            @keys = grep { $_ ne 'bug_num' } (sort (keys %{ $bugs->{$bug} }));
+            unshift @keys, 'bug_num';
         }
         for my $key (@keys) {
             if (%field) {
