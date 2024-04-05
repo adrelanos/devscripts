@@ -83,12 +83,13 @@ sub git_search {
         } else {
             my $tmp = $ENV{TZ};
             $ENV{TZ} = 'UTC';
-            $newfile = $self->parse_result->{filepattern}; # HEAD or heads/<branch>
+            $newfile
+              = $self->parse_result->{filepattern};    # HEAD or heads/<branch>
             if ($self->parse_result->{filepattern} eq 'HEAD') {
                 spawn(
                     exec => [
                         'git',
-    "--git-dir=$self->{downloader}->{destdir}/$self->{gitrepo_dir}",
+"--git-dir=$self->{downloader}->{destdir}/$self->{gitrepo_dir}",
                         'log',
                         '-1',
                         "--date=format-local:$self->{date}",
@@ -97,12 +98,12 @@ sub git_search {
                     wait_child => 1,
                     to_string  => \$newversion
                 );
-	    } else {
+            } else {
                 $newfile =~ s&^heads/&&;    # Set to <branch>
                 spawn(
                     exec => [
                         'git',
-    "--git-dir=$self->{downloader}->{destdir}/$self->{gitrepo_dir}",
+"--git-dir=$self->{downloader}->{destdir}/$self->{gitrepo_dir}",
                         'log',
                         '-1',
                         '-b',
@@ -113,7 +114,7 @@ sub git_search {
                     wait_child => 1,
                     to_string  => \$newversion
                 );
-	    }
+            }
             $ENV{TZ} = $tmp;
             chomp($newversion);
         }
