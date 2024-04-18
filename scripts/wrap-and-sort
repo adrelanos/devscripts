@@ -50,11 +50,14 @@ CONTROL_LIST_FIELDS = (
     "Conflicts",
     "Depends",
     "Enhances",
+    "Features",
     "Pre-Depends",
     "Provides",
     "Recommends",
     "Replaces",
+    "Restrictions",
     "Suggests",
+    "Tests",
     "Xb-Npp-MimeType",
 )
 
