@@ -197,9 +197,8 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                         self.end_headers()
                         totalsize = int(f.headers["Content-Length"])
                     while downloaded < totalsize:
-                        chunksize = 200 * 1024
-                        if totalsize - downloaded < chunksize:
-                            chunksize = totalsize - downloaded
+                        remaining = totalsize - downloaded
+                        chunksize = min(200 * 1024, remaining)
                         buf = f.read(chunksize)  # 200 kB/s
                         if len(buf) != chunksize:
                             # something went wrong
