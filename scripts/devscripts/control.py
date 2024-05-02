@@ -218,8 +218,7 @@ class Control:
 
             with _open(filename, fd=fd, encoding="utf8") as sequence:
                 self._deb822_file = parse_deb822_file(
-                    sequence,
-                    accept_files_with_error_tokens=allow_parse_errors,
+                    sequence, accept_files_with_error_tokens=allow_parse_errors
                 )
 
             self.paragraphs = list(self._deb822_file)
