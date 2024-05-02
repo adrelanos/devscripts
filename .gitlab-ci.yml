@@ -19,7 +19,6 @@ testing:
   <<: *test
   image: debian:testing
 
-# python-flake8 fails since python 3.11 -> 3.12
-#ubuntu-devel:
-#  <<: *test
-#  image: ubuntu:devel
+ubuntu-devel:
+  <<: *test
+  image: ubuntu:devel
