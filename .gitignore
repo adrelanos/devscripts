@@ -8,6 +8,7 @@ debian/devscripts.debhelper.log
 debian/devscripts.substvars
 debian/devscripts/
 debian/files
+doc/devscripts.7
 make_scripts
 po4a/fr/*.1
 po4a/fr/*.5
@@ -68,7 +69,6 @@ scripts/debuild
 scripts/dep3changelog
 scripts/desktop2menu
 scripts/desktop2menu.1
-scripts/devscripts.1
 scripts/devscripts.chdist
 scripts/devscripts.debchange
 scripts/devscripts.debsign
