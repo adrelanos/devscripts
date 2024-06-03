@@ -259,7 +259,7 @@ def parse_pkgs(val):
     return [pkgs]
 
 
-def parse_args(args: list[str]) -> argparse.Namespace:
+def get_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description="""\
@@ -328,16 +328,20 @@ Or use a buildinfo file as input:
         "trailing illegal characters are allowed. Example: "
         "pkg1:arch=ver1,pkg2:arch=ver2",
     )
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
         "--sources-list-only",
         action="store_true",
         help="only query metasnap.debian.net and print the sources.list "
         "needed to create chroot and exit",
     )
-    parser.add_argument(
-        "output", nargs="?", default="-", help="path to output chroot tarball"
+    group.add_argument(
+        "output",
+        nargs="?",
+        default="-",
+        help="path to output chroot tarball",
     )
-    return parser.parse_args(args)
+    return parser
 
 
 def query_metasnap(pkgsleft, archive, nativearch):
@@ -626,28 +630,40 @@ def download_packages(
                 shutil.move(tmpdir2 + "/" + debs[0], tmpdirname + "/cache")
 
 
+def handle_packages(architecture, packages):
+    pkgs = [v for sublist in packages for v in sublist]
+    if architecture is None:
+        arches = {a for _, a, _ in pkgs if a is not None}
+        if len(arches) == 0:
+            print("packages are not architecture qualified", file=sys.stderr)
+            print("use --architecture to set the native architecture", file=sys.stderr)
+            sys.exit(1)
+        elif len(arches) > 1:
+            print("more than one architecture in the package list", file=sys.stderr)
+            print("use --architecture to set the native architecture", file=sys.stderr)
+            sys.exit(1)
+        nativearch = arches.pop()
+        assert arches == set()
+    else:
+        nativearch = architecture
+    return pkgs, nativearch
+
+
 def main(arguments: list[str]) -> None:
-    args = parse_args(arguments)
+    parser = get_parser()
+    args = parser.parse_args(arguments)
+
+    if not args.sources_list_only and args.output == "-" and sys.stdout.isatty():
+        parser.print_usage()
+        print(
+            "E: Refusing to write tarball to interactive tty. "
+            "Redirect stdout to a file or pass the output tarball filename "
+            "as the positional argument [output]."
+        )
+        sys.exit(1)
+
     if args.packages:
-        pkgs = [v for sublist in args.packages for v in sublist]
-        if args.architecture is None:
-            arches = {a for _, a, _ in pkgs if a is not None}
-            if len(arches) == 0:
-                print("packages are not architecture qualified", file=sys.stderr)
-                print(
-                    "use --architecture to set the native architecture", file=sys.stderr
-                )
-                sys.exit(1)
-            elif len(arches) > 1:
-                print("more than one architecture in the package list", file=sys.stderr)
-                print(
-                    "use --architecture to set the native architecture", file=sys.stderr
-                )
-                sys.exit(1)
-            nativearch = arches.pop()
-            assert arches == set()
-        else:
-            nativearch = args.architecture
+        pkgs, nativearch = handle_packages(args.architecture, args.packages)
     else:
         pkgs, nativearch = args.buildinfo
     # unknown architectures are the native architecture
