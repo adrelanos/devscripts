@@ -30,6 +30,7 @@ use File::HomeDir;
 use JSON::PP;
 use Time::Piece;
 use File::Basename;
+use File::Spec;
 use List::Util qw(any none);
 
 my $progname;
@@ -324,6 +325,26 @@ $srcpkg->{fields}{'Version'} = $srcpkgver;
 my $dsc_fname
   = (dirname($buildinfo)) . '/' . $srcpkg->get_basename(1) . ".dsc";
 
+if (!-e $dsc_fname) {
+    print(  "I: obtaining dsc using: debsnap --force"
+          . " --destdir . $srcpkgname $srcpkgver\n");
+    0 == system 'debsnap', '--force', '--destdir', '.', $srcpkgname, $srcpkgver
+      or die "debsnap failed\n";
+}
+if (!-e $dsc_fname) {
+    die("debsnap failed to download " . $srcpkg->get_basename(1) . ".dsc\n");
+}
+
+print "I: verifying dsc...";
+my $buildinfo_checksums = Dpkg::Checksums->new();
+$buildinfo_checksums->add_from_control($cdata);
+$buildinfo_checksums->add_from_file($dsc_fname,
+    key => $srcpkg->get_basename(1) . ".dsc");
+print " successful!\n";
+
+0 == system 'dscverify', ($dsc_fname)
+  or die "dscverify failed\n";
+
 my $environment = $cdata->{"Environment"};
 if (not defined($environment)) {
     die "need Environment field\n";
@@ -533,7 +554,7 @@ if ($builder eq "none") {
     unlink $config  or die "failed to unlink $config\n";
     make_path(dirname $custom_build_path);
     0 == system 'dpkg-source', '--no-check', '--extract',
-      $srcpkg->get_basename(1) . '.dsc', $custom_build_path
+      $dsc_fname, $custom_build_path
       or die "dpkg-source failed\n";
 
     if ($cdata->{"Binary-Only-Changes"}) {
@@ -602,7 +623,7 @@ if ($builder eq "none") {
     if ($custom_build_path) {
         push @cmd, "--build-path=$custom_build_path";
     }
-    push @cmd, "${srcpkgname}_$srcpkgver";
+    push @cmd, (File::Spec->rel2abs($dsc_fname));
     print((join " ", @cmd) . "\n");
     0 == system @cmd or die "sbuild failed\n";
 } elsif ($builder eq "mmdebstrap") {
@@ -635,7 +656,11 @@ if ($builder eq "none") {
         "--setup-hook=tar --exclude=\"./dev/*\" -C \"\$1\" -xf "
           . (String::ShellQuote::shell_quote $tarballpath),
         '--setup-hook=rm "$1"/etc/apt/sources.list',
-"--customize-hook=debsnap --force --destdir \"\$1\" $srcpkgname $srcpkgver",
+        (
+                "--customize-hook=dcmd cp "
+              . (String::ShellQuote::shell_quote $dsc_fname)
+              . " \"\$1\""
+        ),
         '--customize-hook=chroot "$1" sh -c "'
           . (
             join ' && ',
