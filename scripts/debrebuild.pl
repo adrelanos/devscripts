@@ -205,8 +205,8 @@ if (not $cdata->load($buildinfo)) {
 }
 
 if ($cdata->get_option('is_pgp_signed')) {
-    print
-"$buildinfo contained a GPG signature; it has NOT been validated (debrebuild does not support this)!\n";
+    print(
+        "$buildinfo containes a GPG signature which has NOT been validated\n");
 } else {
     print "$buildinfo was unsigned\n";
 }
@@ -272,7 +272,10 @@ if (-e $new_buildinfo) {
     my ($dev2, $ino2) = (lstat $new_buildinfo)[0, 1]
       or die "cannot lstat $new_buildinfo: $!\n";
     if ($dev1 == $dev2 && $ino1 == $ino2) {
-        die "refusing to overwrite the input buildinfo file\n";
+        die(    "E: refusing to overwrite the input buildinfo file\n"
+              . "E: Either pass an output directory via --buildresults "
+              . "or call debrebuild from a directory that does not include $buildinfo"
+        );
     }
 }
 
