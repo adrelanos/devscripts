@@ -32,6 +32,7 @@ use Time::Piece;
 use File::Basename;
 use File::Spec;
 use List::Util qw(any none);
+use English;
 
 my $progname;
 
@@ -441,18 +442,23 @@ foreach my $pkg (@inst_build_deps) {
     }
 }
 
+my $debootsnapexe = 'debootsnap';
+if ($PROGRAM_NAME eq "scripts/debrebuild.pl" && -x "scripts/debootsnap.py") {
+    $debootsnapexe = "scripts/debootsnap.py";
+}
+
 my $tarballpath = '';
 my $sourceslist = '';
 if (any { $_ eq $builder } ('none', 'dpkg')) {
-    open my $fh, '-|', 'debootsnap', "--buildinfo=$buildinfo",
-      '--sources-list-only' // die "cannot exec debootsnap";
+    open my $fh, '-|', $debootsnapexe, "--buildinfo=$buildinfo",
+      '--sources-list-only' // die "cannot exec $debootsnapexe";
     $sourceslist = do { local $/; <$fh> };
     close $fh;
 } elsif (any { $_ eq $builder } ('mmdebstrap', 'sbuild', 'sbuild+unshare')) {
     (undef, $tarballpath)
       = tempfile('debrebuild.tar.XXXXXXXXXXXX', OPEN => 0, TMPDIR => 1);
-    0 == system 'debootsnap', "--buildinfo=$buildinfo", $tarballpath
-      or die "debootsnap failed";
+    0 == system $debootsnapexe, "--buildinfo=$buildinfo", $tarballpath
+      or die "$debootsnapexe failed";
 } else {
     die "unsupported builder: $builder\n";
 }
