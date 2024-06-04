@@ -100,7 +100,7 @@ Options:
                             Assumes "apt-transport-tor" is installed both in host + chroot
  --[no-]respect-build-path  Whether to setup the build to use the Build-Path from the
                             provided .buildinfo file.
- --buildresults             Directory for the build artifacts (default: ./)
+ --buildresult              Directory for the build artifacts (default: ./)
  --builder=BUILDER          Which building software should be used. Possible values are
                             none, sbuild, mmdebstrap, dpkg and sbuild+unshare. The default
                             is none. See section BUILDER for details.
@@ -113,7 +113,7 @@ dscverify.
 
 EXAMPLES
 
-    \$ $progname --buildresults=./artifacts --builder=mmdebstrap hello_2.10-2_amd64.buildinfo
+    \$ $progname --buildresult=./artifacts --builder=mmdebstrap hello_2.10-2_amd64.buildinfo
 
 BUILDERS
 
@@ -273,7 +273,7 @@ if (-e $new_buildinfo) {
       or die "cannot lstat $new_buildinfo: $!\n";
     if ($dev1 == $dev2 && $ino1 == $ino2) {
         die(    "E: refusing to overwrite the input buildinfo file\n"
-              . "E: Either pass an output directory via --buildresults "
+              . "E: Either pass an output directory via --buildresult "
               . "or call debrebuild from a directory that does not include $buildinfo"
         );
     }
