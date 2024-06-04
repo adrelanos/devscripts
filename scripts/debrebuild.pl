@@ -593,8 +593,19 @@ if ($builder eq "none") {
       . "/${srcpkgname}_${srcpkgbinver}_$changesarch.changes", $outdir
       or die "dcmd failed\n";
 } elsif ($builder eq "sbuild" or $builder eq "sbuild+unshare") {
-
-    my @cmd = ('env', "--chdir=$outdir", @environment, 'sbuild');
+    # we set SBUILD_CONFIG to make sure that the user's ~/.sbuildrc is not
+    # being used
+    my ($fh, $sbuildrc)
+      = tempfile('debrebuild.sbuildrc.XXXXXXXXXXXX', TMPDIR => 1);
+    # there might be no apt inside the chroot and we should have all the build
+    # dependencies installed, so make running apt-get and apt-cache a no-op
+    print $fh "\$apt_get = '/bin/true';\n";
+    print $fh "\$apt_cache = '/bin/true';\n";
+    close $fh;
+    my @cmd = (
+        'env', "--chdir=$outdir", @environment, "SBUILD_CONFIG=$sbuildrc",
+        'sbuild'
+    );
     push @cmd, "--build=$build_arch";
     push @cmd, "--host=$host_arch";
 
@@ -621,6 +632,7 @@ if ($builder eq "none") {
     push @cmd, "--dist=unstable";
     push @cmd, "--no-run-lintian";
     push @cmd, "--no-run-autopkgtest";
+    push @cmd, "--no-apt-update";
     push @cmd, "--no-apt-upgrade";
     push @cmd, "--no-apt-distupgrade";
     # disable the explainer
