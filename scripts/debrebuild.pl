@@ -671,8 +671,9 @@ if ($builder eq "none") {
         '--skip=setup',
         '--skip=update',
         '--skip=cleanup',
-        "--setup-hook=tar --exclude=\"./dev/*\" -C \"\$1\" -xf "
-          . (String::ShellQuote::shell_quote $tarballpath),
+        '--skip=tar-in/mknod',
+        "--setup-hook=tar-in "
+          . (String::ShellQuote::shell_quote $tarballpath) . ' /',
         '--setup-hook=rm "$1"/etc/apt/sources.list',
         (
                 "--customize-hook=dcmd cp "
