@@ -12,7 +12,7 @@
 # The above copyright notice and this permission notice shall be included in
 # all copies or substantial portions of the Software.
 
-# This tool is similar to debootstrap but is able to recreate a chroot
+# This tool is similar to debootstrap but is able to recreate a chroot tarball
 # containing precisely the given package and version selection. The package
 # list is expected on standard input and may be of the format produced by:
 #
@@ -264,8 +264,8 @@ def get_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description="""\
 
-Combines debootstrap and snapshot.debian.org to create a chroot with exact
-package versions from the past either to reproduce bugs or to test source
+Combines debootstrap and snapshot.debian.org to create a chroot tarball with
+exact package versions from the past either to reproduce bugs or to test source
 package reproducibility.
 
 To obtain a list of packages run the following command on one machine:
@@ -286,11 +286,14 @@ On one system run:
 
 Then copy over "pkglist" and on another system run:
 
-    $ debootsnap --pkgs=./pkglist chroot.tar
+    $ debootsnap --pkgs=./pkglist > ./chroot.tar
 
 Or use a buildinfo file as input:
 
-    $ debootsnap --buildinfo=./package.buildinfo chroot.tar
+    $ debootsnap --buildinfo=./package.buildinfo > ./chroot.tar
+
+A tarball of a chroot with precisely the requested package versions then be
+found in the file `./chroot.tar`.
 
 """,
     )
