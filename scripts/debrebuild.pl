@@ -251,6 +251,13 @@ if ($srcpkgname =~ / /) {
     }
 }
 
+if (!defined $srcpkgname) {
+    die "unable to obtain source package name from buildinfo\n";
+}
+if (!defined $srcpkgver) {
+    die "unable to obtain source package version from buildinfo\n";
+}
+
 my $srcpkgbinver
   = $cdata->{Version};    # this version will include the binmu suffix
 
