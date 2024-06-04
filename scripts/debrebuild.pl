@@ -644,6 +644,8 @@ if ($builder eq "none") {
     push @cmd, (File::Spec->rel2abs($dsc_fname));
     print((join " ", @cmd) . "\n");
     0 == system @cmd or die "sbuild failed\n";
+
+    unlink $sbuildrc;
 } elsif ($builder eq "mmdebstrap") {
 
     my @binnmucmds = ();
@@ -770,4 +772,8 @@ if ($builder ne "none") {
         }
         print("all OK\n");
     }
+}
+
+if (any { $_ eq $builder } ('mmdebstrap', 'sbuild', 'sbuild+unshare')) {
+    unlink $tarballpath;
 }
