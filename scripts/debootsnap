@@ -513,6 +513,7 @@ def run_mmdebstrap(
             "--include=debootsnap-dummy",
             "--format=tar",
             '--aptopt=Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"',
+            "--hook-dir=/usr/share/mmdebstrap/hooks/maybe-merged-usr",
             '--customize-hook=chroot "$1" dpkg -r debootsnap-dummy',
             '--customize-hook=chroot "$1" dpkg-query --showformat '
             "'${binary:Package}=${Version}\\n' --show > \"$1/pkglist\"",
