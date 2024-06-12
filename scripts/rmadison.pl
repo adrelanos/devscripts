@@ -54,7 +54,7 @@ my %url_map = (
     'debian'  => "https://api.ftp-master.debian.org/madison",
     'new'     => "https://api.ftp-master.debian.org/madison?s=new",
     'qa'      => "https://qa.debian.org/madison.php",
-    'ubuntu'  => "https://people.canonical.com/~ubuntu-archive/madison.cgi",
+    'ubuntu'  => "https://ubuntu-archive-team.ubuntu.com/madison.cgi",
     'udd'     => 'https://qa.debian.org/cgi-bin/madison.cgi',
     'archive' => 'https://qa.debian.org/cgi-bin/madison.cgi?table=archived',
     'ports'   => 'https://qa.debian.org/cgi-bin/madison.cgi?table=ports',
