@@ -111,21 +111,20 @@ def format_timestamp(timestamp):
 # It would be better if there as an officially documented API function:
 # http://bugs.debian.org/969605
 def sanitize_timestamp(timestamp):
+    path = "/archive/debian/"
     conn = http.client.HTTPConnection("snapshot.debian.org")
-    conn.request(
-        "HEAD", "/archive/debian/" + timestamp.strftime("%Y%m%dT%H%M%SZ") + "/"
-    )
+    conn.request("HEAD", path + timestamp.strftime("%Y%m%dT%H%M%SZ") + "/")
     res = conn.getresponse()
     if res.status == 200:
         return timestamp
     assert res.status in (301, 302), res.status  # moved permanently or temporarily
-    prefix = "http://snapshot.debian.org/archive/debian/"
+    prefix = f"http://snapshot.debian.org{path}"
     location = res.headers["Location"]
-    assert location.startswith(prefix)
-    # flake8 wrongly insists that there must be no whitespace before colon
-    # See https://github.com/PyCQA/pycodestyle/issues/373
-    location = location[len(prefix) :]  # noqa: E203
-    return datetime.strptime(location, "%Y%m%dT%H%M%S%z/")
+    assert location.startswith(prefix) or location.startswith(path), location
+    # location is either a full URL or a relative path ending in
+    # /archive/debian/<timestamp>/. All we need is <timestamp>
+    location = location.rsplit("/", 2)[-2]
+    return datetime.strptime(location, "%Y%m%dT%H%M%S%z")
 
 
 # we use a http proxy for two reasons
