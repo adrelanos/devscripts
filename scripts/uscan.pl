@@ -1248,14 +1248,25 @@ upstream releases properly named tarballs on their releases page, you can
 search for the browser download URL (API key F<browser_download_url>):
 
   version=4
-  opts="searchmode=plain" \
-      https://api.github.com/repos/<user>/<project>/releases?per_page=100 \
-      https://github.com/<user>/<project>/releases/download/[^/]+/@PACKAGE@-@ANY_VERSION@@ARCHIVE_EXT@
+  opts=\
+  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\
+  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\
+  searchmode=plain \
+   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \
+   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@
 
-If the release page only contains the auto-generated tar.gz source code tarball,
-search for the tarball URL (API key F<tarball_url>). The tarball URL uses only
-the version as the filename.  You can rename the downloaded upstream tarball
-into the standard F<< <project>-<version>.tar.gz >> using B<filenamemangle>:
+It is also possible to filter tags by prefix. For example to get only tags
+starting by C<v1>:
+
+  version=4
+  opts=\
+  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\
+  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\
+  searchmode=plain \
+   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1 \
+   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@
+
+Alternatives with releases only:
 
   version=4
   opts="filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain" \
