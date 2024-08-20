@@ -1286,6 +1286,23 @@ In case of release that does not use tags or deleted tags:
 If upstream releases alpha/beta tarballs, you will need to make use of the
 B<uversionmangle> option: F<uversionmangle=s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>
 
+If upstream forget to tag a release for instance here the C<1.2.3> version corresponding
+to commit C<0123456789abcdf01234567890abcef012345678>, you could download it,
+using the following combinaison of B<oversionmangle>, B<filenamemangle>,
+B<downloadurlmangle> options:
+
+  version=4
+  opts=\
+  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarball/0123456789abcdf01234567890abcef012345678%g,\
+  oversionmangle=s/.*/1.2.3~git/g,\
+  filenamemangle=s%.*%1.2.3~git.tar.gz%,\
+  searchmode=plain \
+   https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags/ \
+   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@
+
+Remember, in this case, after B<gbp> B<import-orig> B<--uscan> to revert
+the F<debian/watch> file.
+
 =head2 PyPI
 
 For PyPI based projects, pypi.debian.net runs a redirector which allows a
