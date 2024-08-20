@@ -1266,19 +1266,22 @@ starting by C<v1>:
    https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1 \
    https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@
 
-Alternatives with releases only:
+Alternatives with releases only (if upstream does not delete tag after release):
+
+  version=4
+  opts=\
+  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\
+  downloadurlmangle=s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g,\
+  searchmode=plain \
+   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \
+   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@
+
+In case of release that does not use tags or deleted tags:
 
   version=4
   opts="filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain" \
       https://api.github.com/repos/<user>/<project>/releases?per_page=100 \
       https://api.github.com/repos/<user>/<project>/tarball/@ANY_VERSION@
-
-If there are no upstream releases, you can query the equivalent tags page:
-
-  version=4
-  opts="filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain" \
-      https://api.github.com/repos/<user>/<project>/tags?per_page=100 \
-      https://api.github.com/repos/<user>/<project>/tarball/refs/tags/@ANY_VERSION@
 
 If upstream releases alpha/beta tarballs, you will need to make use of the
 B<uversionmangle> option: F<uversionmangle=s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>
