@@ -87,6 +87,7 @@ ssh-keygen -q -t rsa -f "$TMPDIR/id_rsa" -N ""
 debvm-create --skip=usrmerge --size="$disksize" \
 	--sshkey="$TMPDIR/id_rsa.pub" --release="$suite" \
 	--output="debian-rootfs.img" -- \
+	--architecture="$architecture" \
 	--components="$components" \
 	--aptopt='Acquire::Check-Valid-Until "false"' \
 	--aptopt='Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"' \
