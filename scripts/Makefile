@@ -100,8 +100,12 @@ test_pl: $(PL_CHECKS)
 %.pl_check: %
 	perl -I ../lib -c $<; \
 
-test_py: $(VERSION_FILE)
-	$(foreach python,$(shell py3versions -r ../debian/control),$(python) setup.py test$(\n))
+devscripts/__init__.py: ../debian/changelog
+	# Generate devscripts/__init__.py
+	python3 setup.py build
+
+test_py: devscripts/__init__.py
+	$(foreach python,$(shell py3versions -r ../debian/control),$(python) -m unittest discover devscripts$(\n))
 
 debbisect.1: debbisect
 	help2man \
