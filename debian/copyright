@@ -103,7 +103,7 @@ License: GPL-2+
 
 Files: scripts/build-rdeps.pl
 Copyright: Patrick Schoenfeld
- 2015, Johannes Schauer Marin Rodrigues <josch@debian.org>
+ 2015-2024, Johannes Schauer Marin Rodrigues <josch@debian.org>
  2017, James McCoy <jamessan@debian.org>
 License: GPL-2+
 

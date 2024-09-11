@@ -553,15 +553,32 @@ if (!%{$file_info}) {
 foreach my $site (sort keys %{$file_info}) {
     foreach my $suite (sort keys %{ $file_info->{$site} }) {
         foreach my $comp (qw(main contrib non-free non-free-firmware)) {
-            if (exists $file_info->{$site}{$suite}{$comp}) {
+            next unless exists $file_info->{$site}{$suite}{$comp};
+            my $skipmsg = "I: skipping $site $suite $comp because";
+            if (!exists $file_info->{$site}{$suite}{$comp}->{sources}) {
                 if (!$opt_quiet) {
-                    my $msg = "Reverse Build-depends in $suite/$comp:";
-                    print "$msg\n";
-                    print "-" x length($msg) . "\n\n";
+                    print STDERR "$skipmsg Sources is missing\n";
                 }
-                findreversebuilddeps($package,
-                    $file_info->{$site}{$suite}{$comp});
+                next;
             }
+            if (!exists $file_info->{$site}{$suite}{$comp}->{$opt_hostarch}) {
+                if (!$opt_quiet) {
+                    print STDERR "$skipmsg binary-$opt_hostarch is missing\n";
+                }
+                next;
+            }
+            if (!exists $file_info->{$site}{$suite}{$comp}->{$opt_buildarch}) {
+                if (!$opt_quiet) {
+                    print STDERR "$skipmsg binary-$opt_buildarch is missing\n";
+                }
+                next;
+            }
+            if (!$opt_quiet) {
+                my $msg = "Reverse Build-depends in $suite/$comp:";
+                print STDERR "$msg\n";
+                print STDERR "-" x length($msg) . "\n\n";
+            }
+            findreversebuilddeps($package, $file_info->{$site}{$suite}{$comp});
         }
     }
 }
