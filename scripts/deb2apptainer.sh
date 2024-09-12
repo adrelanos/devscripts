@@ -1,6 +1,6 @@
 #! /bin/bash
 
-# Purpose: install Debian packages in a Singulrity/Apptainer image
+# Purpose: install Debian packages in a Singularity/Apptainer image
 #
 # Usage: deb2apptainer [options] packages
 #   -B        do NOT build the image (default is to build)
@@ -9,7 +9,9 @@
 #   -h        show this help
 #   -n NAME   name of the image (default to package list)
 #   -o DIR    use given directory for the build (default in /tmp)
-#   -s SCRIPT execute the given script during the container build
+#   -p PRE    execute the given script during the container build (before packages install)
+#   -s POST   execute the given script during the container build (after packages install)
+#   -v        show package version
 # The package list can be any Debian package, as well as local .deb
 #
 # Example: 'deb2apptainer -o /tmp/xeyes x11-apps' then '/tmp/xeyes/start xeyes'
@@ -34,14 +36,16 @@ SETNAME=0
 CMD="/bin/bash"
 WORK_DIR=
 SCRIPT=
+PRE=
+VERSION=1.0.8
 
 # handle input arguments -------------------------------------------------------
-while getopts hBf:n:c:o:d:s: flag
+while getopts vhBf:n:c:o:d:p:s: flag
 do
     case "${flag}" in
         h) # display help
         echo "Usage: $0 [-hB][-c CMD][-f FROM][-n NAME][-o DIR][-s SCRIPT] packages..."
-        echo "  Build a Singulrity/Apptainer image with given Debian packages."
+        echo "  Build a Singularity/Apptainer image with given Debian packages."
         echo "  Options:"
         echo "  -B        do NOT build the image (default is to build)"
         echo "  -c EXEC   command to run in the container (default to $CMD)"
@@ -49,11 +53,13 @@ do
         echo "  -h        show this help"
         echo "  -n NAME   name of the image (default to package list)"
         echo "  -o DIR    use given directory for the build (default is in /tmp)"
-        echo "  -s SCRIPT execute the given script during the container build"
+        echo "  -p PRE    execute script PRE before packages install"
+        echo "  -s POST   execute script POST after packages install"
+        echo "  -v        show package version"
         echo "  The package list can be any Debian package, as well as local .deb"
         echo " "
         echo "Example: '$0 -o /tmp/xeyes x11-apps' then '/tmp/xeyes/start xeyes'"
-        exit 1; 
+        exit 0; 
         ;;
         B) # do not build the image
         BUILD=0
@@ -70,12 +76,19 @@ do
         o|d) # output directory
         WORK_DIR=${OPTARG}
         ;;
-        s) # SCRIPT
+        p) # PRE SCRIPT
+        PRE=${OPTARG}
+        ;;
+        s) # SCRIPT (POST)
         SCRIPT=${OPTARG}
+        ;;
+        v) # VERSION
+        echo "$0 version $VERSION"
+        exit 0;
         ;;
         *)
         echo "ERROR: Invalid option. Use -h for help."
-        exit 1
+        exit 1;
         ;;
     esac
 done
@@ -126,7 +139,9 @@ for i in $@; do
 done
 
 echo " "                                  >> $WORK_DIR/README
-echo " " >> $WORK_DIR/file_list.txt
+echo "Created with $0"                    >> $WORK_DIR/README
+echo "$ARGS"                              >> $WORK_DIR/README
+echo " "                                  >> $WORK_DIR/file_list.txt
 for i in $WORK_DIR/apt/*.deb; do
   echo "Analyzing $i"
   
@@ -170,17 +185,27 @@ else
 fi
 
 # the base command to start the containers from image
-cmd="apptainer run $WORK_DIR/$NAME.sif "
+cmd="apptainer run $NAME.sif "
 if [ "x$CMD" = "x/bin/sh" -o "x$CMD" = "x/bin/bash" ]; then
   cmd_arg="-c"
 else
   cmd_arg=""
 fi
 
+if [ -f "$PRE" ]; then
+  cp $PRE $WORK_DIR/
+  N=`basename $PRE`
+  PRE="chmod a+x /opt/install/$N && sh -c \"/opt/install/$N\""
+  PRE_FILE="$N /opt/install/"
+else
+  PRE_FILE=
+fi
+
 if [ -f "$SCRIPT" ]; then
-  SCRIPT_FILE="$SCRIPT /opt/install/"
+  cp $SCRIPT $WORK_DIR/
   N=`basename $SCRIPT`
   SCRIPT="chmod a+x /opt/install/$N && sh -c \"/opt/install/$N\""
+  SCRIPT_FILE="$N /opt/install/"
 else
   SCRIPT_FILE=
 fi
@@ -198,13 +223,15 @@ Bootstrap: docker
 From: $FROM
 
 %files
-    $WORK_DIR/apt/  /opt/install/
-    $WORK_DIR/README /opt/install/
-    $WORK_DIR/file_list.txt /opt/install/
-    $WORK_DIR/$NAME.def /opt/install/
+    apt/  /opt/install/
+    README /opt/install/
+    file_list.txt /opt/install/
+    $NAME.def /opt/install/
+    $PRE_FILE
     $SCRIPT_FILE
 
 %post
+    $PRE
     apt-get update -y
     apt-get install -y --no-install-recommends bash $DEB
     $UUID
@@ -239,20 +266,20 @@ FILE=$WORK_DIR/build
 dd status=none of=${FILE} << EOF
 #!/bin/bash
 # created by $0 on $DATE
+# $ARGS
 #
 # build image $NAME with
 #
 # Usage: build
 
-cd $WORK_DIR
 apptainer build $NAME.sif $NAME.def
 
 # handle of Desktop launchers
-mkdir -p $WORK_DIR/launchers/
-mkdir -p $WORK_DIR/icons/
+mkdir -p launchers/
+mkdir -p icons/
 
 # get .desktop files ----------------------------------------------------------
-D=\$(grep '\.desktop' $WORK_DIR/file_list.txt) || echo "WARNING: No desktop file found."
+D=\$(grep '\.desktop' file_list.txt) || echo "WARNING: No desktop file found."
 # get the desktop files
 D=\$(echo "\$D" | awk '{ print \$6 }')
 
@@ -262,11 +289,11 @@ for i in \$D; do
     i=\$(echo "\$i" | cut -c 2-)
   fi
   n=\`basename \$i\`
-  apptainer exec $NAME.sif cat \$i >> $WORK_DIR/launchers/\$n || echo "WARNING: Failed to get desktop launcher \$i"
+  apptainer exec $NAME.sif cat \$i >> launchers/\$n || echo "WARNING: Failed to get desktop launcher \$i"
 done
 
 # get icon files --------------------------------------------------------------
-D=\$(grep 'icon' $WORK_DIR/file_list.txt) || echo "WARNING: No icon file found."
+D=\$(grep 'icon' file_list.txt) || echo "WARNING: No icon file found."
 # get the icon files
 D=\$(echo "\$D" | awk '{ print \$6 }')
 
@@ -278,24 +305,24 @@ for i in \$D; do
   n=\`basename \$i\`
   apptainer exec $NAME.sif cp \$i /tmp/$n  &> /dev/null || n= 
   if [ -f "/tmp/\$n" ]; then
-    mv /tmp/\$n $WORK_DIR/icons/\$n
+    mv /tmp/\$n icons/\$n
   fi
 done
 
 # adapt the Desktop launchers to insert 'run', set Icons=
-for i in $WORK_DIR/launchers/*; do
+for i in launchers/*; do
   if [ ! -f "\$i" ]; then continue; fi
   I=\$(grep 'Icon=' \$i | cut -d = -f 2) || I=
   if [ ! -z "\$I" ]; then
     n=\`basename \$I\`
-    if [ ! -f "$WORK_DIR/icons/\$n" ]; then
+    if [ ! -f "icons/\$n" ]; then
       # get closest file that match Icon name when initial name is not present as a file
-      n1=( $WORK_DIR/icons/\$n* ) || n1=
+      n1=( $icons/\$n* ) || n1=
       if [ ! -z "\$n1" ]; then
         n=\`basename \${n1[0]}\`
       fi
     fi
-    sed -i "s|Icon=.*|Icon=$WORK_DIR/icons/\$n|g" \$i            || echo " "
+    sed -i "s|Icon=.*|Icon=icons/\$n|g" \$i            || echo " "
   fi
   sed -i 's|Exec=|&$cmd $cmd_arg |g' \$i        || echo " "
   sed -i 's|Terminal=false|Terminal=true|g' \$i || echo " "
@@ -303,12 +330,12 @@ for i in $WORK_DIR/launchers/*; do
 done
 
 # create a Terminal launcher
-echo "[Desktop Entry]"       > $WORK_DIR/launchers/$NAME-terminal.desktop
-echo "Type=Application"     >> $WORK_DIR/launchers/$NAME-terminal.desktop
-echo "Name=$NAME Terminal"  >> $WORK_DIR/launchers/$NAME-terminal.desktop
-echo "Terminal=true"        >> $WORK_DIR/launchers/$NAME-terminal.desktop
-echo "Exec=$cmd"            >> $WORK_DIR/launchers/$NAME-terminal.desktop
-chmod a+x                      $WORK_DIR/launchers/$NAME-terminal.desktop
+echo "[Desktop Entry]"       > launchers/$NAME-terminal.desktop
+echo "Type=Application"     >> launchers/$NAME-terminal.desktop
+echo "Name=$NAME Terminal"  >> launchers/$NAME-terminal.desktop
+echo "Terminal=true"        >> launchers/$NAME-terminal.desktop
+echo "Exec=$cmd"            >> launchers/$NAME-terminal.desktop
+chmod a+x                      launchers/$NAME-terminal.desktop
 
 EOF
 
@@ -319,7 +346,7 @@ if [ "x$BUILD" = "x1" ]; then
   (cd $WORK_DIR && ./build)
   chmod a+x $WORK_DIR/$NAME.sif || exit
 else
-  echo "INFO: To build this image, use: $WORK_DIR/build"
+  echo "INFO: To build this image, use: cd $WORK_DIR; ./build"
   echo " "
   cat $WORK_DIR/build
 fi
@@ -334,6 +361,7 @@ FILE=$WORK_DIR/start
 dd status=none of=${FILE} << EOF
 #!/bin/bash
 # created by $0 on $DATE
+# $ARGS
 #
 # start a container from image $NAME
 #
@@ -349,6 +377,6 @@ echo "--------------------------------------------"
 echo "The image $NAME has been prepared in $WORK_DIR"
 echo "  Desktop launchers are available in $WORK_DIR/launchers"
 echo "To start $NAME, use any of: "
-echo "  $WORK_DIR/$NAME.sif [cmd]"
-echo "  $WORK_DIR/start [cmd]"
+echo "  cd $WORK_DIR; ./$NAME.sif [cmd]"
+echo "  cd $WORK_DIR; ./start     [cmd]"
 echo " "

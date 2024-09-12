@@ -9,7 +9,9 @@
 #   -h        show this help
 #   -n NAME   name of the image (default to package list)
 #   -o DIR    use given directory for the build (default in /tmp)
-#   -s SCRIPT execute the given script during the container build
+#   -p PRE    execute the given script during the container build (before packages install)
+#   -s POST   execute the given script during the container build (after packages install)
+#   -v        show package version
 # The package list can be any Debian package, as well as local .deb
 #
 # Example: 'deb2docker -o /tmp/xeyes x11-apps' then '/tmp/xeyes/start xeyes'
@@ -37,9 +39,12 @@ SETNAME=0
 CMD="/bin/bash"
 WORK_DIR=
 SCRIPT=
+PRE=
+VERSION=1.0.8
+ARGS="$@"
 
 # handle input arguments -------------------------------------------------------
-while getopts hBf:n:c:o:d:s: flag
+while getopts vhBf:n:c:o:d:p:s: flag
 do
     case "${flag}" in
         h) # display help
@@ -52,11 +57,13 @@ do
         echo "  -h        show this help"
         echo "  -n NAME   name of the image (default to package list)"
         echo "  -o DIR    use given directory for the build (default is in /tmp)"
-        echo "  -s SCRIPT execute the given script during the container build"
+        echo "  -p PRE    execute script PRE before packages install"
+        echo "  -s POST   execute script POST after packages install"
+        echo "  -v        show package version"
         echo "  The package list can be any Debian package, as well as local .deb"
         echo " "
         echo "Example: '$0 -o /tmp/xeyes x11-apps' then '/tmp/xeyes/start xeyes'"
-        exit 1; 
+        exit 0; 
         ;;
         B) # do not build the image
         BUILD=0
@@ -73,12 +80,19 @@ do
         o|d) # output directory
         WORK_DIR=${OPTARG}
         ;;
-        s) # SCRIPT
+        p) # PRE SCRIPT
+        PRE=${OPTARG}
+        ;;
+        s) # SCRIPT (POST)
         SCRIPT=${OPTARG}
+        ;;
+        v) # VERSION
+        echo "$0 version $VERSION"
+        exit 0;
         ;;
         *)
         echo "ERROR: Invalid option. Use -h for help."
-        exit 1
+        exit 1;
         ;;
     esac
 done
@@ -129,7 +143,9 @@ done
 
 
 echo " "                                  >> $WORK_DIR/README
-echo " " >> $WORK_DIR/file_list.txt
+echo "Created with $0"                    >> $WORK_DIR/README
+echo "$ARGS"                              >> $WORK_DIR/README
+echo " "                                  >> $WORK_DIR/file_list.txt
 for i in $WORK_DIR/apt/*.deb; do
   echo "Analyzing $i"
   
@@ -158,10 +174,20 @@ cmd="docker run -it --net=host --env=DISPLAY --env='QT_X11_NO_MITSHM=1' --volume
 FILE="$WORK_DIR/Dockerfile"
 DATE=`date`
 
+if [ -f "$PRE" ]; then
+  cp $PRE $WORK_DIR/
+  N=`basename $PRE`
+  PRE="RUN chmod a+x /opt/install/$N && sh -c \"/opt/install/$N\""
+  PRE_FILE="ADD $N /opt/install/"
+else
+  PRE_FILE=
+fi
+
 if [ -f "$SCRIPT" ]; then
-  SCRIPT_FILE="ADD $SCRIPT /opt/install/"
+  cp $SCRIPT $WORK_DIR/
   N=`basename $SCRIPT`
   SCRIPT="RUN chmod a+x /opt/install/$N && sh -c \"/opt/install/$N\""
+  SCRIPT_FILE="ADD $N /opt/install/"
 else
   SCRIPT_FILE=
 fi
@@ -169,6 +195,7 @@ fi
 echo "Creating Dockerfile $NAME into $FILE"
 dd status=none of=${FILE} << EOF
 # created by $0 on $DATE
+# $ARGS
 #
 # Docker image $NAME
 #
@@ -184,7 +211,11 @@ ADD apt/  /opt/install/
 ADD README /opt/install/
 ADD file_list.txt /opt/install/
 ADD Dockerfile /opt/install/
+$PRE_FILE
+$SCRIPT_FILE
 
+# execute/install
+$PRE
 RUN apt-get update -y
 RUN apt-get install -y --no-install-recommends bash xauth $DEB
 $SCRIPT
@@ -202,19 +233,20 @@ FILE=$WORK_DIR/build
 dd status=none of=${FILE} << EOF
 #!/bin/bash
 # created by $0 on $DATE
+# $ARGS
 #
 # build image $NAME
 #
 # Usage: build
 
-docker build --rm -t $NAME $WORK_DIR
+docker build --rm -t $NAME .
 
 # handle of Desktop launchers
-mkdir -p $WORK_DIR/launchers/
-mkdir -p $WORK_DIR/icons/
+mkdir -p launchers/
+mkdir -p icons/
 
 # get .desktop files ----------------------------------------------------------
-D=\$(grep '\.desktop' $WORK_DIR/file_list.txt) || echo "WARNING: No desktop files found."
+D=\$(grep '\.desktop' file_list.txt) || echo "WARNING: No desktop files found."
 # get the desktop files
 D=\$(echo "\$D" | awk '{ print \$6 }')
 
@@ -222,11 +254,11 @@ D=\$(echo "\$D" | awk '{ print \$6 }')
 # create a container from image to access the files
 id=\$(docker create $NAME)
 for i in \$D; do
-  docker cp \$id:\$i $WORK_DIR/launchers/ || echo "WARNING: Failed to get desktop launcher \$i"
+  docker cp \$id:\$i launchers/ || echo "WARNING: Failed to get desktop launcher \$i"
 done
 
 # get icon files --------------------------------------------------------------
-D=\$(grep 'icon' $WORK_DIR/file_list.txt) || echo "WARNING: No icon files found."
+D=\$(grep 'icon' file_list.txt) || echo "WARNING: No icon files found."
 # get the icon files
 D=\$(echo "\$D" | awk '{ print \$6 }')
 
@@ -234,26 +266,26 @@ D=\$(echo "\$D" | awk '{ print \$6 }')
 # create a container from image to access the files
 id=\$(docker create $NAME)
 for i in \$D; do
-  docker cp \$id:\$i $WORK_DIR/icons/ &> /dev/null|| echo "WARNING: Failed to get icon \$i"
+  docker cp \$id:\$i icons/ &> /dev/null|| echo "WARNING: Failed to get icon \$i"
 done
 
 # cleanup
 docker rm -v \$id
 
 # adapt the Desktop launchers to insert 'run', set Icons=
-for i in $WORK_DIR/launchers/*; do
+for i in launchers/*; do
   if [ ! -f "\$i" ]; then continue; fi
   I=\$(grep 'Icon=' \$i | cut -d = -f 2) || I=
   if [ ! -z "\$I" ]; then
     n=\`basename \$I\`
-    if [ ! -f "$WORK_DIR/icons/\$n" ]; then
+    if [ ! -f "icons/\$n" ]; then
       # get closest file that match Icon name when initial name is not present as a file
-      n1=( $WORK_DIR/icons/\$n* ) || n1=
+      n1=( icons/\$n* ) || n1=
       if [ ! -z "\$n1" ]; then
         n=\`basename \${n1[0]}\`
       fi
     fi
-    sed -i "s|Icon=.*|Icon=$WORK_DIR/icons/\$n|g" \$i   || echo " "
+    sed -i "s|Icon=.*|Icon=icons/\$n|g" \$i   || echo " "
   fi
   I=\$(grep 'Exec=' \$i | cut -d = -f 2-) || I=
   sed -i "s|Exec=.*|Exec=sh -c \"echo '$NAME'; $cmd \$I\"|g" \$i                 || echo " "
@@ -268,22 +300,22 @@ for i in $WORK_DIR/launchers/*; do
 done
 
 # create a Terminal launcher
-echo "[Desktop Entry]"       > $WORK_DIR/launchers/$NAME-terminal.desktop
-echo "Type=Application"     >> $WORK_DIR/launchers/$NAME-terminal.desktop
-echo "Name=$NAME Terminal"  >> $WORK_DIR/launchers/$NAME-terminal.desktop
-echo "Terminal=true"        >> $WORK_DIR/launchers/$NAME-terminal.desktop
-echo "Exec=sh -c \"echo '$NAME'; $cmd\""            >> $WORK_DIR/launchers/$NAME-terminal.desktop
-chmod a+x                      $WORK_DIR/launchers/$NAME-terminal.desktop
+echo "[Desktop Entry]"       > launchers/$NAME-terminal.desktop
+echo "Type=Application"     >> launchers/$NAME-terminal.desktop
+echo "Name=$NAME Terminal"  >> launchers/$NAME-terminal.desktop
+echo "Terminal=true"        >> launchers/$NAME-terminal.desktop
+echo "Exec=sh -c \"echo '$NAME'; $cmd\""            >> launchers/$NAME-terminal.desktop
+chmod a+x                      launchers/$NAME-terminal.desktop
   
 EOF
 chmod a+x $WORK_DIR/build
 
 if [ "x$BUILD" = "x1" ]; then
   # build the image
-. $WORK_DIR/build
+  (cd $WORK_DIR && ./build)
 
 else
-  echo "INFO: To build this image, use: $WORK_DIR/build"
+  echo "INFO: To build this image, use: cd $WORK_DIR; ./build"
   echo " "
   cat $WORK_DIR/build
 fi
@@ -313,5 +345,5 @@ echo "--------------------------------------------"
 echo "The image $NAME has been prepared in $WORK_DIR"
 echo "  Desktop launchers are available in $WORK_DIR/launchers"
 echo "To start $NAME, use:"
-echo "  $WORK_DIR/start [cmd]"
+echo "  cd $WORK_DIR; ./start [cmd]"
 echo " "
