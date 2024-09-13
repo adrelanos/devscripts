@@ -76,6 +76,7 @@ my $respect_build_path = 1;
 my $use_tor            = 0;
 my $outdir             = './';
 my $builder            = 'none';
+my $cache;
 
 my %OPTIONS = (
     'help|h'              => sub { usage(0); },
@@ -83,6 +84,7 @@ my %OPTIONS = (
     'respect-build-path!' => \$respect_build_path,
     'buildresult=s'       => \$outdir,
     'builder=s'           => \$builder,
+    'cache=s'             => \$cache,
 );
 
 sub usage {
@@ -159,7 +161,7 @@ EOF
     exit($exit_code);
 }
 
-GetOptions(%OPTIONS);
+GetOptions(%OPTIONS) or usage(1);
 
 my $buildinfo = shift @ARGV;
 if (not defined($buildinfo)) {
@@ -457,7 +459,8 @@ if (any { $_ eq $builder } ('none', 'dpkg')) {
 } elsif (any { $_ eq $builder } ('mmdebstrap', 'sbuild', 'sbuild+unshare')) {
     (undef, $tarballpath)
       = tempfile('debrebuild.tar.XXXXXXXXXXXX', OPEN => 0, TMPDIR => 1);
-    0 == system $debootsnapexe, "--buildinfo=$buildinfo", $tarballpath
+    0 == system $debootsnapexe, ($cache ? "--cache=$cache" : ()),
+      "--buildinfo=$buildinfo", $tarballpath
       or die "$debootsnapexe failed";
 } else {
     die "unsupported builder: $builder\n";

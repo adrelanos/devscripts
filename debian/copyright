@@ -201,6 +201,15 @@ Copyright: 2007, Sune Vuorela <debian@pusling.com>
  2007, Adam D. Barratt <adam@adam-barratt.org.uk>
 License: GPL-2+
 
+Files: scripts/devscripts/*
+Copyright: 2008-2018, Benjamin Drung <bdrung@debian.org>
+           2010-2011, Stefano Rivera <stefanor@ubuntu.com>
+License: ISC
+
+Files: scripts/devscripts/proxy.py
+Copyright: 2024 Johannes Schauer Marin Rodrigues <josch@debian.org>
+License: Expat
+
 Files: scripts/dget.pl
 Copyright: 2005-2013, Christoph Berg <myon@debian.org>
  2005-2006, Julian Gilbey <jdg@debian.org>

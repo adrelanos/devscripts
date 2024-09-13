@@ -25,27 +25,26 @@
 # pylint: disable=invalid-name
 
 import argparse
+import atexit
 import dataclasses
 import http.server
 import os
 import pathlib
 import re
 import shutil
-import socketserver
 import subprocess
 import sys
 import tempfile
 import threading
-import time
 from collections import defaultdict
 from contextlib import contextmanager
 from functools import partial
-from http import HTTPStatus
 from operator import itemgetter
 
-import pycurl
 import requests
 from debian.deb822 import BuildInfo
+
+from devscripts.proxy import setupcache
 
 
 class MyHTTPException(Exception):
@@ -62,139 +61,6 @@ class MyHTTPTimeoutException(Exception):
 
 class RetryCountExceeded(Exception):
     pass
-
-
-# pylint: disable=c-extension-no-member
-class Proxy(http.server.SimpleHTTPRequestHandler):
-    last_request = None
-    maxretries = 10
-
-    def do_GET(self):  # pylint: disable=too-many-branches,too-many-statements
-        # check validity and extract the timestamp
-        url = "http://snapshot.debian.org/" + self.path
-        start = None
-        state = ""
-        written = 0
-        for retrynum in range(self.maxretries):
-            try:
-                c = pycurl.Curl()
-                c.setopt(c.URL, url)
-                # even 100 kB/s is too much sometimes
-                c.setopt(c.MAX_RECV_SPEED_LARGE, 1000 * 1024)  # bytes per second
-                c.setopt(c.CONNECTTIMEOUT, 30)  # the default is 300
-                # sometimes, curl stalls forever and even ctrl+c doesn't work
-                start = time.time()
-
-                def progress(*_):
-                    # a download must not last more than 10 minutes
-                    # with 100 kB/s this means files cannot be larger than 62MB
-                    if time.time() - start > 10 * 60:
-                        print("transfer took too long")
-                        # the code will not see this exception but instead get a
-                        # pycurl.error
-                        raise MyHTTPTimeoutException(url)
-
-                c.setopt(pycurl.NOPROGRESS, 0)
-                c.setopt(pycurl.XFERINFOFUNCTION, progress)
-                # $ host snapshot.debian.org
-                # snapshot.debian.org has address 185.17.185.185
-                # snapshot.debian.org has address 193.62.202.27
-                # c.setopt(c.RESOLVE, ["snapshot.debian.org:80:185.17.185.185"])
-                if written > 0:
-                    c.setopt(pycurl.RESUME_FROM, written)
-
-                def writer_cb(data):
-                    assert state == "headers sent", state
-                    nonlocal written
-                    written += len(data)
-                    return self.wfile.write(data)
-
-                c.setopt(c.WRITEFUNCTION, writer_cb)
-
-                # using a header callback allows us to send headers of our own
-                # with the correct content-length value out without having to
-                # wait for perform() to finish
-                def header_cb(line):
-                    nonlocal state
-                    # if this is a retry, then the headers have already been
-                    # sent and there is nothing to do
-                    if state == "headers sent":
-                        return
-                    # HTTP standard specifies that headers are encoded in iso-8859-1
-                    line = line.decode("iso-8859-1").rstrip()
-                    # the first try must be a http 200
-                    if line == "HTTP/1.1 200 OK":
-                        assert state == ""
-                        self.send_response(HTTPStatus.OK)
-                        state = "http200 sent"
-                        return
-                    # the header is done
-                    if line == "":
-                        assert state == "length sent"
-                        self.end_headers()
-                        state = "headers sent"
-                        return
-                    field, value = line.split(":", 1)
-                    field = field.strip().lower()
-                    value = value.strip()
-                    # we are only interested in content-length
-                    if field != "content-length":
-                        return
-                    assert state == "http200 sent"
-                    self.send_header("Content-Length", value)
-                    state = "length sent"
-
-                c.setopt(c.HEADERFUNCTION, header_cb)
-                c.perform()
-                if c.getinfo(c.RESPONSE_CODE) == 404:
-                    raise MyHTTP404Exception(f"got HTTP 404 for {url}")
-                if c.getinfo(c.RESPONSE_CODE) not in [200, 206]:
-                    raise MyHTTPException(
-                        f"got HTTP {c.getinfo(c.RESPONSE_CODE)} for {url}"
-                    )
-                c.close()
-                # if the requests finished too quickly, sleep the remaining time
-                # s/r  r/h
-                # 3    1020
-                # 2.5  1384
-                # 2.4  1408
-                # 2    1466
-                # 1.5  2267
-                seconds_per_request = 1.5
-                if self.last_request is not None:
-                    sleep_time = seconds_per_request - (time.time() - self.last_request)
-                    if sleep_time > 0:
-                        time.sleep(sleep_time)
-                self.last_request = time.time()
-                break
-            except pycurl.error as e:
-                code, _ = e.args
-                if code in [
-                    pycurl.E_PARTIAL_FILE,
-                    pycurl.E_COULDNT_CONNECT,
-                    pycurl.E_ABORTED_BY_CALLBACK,
-                ]:
-                    if retrynum == self.maxretries - 1:
-                        break
-                    if code == pycurl.E_ABORTED_BY_CALLBACK:
-                        # callback was aborted due to timeout
-                        pass
-                    sleep_time = 4 ** (retrynum + 1)
-                    print(f"retrying after {sleep_time} s...")
-                    time.sleep(sleep_time)
-                    continue
-                raise
-            except MyHTTPException as e:
-                print("got HTTP error:", repr(e))
-                if retrynum == self.maxretries - 1:
-                    break
-                sleep_time = 4 ** (retrynum + 1)
-                print(f"retrying after {sleep_time} s...")
-                time.sleep(sleep_time)
-                # restart from the beginning or otherwise, the result might
-                # include a varnish cache error message
-        else:
-            raise RetryCountExceeded("failed too often...")
 
 
 @dataclasses.dataclass
@@ -310,6 +176,17 @@ found in the file `./chroot.tar`.
         help="only warn about packages that cannot be found on "
         "snapshot.debian.org instead of exiting",
     )
+    parser.add_argument(
+        "--cache", help="cache directory -- by default $TMPDIR is used", type=str
+    )
+    parser.add_argument(
+        "--port",
+        help="manually choose port number for the apt cache instead of "
+        "automatically choosing a free port",
+        type=int,
+        default=0,
+    )
+    parser.add_argument("--nocache", help="disable cache", action="store_true")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument(
         "--buildinfo",
@@ -546,31 +423,16 @@ def run_mmdebstrap(
     return newpkgs
 
 
-@contextmanager
-def proxy_snapshot(tmpdirname):
-    httpd = socketserver.TCPServer(
-        # the default address family for socketserver is AF_INET so we
-        # explicitly bind to ipv4 localhost
-        ("localhost", 0),
-        partial(Proxy, directory=tmpdirname + "/cache"),
-    )
-    # run server in a new thread
-    server_thread = threading.Thread(target=httpd.serve_forever)
-    server_thread.daemon = True
-    # start thread
-    server_thread.start()
-    # retrieve port (in case it was generated automatically)
-    _, port = httpd.server_address
-    try:
-        yield port
-    finally:
-        httpd.shutdown()
-        httpd.server_close()
-        server_thread.join()
-
-
+# pylint: disable=too-many-locals
 def download_packages(
-    tmpdirname, sources: list[Source], pkgs, nativearch, foreignarches
+    tmpdirname,
+    sources: list[Source],
+    pkgs,
+    nativearch,
+    foreignarches,
+    cache,
+    nocache,
+    port,
 ):
     for d in [
         "/etc/apt/apt.conf.d",
@@ -602,35 +464,46 @@ def download_packages(
 
     os.makedirs(tmpdirname + "/cache")
 
-    with proxy_snapshot(tmpdirname) as port:
-        with open(tmpdirname + "/etc/apt/sources.list", "w", encoding="utf8") as f:
-            for source in sources:
-                f.write(source.deb_line(f"localhost:{port}"))
-        subprocess.check_call(
-            ["apt-get", "update", "--error-on=any"],
-            env={"APT_CONFIG": tmpdirname + "/apt.conf"},
-        )
-        for i, nav in enumerate(pkgs):
-            print(f"{i + 1} of {len(pkgs)}")
-            with tempfile.TemporaryDirectory() as tmpdir2:
-                subprocess.check_call(
-                    ["apt-get", "download", "--yes", f"{nav[0]}:{nav[1]}={nav[2]}"],
-                    cwd=tmpdir2,
-                    env={"APT_CONFIG": tmpdirname + "/apt.conf"},
-                )
-                debs = os.listdir(tmpdir2)
-                assert len(debs) == 1
-                # Normalize the package name to how it appears in the archive.
-                # Mainly this removes the epoch from the filename, see
-                # https://bugs.debian.org/645895
-                # This avoids apt bugs connected with a percent sign in the
-                # filename as they occasionally appear, for example as
-                # introduced in apt 2.1.15 and later fixed by DonKult:
-                # https://salsa.debian.org/apt-team/apt/-/merge_requests/175
-                subprocess.check_call(["dpkg-name", tmpdir2 + "/" + debs[0]])
-                debs = os.listdir(tmpdir2)
-                assert len(debs) == 1
-                shutil.move(tmpdir2 + "/" + debs[0], tmpdirname + "/cache")
+    if not nocache:
+        port, teardown = setupcache(cache, port)
+        atexit.register(teardown)
+    else:
+        port = None
+
+    with open(tmpdirname + "/etc/apt/sources.list", "w", encoding="utf8") as f:
+        for source in sources:
+            f.write(source.deb_line("snapshot.debian.org"))
+    subprocess.check_call(
+        ["apt-get", "update", "--error-on=any"],
+        env={
+            "APT_CONFIG": tmpdirname + "/apt.conf",
+            "http_proxy": f"http://127.0.0.1:{port}",
+        },
+    )
+    for i, nav in enumerate(pkgs):
+        print(f"{i + 1} of {len(pkgs)}")
+        with tempfile.TemporaryDirectory() as tmpdir2:
+            subprocess.check_call(
+                ["apt-get", "download", "--yes", f"{nav[0]}:{nav[1]}={nav[2]}"],
+                cwd=tmpdir2,
+                env={
+                    "APT_CONFIG": tmpdirname + "/apt.conf",
+                    "http_proxy": f"http://127.0.0.1:{port}",
+                },
+            )
+            debs = os.listdir(tmpdir2)
+            assert len(debs) == 1
+            # Normalize the package name to how it appears in the archive.
+            # Mainly this removes the epoch from the filename, see
+            # https://bugs.debian.org/645895
+            # This avoids apt bugs connected with a percent sign in the
+            # filename as they occasionally appear, for example as
+            # introduced in apt 2.1.15 and later fixed by DonKult:
+            # https://salsa.debian.org/apt-team/apt/-/merge_requests/175
+            subprocess.check_call(["dpkg-name", tmpdir2 + "/" + debs[0]])
+            debs = os.listdir(tmpdir2)
+            assert len(debs) == 1
+            shutil.move(tmpdir2 + "/" + debs[0], tmpdirname + "/cache")
 
 
 def handle_packages(architecture, packages):
@@ -698,7 +571,16 @@ def main(arguments: list[str]) -> None:
         sys.exit(0)
 
     with tempfile.TemporaryDirectory() as tmpdirname:
-        download_packages(tmpdirname, sources, pkgs, nativearch, foreignarches)
+        download_packages(
+            tmpdirname,
+            sources,
+            pkgs,
+            nativearch,
+            foreignarches,
+            args.cache,
+            args.nocache,
+            args.port,
+        )
 
         create_repo(tmpdirname, pkgs)
 
