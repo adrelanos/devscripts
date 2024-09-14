@@ -40,19 +40,21 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
 
         # check validity and extract the timestamp
         try:
-            c1, c2, timestamp, _ = sanitizedpath.split("/", 3)
+            chunk1, chunk2, timestamp, _ = sanitizedpath.split("/", 3)
         except ValueError:
             logging.error("don't know how to handle this request: %s", self.path)
             self.send_error(HTTPStatus.BAD_REQUEST, f"Bad request path ({self.path})")
             return
-        if ["archive", "debian"] != [c1, c2]:
+        if ["archive", "debian"] != [chunk1, chunk2]:
             logging.error("don't know how to handle this request: %s", self.path)
             self.send_error(HTTPStatus.BAD_REQUEST, f"Bad request path ({self.path})")
             return
         # make sure the pool directory is symlinked to the global pool
-        linkname = os.path.join(self.directory, c1, c2, timestamp, "pool")
+        linkname = os.path.join(self.directory, chunk1, chunk2, timestamp, "pool")
         if not os.path.exists(linkname):
-            os.makedirs(os.path.join(self.directory, c1, c2, timestamp), exist_ok=True)
+            os.makedirs(
+                os.path.join(self.directory, chunk1, chunk2, timestamp), exist_ok=True
+            )
             os.symlink("../../../pool", linkname)
 
         cachedir = pathlib.Path(self.directory)
@@ -119,11 +121,11 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 return
             self.wfile.write(b"HTTP/1.1 200 OK\r\n")
         todownload = int(res.getheader("Content-Length"))
-        for k, v in res.getheaders():
+        for key, value in res.getheaders():
             # do not allow a persistent connection
-            if k == "connection":
+            if key == "connection":
                 continue
-            self.send_header(k, v)
+            self.send_header(key, value)
         self.end_headers()
         if partial_size is not None:
             total_size = todownload + partial_size
@@ -135,9 +137,9 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 f"bytes {partial_size}-{total_size - 1}/{total_size}",
             )
         downloaded_bytes = 0
-        with tmppath.open(mode="ab") as f:
-            if partial_size is not None and f.tell() != partial_size:
-                f.seek(partial_size, os.SEEK_SET)
+        with tmppath.open(mode="ab") as file:
+            if partial_size is not None and file.tell() != partial_size:
+                file.seek(partial_size, os.SEEK_SET)
             # we are not using shutil.copyfileobj() because we want to
             # write to two file objects simultaneously and throttle the
             # writing speed to 1024 kB/s
@@ -150,7 +152,7 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                     self.wfile.write(buf)
                 except BrokenPipeError:
                     break
-                f.write(buf)
+                file.write(buf)
                 sleep(0.5)  # 128 kB/s
         self.wfile.flush()
         if todownload == downloaded_bytes and downloaded_bytes > 0:
@@ -164,9 +166,9 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
 def setupcache(cache, port):
     if cache:
         cachedir = cache
-        for p in pathlib.Path(cachedir).glob("**/*.part"):
-            logging.warning("deleting partial file from cache: %s", p)
-            p.unlink()
+        for path in pathlib.Path(cachedir).glob("**/*.part"):
+            logging.warning("deleting partial file from cache: %s", path)
+            path.unlink()
     else:
         cachedir = tempfile.mkdtemp(prefix="debbisect")
     logging.info("using cache directory: %s", cachedir)
