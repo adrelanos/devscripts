@@ -328,14 +328,22 @@ $srcpkg->{fields}{'Version'} = $srcpkgver;
 my $dsc_fname
   = (dirname($buildinfo)) . '/' . $srcpkg->get_basename(1) . ".dsc";
 
+my $debsnapexe = 'debsnap';
+if ($PROGRAM_NAME eq "scripts/debrebuild.pl" && -x "scripts/debsnap.pl") {
+    $debsnapexe = "scripts/debsnap.pl";
+}
+
 if (!-e $dsc_fname) {
-    print(  "I: obtaining dsc using: debsnap --force"
+    print(  "I: obtaining dsc using: $debsnapexe --force"
           . " --destdir . $srcpkgname $srcpkgver\n");
-    0 == system 'debsnap', '--force', '--destdir', '.', $srcpkgname, $srcpkgver
-      or die "debsnap failed\n";
+    0 == system $debsnapexe, '--force', '--destdir', '.', $srcpkgname,
+      $srcpkgver
+      or die "$debsnapexe failed\n";
 }
 if (!-e $dsc_fname) {
-    die("debsnap failed to download " . $srcpkg->get_basename(1) . ".dsc\n");
+    die(    "$debsnapexe failed to download "
+          . $srcpkg->get_basename(1)
+          . ".dsc\n");
 }
 
 print "I: verifying dsc...";
