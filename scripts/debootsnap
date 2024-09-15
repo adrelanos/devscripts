@@ -338,7 +338,13 @@ def create_repo(tmpdirname, pkgs):
         f.write("Package: debootsnap-dummy\n")
         f.write(f"Depends: {', '.join([pkg2name(*pkg) for pkg in pkgs])}\n")
     subprocess.check_call(
-        ["equivs-build", tmpdirname + "/control"], cwd=tmpdirname + "/cache"
+        ["equivs-build", tmpdirname + "/control"],
+        cwd=tmpdirname + "/cache",
+        # equivs-build behaves differently depending on whether TMPDIR is set
+        # or not, so to force the same behaviour independent on whether the
+        # user has TMPDIR set, we set or override that variable with our own
+        # (which is a path below the user's $TMPDIR anyways, if it was set)
+        env={**os.environ, "TMPDIR": tmpdirname + "/cache"},
     )
 
     packages_content = subprocess.check_output(
