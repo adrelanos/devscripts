@@ -1,4 +1,4 @@
-devscripts (2.24.1) UNRELEASED; urgency=medium
+devscripts (2.24.1) unstable; urgency=medium
 
   [ Christoph Anton Mitterer ]
   * annotate-output: wholly overhauled the script.  Closes: #1057963
@@ -47,7 +47,7 @@ devscripts (2.24.1) UNRELEASED; urgency=medium
 
   [ Johannes Schauer Marin Rodrigues ]
   * debbisect:
-    + Catch BrokenPipeError as otherwise half-downloaded files are not cleaned up in case apt quits the connection
+    + Properly handle network hiccups and clean-up half-downloaded files.
     + Pipe dpkg output into cat instead of using --no-pager, to support older
     dpkg
     + run_bisect_qemu.sh: switch to debvm.
@@ -152,7 +152,14 @@ devscripts (2.24.1) UNRELEASED; urgency=medium
     + deb2docker and deb2apptainer.
       Build container images with the given packages.
 
- -- Mattia Rizzolo <mattia@debian.org>  Wed, 18 Sep 2024 19:37:31 +0200
+  [ Mattia Rizzolo ]
+  * packaging:
+    + Add lintian override for very-log-line-length-in-source.
+    + Change build-dependency from replaced pkg-config to pkgconf.
+    + Bump Standards-Version to 4.7.0, no changes needed.
+  * debuild.bash_completion: appease lintian by wrapping this very long line.
+
+ -- Mattia Rizzolo <mattia@debian.org>  Wed, 18 Sep 2024 20:41:19 +0200
 
 devscripts (2.23.7) unstable; urgency=medium
 
