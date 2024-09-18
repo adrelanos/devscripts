@@ -41,7 +41,7 @@ Build-Depends:
  lsb-release <!nocheck>,
  perl:any,
  perltidy <!nocheck>,
- pkg-config,
+ pkgconf,
  po4a,
  pylint (>= 2.2.2-2) <!nocheck> | pylint3 <!nocheck>,
  python3-all:any,
