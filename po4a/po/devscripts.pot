@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2024-09-18 20:11+0200\n"
+"POT-Creation-Date: 2024-09-18 20:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -154,7 +154,7 @@ msgstr ""
 #: ../scripts/checkbashisms.1:8 ../scripts/cowpoke.1:24 ../scripts/cvs-debc.1:6
 #: ../scripts/cvs-debi.1:6 ../scripts/cvs-debrelease.1:7
 #: ../scripts/cvs-debuild.1:7 ../scripts/dcmd.1:6 ../scripts/dd-list.1:26
-#: ../scripts/deb2apptainer.1:11 ../scripts/deb2docker.1:10 ../scripts/debc.1:6
+#: ../scripts/deb2apptainer.1:12 ../scripts/deb2docker.1:10 ../scripts/debc.1:6
 #: ../scripts/debchange.1:8 ../scripts/debcheckout.pl:40
 #: ../scripts/debclean.1:6 ../scripts/debcommit.pl:11 ../scripts/debdiff.1:15
 #: ../scripts/debdiff-apply.1:27 ../scripts/debi.1:6 ../scripts/debrepro.pod:9
@@ -206,7 +206,7 @@ msgstr ""
 #: ../scripts/checkbashisms.1:23 ../scripts/cowpoke.1:29
 #: ../scripts/cvs-debc.1:24 ../scripts/cvs-debi.1:28
 #: ../scripts/cvs-debrelease.1:21 ../scripts/cvs-debuild.1:32
-#: ../scripts/dcmd.1:15 ../scripts/dd-list.1:58 ../scripts/deb2apptainer.1:23
+#: ../scripts/dcmd.1:15 ../scripts/dd-list.1:58 ../scripts/deb2apptainer.1:24
 #: ../scripts/deb2docker.1:22 ../scripts/debc.1:64 ../scripts/debchange.1:149
 #: ../scripts/debcheckout.pl:68 ../scripts/debclean.1:63
 #: ../scripts/debcommit.pl:19 ../scripts/debdiff.1:52
@@ -462,7 +462,7 @@ msgstr ""
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379
 #: ../scripts/cvs-debc.1:58 ../scripts/cvs-debi.1:62
 #: ../scripts/cvs-debrelease.1:64 ../scripts/cvs-debuild.1:53
-#: ../scripts/dcmd.1:107 ../scripts/deb2apptainer.1:129
+#: ../scripts/dcmd.1:107 ../scripts/deb2apptainer.1:130
 #: ../scripts/deb2docker.1:106 ../scripts/debc.1:125 ../scripts/debchange.1:482
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
 #: ../scripts/debcommit.pl:954 ../scripts/debdiff.1:251
@@ -4301,7 +4301,7 @@ msgid ""
 msgstr ""
 
 #. type: =head1
-#: ../scripts/cowpoke.1:369 ../scripts/deb2apptainer.1:67
+#: ../scripts/cowpoke.1:369 ../scripts/deb2apptainer.1:68
 #: ../scripts/deb2docker.1:64 ../scripts/origtargz.pl:85
 #: ../scripts/rmadison.pl:396
 #, no-wrap
@@ -4983,7 +4983,7 @@ msgid "Reverse output order."
 msgstr ""
 
 #. type: =head1
-#: ../scripts/dcmd.1:75 ../scripts/deb2apptainer.1:92
+#: ../scripts/dcmd.1:75 ../scripts/deb2apptainer.1:93
 #: ../scripts/deb2docker.1:81 ../scripts/debsnap.1:109 ../scripts/debuild.1:404
 #: ../scripts/dget.pl:728 ../scripts/getbuildlog.1:31 ../scripts/rc-alert.1:96
 #: ../scripts/who-permits-upload.pl:139
@@ -5298,14 +5298,15 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:11
+#: ../scripts/deb2apptainer.1:12
 msgid ""
 "\\f[B]deb2apptainer\\f[R] [-hB][-c CMD][-f FROM][-n NAME][-o DIR][-p "
+"\\f[B]deb2singularity\\f[R] [-hB][-c CMD][-f FROM][-n NAME][-o DIR][-p "
 "PRE_SCRIPT][-s POST_SCRIPT] \\f[I]packages\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:20
+#: ../scripts/deb2apptainer.1:21
 msgid ""
 "\\f[B]deb2apptainer\\f[R] is a simple script which takes as input a list of "
 "Debian packages and generates automatically a Singularity/Apptainer "
@@ -5316,115 +5317,115 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:23 ../scripts/deb2docker.1:22
+#: ../scripts/deb2apptainer.1:24 ../scripts/deb2docker.1:22
 msgid ""
 "This tool is suited for deploying applications as containers, as well as for "
 "testing Debian packages in a sandbox."
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:24 ../scripts/deb2docker.1:23
+#: ../scripts/deb2apptainer.1:25 ../scripts/deb2docker.1:23
 #, no-wrap
 msgid "\\f[B]-B\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:28 ../scripts/deb2docker.1:27
+#: ../scripts/deb2apptainer.1:29 ../scripts/deb2docker.1:27
 msgid ""
-"do NOT build the image (default is to build).  A \\f[V]build\\f[R] script is "
+"do NOT build the image (default is to build).  A \\f[I]build\\f[R] script is "
 "generated in the DIR target directory.\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:28 ../scripts/deb2docker.1:27
+#: ../scripts/deb2apptainer.1:29 ../scripts/deb2docker.1:27
 #, no-wrap
 msgid "\\f[B]-c EXEC\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:31 ../scripts/deb2docker.1:30
-msgid "Command to run in the container (default to \\f[V]/bin/bash\\f[R]).\\fR"
+#: ../scripts/deb2apptainer.1:32 ../scripts/deb2docker.1:30
+msgid "Command to run in the container (default to \\f[I]/bin/bash\\f[R]).\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:31 ../scripts/deb2docker.1:30
+#: ../scripts/deb2apptainer.1:32 ../scripts/deb2docker.1:30
 #, no-wrap
 msgid "\\f[B]-f FROM\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:34 ../scripts/deb2docker.1:33
-msgid "Distribution is to be used (default to \\f[V]debian:stable\\f[R]).\\fR"
+#: ../scripts/deb2apptainer.1:35 ../scripts/deb2docker.1:33
+msgid "Distribution is to be used (default to \\f[I]debian:stable\\f[R]).\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:34 ../scripts/deb2docker.1:33
+#: ../scripts/deb2apptainer.1:35 ../scripts/deb2docker.1:33
 #, no-wrap
 msgid "\\f[B]-h\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:37 ../scripts/deb2docker.1:36
+#: ../scripts/deb2apptainer.1:38 ../scripts/deb2docker.1:36
 msgid "Show this help"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:37 ../scripts/deb2docker.1:36
+#: ../scripts/deb2apptainer.1:38 ../scripts/deb2docker.1:36
 #, no-wrap
 msgid "\\f[B]-n NAME\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:40 ../scripts/deb2docker.1:39
+#: ../scripts/deb2apptainer.1:41 ../scripts/deb2docker.1:39
 msgid "Name of the image (default is built from the package list)."
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:40 ../scripts/deb2docker.1:39
+#: ../scripts/deb2apptainer.1:41 ../scripts/deb2docker.1:39
 #, no-wrap
 msgid "\\f[B]-o DIR\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:43 ../scripts/deb2docker.1:42
+#: ../scripts/deb2apptainer.1:44 ../scripts/deb2docker.1:42
 msgid "Use given directory DIR for the build (default is in /tmp)."
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:43 ../scripts/deb2docker.1:42
+#: ../scripts/deb2apptainer.1:44 ../scripts/deb2docker.1:42
 #, no-wrap
 msgid "\\f[B]-p PRE_SCRIPT\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:46 ../scripts/deb2docker.1:45
-msgid "Execute the given script \\f[V]PRE_SCRIPT\\f[R] before packages install.\\fR"
+#: ../scripts/deb2apptainer.1:47 ../scripts/deb2docker.1:45
+msgid "Execute the given script \\f[I]PRE_SCRIPT\\f[R] before packages install.\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:46 ../scripts/deb2docker.1:45
+#: ../scripts/deb2apptainer.1:47 ../scripts/deb2docker.1:45
 #, no-wrap
 msgid "\\f[B]-s POST_SCRIPT\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:49 ../scripts/deb2docker.1:48
-msgid "Execute the given script \\f[V]POST_SCRIPT\\f[R] after packages install.\\fR"
+#: ../scripts/deb2apptainer.1:50 ../scripts/deb2docker.1:48
+msgid "Execute the given script \\f[I]POST_SCRIPT\\f[R] after packages install.\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:49 ../scripts/deb2docker.1:48
+#: ../scripts/deb2apptainer.1:50 ../scripts/deb2docker.1:48
 #, no-wrap
 msgid "\\f[B]packages\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:52 ../scripts/deb2docker.1:51
+#: ../scripts/deb2apptainer.1:53 ../scripts/deb2docker.1:51
 msgid "The package list can be any Debian package, as well as local .deb files."
 msgstr ""
 
 #. type: SH
-#: ../scripts/deb2apptainer.1:52 ../scripts/deb2docker.1:51
+#: ../scripts/deb2apptainer.1:53 ../scripts/deb2docker.1:51
 #: ../scripts/deb-why-removed.pl:235 ../scripts/debsnap.1:130
 #: ../scripts/diff2patches.1:28
 #, no-wrap
@@ -5432,13 +5433,13 @@ msgid "FILES"
 msgstr ""
 
 #. type: IP
-#: ../scripts/deb2apptainer.1:53 ../scripts/deb2apptainer.1:55
-#: ../scripts/deb2apptainer.1:57 ../scripts/deb2apptainer.1:59
-#: ../scripts/deb2apptainer.1:61 ../scripts/deb2apptainer.1:63
-#: ../scripts/deb2apptainer.1:65 ../scripts/deb2apptainer.1:95
-#: ../scripts/deb2apptainer.1:97 ../scripts/deb2apptainer.1:109
-#: ../scripts/deb2apptainer.1:112 ../scripts/deb2apptainer.1:116
-#: ../scripts/deb2apptainer.1:119 ../scripts/deb2apptainer.1:123
+#: ../scripts/deb2apptainer.1:54 ../scripts/deb2apptainer.1:56
+#: ../scripts/deb2apptainer.1:58 ../scripts/deb2apptainer.1:60
+#: ../scripts/deb2apptainer.1:62 ../scripts/deb2apptainer.1:64
+#: ../scripts/deb2apptainer.1:66 ../scripts/deb2apptainer.1:96
+#: ../scripts/deb2apptainer.1:98 ../scripts/deb2apptainer.1:110
+#: ../scripts/deb2apptainer.1:113 ../scripts/deb2apptainer.1:117
+#: ../scripts/deb2apptainer.1:120 ../scripts/deb2apptainer.1:124
 #: ../scripts/deb2docker.1:52 ../scripts/deb2docker.1:54
 #: ../scripts/deb2docker.1:56 ../scripts/deb2docker.1:58
 #: ../scripts/deb2docker.1:60 ../scripts/deb2docker.1:62
@@ -5450,156 +5451,156 @@ msgid "\\[bu]"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:55 ../scripts/deb2docker.1:54
+#: ../scripts/deb2apptainer.1:56 ../scripts/deb2docker.1:54
 msgid "DIR/README"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:57
+#: ../scripts/deb2apptainer.1:58
 msgid "DIR/image.def"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:59
+#: ../scripts/deb2apptainer.1:60
 msgid "DIR/image.sif"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:61 ../scripts/deb2docker.1:58
+#: ../scripts/deb2apptainer.1:62 ../scripts/deb2docker.1:58
 msgid "DIR/launchers/"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:63 ../scripts/deb2docker.1:60
+#: ../scripts/deb2apptainer.1:64 ../scripts/deb2docker.1:60
 msgid "DIR/icons/"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:65 ../scripts/deb2docker.1:62
+#: ../scripts/deb2apptainer.1:66 ../scripts/deb2docker.1:62
 msgid "DIR/build"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:67 ../scripts/deb2docker.1:64
+#: ../scripts/deb2apptainer.1:68 ../scripts/deb2docker.1:64
 msgid "DIR/start"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:70
-msgid "You obviously require to have \\f[V]apptainer\\f[R] installed.\\fR"
+#: ../scripts/deb2apptainer.1:71
+msgid "You obviously require to have \\f[I]apptainer\\f[R] installed.\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:73
+#: ../scripts/deb2apptainer.1:74
 msgid ""
 "Get the Debian package at: - "
 "https://apptainer.org/docs/admin/main/installation.html#install-debian-packages"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:76
+#: ../scripts/deb2apptainer.1:77
 msgid ""
 "Usual commands typically used to handle Apptainer/Singularity containers "
 "are:"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:76 ../scripts/deb2docker.1:75
+#: ../scripts/deb2apptainer.1:77 ../scripts/deb2docker.1:75
 #, no-wrap
 msgid "\\f[B]build\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:79
+#: ../scripts/deb2apptainer.1:80
 msgid "apptainer build image.sif"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:79
+#: ../scripts/deb2apptainer.1:80
 #, no-wrap
 msgid "\\f[B]run\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:83
+#: ../scripts/deb2apptainer.1:84
 msgid ""
 "apptainer run image.sif apptainer run \\[en]nv image.sif # with NVIDIA GPU "
 "pass-through"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:83
+#: ../scripts/deb2apptainer.1:84
 #, no-wrap
 msgid "\\f[B]info\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:86
+#: ../scripts/deb2apptainer.1:87
 msgid "apptainer inspect image.sif"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:86
+#: ../scripts/deb2apptainer.1:87
 #, no-wrap
 msgid "\\f[B]header\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:89
+#: ../scripts/deb2apptainer.1:90
 msgid "apptainer sif header image.sif"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:89
+#: ../scripts/deb2apptainer.1:90
 #, no-wrap
 msgid "\\f[B]data\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:92
+#: ../scripts/deb2apptainer.1:93
 msgid "apptainer sif list image.sif"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:93
+#: ../scripts/deb2apptainer.1:94
 #, no-wrap
 msgid ""
-"Create a Singularity/Apptainer container with package \\f[V]x11-apps\\f[R] "
-"in directory \\f[V]/tmp/xeyes\\f[R], and launch \\f[V]xeyes\\f[R]:\\fR"
+"Create a Singularity/Apptainer container with package \\f[I]x11-apps\\f[R] "
+"in directory \\f[I]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:97
+#: ../scripts/deb2apptainer.1:98
 msgid "deb2apptainer -o /tmp/xeyes x11-apps"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:99 ../scripts/deb2docker.1:88
+#: ../scripts/deb2apptainer.1:100 ../scripts/deb2docker.1:88
 msgid "/tmp/xeyes/start xeyes"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:103 ../scripts/deb2docker.1:92
+#: ../scripts/deb2apptainer.1:104 ../scripts/deb2docker.1:92
 msgid ""
 "A Desktop launcher is created as "
 "/tmp/xeyes/launchers/x11-apps-terminal.desktop"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:104
+#: ../scripts/deb2apptainer.1:105
 #, no-wrap
 msgid ""
-"Create a Singularity/Apptainer container with \\f[V]x11-apps\\f[R] and "
-"\\f[V]meshlab\\fR"
+"Create a Singularity/Apptainer container with \\f[I]x11-apps\\f[R] and "
+"\\f[I]meshlab\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:107
+#: ../scripts/deb2apptainer.1:108
 msgid "deb2apptainer x11-apps meshlab"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:107
+#: ../scripts/deb2apptainer.1:108
 #, no-wrap
 msgid ""
 "Create a Singularity/Apptainer container making sure software channels are "
@@ -5607,19 +5608,19 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:112 ../scripts/deb2docker.1:101
+#: ../scripts/deb2apptainer.1:113 ../scripts/deb2docker.1:101
 msgid ""
 "echo \\[lq]sed -i `s/main/main contrib non-free/g' "
 "/etc/apt/sources.list\\[rq] E<gt> pre.sh"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:114
+#: ../scripts/deb2apptainer.1:115
 msgid "deb2apptainer -p pre.sh x11-apps"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:114
+#: ../scripts/deb2apptainer.1:115
 #, no-wrap
 msgid ""
 "Create a Singularity/Apptainer container based on specific Debian version, "
@@ -5627,28 +5628,28 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:119
+#: ../scripts/deb2apptainer.1:120
 msgid ""
 "echo \\[lq]echo `deb http://deb.debian.org/debian bullseye main contrib "
 "non-free' E<gt>E<gt> /etc/apt/sources.list\\[rq] E<gt> pre-script.sh"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:123
+#: ../scripts/deb2apptainer.1:124
 msgid ""
 "deb2apptainer -n pyhst2 -f debian:bullseye -p pre-script.sh -o "
 "/tmp/apptainer-pyhst2/ python3-pyhst2-cuda nvidia-smi nvidia-cuda-toolkit"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:126
+#: ../scripts/deb2apptainer.1:127
 msgid ""
 "apptainer run \\[en]nv /tmp/apptainer-pyhst2/pyhst2.sif nvidia-smi "
 "\\[ga]\\[ga]\\[ga]"
 msgstr ""
 
 #. type: SH
-#: ../scripts/deb2apptainer.1:126 ../scripts/deb2apptainer.1:133
+#: ../scripts/deb2apptainer.1:127 ../scripts/deb2apptainer.1:134
 #: ../scripts/deb2docker.1:103 ../scripts/deb2docker.1:110
 #: ../scripts/debdiff-apply.1:105 ../scripts/debsnap.1:143
 #: ../doc/edit-patch.1:37 ../doc/suspicious-source.1:51 ../doc/what-patch.1:27
@@ -5658,19 +5659,19 @@ msgid "AUTHORS"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:129 ../scripts/deb2docker.1:106
+#: ../scripts/deb2apptainer.1:130 ../scripts/deb2docker.1:106
 msgid "Emmanuel Farhi (emmanuel.farhi\\[at]synchrotron-soleil.fr)"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:133
+#: ../scripts/deb2apptainer.1:134
 msgid ""
 "deb2docker(1), distrobox-create(1), distrobox-enter(1), docker(1), "
 "apptainer(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:134 ../scripts/deb2docker.1:111
+#: ../scripts/deb2apptainer.1:135 ../scripts/deb2docker.1:111
 msgid "Emmanuel Farhi."
 msgstr ""
 
@@ -5713,7 +5714,7 @@ msgstr ""
 #, no-wrap
 msgid ""
 "You need of course to have Docker installed and be part of the "
-"\\f[V]docker\\f[R] group:\\fR"
+"\\f[I]docker\\f[R] group:\\fR"
 msgstr ""
 
 #. type: Plain text
@@ -5748,8 +5749,8 @@ msgstr ""
 #: ../scripts/deb2docker.1:82
 #, no-wrap
 msgid ""
-"Create a Docker container with package \\f[V]x11-apps\\f[R] in directory "
-"\\f[V]/tmp/xeyes\\f[R], and launch \\f[V]xeyes\\f[R]:\\fR"
+"Create a Docker container with package \\f[I]x11-apps\\f[R] in directory "
+"\\f[I]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
 msgstr ""
 
 #. type: Plain text
@@ -5760,7 +5761,7 @@ msgstr ""
 #. type: TP
 #: ../scripts/deb2docker.1:93
 #, no-wrap
-msgid "Create a Docker container with \\f[V]x11-apps\\f[R] and \\f[V]meshlab\\fR"
+msgid "Create a Docker container with \\f[I]x11-apps\\f[R] and \\f[I]meshlab\\fR"
 msgstr ""
 
 #. type: Plain text
