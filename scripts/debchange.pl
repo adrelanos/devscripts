@@ -509,9 +509,16 @@ if (defined $opt_vendor && $opt_vendor) {
     }
 }
 $vendor ||= 'Debian';
-if ($vendor eq 'Ubuntu'
-    and ($opt_n or $opt_bn or $opt_qa or $opt_bpo or $opt_sloppy or $opt_stable or $opt_lts))
-{
+if (
+    $vendor eq 'Ubuntu'
+    and (  $opt_n
+        or $opt_bn
+        or $opt_qa
+        or $opt_bpo
+        or $opt_sloppy
+        or $opt_stable
+        or $opt_lts)
+) {
     $vendor = 'Debian';
 }
 
@@ -1352,7 +1359,11 @@ if ((
 
                 # Attempt to set the distribution for a stable upload correctly
                 # based on the version of the previous upload
-                if ($opt_stable || $opt_bpo || $opt_sloppy || $opt_s || $opt_lts) {
+                if (   $opt_stable
+                    || $opt_bpo
+                    || $opt_sloppy
+                    || $opt_s
+                    || $opt_lts) {
                     my $previous_dist = $start;
                     $previous_dist =~ s/^.*[+~](?:deb|bpo)(\d+)(?:u\+)$/$1/;
                     if (    defined $previous_dist
@@ -1397,7 +1408,15 @@ if ((
                     }
                 }
 
-                if (!($opt_qa or $opt_bpo or $opt_sloppy or $opt_stable or $opt_l)) {
+                if (
+                    !(
+                           $opt_qa
+                        or $opt_bpo
+                        or $opt_sloppy
+                        or $opt_stable
+                        or $opt_l
+                    )
+                ) {
                     $useextra = 1;
                 }
             }
