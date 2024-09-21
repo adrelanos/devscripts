@@ -1579,7 +1579,7 @@ must be specified, unless the B<=> flag is used, where the command
 
 will remove all tags from the specified I<bug>.
 
-Adding/removing the B<security> tag will add "team\@security.debian.org"
+Adding/removing the B<security> tag will add "team@security.debian.org"
 to the Cc list of the control email.
 
 The list of valid tags and their significance is available at
