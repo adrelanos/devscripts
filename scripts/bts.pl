@@ -1350,7 +1350,7 @@ sub bts_summary {
 =item B<submitter> I<bug> [I<bug> ...] I<submitter-email>
 
 Change the submitter address of a I<bug> or a number of bugs, with B<!> meaning
-`use the address on the current email as the new submitter address'.
+"use the address on the current email as the new submitter address".
 
 =cut
 
@@ -2040,7 +2040,7 @@ sub bts_limit {
 =item B<owner> I<bug> I<owner-email>
 
 Change the "owner" address of a I<bug>, with B<!> meaning
-`use the address on the current email as the new owner address'.
+"use the address on the current email as the new owner address".
 
 The owner of a bug accepts responsibility for dealing with it.
 
