@@ -606,8 +606,8 @@ if ($type eq 'deb') {
                     $diffs[$i] = cwd() . '/' . $file;
                 } elsif ($file =~ /\.debian\.tar\.$compression_re$/) {
                     $diffs[$i] = cwd() . '/' . $file;
-                } elsif ($file
-                    =~ /((?:\.orig)?\.tar\.$compression_re|\.git)$/) {
+                } elsif ($file =~ /((?:\.orig)?\.tar\.$compression_re|\.git)$/)
+                {
                     $origs[$i] = $file;
                 }
             } else {
