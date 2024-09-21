@@ -604,8 +604,10 @@ if ($type eq 'deb') {
                   or fatal "File name contains invalid characters: $file";
                 if ($file =~ /\.diff\.gz$/) {
                     $diffs[$i] = cwd() . '/' . $file;
-                } elsif ($file =~ /((?:\.orig)?\.tar\.$compression_re|\.git)$/)
-                {
+                } elsif ($file =~ /\.debian\.tar\.$compression_re$/) {
+                    $diffs[$i] = cwd() . '/' . $file;
+                } elsif ($file
+                    =~ /((?:\.orig)?\.tar\.$compression_re|\.git)$/) {
                     $origs[$i] = $file;
                 }
             } else {
@@ -655,7 +657,9 @@ if ($type eq 'deb') {
         and defined $diffs[2]
         and scalar(@excludes) == 0
         and $use_interdiff
-        and !$wdiff_source_control) {
+        and !$wdiff_source_control
+        and $dscformats[1] ne '3.0 (quilt)'
+        and $dscformats[2] ne '3.0 (quilt)') {
         # same orig tar ball, interdiff exists and not wdiffing
 
         my $tmpdir = tempdir(CLEANUP => 1);
@@ -705,7 +709,7 @@ if ($type eq 'deb') {
 "Warning: You do not seem to have interdiff (in the patchutils package)\ninstalled; this program would use it if it were available.\n";
     }
     # possibly different orig tarballs, or no interdiff installed,
-    # or wdiffing debian/control
+    # or source format 3.0 (quilt), or wdiffing debian/control
     our ($sdir1, $sdir2);
     mktmpdirs();
 
@@ -716,14 +720,29 @@ if ($type eq 'deb') {
             push @opts, '--skip-patches';
         }
         my $diri = ${"dir$i"};
-        eval {
-            spawn(
-                exec       => ['dpkg-source', @opts, $dscs[$i]],
-                to_file    => '/dev/null',
-                chdir      => $diri,
-                wait_child => 1
-            );
-        };
+        if ($origs[1] eq $origs[2] and $dscformats[$i] eq '3.0 (quilt)') {
+            eval {
+                my $source = $origs[$i];
+                $source =~ s/\.orig\.tar\.$compression_re//;
+                $source =~ s/_/-/;
+                mkdir $diri . '/' . $source;
+                spawn(
+                    exec       => ['tar', 'xf', $diffs[$i]],
+                    to_file    => '/dev/null',
+                    chdir      => $diri . '/' . $source,
+                    wait_child => 1
+                );
+            };
+        } else {
+            eval {
+                spawn(
+                    exec       => ['dpkg-source', @opts, $dscs[$i]],
+                    to_file    => '/dev/null',
+                    chdir      => $diri,
+                    wait_child => 1
+                );
+            };
+        }
         if ($@) {
             my $dir = dirname $dscs[1] if $i == 2;
             $dir = dirname $dscs[2] if $i == 1;
