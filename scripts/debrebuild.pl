@@ -635,6 +635,10 @@ if ($builder eq "none") {
     push @cmd, "--no-apt-update";
     push @cmd, "--no-apt-upgrade";
     push @cmd, "--no-apt-distupgrade";
+    # without --verbose, the log will be suppressed by default if sbuild is
+    # not run on an interactive tty, so we make sure the behaviour is always
+    # the same independent how debrebuild is run
+    push @cmd, "--verbose";
     # disable the explainer
     push @cmd, "--bd-uninstallable-explainer=";
 
