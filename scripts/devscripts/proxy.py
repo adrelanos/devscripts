@@ -11,7 +11,6 @@ import threading
 import urllib
 from functools import partial
 from http import HTTPStatus
-from time import sleep
 
 
 # we use a http proxy for two reasons
@@ -153,7 +152,9 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 except BrokenPipeError:
                     break
                 file.write(buf)
-                sleep(0.5)  # 128 kB/s
+                # now that snapshot.d.o is fixed, we do not need to throttle
+                # the download speed anymore
+                # sleep(0.5)  # 128 kB/s
         self.wfile.flush()
         if todownload == downloaded_bytes and downloaded_bytes > 0:
             tmppath.rename(path)
