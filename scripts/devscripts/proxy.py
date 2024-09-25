@@ -168,8 +168,12 @@ def setupcache(cache, port):
     if cache:
         cachedir = cache
         for path in pathlib.Path(cachedir).glob("**/*.part"):
-            logging.warning("deleting partial file from cache: %s", path)
-            path.unlink()
+            # we are not deleting *.part files so that multiple processes can
+            # use the cache at the same time without having their *.part files
+            # deleted by another process
+            logging.warning(
+                "found partial file in cache, consider deleting it manually: %s", path
+            )
     else:
         cachedir = tempfile.mkdtemp(prefix="debbisect")
     logging.info("using cache directory: %s", cachedir)
