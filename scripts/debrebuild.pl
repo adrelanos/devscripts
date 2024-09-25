@@ -461,6 +461,16 @@ if ($PROGRAM_NAME eq "scripts/debrebuild.pl" && -x "scripts/debootsnap.py") {
     $debootsnapexe = "scripts/debootsnap.py";
 }
 
+# File::Temp has an END block which cleans up the temporary directory
+# we created with CLEANUP=>1 but we have to explicitly die() or otherwise
+# the interpreter will exit on HUP, INT, PIPE and TERM instead of calling
+# the END block
+use sigtrap qw(die normal-signals);
+
+# with CLEANUP=>1 this directory will automatically be removed once the
+# program exits
+my $tmpdir = tempdir('debrebuildXXXXXX', TMPDIR => 1, CLEANUP => 1);
+
 my $tarballpath = '';
 my $sourceslist = '';
 if (any { $_ eq $builder } ('none', 'dpkg')) {
@@ -470,7 +480,7 @@ if (any { $_ eq $builder } ('none', 'dpkg')) {
     close $fh;
 } elsif (any { $_ eq $builder } ('mmdebstrap', 'sbuild', 'sbuild+unshare')) {
     (undef, $tarballpath)
-      = tempfile('debrebuild.tar.XXXXXXXXXXXX', OPEN => 0, TMPDIR => 1);
+      = tempfile('debrebuild.tar.XXXXXXXXXXXX', OPEN => 0, DIR => $tmpdir);
     0 == system $debootsnapexe, ($cache ? "--cache=$cache" : ()),
       "--buildinfo=$buildinfo", $tarballpath
       or die "$debootsnapexe failed";
@@ -611,7 +621,7 @@ if ($builder eq "none") {
     # we set SBUILD_CONFIG to make sure that the user's ~/.sbuildrc is not
     # being used
     my ($fh, $sbuildrc)
-      = tempfile('debrebuild.sbuildrc.XXXXXXXXXXXX', TMPDIR => 1);
+      = tempfile('debrebuild.sbuildrc.XXXXXXXXXXXX', DIR => $tmpdir);
     # there might be no apt inside the chroot and we should have all the build
     # dependencies installed, so make running apt-get and apt-cache a no-op
     print $fh "\$apt_get = '/bin/true';\n";
@@ -795,8 +805,4 @@ if ($builder ne "none") {
         }
         print("all OK\n");
     }
-}
-
-if (any { $_ eq $builder } ('mmdebstrap', 'sbuild', 'sbuild+unshare')) {
-    unlink $tarballpath;
 }
