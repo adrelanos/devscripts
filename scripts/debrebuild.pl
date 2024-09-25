@@ -639,6 +639,10 @@ if ($builder eq "none") {
     # not run on an interactive tty, so we make sure the behaviour is always
     # the same independent how debrebuild is run
     push @cmd, "--verbose";
+    # since sbuild will always output to stdout, thanks to --verbose, we
+    # do not need to put the log file to disk anymore. Those interested in the
+    # log, can just capture stdout of debrebuild
+    push @cmd, "--nolog";
     # disable the explainer
     push @cmd, "--bd-uninstallable-explainer=";
 
