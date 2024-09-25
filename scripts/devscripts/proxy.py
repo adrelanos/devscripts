@@ -101,7 +101,10 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
         try:
             res = conn.getresponse()
         except TimeoutError:
-            self.send_error(504)  # Gateway Timeout
+            try:
+                self.send_error(504)  # Gateway Timeout
+            except BrokenPipeError:
+                pass
             return
         if res.status == 302:
             newpath = res.getheader("Location")
@@ -110,17 +113,26 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
             try:
                 res = conn.getresponse()
             except TimeoutError:
-                self.send_error(504)  # Gateway Timeout
+                try:
+                    self.send_error(504)  # Gateway Timeout
+                except BrokenPipeError:
+                    pass
                 return
         if partial_size is not None:
             if res.status != 206:
-                self.send_error(res.status)
+                try:
+                    self.send_error(res.status)
+                except BrokenPipeError:
+                    pass
                 return
             self.wfile.write(b"HTTP/1.1 206 Partial Content\r\n")
             logging.info("proxy: resuming download from byte %d", partial_size)
         else:
             if res.status != 200:
-                self.send_error(res.status)
+                try:
+                    self.send_error(res.status)
+                except BrokenPipeError:
+                    pass
                 return
             self.wfile.write(b"HTTP/1.1 200 OK\r\n")
         todownload = int(res.getheader("Content-Length"))
