@@ -80,7 +80,11 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
         # download fresh copy
         todownload = downloaded_bytes = 0
         partial_size = None
-        tmppath = path.with_suffix(".part")
+        # The PID is part of the name of the temporary file. That way, multiple
+        # concurrent processes can write out partial files without conflicting
+        # with each other and while still maintaining reproducible paths
+        # between individual calls of do_download() by the same process.
+        tmppath = path.with_suffix(f".{os.getpid()}.part")
         if self.headers.get("Range"):
             assert tmppath.is_file()
             assert self.headers["Range"].startswith("bytes=")
