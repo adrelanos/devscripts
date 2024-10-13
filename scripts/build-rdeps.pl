@@ -144,9 +144,11 @@ use warnings;
 use strict;
 use File::Basename;
 use Getopt::Long qw(:config bundling permute no_getopt_compat);
+use File::Temp   qw(tempfile tempdir);
 
 use Dpkg::Control;
 use Dpkg::Vendor qw(get_current_vendor);
+use Dpkg::IPC;
 
 my $progname = basename($0);
 my $version  = '1.0';
@@ -351,6 +353,12 @@ sub collect_files {
     return \%info;
 }
 
+# File::Temp has an END block which cleans up the temporary directory
+# we created with CLEANUP=>1 but we have to explicitly die() or otherwise
+# the interpreter will exit on HUP, INT, PIPE and TERM instead of calling
+# the END block
+use sigtrap qw(die normal-signals);
+
 sub findreversebuilddeps {
     my ($package, $info) = @_;
     my $count = 0;
@@ -363,17 +371,42 @@ sub findreversebuilddeps {
         my $buildarch_file = $info->{$opt_buildarch};
         my $hostarch_file  = $info->{$opt_hostarch};
 
+        my $tmpdir = tempdir('build-rdepsXXXXXX', TMPDIR => 1, CLEANUP => 1);
+        (undef, my $tmp_buildarch_file)
+          = tempfile('Packages_build.XXXXXX', OPEN => 0, DIR => $tmpdir);
+        (undef, my $tmp_hostarch_file)
+          = tempfile('Packages_host.XXXXXX', OPEN => 0, DIR => $tmpdir);
+        (undef, my $tmp_source_file)
+          = tempfile('Sources.XXXXXX', OPEN => 0, DIR => $tmpdir);
+
+        spawn(
+            exec => ['/usr/lib/apt/apt-helper', 'cat-file', $buildarch_file],
+            to_file    => $tmp_buildarch_file,
+            wait_child => 1
+        );
+        spawn(
+            exec    => ['/usr/lib/apt/apt-helper', 'cat-file', $source_file],
+            to_file => $tmp_source_file,
+            wait_child => 1
+        );
+
         my @ceve_cmd = (
-            'dose-ceve',             "--deb-native-arch=$opt_buildarch",
-            '-T',                    'debsrc',
-            '-r',                    $package,
-            '-G',                    'pkg',
-            "deb://$buildarch_file", "debsrc://$source_file"
+            'dose-ceve',                 "--deb-native-arch=$opt_buildarch",
+            '-T',                        'debsrc',
+            '-r',                        $package,
+            '-G',                        'pkg',
+            "deb://$tmp_buildarch_file", "debsrc://$tmp_source_file"
         );
         if ($opt_buildarch ne $opt_hostarch) {
             push(@ceve_cmd,
                 "--deb-host-arch=$opt_hostarch",
                 "deb://$hostarch_file");
+            spawn(
+                exec =>
+                  ['/usr/lib/apt/apt-helper', 'cat-file', $hostarch_file],
+                to_file    => $tmp_hostarch_file,
+                wait_child => 1
+            );
         }
         push(@ceve_cmd, "--deb-drop-b-d-indep") if ($opt_noarchall);
         push(@ceve_cmd, "--deb-drop-b-d-arch")  if ($opt_noarchany);
