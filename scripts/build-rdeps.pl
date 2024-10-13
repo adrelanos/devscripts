@@ -364,10 +364,10 @@ sub findreversebuilddeps {
         my $hostarch_file  = $info->{$opt_hostarch};
 
         my @ceve_cmd = (
-            'dose-ceve',             '-T',
-            'debsrc',                '-r',
-            $package,                '-G',
-            'pkg',                   "--deb-native-arch=$opt_buildarch",
+            'dose-ceve',             "--deb-native-arch=$opt_buildarch",
+            '-T',                    'debsrc',
+            '-r',                    $package,
+            '-G',                    'pkg',
             "deb://$buildarch_file", "debsrc://$source_file"
         );
         if ($opt_buildarch ne $opt_hostarch) {
