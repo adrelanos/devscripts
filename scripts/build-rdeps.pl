@@ -29,14 +29,14 @@ B<build-rdeps> I<package>
 
 =head1 DESCRIPTION
 
-B<build-rdeps> searches for all packages that build-depend on the specified package.
+B<build-rdeps> searches for all source packages that build-depend on the specified binary package.
 
 The default behaviour is to just `grep` for the given dependency in the
 Build-Depends field of apt's Sources files.
 
 If the package dose-extra >= 4.0 is installed, then a more complete reverse
-build dependency computation is carried out. In particular, with that package
-installed, build-rdeps will find transitive reverse dependencies, respect
+build dependency computation is carried out. In particular, with B<dose-extra>
+installed, B<build-rdeps> will find transitive reverse dependencies, respect
 architecture and build profile restrictions, take Provides relationships,
 Conflicts, Pre-Depends, Build-Depends-Arch and versioned dependencies into
 account and correctly resolve multiarch relationships for crossbuild reverse
