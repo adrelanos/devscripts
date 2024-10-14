@@ -362,16 +362,16 @@ sub collect_files {
 use sigtrap qw(die normal-signals);
 
 sub findreversebuilddeps {
-    my ($info, @packages) = @_;
+    my ($info, $comp, @packages) = @_;
     my $count = 0;
 
-    my $source_file = $info->{sources};
+    my $source_file = $info->{$comp}->{sources};
     if ($use_ceve) {
         die "build arch undefined" if !defined $opt_buildarch;
         die "host arch undefined"  if !defined $opt_hostarch;
 
-        my $buildarch_file = $info->{$opt_buildarch};
-        my $hostarch_file  = $info->{$opt_hostarch};
+        my $buildarch_file = $info->{$comp}->{$opt_buildarch};
+        my $hostarch_file  = $info->{$comp}->{$opt_hostarch};
 
         my $tmpdir = tempdir('build-rdepsXXXXXX', TMPDIR => 1, CLEANUP => 1);
         (undef, my $tmp_buildarch_file)
@@ -399,6 +399,26 @@ sub findreversebuilddeps {
             '-G',                        'pkg',
             "deb://$tmp_buildarch_file", "debsrc://$tmp_source_file"
         );
+
+        if ($comp ne "main") {
+            # if this is not "main", also add "main" to the mix, to resolve
+            # dependencies correctly
+            (undef, my $tmp_buildarch_file_main) = tempfile(
+                'Packages_build_main.XXXXXX',
+                OPEN => 0,
+                DIR  => $tmpdir
+            );
+            spawn(
+                exec => [
+                    '/usr/lib/apt/apt-helper', 'cat-file',
+                    $info->{main}->{$opt_buildarch}
+                ],
+                to_file    => $tmp_buildarch_file_main,
+                wait_child => 1
+            );
+            push(@ceve_cmd, "deb://$tmp_buildarch_file_main");
+        }
+
         if ($opt_buildarch ne $opt_hostarch) {
             push(@ceve_cmd,
                 "--deb-host-arch=$opt_hostarch",
@@ -409,6 +429,24 @@ sub findreversebuilddeps {
                 to_file    => $tmp_hostarch_file,
                 wait_child => 1
             );
+            if ($comp ne "main") {
+                # if this is not "main", also add "main" to the mix, to resolve
+                # dependencies correctly
+                (undef, my $tmp_hostarch_file_main) = tempfile(
+                    'Packages_host_main.XXXXXX',
+                    OPEN => 0,
+                    DIR  => $tmpdir
+                );
+                spawn(
+                    exec => [
+                        '/usr/lib/apt/apt-helper', 'cat-file',
+                        $info->{main}->{$opt_hostarch}
+                    ],
+                    to_file    => $tmp_hostarch_file_main,
+                    wait_child => 1
+                );
+                push(@ceve_cmd, "deb://$tmp_hostarch_file_main");
+            }
         }
         push(@ceve_cmd, "--deb-drop-b-d-indep") if ($opt_noarchall);
         push(@ceve_cmd, "--deb-drop-b-d-arch")  if ($opt_noarchany);
@@ -615,12 +653,33 @@ foreach my $site (sort keys %{$file_info}) {
                 }
                 next;
             }
+            # for all components that are not "main", the component "main"
+            # must exist as well for the build and host architectures
+            if ($comp ne "main") {
+                $skipmsg .= " for associated component \"main\",";
+                if (!exists $file_info->{$site}{$suite}{"main"}
+                    ->{$opt_hostarch}) {
+                    if (!$opt_quiet) {
+                        print STDERR
+                          "$skipmsg binary-$opt_hostarch is missing\n";
+                    }
+                    next;
+                }
+                if (!exists $file_info->{$site}{$suite}{"main"}
+                    ->{$opt_buildarch}) {
+                    if (!$opt_quiet) {
+                        print STDERR
+                          "$skipmsg binary-$opt_buildarch is missing\n";
+                    }
+                    next;
+                }
+            }
             if (!$opt_quiet) {
                 my $msg = "Reverse Build-depends in $suite/$comp:";
                 print STDERR "$msg\n";
                 print STDERR "-" x length($msg) . "\n\n";
             }
-            findreversebuilddeps($file_info->{$site}{$suite}{$comp},
+            findreversebuilddeps($file_info->{$site}{$suite}, $comp,
                 @packages);
         }
     }
