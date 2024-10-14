@@ -25,13 +25,13 @@ build-rdeps - find packages that depend on a specific package to build (reverse 
 
 =head1 SYNOPSIS
 
-B<build-rdeps> I<package>
+B<build-rdeps> I<package> [I<package> ...]
 
 =head1 DESCRIPTION
 
-B<build-rdeps> searches for all source packages that build-depend on the specified binary package.
+B<build-rdeps> searches for all source packages that build-depend on any of the specified binary packages.
 
-The default behaviour is to just `grep` for the given dependency in the
+The default behaviour is to just `grep` for the given dependencies in the
 Build-Depends field of apt's Sources files.
 
 If the package dose-extra >= 4.0 is installed, then a more complete reverse
@@ -40,8 +40,10 @@ installed, B<build-rdeps> will find transitive reverse dependencies, respect
 architecture and build profile restrictions, take Provides relationships,
 Conflicts, Pre-Depends, Build-Depends-Arch and versioned dependencies into
 account and correctly resolve multiarch relationships for crossbuild reverse
-dependency resolution.  (This tends to be a slow process due to the complexity
-of the package interdependencies.)
+dependency resolution. This tends to be a slow process due to the complexity
+of the package interdependencies. If you need to find the reverse dependencies
+of more than one binary package, consider supplying all binary packages as
+additional arguments instead of calling B<build-rdeps> multiple times.
 
 =head1 OPTIONS
 
@@ -360,7 +362,7 @@ sub collect_files {
 use sigtrap qw(die normal-signals);
 
 sub findreversebuilddeps {
-    my ($package, $info) = @_;
+    my ($info, @packages) = @_;
     my $count = 0;
 
     my $source_file = $info->{sources};
@@ -391,9 +393,9 @@ sub findreversebuilddeps {
         );
 
         my @ceve_cmd = (
-            'dose-ceve',                 "--deb-native-arch=$opt_buildarch",
-            '-T',                        'debsrc',
-            '-r',                        $package,
+            'dose-ceve', "--deb-native-arch=$opt_buildarch",
+            '-T',        'debsrc',
+            '-r', (join ',', @packages),
             '-G',                        'pkg',
             "deb://$tmp_buildarch_file", "debsrc://$tmp_source_file"
         );
@@ -434,21 +436,23 @@ sub findreversebuilddeps {
           or die
 "$progname: Unable to run \"apt-helper cat-file '$source_file'\": $!";
 
-        my %packages;
+        my %rdeps;
         until (eof $out) {
             my $ctrl = Dpkg::Control->new(type => CTRL_INDEX_SRC);
             if (!$ctrl->parse($out, 'apt-helper cat-file')) {
                 next;
             }
             print STDERR "$ctrl\n" if ($opt_debug);
-            for my $relation (
-                qw(Build-Depends Build-Depends-Indep Build-Depends-Arch)) {
-                if (exists $ctrl->{$relation}) {
-                    if ($ctrl->{$relation}
-                        =~ m/^(.*\s)?\Q$package\E(?::[a-zA-Z0-9][a-zA-Z0-9-]*)?([\s,]|$)/
-                    ) {
-                        $packages{ $ctrl->{Package} }{Maintainer}
-                          = $ctrl->{Maintainer};
+            foreach my $package (@packages) {
+                for my $relation (
+                    qw(Build-Depends Build-Depends-Indep Build-Depends-Arch)) {
+                    if (exists $ctrl->{$relation}) {
+                        if ($ctrl->{$relation}
+                            =~ m/^(.*\s)?\Q$package\E(?::[a-zA-Z0-9][a-zA-Z0-9-]*)?([\s,]|$)/
+                        ) {
+                            $rdeps{ $ctrl->{Package} }{Maintainer}
+                              = $ctrl->{Maintainer};
+                        }
                     }
                 }
             }
@@ -456,10 +460,10 @@ sub findreversebuilddeps {
 
         close($out);
 
-        while (my $depending_package = each(%packages)) {
+        while (my $depending_package = each(%rdeps)) {
             print $depending_package;
             if ($opt_maintainer) {
-                print " ($packages{$depending_package}->{'Maintainer'})";
+                print " ($rdeps{$depending_package}->{'Maintainer'})";
             }
             print "\n";
             $count += 1;
@@ -468,10 +472,13 @@ sub findreversebuilddeps {
 
     if (!$opt_quiet) {
         if ($count == 0) {
-            print "No reverse build-depends found for $package.\n\n";
+            print(  "No reverse build-depends found for "
+                  . (join ', ', @packages)
+                  . ".\n\n");
         } else {
-            print
-"\nFound a total of $count reverse build-depend(s) for $package.\n\n";
+            print(  "\nFound a total of $count reverse build-depend(s) for "
+                  . (join ', ', @packages)
+                  . ".\n\n");
         }
     }
 }
@@ -500,13 +507,15 @@ GetOptions(
     "h|help"    => sub { usage; },
     "v|version" => sub { version; }) or do { usage; exit 1; };
 
-my $package = shift;
+my @packages = @ARGV;
 
-if (!$package) {
+if (scalar @packages == 0) {
     die "$progname: missing argument. expecting packagename\n";
 }
 
-debug "Package => $package";
+foreach my $package (@packages) {
+    debug "Package => $package";
+}
 
 if ($opt_hostarch) {
     if ($opt_without_ceve) {
@@ -611,7 +620,8 @@ foreach my $site (sort keys %{$file_info}) {
                 print STDERR "$msg\n";
                 print STDERR "-" x length($msg) . "\n\n";
             }
-            findreversebuilddeps($package, $file_info->{$site}{$suite}{$comp});
+            findreversebuilddeps($file_info->{$site}{$suite}{$comp},
+                @packages);
         }
     }
 }
