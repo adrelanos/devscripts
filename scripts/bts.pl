@@ -2684,7 +2684,8 @@ sub send_mail {
     } elsif (length $smtphost) {
         my $smtp;
 
-        if ($smtphost =~ m%^(?:(?:ssmtp|smtps)://)(.*)$%) {
+        my $smtps = $smtphost =~ m%^(?:(?:ssmtp|smtps)://)(.*)$%;
+        if ($smtps) {
             my ($host, $port) = split(/:/, $1);
             $port ||= '465';
 
@@ -2711,10 +2712,12 @@ sub send_mail {
         if ($smtpuser) {
             if (have_authen_sasl) {
                 $smtppass = getpass() if not $smtppass;
-                # Enforce STARTTLS; Net::SMTP will otherwise refuse auth() in
-                # the next step, and terminate the connection with FIN.
+                # Enforce STARTTLS, unless we're using SMTPS; Net::SMTP will
+                # otherwise refuse auth() in the next step, and terminate the
+                # connection with FIN.
                 $smtp->starttls()
-                  or die "$progname: Could not upgrade with STARTTLS";
+                  or die "$progname: Could not upgrade with STARTTLS"
+                  unless $smtps;
                 $smtp->auth($smtpuser, $smtppass)
                   or die
                   "$progname: failed to authenticate to $smtphost\n($@)\n";
