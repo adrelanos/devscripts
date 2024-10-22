@@ -1833,7 +1833,7 @@ unique substring.
 sub bts_severity {
     my $bug = checkbug(shift)
       or die "bts severity: change the severity of what bug?\n";
-    my $severity = lc(shift)
+    my $severity = lc(shift // '')
       or die "bts severity: set \#$bug\'s severity to what?\n";
     my @matches = grep /^\Q$severity\E/i, @valid_severities;
     if (@matches != 1) {
