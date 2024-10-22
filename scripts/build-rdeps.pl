@@ -98,6 +98,11 @@ Explicitly set the build architecture. The default is the value of
 Ignore Build-Depends-Indep or Build-Depends-Arch while looking for reverse
 dependencies.
 
+=item B<--no-ftbfs>
+
+Do not output source packages which have open FTBFS bugs in the selected
+distribution. This functionality uses the B<debftbfs> utility.
+
 =item B<--old>
 
 Force the old simple behaviour without dose-ceve support even if dose-extra >=
@@ -151,6 +156,7 @@ use File::Temp   qw(tempfile tempdir);
 use Dpkg::Control;
 use Dpkg::Vendor qw(get_current_vendor);
 use Dpkg::IPC;
+use English;
 
 my $progname = basename($0);
 my $version  = '1.0';
@@ -171,6 +177,7 @@ my $opt_without_ceve;
 my $opt_quiet;
 my $opt_noarchall;
 my $opt_noarchany;
+my $opt_noftbfs;
 
 sub version {
     print <<"EOT";
@@ -208,6 +215,7 @@ Options:
    --build-arch                   Set the build architecture (requires dose-extra >= 4.0)
    --no-arch-all                  Ignore Build-Depends-Indep
    --no-arch-any                  Ignore Build-Depends-Arch
+   --no-ftbfs                     Ignore source packages with open FTBFS bugs (uses debftbfs)
    --old                          Use the old simple reverse dependency resolution
 
 EOT
@@ -365,6 +373,38 @@ sub findreversebuilddeps {
     my ($info, $comp, @packages) = @_;
     my $count = 0;
 
+    my %ftbfs = ();
+    # if desired, use debftbfs to prevent reverse dependencies from being
+    # printed which are currently known to be unbuildable
+    if ($opt_noftbfs) {
+        my $debftbfs_exe = "debftbfs";
+        # if build-rdeps is run from a git clone, also use debftbfs from here
+        if ($PROGRAM_NAME eq "scripts/build-rdeps.pl"
+            && -x "scripts/debftbfs") {
+            $debftbfs_exe = "scripts/debftbfs";
+        }
+        my $debftbfs;
+        my $debftbfs_pid = spawn(
+            exec => [
+                $debftbfs_exe,
+                (
+                    $opt_distribution
+                    ? ('--distribution', $opt_distribution)
+                    : ()
+                ),
+                '--source',
+                'udd.d.o'
+            ],
+            to_pipe => \$debftbfs
+        );
+        while (my $line = <$debftbfs>) {
+            my $src = (split /\s+/, $line, 2)[0];
+            $ftbfs{$src} = 1;
+        }
+        close($debftbfs);
+        wait_child($debftbfs_pid, nocheck => 1, cmdline => "debftbfs");
+    }
+
     my $source_file = $info->{$comp}->{sources};
     if ($use_ceve) {
         die "build arch undefined" if !defined $opt_buildarch;
@@ -459,6 +499,9 @@ sub findreversebuilddeps {
             $sources{$_} = 1;
         }
         for my $source (sort keys %sources) {
+            if ($opt_noftbfs && exists $ftbfs{$source}) {
+                next;
+            }
             print $source;
             if ($opt_maintainer) {
                 my $maintainer
@@ -499,6 +542,9 @@ sub findreversebuilddeps {
         close($out);
 
         while (my $depending_package = each(%rdeps)) {
+            if ($opt_noftbfs && exists $ftbfs{$depending_package}) {
+                next;
+            }
             print $depending_package;
             if ($opt_maintainer) {
                 print " ($rdeps{$depending_package}->{'Maintainer'})";
@@ -536,6 +582,7 @@ GetOptions(
     "build-arch=s"        => \$opt_buildarch,
     "no-arch-all"         => \$opt_noarchall,
     "no-arch-any"         => \$opt_noarchany,
+    "no-ftbfs"            => \$opt_noftbfs,
     #   "profiles=s" => \$opt_profiles, # FIXME: add build profile support
     #                                            once dose-ceve has a
     #                                            --deb-profiles option
