@@ -550,7 +550,7 @@ for my $arg (@ARGV) {
                     }
                 }
             } else {
-                my @packages = split /, /, $c->{Binary};
+                my @packages = split /,\s*/, $c->{Binary};
                 foreach my $package (@packages) {
                     eval { apt_get($package, $version) } or print "$@";
                 }
