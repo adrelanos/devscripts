@@ -656,6 +656,7 @@ if ($builder eq "none") {
     push @cmd, "--chroot-mode=unshare";
     push @cmd, "--dist=unstable";
     push @cmd, "--no-run-lintian";
+    push @cmd, "--no-run-piuparts";
     push @cmd, "--no-run-autopkgtest";
     push @cmd, "--no-apt-update";
     push @cmd, "--no-apt-upgrade";
