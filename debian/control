@@ -5,6 +5,7 @@ Maintainer: Devscripts Maintainers <devscripts@packages.debian.org>
 Uploaders:
  Mattia Rizzolo <mattia@debian.org>,
  Benjamin Drung <bdrung@debian.org>,
+ Holger Levsen <holger@debian.org>,
 Build-Depends:
  autodep8 <!nocheck>,
  bash-completion,
