@@ -250,7 +250,7 @@ class ReproducibleCheck:
         num_reproducible = len(installed) - num_unreproducible
         percent = 100.0 * num_reproducible / num_installed
         print(
-            f"{num_unreproducible}/{num_installed} ({percent:.2f}%) of "
+            f"{num_reproducible}/{num_installed} ({percent:.2f}%) of "
             f"installed binary packages are reproducible."
         )
 
