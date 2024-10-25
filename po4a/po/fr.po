@@ -14,7 +14,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
-"POT-Creation-Date: 2024-09-18 20:48+0200\n"
+"POT-Creation-Date: 2024-10-25 15:10+0000\n"
 "PO-Revision-Date: 2024-09-12 13:37+0400\n"
 "Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -216,7 +216,7 @@ msgstr ""
 
 #. type: SH
 #: ../scripts/annotate-output.1:17 ../scripts/bts.pl:247
-#: ../scripts/build-rdeps.pl:46 ../scripts/chdist.pl:40
+#: ../scripts/build-rdeps.pl:48 ../scripts/chdist.pl:40
 #: ../scripts/checkbashisms.1:23 ../scripts/cowpoke.1:29
 #: ../scripts/cvs-debc.1:24 ../scripts/cvs-debi.1:28
 #: ../scripts/cvs-debrelease.1:21 ../scripts/cvs-debuild.1:32
@@ -491,14 +491,14 @@ msgid ""
 msgstr ""
 
 #. type: SH
-#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4327
+#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4330
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379
 #: ../scripts/cvs-debc.1:58 ../scripts/cvs-debi.1:62
 #: ../scripts/cvs-debrelease.1:64 ../scripts/cvs-debuild.1:53
 #: ../scripts/dcmd.1:107 ../scripts/deb2apptainer.1:130
 #: ../scripts/deb2docker.1:106 ../scripts/debc.1:125 ../scripts/debchange.1:482
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
-#: ../scripts/debcommit.pl:954 ../scripts/debdiff.1:251
+#: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:251
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
 #: ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132
 #: ../scripts/deb-reversion.dbk:247 ../scripts/deb-why-removed.pl:247
@@ -545,12 +545,12 @@ msgstr ""
 
 #. type: SH
 #: ../scripts/annotate-output.1:115 ../scripts/archpath.1:54
-#: ../scripts/build-rdeps.pl:594 ../scripts/checkbashisms.1:74
+#: ../scripts/build-rdeps.pl:696 ../scripts/checkbashisms.1:74
 #: ../scripts/cowpoke.1:385 ../scripts/cvs-debc.1:63 ../scripts/cvs-debi.1:67
 #: ../scripts/cvs-debrelease.1:68 ../scripts/cvs-debuild.1:58
 #: ../scripts/dcmd.1:110 ../scripts/dd-list.1:107 ../scripts/debc.1:129
 #: ../scripts/debchange.1:488 ../scripts/debcheckout.pl:236
-#: ../scripts/debclean.1:113 ../scripts/debcommit.pl:950
+#: ../scripts/debclean.1:113 ../scripts/debcommit.pl:968
 #: ../scripts/debdiff.1:259 ../scripts/debi.1:133 ../scripts/debrepro.pod:175
 #: ../scripts/debrelease.1:136 ../scripts/deb-reversion.dbk:292
 #: ../scripts/debrsign.1:70 ../scripts/debsign.1:144 ../scripts/debuild.1:459
@@ -1403,7 +1403,7 @@ msgstr ""
 "par défaut."
 
 #. type: =item
-#: ../scripts/bts.pl:441 ../scripts/build-rdeps.pl:109 ../scripts/dget.pl:644
+#: ../scripts/bts.pl:441 ../scripts/build-rdeps.pl:111 ../scripts/dget.pl:644
 msgid "B<-q>, B<--quiet>"
 msgstr "B<-q>, B<--quiet>"
 
@@ -2156,9 +2156,15 @@ msgstr "B<submitter> I<bogue> [I<bogue> ...] I<adresse-du-rapporteur>"
 
 #. type: textblock
 #: ../scripts/bts.pl:1352
+#, fuzzy
+#| msgid ""
+#| "Change the submitter address of a I<bug> or a number of bugs, with B<!> "
+#| "meaning `use the address on the current email as the new submitter "
+#| "address'."
 msgid ""
 "Change the submitter address of a I<bug> or a number of bugs, with B<!> "
-"meaning `use the address on the current email as the new submitter address'."
+"meaning \"use the address on the current email as the new submitter "
+"address\"."
 msgstr ""
 "Changer l'adresse électronique du rapporteur du ou des I<bogue>s, où B<!> "
 "signifie \"utiliser l'adresse électronique actuelle en tant que nouvelle "
@@ -2354,9 +2360,13 @@ msgstr "va supprimer toutes les étiquettes du I<bogue> indiqué."
 
 #. type: textblock
 #: ../scripts/bts.pl:1582
+#, fuzzy
+#| msgid ""
+#| "Adding/removing the B<security> tag will add \"team\\@security.debian."
+#| "org\" to the Cc list of the control email."
 msgid ""
-"Adding/removing the B<security> tag will add \"team\\@security.debian.org\" "
-"to the Cc list of the control email."
+"Adding/removing the B<security> tag will add \"team@security.debian.org\" to "
+"the Cc list of the control email."
 msgstr ""
 "L’ajout ou suppression de l’étiquette B<security> ajoutera \"team\\@security."
 "debian.org\" en copie du message de contrôle."
@@ -2673,9 +2683,13 @@ msgstr "B<owner> I<bogue> I<adresse-du-propriétaire>"
 
 #. type: textblock
 #: ../scripts/bts.pl:2042
+#, fuzzy
+#| msgid ""
+#| "Change the \"owner\" address of a I<bug>, with B<!> meaning `use the "
+#| "address on the current email as the new owner address'."
 msgid ""
-"Change the \"owner\" address of a I<bug>, with B<!> meaning `use the address "
-"on the current email as the new owner address'."
+"Change the \"owner\" address of a I<bug>, with B<!> meaning \"use the "
+"address on the current email as the new owner address\"."
 msgstr ""
 "Changer l'adresse électronique du \"propriétaire\" du I<bogue>, où B<!> "
 "signifie \"utiliser l'adresse électronique actuelle comme nouvelle adresse "
@@ -2989,19 +3003,19 @@ msgstr ""
 "parties de cette page de manuel."
 
 #. type: SH
-#: ../scripts/bts.pl:4201 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
+#: ../scripts/bts.pl:4204 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
 #: ../scripts/pts-subscribe.1:34
 #, no-wrap
 msgid "ENVIRONMENT VARIABLES"
 msgstr "VARIABLES D'ENVIRONNEMENT"
 
 #. type: =item
-#: ../scripts/bts.pl:4205
+#: ../scripts/bts.pl:4208
 msgid "B<DEBEMAIL>"
 msgstr "B<DEBEMAIL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4207
+#: ../scripts/bts.pl:4210
 msgid ""
 "If this is set, the From: line in the email will be set to use this email "
 "address instead of your normal email address (as would be determined by "
@@ -3012,12 +3026,12 @@ msgstr ""
 "serait déterminée par B<mail>)."
 
 #. type: =item
-#: ../scripts/bts.pl:4211
+#: ../scripts/bts.pl:4214
 msgid "B<DEBFULLNAME>"
 msgstr "B<DEBFULLNAME>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4213
+#: ../scripts/bts.pl:4216
 msgid ""
 "If B<DEBEMAIL> is set, B<DEBFULLNAME> is examined to determine the full name "
 "to use; if this is not set, B<bts> attempts to determine a name from your "
@@ -3028,12 +3042,12 @@ msgstr ""
 "de votre entrée I<passwd>."
 
 #. type: =item
-#: ../scripts/bts.pl:4217
+#: ../scripts/bts.pl:4220
 msgid "B<BROWSER>"
 msgstr "B<BROWSER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4219
+#: ../scripts/bts.pl:4222
 msgid ""
 "If set, it specifies the browser to use for the B<show> and B<bugs> "
 "options.  See the description above."
@@ -3042,9 +3056,9 @@ msgstr ""
 "B<show> et B<bugs>. Consultez la description précédente."
 
 #. type: SH
-#: ../scripts/bts.pl:4224 ../scripts/debc.1:102 ../scripts/debchange.1:405
+#: ../scripts/bts.pl:4227 ../scripts/debc.1:102 ../scripts/debchange.1:405
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
-#: ../scripts/debcommit.pl:104 ../scripts/debdiff.1:188 ../scripts/debi.1:108
+#: ../scripts/debcommit.pl:108 ../scripts/debdiff.1:188 ../scripts/debi.1:108
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
 #: ../scripts/debsign.1:105 ../scripts/debuild.1:327 ../scripts/dget.pl:699
 #: ../scripts/dpkg-depcheck.1:102 ../scripts/dscverify.1:43
@@ -3058,7 +3072,7 @@ msgstr "VARIABLES DE CONFIGURATION"
 
 # NOTE: presque identique
 #. type: textblock
-#: ../scripts/bts.pl:4226 ../scripts/debcommit.pl:106
+#: ../scripts/bts.pl:4229 ../scripts/debcommit.pl:110
 #: ../scripts/mass-bug.pl:143
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
@@ -3075,12 +3089,12 @@ msgstr ""
 "cette fin. Les variables actuellement reconnues sont :"
 
 #. type: =item
-#: ../scripts/bts.pl:4234
+#: ../scripts/bts.pl:4237
 msgid "B<BTS_OFFLINE>"
 msgstr "B<BTS_OFFLINE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4236
+#: ../scripts/bts.pl:4239
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--offline> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bugs> "
@@ -3093,12 +3107,12 @@ msgstr ""
 "commande B<show> ci-dessus pour plus d'informations."
 
 #. type: =item
-#: ../scripts/bts.pl:4241
+#: ../scripts/bts.pl:4244
 msgid "B<BTS_CACHE>"
 msgstr "B<BTS_CACHE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4243
+#: ../scripts/bts.pl:4246
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-cache> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bug> "
@@ -3111,12 +3125,12 @@ msgstr ""
 "B<show> ci-dessus pour plus d'informations."
 
 #. type: =item
-#: ../scripts/bts.pl:4248
+#: ../scripts/bts.pl:4251
 msgid "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 msgstr "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 
 #. type: textblock
-#: ../scripts/bts.pl:4250
+#: ../scripts/bts.pl:4253
 msgid ""
 "How much of the BTS should we mirror when we are asked to cache something? "
 "Just the minimum, or also the mbox or the whole thing? The default is "
@@ -3131,12 +3145,12 @@ msgstr ""
 "documentation de la commande B<cache> pour plus d'informations."
 
 #. type: =item
-#: ../scripts/bts.pl:4256
+#: ../scripts/bts.pl:4259
 msgid "B<BTS_FORCE_REFRESH>"
 msgstr "B<BTS_FORCE_REFRESH>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4258
+#: ../scripts/bts.pl:4261
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--force-refresh> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3149,12 +3163,12 @@ msgstr ""
 "plus d'informations."
 
 #. type: =item
-#: ../scripts/bts.pl:4263
+#: ../scripts/bts.pl:4266
 msgid "B<BTS_MAIL_READER>"
 msgstr "B<BTS_MAIL_READER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4265
+#: ../scripts/bts.pl:4268
 msgid ""
 "If this is set, specifies a mail reader to use instead of B<mutt>.  Same as "
 "the B<--mailreader> command line option."
@@ -3163,13 +3177,13 @@ msgstr ""
 "place de B<mutt>. Équivalent à l'option de ligne de commande B<--mailreader>."
 
 #. type: TP
-#: ../scripts/bts.pl:4268 ../scripts/mass-bug.pl:151 ../scripts/nmudiff.1:117
+#: ../scripts/bts.pl:4271 ../scripts/mass-bug.pl:151 ../scripts/nmudiff.1:117
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4270 ../scripts/mass-bug.pl:153
+#: ../scripts/bts.pl:4273 ../scripts/mass-bug.pl:153
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of F</usr/"
 "sbin/sendmail>.  Same as the B<--sendmail> command line option."
@@ -3179,12 +3193,12 @@ msgstr ""
 "commande B<--sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4273
+#: ../scripts/bts.pl:4276
 msgid "B<BTS_ONLY_NEW>"
 msgstr "B<BTS_ONLY_NEW>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4275
+#: ../scripts/bts.pl:4278
 msgid ""
 "Download only new bugs when caching. Do not check for updates in bugs we "
 "already have.  The default is B<no>.  Same as the B<--only-new> command line "
@@ -3195,12 +3209,12 @@ msgstr ""
 "défaut est B<no>. Identique à l'option en ligne de commande B<--only-new>."
 
 #. type: =item
-#: ../scripts/bts.pl:4279
+#: ../scripts/bts.pl:4282
 msgid "B<BTS_SMTP_HOST>"
 msgstr "B<BTS_SMTP_HOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4281
+#: ../scripts/bts.pl:4284
 msgid ""
 "If this is set, specifies an SMTP host to use for sending mail rather than "
 "using the B<sendmail> command.  Same as the B<--smtp-host> command line "
@@ -3211,7 +3225,7 @@ msgstr ""
 "l'option en ligne de commande B<--smtp-host>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4285
+#: ../scripts/bts.pl:4288
 msgid ""
 "Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both "
 "are set, unless the B<--sendmail> option is used."
@@ -3221,12 +3235,12 @@ msgstr ""
 "sendmail> soit utilisée."
 
 #. type: =item
-#: ../scripts/bts.pl:4288
+#: ../scripts/bts.pl:4291
 msgid "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 msgstr "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4290
+#: ../scripts/bts.pl:4293
 msgid ""
 "If these options are set, then it is the same as the B<--smtp-username> and "
 "B<--smtp-password> options being used."
@@ -3235,22 +3249,22 @@ msgstr ""
 "B<--smtp-password>."
 
 #. type: =item
-#: ../scripts/bts.pl:4293
+#: ../scripts/bts.pl:4296
 msgid "B<BTS_SMTP_HELO>"
 msgstr "B<BTS_SMTP_HELO>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4295
+#: ../scripts/bts.pl:4298
 msgid "Same as the B<--smtp-helo> command line option."
 msgstr "Identique à l'option en ligne de commande B<--smtp-helo>."
 
 #. type: =item
-#: ../scripts/bts.pl:4297
+#: ../scripts/bts.pl:4300
 msgid "B<BTS_INCLUDE_RESOLVED>"
 msgstr "B<BTS_INCLUDE_RESOLVED>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4299
+#: ../scripts/bts.pl:4302
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-include-resolved> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3263,12 +3277,12 @@ msgstr ""
 "pour plus d'informations."
 
 #. type: =item
-#: ../scripts/bts.pl:4304
+#: ../scripts/bts.pl:4307
 msgid "B<BTS_SUPPRESS_ACKS>"
 msgstr "B<BTS_SUPPRESS_ACKS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4306
+#: ../scripts/bts.pl:4309
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--no-ack> command "
 "line parameter being used.  The default is B<no>."
@@ -3277,12 +3291,12 @@ msgstr ""
 "valeur par défaut est B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4309
+#: ../scripts/bts.pl:4312
 msgid "B<BTS_INTERACTIVE>"
 msgstr "B<BTS_INTERACTIVE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4311
+#: ../scripts/bts.pl:4314
 msgid ""
 "If this is set to B<yes> or B<force>, then it is the same as the B<--"
 "interactive> or B<--force-interactive> command line parameter being used.  "
@@ -3292,12 +3306,12 @@ msgstr ""
 "interactive> ou B<--force-interactive>. La valeur par défaut est B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4315
+#: ../scripts/bts.pl:4318
 msgid "B<BTS_DEFAULT_CC>"
 msgstr "B<BTS_DEFAULT_CC>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4317
+#: ../scripts/bts.pl:4320
 msgid ""
 "Specify a list of e-mail addresses to which a carbon copy of the generated e-"
 "mail to the control bot should automatically be sent."
@@ -3307,12 +3321,12 @@ msgstr ""
 "automatiquement."
 
 #. type: =item
-#: ../scripts/bts.pl:4320
+#: ../scripts/bts.pl:4323
 msgid "B<BTS_SERVER>"
 msgstr "B<BTS_SERVER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4322
+#: ../scripts/bts.pl:4325
 msgid ""
 "Specify the name of a debbugs server which should be used instead of https://"
 "bugs.debian.org."
@@ -3321,7 +3335,7 @@ msgstr ""
 "https://bugs.debian.org."
 
 #. type: textblock
-#: ../scripts/bts.pl:4329
+#: ../scripts/bts.pl:4332
 msgid ""
 "Please see L<https://www.debian.org/Bugs/server-control> for more details on "
 "how to control the BTS using emails and L<https://www.debian.org/Bugs/> for "
@@ -3332,19 +3346,19 @@ msgstr ""
 "debian.org/Bugs/> pour plus d'informations sur le BTS."
 
 #. type: textblock
-#: ../scripts/bts.pl:4333
+#: ../scripts/bts.pl:4336
 msgid "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 msgstr "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 
 #. type: =head1
-#: ../scripts/bts.pl:4335 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
+#: ../scripts/bts.pl:4338 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
 #: ../scripts/mass-bug.pl:559 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "COPYRIGHT"
 
 #. type: textblock
-#: ../scripts/bts.pl:4337
+#: ../scripts/bts.pl:4340
 msgid ""
 "This program is Copyright (C) 2001-2003 by Joey Hess <joeyh@debian.org>.  "
 "Many modifications have been made, Copyright (C) 2002-2005 Julian Gilbey "
@@ -3356,7 +3370,7 @@ msgstr ""
 "<josh@freedesktop.org>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4342 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:563
+#: ../scripts/bts.pl:4345 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:563
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -3375,14 +3389,20 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:28
-msgid "B<build-rdeps> I<package>"
-msgstr "B<build-rdeps> I<paquet>"
+#, fuzzy
+#| msgid "B<package> [I<package> ...]"
+msgid "B<build-rdeps> I<package> [I<package> ...]"
+msgstr "B<package> [I<paquet> ...]"
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:32
+#, fuzzy
+#| msgid ""
+#| "B<build-rdeps> searches for all packages that build-depend on the "
+#| "specified package."
 msgid ""
-"B<build-rdeps> searches for all packages that build-depend on the specified "
-"package."
+"B<build-rdeps> searches for all source packages that build-depend on any of "
+"the specified binary packages."
 msgstr ""
 "B<build-rdeps> recherche tous les paquets qui dépendent du paquet indiqué "
 "pour leur construction (\"reverse build depends\" : dépendances de "
@@ -3390,8 +3410,12 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:34
+#, fuzzy
+#| msgid ""
+#| "The default behaviour is to just `grep` for the given dependency in the "
+#| "Build-Depends field of apt's Sources files."
 msgid ""
-"The default behaviour is to just `grep` for the given dependency in the "
+"The default behaviour is to just `grep` for the given dependencies in the "
 "Build-Depends field of apt's Sources files."
 msgstr ""
 "Le comportement par défaut est de ne rechercher que la dépendance donnée "
@@ -3399,15 +3423,29 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/build-rdeps.pl:37
+#, fuzzy
+#| msgid ""
+#| "If the package dose-extra >= 4.0 is installed, then a more complete "
+#| "reverse build dependency computation is carried out. In particular, with "
+#| "that package installed, build-rdeps will find transitive reverse "
+#| "dependencies, respect architecture and build profile restrictions, take "
+#| "Provides relationships, Conflicts, Pre-Depends, Build-Depends-Arch and "
+#| "versioned dependencies into account and correctly resolve multiarch "
+#| "relationships for crossbuild reverse dependency resolution.  (This tends "
+#| "to be a slow process due to the complexity of the package "
+#| "interdependencies.)"
 msgid ""
 "If the package dose-extra >= 4.0 is installed, then a more complete reverse "
-"build dependency computation is carried out. In particular, with that "
-"package installed, build-rdeps will find transitive reverse dependencies, "
+"build dependency computation is carried out. In particular, with B<dose-"
+"extra> installed, B<build-rdeps> will find transitive reverse dependencies, "
 "respect architecture and build profile restrictions, take Provides "
 "relationships, Conflicts, Pre-Depends, Build-Depends-Arch and versioned "
 "dependencies into account and correctly resolve multiarch relationships for "
-"crossbuild reverse dependency resolution.  (This tends to be a slow process "
-"due to the complexity of the package interdependencies.)"
+"crossbuild reverse dependency resolution. This tends to be a slow process "
+"due to the complexity of the package interdependencies. If you need to find "
+"the reverse dependencies of more than one binary package, consider supplying "
+"all binary packages as additional arguments instead of calling B<build-"
+"rdeps> multiple times."
 msgstr ""
 "Si le paquet dose-extra >= 4.0 est installé, un calcul plus complet des "
 "dépendances de construction inverses est réalisé. En particulier, lorsque ce "
@@ -3420,70 +3458,70 @@ msgstr ""
 "processus lent du fait de la complexité de l'interdépendance des paquets.)"
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:50
+#: ../scripts/build-rdeps.pl:52
 msgid "B<-u>, B<--update>"
 msgstr "B<-u>, B<--update>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:52
+#: ../scripts/build-rdeps.pl:54
 msgid "Run apt-get update before searching for build-depends."
 msgstr ""
 "Exécuter \"apt-get update\" avant de chercher les dépendances de "
 "construction."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:54
+#: ../scripts/build-rdeps.pl:56
 msgid "B<-s>, B<--sudo>"
 msgstr "B<-s>, B<--sudo>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:56
+#: ../scripts/build-rdeps.pl:58
 msgid "Use sudo when running apt-get update. Has no effect if -u is omitted."
 msgstr ""
 "Utiliser sudo pour l'exécution de \"apt-get update\". Ça n'a aucun effet si -"
 "u n'est pas utilisée."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:58
+#: ../scripts/build-rdeps.pl:60
 msgid "B<--distribution>"
 msgstr "B<--distribution>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:60
+#: ../scripts/build-rdeps.pl:62
 msgid "Select another distribution, which is searched for build-depends."
 msgstr ""
 "Sélectionner une autre distribution, dans laquelle seront recherchées les "
 "dépendances de construction."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:62
+#: ../scripts/build-rdeps.pl:64
 msgid "B<--only-main>"
 msgstr "B<--only-main>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:64
+#: ../scripts/build-rdeps.pl:66
 msgid "Ignore contrib, non-free and non-free-firmware."
 msgstr "Ignorer contrib, non-free et non-free-firmware."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:66
+#: ../scripts/build-rdeps.pl:68
 msgid "B<--only-devel>"
 msgstr "B<--only-devel>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:68
+#: ../scripts/build-rdeps.pl:70
 msgid "Consider only development distributions (e.g. unstable, sid)."
 msgstr ""
 "Ne considérez que les distributions en développement (c'est à dire unstable, "
 "sid)."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:70
+#: ../scripts/build-rdeps.pl:72
 msgid "B<--exclude-component>"
 msgstr "B<--exclude-component>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:72
+#: ../scripts/build-rdeps.pl:74
 msgid ""
 "Ignore the given component (e.g. main, contrib, non-free, non-free-firmware)."
 msgstr ""
@@ -3491,34 +3529,34 @@ msgstr ""
 "node-free-firmware)."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:74
+#: ../scripts/build-rdeps.pl:76
 msgid "B<--origin>"
 msgstr "B<--origin>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:76
+#: ../scripts/build-rdeps.pl:78
 msgid "Restrict the search to only the specified origin (such as \"Debian\")."
 msgstr ""
 "Restreindre la recherche à l'origine indiquée seulement (par exemple "
 "\"Debian\")."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:78
+#: ../scripts/build-rdeps.pl:80
 msgid "B<-m>, B<--print-maintainer>"
 msgstr "B<-m>, B<--print-maintainer>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:80
+#: ../scripts/build-rdeps.pl:82
 msgid "Print the value of the maintainer field for each package."
 msgstr "Afficher le responsable (le champ Maintainer) pour tous les paquets."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:82
+#: ../scripts/build-rdeps.pl:84
 msgid "B<--host-arch>"
 msgstr "B<--host-arch>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:84
+#: ../scripts/build-rdeps.pl:86
 msgid ""
 "Explicitly set the host architecture. The default is the value of `dpkg-"
 "architecture -qDEB_HOST_ARCH`. This option only works if dose-extra >= 4.0 "
@@ -3529,12 +3567,12 @@ msgstr ""
 "dose-extra >= 4.0 est installé."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:88
+#: ../scripts/build-rdeps.pl:90
 msgid "B<--build-arch>"
 msgstr "B<--build-arch>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:90
+#: ../scripts/build-rdeps.pl:92
 msgid ""
 "Explicitly set the build architecture. The default is the value of `dpkg-"
 "architecture -qDEB_BUILD_ARCH`. This option only works if dose-extra >= 4.0 "
@@ -3545,12 +3583,12 @@ msgstr ""
 "que si dose-extra >= 4.0 est installé."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:94
+#: ../scripts/build-rdeps.pl:96
 msgid "B<--no-arch-all>, B<--no-arch-any>"
 msgstr "B<--no-arch-all>, B<--no-arch-any>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:96
+#: ../scripts/build-rdeps.pl:98
 msgid ""
 "Ignore Build-Depends-Indep or Build-Depends-Arch while looking for reverse "
 "dependencies."
@@ -3559,13 +3597,13 @@ msgstr ""
 "dépendances inverses."
 
 #. type: TP
-#: ../scripts/build-rdeps.pl:99 ../scripts/nmudiff.1:29
+#: ../scripts/build-rdeps.pl:101 ../scripts/nmudiff.1:29
 #, no-wrap
 msgid "B<--old>"
 msgstr "B<--old>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:101
+#: ../scripts/build-rdeps.pl:103
 msgid ""
 "Force the old simple behaviour without dose-ceve support even if dose-extra "
 ">= 4.0 is installed.  (This tends to be faster.)"
@@ -3574,7 +3612,7 @@ msgstr ""
 "si dose-extra >= 4.0 est installé. (Cela tend à être plus rapide.)"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:104
+#: ../scripts/build-rdeps.pl:106
 msgid ""
 "Notice, that the old behaviour only finds direct dependencies, ignores "
 "virtual dependencies, does not find transitive dependencies and does not "
@@ -3588,7 +3626,7 @@ msgstr ""
 "multiarchitectures."
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:111
+#: ../scripts/build-rdeps.pl:113
 msgid ""
 "Don't print meta information (header, counter). Making it easier to use in "
 "scripts."
@@ -3597,17 +3635,17 @@ msgstr ""
 "utilisation plus facile dans les scripts."
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:114
+#: ../scripts/build-rdeps.pl:116
 msgid "B<-d>, B<--debug>"
 msgstr "B<-d>, B<--debug>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:116
+#: ../scripts/build-rdeps.pl:118
 msgid "Run the debug mode"
 msgstr "Exécuter le mode de débogage"
 
 #. type: =item
-#: ../scripts/build-rdeps.pl:118 ../scripts/cowpoke.1:131
+#: ../scripts/build-rdeps.pl:120 ../scripts/cowpoke.1:131
 #: ../scripts/debclean.1:87 ../scripts/diff2patches.1:22
 #: ../scripts/grep-excuses.1:23 ../scripts/mass-bug.pl:126
 #: ../scripts/nmudiff.1:86 ../scripts/plotchangelog.1:92
@@ -3617,12 +3655,12 @@ msgid "B<--help>"
 msgstr "B<--help>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:120
+#: ../scripts/build-rdeps.pl:122
 msgid "Show the usage information."
 msgstr "Afficher les informations sur l'utilisation."
 
 #. type: TP
-#: ../scripts/build-rdeps.pl:122 ../scripts/chdist.pl:56
+#: ../scripts/build-rdeps.pl:124 ../scripts/chdist.pl:56
 #: ../scripts/cowpoke.1:135 ../scripts/debchange.1:402 ../scripts/debclean.1:90
 #: ../scripts/debrelease.1:102 ../scripts/deb-why-removed.pl:229
 #: ../scripts/debsign.1:102 ../scripts/debsnap.1:77
@@ -3637,17 +3675,17 @@ msgid "B<--version>"
 msgstr "B<--version>"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:124
+#: ../scripts/build-rdeps.pl:126
 msgid "Show the version information."
 msgstr "Afficher les informations sur la version."
 
 #. type: =head1
-#: ../scripts/build-rdeps.pl:128
+#: ../scripts/build-rdeps.pl:130
 msgid "REQUIREMENTS"
 msgstr "CONDITIONS D'EXÉCUTION"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:130
+#: ../scripts/build-rdeps.pl:132
 msgid ""
 "The tool requires apt Sources files to be around for the checked "
 "components.  In the default case this means that in /var/lib/apt/lists files "
@@ -3658,7 +3696,7 @@ msgstr ""
 "doivent être présents pour main, contrib, non-free et non-free-firmware."
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:134
+#: ../scripts/build-rdeps.pl:136
 msgid ""
 "In practice this means one needs to add one deb-src line for each component, "
 "e.g."
@@ -3667,14 +3705,14 @@ msgstr ""
 "chaque composante, par exemple"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:137
+#: ../scripts/build-rdeps.pl:139
 msgid ""
 "deb-src http://<mirror>/debian <dist> main contrib non-free non-free-firmware"
 msgstr ""
 "deb-src http://<miroir>/debian <dist> main contrib non-free non-free-firmware"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:139
+#: ../scripts/build-rdeps.pl:141
 msgid ""
 "and run apt-get update afterwards or use the update option of this tool."
 msgstr ""
@@ -3682,14 +3720,14 @@ msgstr ""
 "de cet outil."
 
 #. type: =head1
-#: ../scripts/build-rdeps.pl:586 ../scripts/debcommit.pl:943
+#: ../scripts/build-rdeps.pl:688 ../scripts/debcommit.pl:961
 #: ../scripts/desktop2menu.pl:43 ../scripts/namecheck.pl:30
 #: ../scripts/svnpath.pl:92 ../scripts/transition-check.pl:72
 msgid "LICENSE"
 msgstr "LICENCE"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:588
+#: ../scripts/build-rdeps.pl:690
 msgid ""
 "This code is copyright by Patrick Schoenfeld <schoenfeld@debian.org>, all "
 "rights reserved.  This program comes with ABSOLUTELEY NO WARRANTY.  You are "
@@ -3702,7 +3740,7 @@ msgstr ""
 "générale GNU (GNU General Public Licence), version 2 ou ultérieure."
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:596
+#: ../scripts/build-rdeps.pl:698
 msgid "Patrick Schoenfeld <schoenfeld@debian.org>"
 msgstr "Patrick Schoenfeld <schoenfeld@debian.org>"
 
@@ -9538,11 +9576,24 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debcommit.pl:95
+#, fuzzy
+#| msgid "B<--re-sign>, B<--no-re-sign>"
+msgid "B<--signoff>, B<--no-signoff>"
+msgstr "B<--re-sign>, B<--no-re-sign>"
+
+#. type: textblock
+#: ../scripts/debcommit.pl:97
+msgid ""
+"If this option is set, add a \"Signed-off-by:\" line to the commit message."
+msgstr ""
+
+#. type: =item
+#: ../scripts/debcommit.pl:99
 msgid "B<--changelog-info>"
 msgstr "B<--changelog-info>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:97
+#: ../scripts/debcommit.pl:101
 msgid ""
 "If this option is set, the commit author and date will be determined from "
 "the Maintainer and Date field of the first paragraph in F<debian/"
@@ -9555,12 +9606,12 @@ msgstr ""
 "l'option B<--no-mainttrailer>."
 
 #. type: =item
-#: ../scripts/debcommit.pl:114
+#: ../scripts/debcommit.pl:118
 msgid "B<DEBCOMMIT_STRIP_MESSAGE>"
 msgstr "B<DEBCOMMIT_STRIP_MESSAGE>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:116
+#: ../scripts/debcommit.pl:120
 msgid ""
 "If this is set to I<no>, then it is the same as the B<--no-strip-message> "
 "command line parameter being used. The default is I<yes>."
@@ -9569,12 +9620,12 @@ msgstr ""
 "message>. La valeur par défaut est I<yes>."
 
 #. type: =item
-#: ../scripts/debcommit.pl:119
+#: ../scripts/debcommit.pl:123
 msgid "B<DEBCOMMIT_SIGN_TAGS>"
 msgstr "B<DEBCOMMIT_SIGN_TAGS>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:121
+#: ../scripts/debcommit.pl:125
 msgid ""
 "If this is set to I<yes>, then it is the same as the B<--sign-tags> command "
 "line parameter being used. The default is I<no>."
@@ -9583,12 +9634,12 @@ msgstr ""
 "La valeur par défaut est I<no>."
 
 #. type: =item
-#: ../scripts/debcommit.pl:124
+#: ../scripts/debcommit.pl:128
 msgid "B<DEBCOMMIT_SIGN_COMMITS>"
 msgstr "B<DEBCOMMIT_SIGN_COMMITS>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:126
+#: ../scripts/debcommit.pl:130
 msgid ""
 "If this is set to I<yes>, then it is the same as the B<--sign-commit> "
 "command line parameter being used. The default is I<no>."
@@ -9597,12 +9648,32 @@ msgstr ""
 "commit>. La valeur par défaut est I<no>."
 
 #. type: =item
-#: ../scripts/debcommit.pl:129
+#: ../scripts/debcommit.pl:133
+#, fuzzy
+#| msgid "B<DEBCOMMIT_SIGN_TAGS>"
+msgid "B<DEBCOMMIT_SIGNOFF>"
+msgstr "B<DEBCOMMIT_SIGN_TAGS>"
+
+#. type: textblock
+#: ../scripts/debcommit.pl:135
+#, fuzzy
+#| msgid ""
+#| "If this is set to I<yes>, then it is the same as the B<--sign-commit> "
+#| "command line parameter being used. The default is I<no>."
+msgid ""
+"If this is set to I<yes>, then it is the same as the B<--signoff> command "
+"line parameter being used. The default is I<no>."
+msgstr ""
+"Lui attribuer la valeur I<yes> équivaut à utiliser l'option B<--sign-"
+"commit>. La valeur par défaut est I<no>."
+
+#. type: =item
+#: ../scripts/debcommit.pl:138
 msgid "B<DEBCOMMIT_RELEASE_USE_CHANGELOG>"
 msgstr "B<DEBCOMMIT_RELEASE_USE_CHANGELOG>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:131
+#: ../scripts/debcommit.pl:140
 msgid ""
 "If this is set to I<yes>, then it is the same as the B<--release-use-"
 "changelog> command line parameter being used. The default is I<no>."
@@ -9611,13 +9682,13 @@ msgstr ""
 "changelog>. La valeur par défaut est I<no>."
 
 #. type: TP
-#: ../scripts/debcommit.pl:134 ../scripts/debsign.1:117
+#: ../scripts/debcommit.pl:143 ../scripts/debsign.1:117
 #, no-wrap
 msgid "B<DEBSIGN_KEYID>"
 msgstr "B<DEBSIGN_KEYID>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:136
+#: ../scripts/debcommit.pl:145
 msgid ""
 "This is the key id used for signing tags. If not set, a default will be "
 "chosen by the revision control system."
@@ -9627,17 +9698,17 @@ msgstr ""
 "de contrôle de versions."
 
 #. type: =head1
-#: ../scripts/debcommit.pl:141
+#: ../scripts/debcommit.pl:150
 msgid "VCS SPECIFIC FEATURES"
 msgstr "FONCTIONNALITÉS SPÉCIFIQUES AUX SYSTÈMES DE CONTRÔLE DE VERSIONS"
 
 #. type: =item
-#: ../scripts/debcommit.pl:145
+#: ../scripts/debcommit.pl:154
 msgid "B<tla> / B<baz>"
 msgstr "B<tla> / B<baz>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:147
+#: ../scripts/debcommit.pl:156
 msgid ""
 "If the commit message contains more than 72 characters, a summary will be "
 "created containing as many full words from the message as will fit within 72 "
@@ -9648,7 +9719,7 @@ msgstr ""
 "caractères, suivi de points de suspension."
 
 #. type: textblock
-#: ../scripts/debcommit.pl:153
+#: ../scripts/debcommit.pl:162
 msgid ""
 "Each of the features described below is applicable only if the commit "
 "message has been automatically determined from the changelog."
@@ -9658,12 +9729,12 @@ msgstr ""
 "modifications."
 
 #. type: =item
-#: ../scripts/debcommit.pl:158 ../scripts/uscan.pl:399
+#: ../scripts/debcommit.pl:167 ../scripts/uscan.pl:399
 msgid "B<git>"
 msgstr "B<git>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:160
+#: ../scripts/debcommit.pl:169
 msgid ""
 "If only a single change is detected in the changelog, B<debcommit> will "
 "unfold it to a single line and behave as if B<--strip-message> was used."
@@ -9673,7 +9744,7 @@ msgstr ""
 "comme si l'option B<--strip-message> était utilisée."
 
 #. type: textblock
-#: ../scripts/debcommit.pl:163
+#: ../scripts/debcommit.pl:172
 msgid ""
 "Otherwise, the first change will be unfolded and stripped to form a summary "
 "line and a commit message formed using the summary line followed by a blank "
@@ -9687,12 +9758,12 @@ msgstr ""
 "message puisse être retouché avant l'envoi."
 
 #. type: =item
-#: ../scripts/debcommit.pl:168
+#: ../scripts/debcommit.pl:177
 msgid "B<hg> / B<darcs>"
 msgstr "B<hg> / B<darcs>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:170
+#: ../scripts/debcommit.pl:179
 msgid ""
 "The first change detected in the changelog will be unfolded to form a single "
 "line summary. If multiple changes were detected then an editor will be "
@@ -9703,12 +9774,12 @@ msgstr ""
 "détectées alors un éditeur sera lancé pour permettre de retoucher le message."
 
 #. type: =item
-#: ../scripts/debcommit.pl:174
+#: ../scripts/debcommit.pl:183
 msgid "B<bzr>"
 msgstr "B<bzr>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:176
+#: ../scripts/debcommit.pl:185
 msgid ""
 "If the changelog entry used for the commit message closes any bugs then B<--"
 "fixes> options to \"bzr commit\" will be generated to associate the revision "
@@ -9719,7 +9790,7 @@ msgstr ""
 "pour associer la révision aux bogues."
 
 #. type: textblock
-#: ../scripts/debcommit.pl:945
+#: ../scripts/debcommit.pl:963
 msgid ""
 "This code is copyright by Joey Hess <joeyh@debian.org>, all rights "
 "reserved.  This program comes with ABSOLUTELY NO WARRANTY.  You are free to "
@@ -9732,12 +9803,12 @@ msgstr ""
 "Public Licence), version 2 ou ultérieure."
 
 #. type: textblock
-#: ../scripts/debcommit.pl:952 ../scripts/mass-bug.pl:568
+#: ../scripts/debcommit.pl:970 ../scripts/mass-bug.pl:568
 msgid "Joey Hess <joeyh@debian.org>"
 msgstr "Joey Hess <joeyh@debian.org>"
 
 #. type: textblock
-#: ../scripts/debcommit.pl:956
+#: ../scripts/debcommit.pl:974
 msgid "B<debchange>(1), B<svnpath>(1)"
 msgstr "B<debchange>(1), B<svnpath>(1)"
 
@@ -31615,6 +31686,9 @@ msgid ""
 msgstr ""
 "Cette page de manuel a été écrite pour le paquet B<devscripts> par le "
 "responsable du paquet, Julian Gilbey E<lt>jdg@debian.orgE<gt>."
+
+#~ msgid "B<build-rdeps> I<package>"
+#~ msgstr "B<build-rdeps> I<paquet>"
 
 #, no-wrap
 #~ msgid ""
