@@ -27,6 +27,7 @@
 import argparse
 import atexit
 import dataclasses
+import difflib
 import http.server
 import os
 import pathlib
@@ -596,7 +597,20 @@ def main(arguments: list[str]) -> None:
 
     # make sure that the installed packages match the requested package
     # list
-    assert set(newpkgs) == set(pkgs)
+    if set(newpkgs) != set(pkgs):
+        diff = "\n".join(
+            difflib.unified_diff(
+                sorted(pkgs),
+                sorted(newpkgs),
+                fromfile="buildinfo",
+                tofile="bootstrapped",
+                lineterm="",
+            )
+        )
+        raise AssertionError(
+            "environment bootstrapped from buildinfo file does not match "
+            "environment in buildinfo file:\n\n" + diff
+        )
 
 
 if __name__ == "__main__":
