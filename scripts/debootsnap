@@ -486,11 +486,12 @@ def download_packages(
             "http_proxy": f"http://127.0.0.1:{port}",
         },
     )
-    for i, nav in enumerate(pkgs):
-        print(f"{i + 1} of {len(pkgs)}")
+    for i, (name, arch, version) in enumerate(pkgs):
+        pkg = f"{name}:{arch}={version}"
+        print(f"Downloading dependency {i + 1} of {len(pkgs)}: {pkg}")
         with tempfile.TemporaryDirectory() as tmpdir2:
             subprocess.check_call(
-                ["apt-get", "download", "--yes", f"{nav[0]}:{nav[1]}={nav[2]}"],
+                ["apt-get", "download", "--yes", pkg],
                 cwd=tmpdir2,
                 env={
                     "APT_CONFIG": tmpdirname + "/apt.conf",
