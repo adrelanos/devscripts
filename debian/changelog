@@ -1,3 +1,10 @@
+devscripts (2.24.3) UNRELEASED; urgency=medium
+
+  * Start 2.24.3 development. d/changelog entries will be written on
+    release using the git commit messages.
+
+ -- Holger Levsen <holger@debian.org>  Thu, 31 Oct 2024 14:48:49 +0100
+
 devscripts (2.24.2) unstable; urgency=medium
 
   [ Mattia Rizzolo ]
