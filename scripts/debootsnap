@@ -601,8 +601,8 @@ def main(arguments: list[str]) -> None:
     if set(newpkgs) != set(pkgs):
         diff = "\n".join(
             difflib.unified_diff(
-                sorted(pkgs),
-                sorted(newpkgs),
+                ["_".join(pkg) for pkg in sorted(pkgs)],
+                ["_".join(pkg) for pkg in sorted(newpkgs)],
                 fromfile="buildinfo",
                 tofile="bootstrapped",
                 lineterm="",
