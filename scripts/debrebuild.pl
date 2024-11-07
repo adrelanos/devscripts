@@ -264,6 +264,7 @@ if (!defined $srcpkgver) {
 
 my $srcpkgbinver
   = $cdata->{Version};    # this version will include the binmu suffix
+$srcpkgbinver =~ s/^\d+://;
 
 my $new_buildinfo;
 {
