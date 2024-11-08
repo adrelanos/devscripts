@@ -94,9 +94,11 @@ sub usage {
 Usage: $progname [options] <buildinfo>
        $progname <--help|-h>
 
-Given a buildinfo file from a Debian package, generate instructions for
-attempting to reproduce the binary packages built from the associated source
-and build information.
+Given a buildinfo file, builds the referenced source package in an environment
+documented in the provided buildinfo file. The build can be performed by
+sbuild or other builders in a chroot environment created by debootsnap.  The
+generated artifacts will be verified against the hashes from the buildinfo
+file.
 
 Options:
  --help, -h                 Show this help and exit

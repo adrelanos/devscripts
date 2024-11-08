@@ -121,8 +121,11 @@ And now, in alphabetical order, the scripts:
   version to upload, and then calls dupload or dput to actually perform
   the upload. [dupload | dput, ssh-client]
 
-- debrebuild: A script that provided a .buildinfo file reports the
-  instructions on how to try to reproduce the reported build.
+- debrebuild: Given a buildinfo file, builds the referenced source package
+  in an environment documented in the provided buildinfo file. The build
+  can be performed by sbuild or other builders in a chroot environment created
+  by debootsnap. The generated artifacts will be verified against the
+  hashes from the buildinfo file.
   [sbuild | mmdebstrap, python3-pycurl, libdpkg-perl]
 
 - debrepro: A script that tests reproducibility of Debian packages. It will
