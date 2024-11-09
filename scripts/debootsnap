@@ -328,6 +328,24 @@ def compute_sources(pkgs, nativearch, ignore_notfound) -> list[Source]:
     return sources
 
 
+def create_install_hook(tmpdirname, deb_files):
+    # manually feed apt install the complete package list
+    # to be sure that the apt solver did not change it.
+    hook = pathlib.Path(tmpdirname) / "apt_install.sh"
+    hook.write_text(
+        "\n".join(
+            [
+                "#!/bin/sh",
+                "cat << END | APT_CONFIG=$MMDEBSTRAP_APT_CONFIG"
+                " xargs apt-get install --yes",
+                "\n".join(deb_files),
+                "END",
+            ]
+        )
+    )
+    hook.chmod(0o755)
+
+
 def create_repo(tmpdirname, pkgs):
     with open(tmpdirname + "/control", "w", encoding="utf8") as f:
 
@@ -405,6 +423,7 @@ def run_mmdebstrap(
             "--format=tar",
             '--aptopt=Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"',
             "--hook-dir=/usr/share/mmdebstrap/hooks/maybe-merged-usr",
+            f"--customize={tmpdirname}/apt_install.sh",
             '--customize-hook=chroot "$1" dpkg -r debootsnap-dummy',
             '--customize-hook=chroot "$1" dpkg-query --showformat '
             "'${binary:Package}=${Version}\\n' --show > \"$1/pkglist\"",
@@ -487,6 +506,8 @@ def download_packages(
             "http_proxy": f"http://127.0.0.1:{port}",
         },
     )
+    deb_files = []
+    cache = pathlib.Path(tmpdirname, "cache")
     for i, (name, arch, version) in enumerate(pkgs):
         pkg = f"{name}:{arch}={version}"
         print(f"Downloading dependency {i + 1} of {len(pkgs)}: {pkg}")
@@ -511,7 +532,9 @@ def download_packages(
             subprocess.check_call(["dpkg-name", tmpdir2 + "/" + debs[0]])
             debs = os.listdir(tmpdir2)
             assert len(debs) == 1
-            shutil.move(tmpdir2 + "/" + debs[0], tmpdirname + "/cache")
+            shutil.move(tmpdir2 + "/" + debs[0], cache)
+            deb_files.append((cache / debs[0]).as_posix())
+    return deb_files
 
 
 def handle_packages(architecture, packages):
@@ -579,7 +602,10 @@ def main(arguments: list[str]) -> None:
         sys.exit(0)
 
     with tempfile.TemporaryDirectory() as tmpdirname:
-        download_packages(
+        # chmod so mmdebstrap can run the generated install hook
+        os.chmod(tmpdirname, 0o711)
+
+        deb_files = download_packages(
             tmpdirname,
             sources,
             pkgs,
@@ -589,6 +615,8 @@ def main(arguments: list[str]) -> None:
             args.nocache,
             args.port,
         )
+
+        create_install_hook(tmpdirname, deb_files)
 
         create_repo(tmpdirname, pkgs)
 
