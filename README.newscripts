@@ -15,3 +15,5 @@ List of things to do when adding a new script to devscripts package:
 8. Add entries in .gitignore
 9. Add a changelog entry
 10. Add an entry in https://wiki.debian.org/Devscripts/bugs (and send to the BTS)
+11. For Python scripts, add the name to the SCRIPTS array in
+    scripts/devscripts/test/__init__.py
