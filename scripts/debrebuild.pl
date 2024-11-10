@@ -664,6 +664,14 @@ if ($builder eq "none") {
     push @cmd, "--no-apt-update";
     push @cmd, "--no-apt-upgrade";
     push @cmd, "--no-apt-distupgrade";
+    # Buildinfo files do not indicate whether fakeroot was installed,
+    # so it is not included in the recreated chroot.
+    # Since most packages build without issues,
+    # this simply forces dpkg-buildpackage to run without fakeroot.
+    push @cmd,
+        "--starting-build-commands="
+      . 'grep -q "^Rules-Requires-Root: " "%p/debian/control" || '
+      . 'sed -i "1iRules-Requires-Root: no" "%p/debian/control"';
     # without --verbose, the log will be suppressed by default if sbuild is
     # not run on an interactive tty, so we make sure the behaviour is always
     # the same independent how debrebuild is run
