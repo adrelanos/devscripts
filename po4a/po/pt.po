@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.23.6\n"
-"POT-Creation-Date: 2024-10-31 13:24+0000\n"
+"POT-Creation-Date: 2024-11-11 20:30+0000\n"
 "PO-Revision-Date: 2023-09-11 15:59+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -14621,13 +14621,12 @@ msgstr "I<debrebuild>(1)"
 #. type: Plain text
 #: ../doc/devscripts.1:81
 msgid ""
-"A script that provided a .buildinfo file reports the instructions on how to "
-"try to reproduce the reported build. [sbuild | mmdebstrap, python3-pycurl, "
-"libdpkg-perl]"
+"Given a buildinfo file, builds the referenced source package in an "
+"environment documented in the provided buildinfo file. The build can be "
+"performed by sbuild or other builders in a chroot environment created by "
+"debootsnap. The generated artifacts will be verified against the hashes from "
+"the buildinfo file. [sbuild | mmdebstrap, python3-pycurl, libdpkg-perl]"
 msgstr ""
-"Um script que dando-lhe um ficheiro .buildinfo reporta as instruções de como "
-"reproduzir a compilação reportada. [sbuild | mmdebstrap, python3-pycurl, "
-"libdpkg-perl]"
 
 #. type: IP
 #: ../doc/devscripts.1:81
@@ -31767,6 +31766,15 @@ msgid ""
 msgstr ""
 "Este manual foi escrito para o pacote B<devscripts> pelo maintainer do "
 "pacote Julian Gilbey E<lt>jdg@debian.orgE<gt>."
+
+#~ msgid ""
+#~ "A script that provided a .buildinfo file reports the instructions on how "
+#~ "to try to reproduce the reported build. [sbuild | mmdebstrap, python3-"
+#~ "pycurl, libdpkg-perl]"
+#~ msgstr ""
+#~ "Um script que dando-lhe um ficheiro .buildinfo reporta as instruções de "
+#~ "como reproduzir a compilação reportada. [sbuild | mmdebstrap, python3-"
+#~ "pycurl, libdpkg-perl]"
 
 #~ msgid "B<build-rdeps> I<package>"
 #~ msgstr "B<build-rdeps> I<package>"

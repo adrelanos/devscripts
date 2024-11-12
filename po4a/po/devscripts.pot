@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2024-10-31 13:24+0000\n"
+"POT-Creation-Date: 2024-11-11 20:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -11951,9 +11951,11 @@ msgstr ""
 #. type: Plain text
 #: ../doc/devscripts.1:81
 msgid ""
-"A script that provided a .buildinfo file reports the instructions on how to "
-"try to reproduce the reported build. [sbuild | mmdebstrap, python3-pycurl, "
-"libdpkg-perl]"
+"Given a buildinfo file, builds the referenced source package in an "
+"environment documented in the provided buildinfo file. The build can be "
+"performed by sbuild or other builders in a chroot environment created by "
+"debootsnap. The generated artifacts will be verified against the hashes from "
+"the buildinfo file. [sbuild | mmdebstrap, python3-pycurl, libdpkg-perl]"
 msgstr ""
 
 #. type: IP
