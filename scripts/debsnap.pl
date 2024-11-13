@@ -109,6 +109,7 @@ sub fetch_json_page {
     return unless defined $content;
     my $json = JSON::PP->new();
 
+    verbose "Received json:\n$content\n";
     # these are some nice json options to relax restrictions a bit:
     my $json_text = $json->allow_nonref->utf8->relaxed->decode($content);
 
