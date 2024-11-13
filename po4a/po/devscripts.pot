@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2024-11-11 20:30+0000\n"
+"POT-Creation-Date: 2024-11-13 08:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17228,7 +17228,7 @@ msgid ""
 "  salsa fork salsa fork --group js-team user/node-foo\n"
 "  salsa last_ci_status js-team/nodejs\n"
 "  salsa pipelines js-team/nodejs\n"
-"  salsa mr debian/foo debian/master\n"
+"  salsa mr debian/foo debian/latest\n"
 "  salsa push_repo . --group js-team --kgb --irc devscripts --tagpending\n"
 "  salsa update_projects node-mongodb --group js-team --disable-kgb --desc "
 "\\\n"
@@ -17846,7 +17846,7 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  salsa merge_request --mr-dst-project debian/foo --mr-dst-branch "
-"debian/master\n"
+"debian/latest\n"
 "\n"
 msgstr ""
 
@@ -17859,7 +17859,7 @@ msgstr ""
 #: ../scripts/salsa.pl:287
 #, no-wrap
 msgid ""
-"  salsa merge_request debian/foo debian/master\n"
+"  salsa merge_request debian/foo debian/latest\n"
 "\n"
 msgstr ""
 
@@ -19308,7 +19308,7 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/salsa.pl:927
-msgid "Default: \"debian/master\"."
+msgid "Default: \"debian/latest\"."
 msgstr ""
 
 #. type: textblock
