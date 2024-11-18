@@ -107,6 +107,9 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                 pass
             return
         if res.status == 302:
+            # clean up connection so it can be reused for the 302 redirect
+            res.read()
+            res.close()
             newpath = res.getheader("Location")
             assert newpath.startswith("/file/"), newpath
             conn.request("GET", newpath, None, dict(self.headers))
