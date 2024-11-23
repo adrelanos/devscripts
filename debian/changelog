@@ -36,7 +36,7 @@ devscripts (2.24.3) unstable; urgency=medium
 
   [ Johannes Schauer Marin Rodrigues ]
   * debrebuild: update short description to match its current feature set.
-  * scripts/devscripts/test/__init__.py: list debftbfs so it get's installed.
+  * scripts/devscripts/test/__init__.py: list debftbfs so it gets installed.
   * README.newscripts: add requirement to add Python scripts to SCRIPTS list
     in scripts/devscripts/test/__init__.py
   * debftbfs: make pylint and flake8 happy.
