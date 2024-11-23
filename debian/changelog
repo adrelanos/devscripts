@@ -1,9 +1,21 @@
-devscripts (2.24.4) UNRELEASED; urgency=medium
+devscripts (2.24.4) unstable; urgency=medium
 
-  * Start 2.24.4 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Jochen Sprickerhof ]
+  * debootsnap:
+    - don't set a apt proxy with --nocache.
+    - fix HTTP 302.
 
- -- Holger Levsen <holger@debian.org>  Tue, 12 Nov 2024 16:47:27 +0100
+  [ Johannes Schauer Marin Rodrigues ]
+  * debrebuild: run debsnap with --verbose to attempt to better debug random
+    failures on rebuilderd.d.n.
+
+  [ Otto Kekäläinen ]
+  * salsa: Follow DEP-14 and use default branch name 'debian/latest'.
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Sat, 23 Nov 2024 09:45:49 +0100
 
 devscripts (2.24.3) unstable; urgency=medium
 
