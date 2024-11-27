@@ -12,7 +12,7 @@ use List::Util qw/first/;
 use MIME::Base64;
 
 # _pgp_* functions are strictly for applying or removing ASCII armor.
-# see https://datatracker.ietf.org/doc/html/rfc4880#section-6 for more
+# see https://www.rfc-editor.org/rfc/rfc9580.html#section-6 for more
 # details.
 
 # Note that these _pgp_* functions are only necessary while relying on
@@ -23,7 +23,7 @@ sub _pgp_unarmor_data {
     my ($type, $data) = @_;
     # note that we ignore an incorrect or absent checksum, following the
     # guidance of
-    # https://datatracker.ietf.org/doc/draft-ietf-openpgp-crypto-refresh/
+    # https://www.rfc-editor.org/rfc/rfc9580.html#section-6.1-3
 
     my $armor_regex = qr{
                           -----BEGIN\ PGP\ \Q$type\E-----[\r\t ]*\n
@@ -42,8 +42,7 @@ sub _pgp_unarmor_data {
 
 sub _pgp_armor_checksum {
     my ($data) = @_;
-    # from the upcoming revision to RFC 4880
-    # https://datatracker.ietf.org/doc/draft-ietf-openpgp-crypto-refresh/:
+    # from https://www.rfc-editor.org/rfc/rfc9580.html#section-6.1.1
     #
     # #define CRC24_INIT 0xB704CEL
     # #define CRC24_GENERATOR 0x864CFBL
