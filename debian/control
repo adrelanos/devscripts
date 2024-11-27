@@ -76,7 +76,7 @@ Depends:
  dpkg-dev (>= 1.18.19),
  file,
  gnupg | gnupg2,
- sqop | pgpainless-cli | gosop | gpgv,
+ sopv | gpgv,
  libfile-dirlist-perl,
  libfile-homedir-perl,
  libfile-touch-perl,
