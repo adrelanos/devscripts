@@ -107,9 +107,10 @@ sub new {
     my ($class) = @_;
     my $keyring;
     my $havegpgv = first { which $_ } qw(gpgv2 gpgv);
-    my $havesop  = first { which $_ } qw(sqop pgpainless-cli gosop);
-    uscan_die("Please install sqop, pgpainless-cli, gosop, or gpgv.")
-      unless (defined $havegpgv or defined $havesop);
+    my $havesopv = first { which $_ } qw(sopv);
+    my $havesop = first { which $_ } qw(sqop rsop pgpainless-cli gosop);
+    uscan_die("Please install a sopv variant.")
+      unless (defined $havegpgv or defined $havesopv);
 
     # upstream/signing-key.pgp and upstream-signing-key.pgp are deprecated
     # but supported
@@ -166,7 +167,7 @@ sub new {
     # Need to convert an armored key to binary for use by gpgv
     if (defined $keyring) {
         uscan_verbose("Found upstream signing keyring: $keyring");
-        if ($keyring =~ m/\.asc$/ && !defined $havesop)
+        if ($keyring =~ m/\.asc$/ && !defined $havesopv)
         {    # binary keyring is only necessary for gpgv:
             my $pgpworkdir = tempdir(CLEANUP => 1);
             my $newkeyring = "$pgpworkdir/upstream-signing-key.pgp";
@@ -194,7 +195,7 @@ sub new {
     my $self = bless {
         keyring => $keyring,
         gpgv    => $havegpgv,
-        sop     => $havesop,
+        sopv     => $havesopv,
     }, $class;
     return $self;
 }
@@ -203,9 +204,9 @@ sub verify {
     my ($self, $sigfile, $newfile) = @_;
     uscan_verbose(
         "Verifying OpenPGP self signature of $newfile and extract $sigfile");
-    if ($self->{sop}) {
+    if ($self->{sopv}) {
         spawn(
-            exec       => [$self->{sop}, 'inline-verify', $self->{keyring}],
+            exec       => [$self->{sopv}, 'inline-verify', $self->{keyring}],
             from_file  => $newfile,
             to_file    => $sigfile,
             wait_child => 1
@@ -228,9 +229,9 @@ sub verify {
 sub verifyv {
     my ($self, $sigfile, $base) = @_;
     uscan_verbose("Verifying OpenPGP signature $sigfile for $base");
-    if ($self->{sop}) {
+    if ($self->{sopv}) {
         spawn(
-            exec       => [$self->{sop}, 'verify', $sigfile, $self->{keyring}],
+            exec       => [$self->{sopv}, 'verify', $sigfile, $self->{keyring}],
             from_file  => $base,
             wait_child => 1
         ) or uscan_die("OpenPGP signature did not verify.");
@@ -278,9 +279,9 @@ sub verify_git {
     close F;
     close S;
 
-    if ($self->{sop}) {
+    if ($self->{sopv}) {
         spawn(
-            exec => [$self->{sop}, 'verify', "$dir/sig", $self->{keyring}],
+            exec => [$self->{sopv}, 'verify', "$dir/sig", $self->{keyring}],
             from_file  => "$dir/txt",
             wait_child => 1
         ) or uscan_die("OpenPGP signature did not verify");
