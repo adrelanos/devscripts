@@ -1,9 +1,12 @@
-devscripts (2.24.5) UNRELEASED; urgency=medium
+devscripts (2.24.5) unstable; urgency=medium
 
-  * Start 2.24.5 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Jochen Sprickerhof ]
+  * debrebuild: move dscverify to debsnap.
 
- -- Holger Levsen <holger@debian.org>  Sat, 23 Nov 2024 09:54:07 +0100
+  [ Guillem Jover ]
+  * debsign: Remove compatibility code for ancient GnuPG. Closes: #1066875
+
+ -- Holger Levsen <holger@debian.org>  Thu, 28 Nov 2024 10:30:12 +0100
 
 devscripts (2.24.4) unstable; urgency=medium
 
