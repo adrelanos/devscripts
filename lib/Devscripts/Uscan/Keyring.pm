@@ -153,7 +153,7 @@ sub new {
                 print $outkeyring $outkey
                   or
                   uscan_warn("Can't write ASCII-armored keyring to $keyring");
-                close $outkeyring;
+                close $outkeyring or uscan_warn("Failed to close $keyring");
             }
 
             uscan_warn("Generated upstream signing keyring: $keyring");
@@ -178,8 +178,8 @@ sub new {
             if ($binkey) {
                 open my $outkeyring, '>:raw', $newkeyring
                   or uscan_die("Can't write to temporary keyring $newkeyring");
-                print $outkeyring $binkey;
-                close $outkeyring;
+                print $outkeyring $binkey or uscan_die("Can't write $newkeyring");
+                close $outkeyring or uscan_die("Can't close $newkeyring");
                 $keyring = $newkeyring;
             } else {
                 uscan_die("Failed to dearmor key(s) from $keyring");
