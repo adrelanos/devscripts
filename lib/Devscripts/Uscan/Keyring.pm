@@ -140,20 +140,20 @@ sub new {
                     wait_child => 1,
                 );
             } else {
-                open INKEYRING, "<$binkeyring"
+                open my $inkeyring, '<', $binkeyring
                   or uscan_warn(
                     "Can't open $binkeyring to read deprecated binary keyring"
                   );
-                read INKEYRING, my $keycontent, -s INKEYRING;
-                close INKEYRING;
-                open OUTKEYRING, ">$keyring"
+                read $inkeyring, my $keycontent, -s $inkeyring;
+                close $inkeyring;
+                open my $outkeyring, '>', $keyring
                   or uscan_warn(
                     "Can't open $keyring for writing ASCII-armored keyring");
                 my $outkey = _pgp_armor_data('PUBLIC KEY BLOCK', $keycontent);
-                print OUTKEYRING $outkey
+                print $outkeyring $outkey
                   or
                   uscan_warn("Can't write ASCII-armored keyring to $keyring");
-                close OUTKEYRING;
+                close $outkeyring;
             }
 
             uscan_warn("Generated upstream signing keyring: $keyring");
@@ -170,16 +170,16 @@ sub new {
         {    # binary keyring is only necessary for gpgv:
             my $pgpworkdir = tempdir(CLEANUP => 1);
             my $newkeyring = "$pgpworkdir/upstream-signing-key.pgp";
-            open INKEYRING, '<', $keyring
+            open my $inkeyring, '<', $keyring
               or uscan_die("Can't open keyring file $keyring");
-            read INKEYRING, my $keycontent, -s INKEYRING;
-            close INKEYRING;
+            read $inkeyring, my $keycontent, -s $inkeyring;
+            close $inkeyring;
             my $binkey = _pgp_unarmor_data('PUBLIC KEY BLOCK', $keycontent);
             if ($binkey) {
-                open OUTKEYRING, '>:raw', $newkeyring
+                open my $outkeyring, '>:raw', $newkeyring
                   or uscan_die("Can't write to temporary keyring $newkeyring");
-                print OUTKEYRING $binkey;
-                close OUTKEYRING;
+                print $outkeyring $binkey;
+                close $outkeyring;
                 $keyring = $newkeyring;
             } else {
                 uscan_die("Failed to dearmor key(s) from $keyring");
