@@ -1866,12 +1866,14 @@ Instead of symlinking as described above, rename the downloaded files.
 
 =item B<--repack>
 
-After having downloaded an lzma tar, xz tar, bzip tar, gz tar, zip, jar, xpi,
-zstd archive, repack it to the specified compression (see B<--compression>).
+After having downloaded an lzma tar, xz tar, bzip tar, gz tar, lz tar, zip, jar,
+xpi, zstd archive, repack it to the specified compression
+(see B<--compression>).
 
 The unzip package must be installed in order to repack zip, jar, and xpi
 archives, the xz-utils package must be installed to repack lzma or xz tar
-archives, and zstd must be installed to repack zstd archives.
+archives, zstd must be installed to repack zstd archives, and lzip must be
+installed to repack lz tar archives.
 
 =item B<--compression> [ B<gzip> | B<bzip2> | B<lzma> | B<xz> ]
 

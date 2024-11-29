@@ -16,7 +16,7 @@ use constant default_compression => 'xz';
 # tgz
 # tar\.bz2
 # tbz2?
-# tar\.lzma
+# tar\.lz(?:ma)?
 # tlz(?:ma?)?
 # tar\.xz
 # txz
@@ -26,7 +26,7 @@ use constant default_compression => 'xz';
 # tar.zstd
 # END
 use constant tar_regex =>
-  qr/t(?:ar(?:\.(?:[gx]z|lzma|bz2|Z)|.zstd?)?|lz(?:ma?)?|[gx]z|bz2?)$/;
+  qr/t(?:ar(?:\.(?:lz(?:ma)?|[gx]z|bz2|Z)|.zstd?)?|lz(?:ma?)?|[gx]z|bz2?)$/;
 
 extends 'Devscripts::Config';
 
