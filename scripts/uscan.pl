@@ -1382,7 +1382,8 @@ In this case, the main source has to be declared as "group":
     https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ checksum
 
 The "checksum" is made up of the separate sum of each number composing the
-component versions.  Following is an example with 3 components whose versions
+component versions and prefixed with ~cs (short for checksum).  Following is an
+example with 3 components whose versions
 are "1.2.4", "2.0.1" and "10.0", with the main tarball having version "2.0.6":
 
   Main: 2.0.6
