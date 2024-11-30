@@ -557,14 +557,13 @@ END
     expected_files=$(LC_ALL=C sort <<END
 $expected_files_after_removal
 foo-0.1/vendor/
-foo-0.1/vendor/a-subdir/
 foo-0.1/vendor/includeme/
 foo-0.1/vendor/includeme/important.go
 END
 )
 
 	run_mk_origtargz foo "$expected_stderr_after_removal" \
-		"Successfully repacked ../foo-0.1.tar.gz as ../foo_0.1.orig.tar.xz, deleting 21 files from it." \
+		"Successfully repacked ../foo-0.1.tar.gz as ../foo_0.1.orig.tar.xz, deleting 22 files from it." \
 		 ../foo-0.1.tar.gz
 	assertTrue "result does not exist" "[ -e $TMPDIR/foo_0.1.orig.tar.xz ]"
 	assertType application/xz $TMPDIR/foo_0.1.orig.tar.xz
