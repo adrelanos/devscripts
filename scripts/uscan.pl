@@ -176,6 +176,21 @@ I<< <spkg>_<oversion>.orig-bar.tar.gz >>:
   Copyright: ...
   ...
 
+The F<debian/copyright> file may also contain B<Files-Included> and
+B<Files-Included->I<component> stanzas which include files that were
+previously excluded. This is useful to exclude most but not all files
+in a directory:
+
+  Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+  Files-Excluded: vendor-dir
+  Files-Included:
+   vendor-dir/directory/to/keep
+   vendor-dir/*/file-to-keep
+
+  Files: *
+  Copyright: ...
+  ...
+
 See mk-origtargz(1).
 
 =head1 KEYRING FILE EXAMPLES
