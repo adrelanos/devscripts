@@ -127,14 +127,14 @@ And now, in alphabetical order, the scripts:
 
 - debrsign: This transfers a .changes/.dsc pair to a remote machine for
   signing, and runs debsign on the remote machine over an SSH connection.
-  [gnupg | gnupg2, debian-keyring, ssh-client]
+  [gnupg, debian-keyring, ssh-client]
 
 - debsign: Use GNU Privacy Guard to sign the changes (and possibly dsc)
   files created by running dpkg-buildpackage with no-sign options.  Useful
   if you are building a package on a remote machine and wish to sign it on
   a local one.  This script is capable of automatically downloading the
-  .changes and .dsc files from a remote machine. [gnupg |gnupg2,
-  debian-keyring, ssh-client]*
+  .changes and .dsc files from a remote machine. [gnupg, debian-keyring,
+  ssh-client]*
 
 - debsnap: grab packages from https://snapshot.debian.org [libwww-perl,
   libjson-perl]
@@ -143,7 +143,7 @@ And now, in alphabetical order, the scripts:
   avoid problems with insufficient permissions and wrong paths etc.
   Debuild will set up the proper environment for building a package.
   Debuild will also run lintian to check that the package does not
-  have any major policy violations. [lintian, gnupg | gnupg2]*
+  have any major policy violations. [lintian, gnupg]*
 
 - deb-janitor: command-line client for interacting with the Debian Janitor.
 
@@ -178,7 +178,7 @@ And now, in alphabetical order, the scripts:
 - dscextract: extract a single file from a Debian source package. [patchutils]
 
 - dscverify: check the signature and MD5 sums of a dsc file against the most
-  current Debian keyring on your system. [gnupg | gnupg2, debian-keyring]
+  current Debian keyring on your system. [gnupg, debian-keyring]
 
 - edit-patch: add/edit a patch for a source package and commit the changes.
   [quilt]
@@ -280,11 +280,10 @@ And now, in alphabetical order, the scripts:
 - whodepends: check which maintainers' packages depend on a package.
 
 - who-permits-upload: Retrieve information about Debian Maintainer access
-  control lists. [gnupg | gnupg2, libencode-locale-perl, libwww-perl,
-  debian-keyring]
+  control lists. [gnupg, libencode-locale-perl, libwww-perl, debian-keyring]
 
 - who-uploads: determine the most recent uploaders of a package to the Debian
-  archive. [gnupg | gnupg2, debian-keyring, debian-maintainers, wget]
+  archive. [gnupg, debian-keyring, debian-maintainers, wget]
 
 - wnpp-alert: list installed packages which are orphaned or up for adoption.
   [wget | curl]

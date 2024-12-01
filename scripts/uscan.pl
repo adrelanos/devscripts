@@ -1552,7 +1552,7 @@ servers.  You must verify the downloaded OpenPGP key using its full fingerprint
 value which you know is the trusted one.
 
 The armored keyring file F<debian/upstream/signing-key.asc> can be created by
-using the B<gpg> (or B<gpg2>) command as follows.
+using the B<gpg> command as follows.
 
   $ gpg --recv-keys "C77E2D6872543FAF"
   ...

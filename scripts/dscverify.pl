@@ -44,7 +44,7 @@ my $start_dir            = cwd;
 my $verify_sigs          = 1;
 my $use_default_keyrings = 1;
 my $verbose              = 0;
-my $havegpg              = first { find_command($_) } qw(gpg2 gpg);
+my $havegpg              = first { find_command($_) } qw(gpg);
 
 sub usage {
     print <<"EOF";

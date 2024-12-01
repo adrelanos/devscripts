@@ -75,11 +75,7 @@ VARS="WHOUPLOADS_KEYRINGS WHOUPLOADS_MAXUPLOADS WHOUPLOADS_DATE"
 GPG=gpg
 if ! command -v $GPG > /dev/null; then
     echo "$GPG missing"
-    GPG=gpg2
-    if  ! command -v $GPG > /dev/null; then
-	echo "$GPG missing"
-	exit 1
-    fi
+    exit 1
 fi
 
 if [ "$1" = "--no-conf" -o "$1" = "--noconf" ]; then

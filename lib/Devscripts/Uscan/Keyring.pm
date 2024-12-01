@@ -117,7 +117,7 @@ sub _pgp_armor_data {
 sub new {
     my ($class) = @_;
     my $keyring;
-    my $havegpgv = first { find_command($_) } qw(gpgv2 gpgv);
+    my $havegpgv = first { find_command($_) } qw(gpgv);
     my $havesopv = first { find_command($_) } qw(sopv);
     my $havesop
       = first { find_command($_) } qw(sqop rsop pgpainless-cli gosop);
