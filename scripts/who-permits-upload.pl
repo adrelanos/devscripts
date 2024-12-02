@@ -74,7 +74,7 @@ Display a usage summary and exit.
 
 =item B<--keyring=>I<keyring>, B<-s> I<keyring>
 
-Use the supplied GnuPG keyrings to look-up GPG fingerprints from the DM permission
+Use the supplied OpenPGP keyrings to look-up OpenPGP fingerprints from the DM permission
 file. When not present, the default Debian Developer and Maintainer keyrings are used
 (I</usr/share/keyrings/debian-keyring.gpg> and
 I</usr/share/keyrings/debian-maintainers.gpg>, installed by the I<debian-keyring>

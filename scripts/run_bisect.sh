@@ -54,8 +54,8 @@ components=$6
 #
 #  - Acquire::Check-Valid-Until "false" allows Release files with an expired
 #    Valid-Until dates
-#  - Apt::Key::gpgvcommand allows expired GPG keys
-#  - Apt::Hashes::SHA1::Weak "yes" allows GPG keys with weak SHA1 signature
+#  - Apt::Key::gpgvcommand allows expired OpenPGP keys
+#  - Apt::Hashes::SHA1::Weak "yes" allows OpenPGP keys with weak SHA1 signature
 #  - /usr/share/keyrings lets apt use debian-archive-removed-keys.gpg
 #  - /usr/share/mmdebstrap/hooks/jessie-or-older performs some setup that is
 #    only required for Debian Jessie or older
