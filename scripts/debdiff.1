@@ -132,6 +132,17 @@ behaviour, so only the basename of the file is considered:
 in particular, \fB--exclude='*.patch'\fR will work, but
 \fB--exclude='debian/patches/*'\fR will have no practical effect.
 .TP
+.B \-\-no\-check
+Do no check signatures and checksums before unpacking the source archives.
+This is intended to be used when the caller has guaranteed the provenance
+of the source package,
+for example when a package manager downloads the source package from a
+repository with metadata indices that contain signatures and checksums that
+get rotated and updated so that it is guaranteed to be already validated
+before we extract the source package.
+
+Supported since 2.25.27.
+.TP
 .B \-\-diffstat
 Include the result of \fBdiffstat\fR before the generated diff.
 .TP
@@ -213,6 +224,13 @@ If this is set to \fIyes\fR, then it is the same as the
 .B DEBDIFF_WDIFF_OPT
 This option will be passed to \fBwdiff\fR; it should be one of
 \fB\-p\fR, \fB\-l\fR or \fB\-t\fR.
+.TP
+.B DEBDIFF_CHECK_SOURCE
+If this is set to \fIno\fR,
+then it is the same as the \fB\-\-no\-check\fR command line parameter
+being used.
+
+Supported since 2.25.27.
 .TP
 .B DEBDIFF_SHOW_DIFFSTAT
 If this is set to \fIyes\fR, then it is the same as the
