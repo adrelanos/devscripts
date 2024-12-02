@@ -108,7 +108,7 @@ sub new {
     my $keyring;
     my $havegpgv = first { which $_ } qw(gpgv2 gpgv);
     my $havesopv = first { which $_ } qw(sopv);
-    my $havesop = first { which $_ } qw(sqop rsop pgpainless-cli gosop);
+    my $havesop  = first { which $_ } qw(sqop rsop pgpainless-cli gosop);
     uscan_die("Please install a sopv variant.")
       unless (defined $havegpgv or defined $havesopv);
 
@@ -179,7 +179,8 @@ sub new {
             if ($binkey) {
                 open my $outkeyring, '>:raw', $newkeyring
                   or uscan_die("Can't write to temporary keyring $newkeyring");
-                print $outkeyring $binkey or uscan_die("Can't write $newkeyring");
+                print $outkeyring $binkey
+                  or uscan_die("Can't write $newkeyring");
                 close $outkeyring or uscan_die("Can't close $newkeyring");
                 $keyring = $newkeyring;
             } else {
@@ -195,7 +196,7 @@ sub new {
     my $self = bless {
         keyring => $keyring,
         gpgv    => $havegpgv,
-        sopv     => $havesopv,
+        sopv    => $havesopv,
     }, $class;
     return $self;
 }
@@ -231,8 +232,8 @@ sub verifyv {
     uscan_verbose("Verifying OpenPGP signature $sigfile for $base");
     if ($self->{sopv}) {
         spawn(
-            exec       => [$self->{sopv}, 'verify', $sigfile, $self->{keyring}],
-            from_file  => $base,
+            exec      => [$self->{sopv}, 'verify', $sigfile, $self->{keyring}],
+            from_file => $base,
             wait_child => 1
         ) or uscan_die("OpenPGP signature did not verify.");
     } else {
