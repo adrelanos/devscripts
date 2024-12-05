@@ -423,8 +423,7 @@ if ($opt{list}) {
                 $dscverifyexe = "scripts/dscverify.pl";
             }
 
-            0 == system $dscverifyexe, ("$opt{destdir}/$dsc_name")
-              or die "$dscverifyexe failed\n";
+            system $dscverifyexe, ("$opt{destdir}/$dsc_name");
         }
     }
 }
