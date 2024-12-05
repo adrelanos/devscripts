@@ -677,7 +677,10 @@ if ($builder eq "none") {
     push @cmd, "--bd-uninstallable-explainer=";
 
     if ($custom_build_path) {
-        push @cmd, "--build-path=$custom_build_path";
+        my @dirs       = File::Spec->splitdir($custom_build_path);
+        my $build_path = File::Spec->catdir(@dirs[0 .. $#dirs - 1]);
+        push @cmd, "--build-path=$build_path";
+        push @cmd, "--dsc-dir=$dirs[-1]";
     }
     push @cmd, (File::Spec->rel2abs($dsc_fname));
     print((join " ", @cmd) . "\n");
