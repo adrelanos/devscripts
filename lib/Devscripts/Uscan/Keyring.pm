@@ -4,8 +4,8 @@ use strict;
 use Devscripts::Uscan::Output;
 use Devscripts::Uscan::Utils;
 use Dpkg::IPC;
+use Dpkg::Path qw/find_command/;
 use File::Copy qw/copy move/;
-use File::Which;
 use File::Path qw/make_path remove_tree/;
 use File::Temp qw/tempfile tempdir/;
 use List::Util qw/first/;
@@ -117,9 +117,10 @@ sub _pgp_armor_data {
 sub new {
     my ($class) = @_;
     my $keyring;
-    my $havegpgv = first { which $_ } qw(gpgv2 gpgv);
-    my $havesopv = first { which $_ } qw(sopv);
-    my $havesop  = first { which $_ } qw(sqop rsop pgpainless-cli gosop);
+    my $havegpgv = first { find_command($_) } qw(gpgv2 gpgv);
+    my $havesopv = first { find_command($_) } qw(sopv);
+    my $havesop
+      = first { find_command($_) } qw(sqop rsop pgpainless-cli gosop);
     uscan_die("Please install a sopv variant.")
       unless (defined $havegpgv or defined $havesopv);
 
