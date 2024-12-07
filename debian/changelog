@@ -1,9 +1,36 @@
-devscripts (2.24.6) UNRELEASED; urgency=medium
+devscripts (2.24.6) unstable; urgency=medium
 
-  * Start 2.24.6 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Jochen Sprickerhof ]
+  * debrebuild: fix build path. Closes: #1089087.
 
- -- Holger Levsen <holger@debian.org>  Thu, 28 Nov 2024 11:06:48 +0100
+  [ Daniel Kahn Gillmor ]
+  * Uscan/Keyring.pm:
+    - gpgv can use /dev/null for homedir.
+    - add helper functions for OpenPGP ASCII Armor.
+    - adopt Guillem Jover's suggested improvements for perl.
+    - remove dependency on /usr/bin/gpg.
+    - add OpenPGP verification support for sop. Closes: #1010955.
+    - clean up perl nits. (thanks, Guillem Jover!)
+    - clean up references to RFC 9580.
+    - avoid bareword constructions (thanks, Guillem.)
+    - check results of writing and closing.
+    - rely on sopv instead of sop, except for "sop armor".
+    - perltidy.
+  * d/control and README, documented uscan depends:
+    - remove gnupg from dependency annotations, encourage sop.
+    - use the sopv alternatives, rather than enumerate sopv's implementations.
+
+  [ Guillem Jover ]
+  * scripts/Makefile: Use dpkg-vendor directly instead of including
+    dpkg/mk/vendor.mk. Closes: #1079186.
+
+  [ Jacob Mealey ]
+  * wnpp-alert: fix typo in --help output.
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Sat, 07 Dec 2024 13:41:53 +0100
 
 devscripts (2.24.5) unstable; urgency=medium
 
