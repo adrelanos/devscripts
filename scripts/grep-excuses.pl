@@ -318,10 +318,10 @@ sub grep_autoremovals () {
 
 grep_autoremovals() if $do_autoremovals;
 
-require_friendly qw(YAML::Syck);
+require_friendly qw(YAML::XS);
 {
     no warnings 'once';
-    $YAML::Syck::LoadBlessed = 0;
+    $YAML::XS::LoadBlessed = 0;
 }
 
 print DEBUG "Fetching $url\n";
@@ -364,7 +364,7 @@ sub print_migration_excuse_info ($;$) {
     }
 }
 
-my $excuses = YAML::Syck::Load($yaml);
+my $excuses = YAML::XS::Load($yaml);
 for my $source (@{ $excuses->{sources} }) {
     if (
         $source->{'item-name'} eq $string

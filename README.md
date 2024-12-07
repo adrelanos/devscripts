@@ -190,7 +190,7 @@ And now, in alphabetical order, the scripts:
   libstring-shellquote-perl, libtry-tiny-perl]
 
 - grep-excuses: grep britney's excuses to find out what is happening to your
-  packages. [libdbd-pg-perl, libterm-size-perl, libyaml-syck-perl, wget, w3m]
+  packages. [libdbd-pg-perl, libterm-size-perl, libyaml-libyaml-perl, wget, w3m]
 
 - hardening-check: report the hardening characteristics of a set of binaries.
 
@@ -258,7 +258,7 @@ And now, in alphabetical order, the scripts:
 
 - transition-check: Check a list of source packages for involvement in
   transitions for which uploads to unstable are currently blocked.
-  [libwww-perl, libyaml-syck-perl]
+  [libwww-perl, libyaml-libyaml-perl]
 
 - uscan: Automatically scan for and download upstream updates.  Uscan can
   also call a program such as uupdate to attempt to update the Debianised
