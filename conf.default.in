@@ -171,7 +171,7 @@
 # When appending to a multiple-maintainer changelog, if there are
 # existing changes made by the current maintainer, should new
 # changelog entries be appended to the existing entries?
-# DEBCHANGE_MULTIMAINT_MERGE=no
+# DEBCHANGE_MULTIMAINT_MERGE=yes
 #
 # When appending entries to the changelog, should the trailer line
 # be maintained as-is?
@@ -621,4 +621,3 @@
 ##### wnpp-check
 #
 # No variables currently
-
