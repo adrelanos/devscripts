@@ -135,7 +135,7 @@ devscripts (2.24.2) unstable; urgency=medium
       with only a single call to dose-ceve.
     - components other than 'main' also need 'main' being part of the binary
       package set for correct rdep computation.
-  * scripts/reproducible-check: make black happy.
+  * scripts/reproducible-check: make black happy. Closes: #1064707.
   * debftbfs: add a new script which lists source packages which have FTBFS
     bugs filed against them and prints them with the bug number and title.
 
