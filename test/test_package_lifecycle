@@ -70,7 +70,7 @@ oneTimeSetUp () {
 	    --output $PUBLIC_KEYRING --dearmor $PUBLIC_KEY
 
 	$GPG --homedir "$GPGHOME" --no-options -q --batch --no-default-keyring \
-	    --secret-keyring $PRIVATE_KEYRING --default-key 72543FAF \
+	    --default-key 72543FAF \
 	    --list-keys --verbose
 
 	mkdir -p ${WORKDIR}/package_lifecycle/test/debian/source

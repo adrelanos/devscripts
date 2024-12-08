@@ -96,7 +96,6 @@ makeTarBall () {
 		chronic_sh $GPG
 		--homedir "$GPGHOME"
 		--no-options -q --batch --no-default-keyring
-		--secret-keyring "$PRIVATE_KEYRING"
 		--default-key 72544FAF
 		--detach-sign
 	)

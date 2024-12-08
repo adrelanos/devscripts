@@ -86,8 +86,7 @@ oneTimeSetUp () {
 
     echo "Using test OpenPGP key:"
     $GPG --homedir "$GPGHOME" --no-options -q --batch --no-default-keyring \
-        --secret-keyring "$PRIVATE_KEYRING" --default-key \
-        CF218F0E7EABF584B7E20402C77E2D6872543FAF \
+        --default-key CF218F0E7EABF584B7E20402C77E2D6872543FAF \
         --list-keys --verbose
 
     export GNUPGHOME=$GPGHOME

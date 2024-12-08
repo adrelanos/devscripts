@@ -208,17 +208,17 @@ makeUpstreamTar() {
     case "${SIGMODE:-}" in  # undefined SIGMODE → no sig
         ASC) # make $NEWTAR.asc
             $GPG --homedir "$GPGHOME" --no-options -q --batch --no-default-keyring \
-                --secret-keyring $PRIVATE_KEYRING --default-key 72543FAF \
+                --default-key 72543FAF \
                 --armor --detach-sign $NEWTAR
             ;;
         BIN) #make $NEWTAR.sig
             $GPG --homedir "$GPGHOME" --no-options -q --batch --no-default-keyring \
-                --secret-keyring $PRIVATE_KEYRING --default-key 72543FAF \
+                --default-key 72543FAF \
                 --detach-sign $NEWTAR
             ;;
         SELF) #make $NEWTAR.gpg
             $GPG --homedir "$GPGHOME" --no-options -q --batch --no-default-keyring \
-                --secret-keyring $PRIVATE_KEYRING --default-key 72543FAF \
+                --default-key 72543FAF \
                 --sign $NEWTAR
     esac
 
