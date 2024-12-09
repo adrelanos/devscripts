@@ -13,18 +13,18 @@ all: translate
 	@$(MAKE) transform
 transform: $(GEN_TR_MAN1S)
 
-translate: ../doc/devscripts.1
+translate: ../doc/devscripts.7
 	po4a --previous --no-backups --keep=0 devscripts-po4a.conf
 	touch $@
 
-clean: ../doc/devscripts.1
+clean: ../doc/devscripts.7
 	po4a --previous --rm-translations --no-backups devscripts-po4a.conf
 	rm -f $(GEN_TR_MAN1S) translate
 	rm -rf $(LANGS)
 
-../doc/devscripts.1:
-	# po4a translate and clean need ../doc/devscripts.1, rebuild it
-	$(MAKE) -C ../doc devscripts.1
+../doc/devscripts.7:
+	# po4a translate and clean need ../doc/devscripts.7, rebuild it
+	$(MAKE) -C ../doc devscripts.7
 
 %.1:: %.pl translate
 	-podchecker $<
