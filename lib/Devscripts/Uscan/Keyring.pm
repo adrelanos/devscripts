@@ -20,24 +20,35 @@ use MIME::Base64;
 # (see https://bugs.debian.org/1010955)
 
 sub _pgp_unarmor_data {
-    my ($type, $data) = @_;
+    my ($type, $data, $filename) = @_;
     # note that we ignore an incorrect or absent checksum, following the
     # guidance of
     # https://www.rfc-editor.org/rfc/rfc9580.html#section-6.1-3
 
     my $armor_regex = qr{
                           -----BEGIN\ PGP\ \Q$type\E-----[\r\t ]*\n
-                          (?:[^:]+:\ [^\n]*[\r\t ]*\n)*
+                          (?:[^:\n]+:\ [^\n]*[\r\t ]*\n)*
                           [\r\t ]*\n
                           ([a-zA-Z0-9/+\n]+={0,2})[\r\t ]*\n
                           (?:=[a-zA-Z0-9/+]{4}[\r\t ]*\n)?
                           -----END\ PGP\ \Q$type\E-----
                         }xm;
 
-    if ($data =~ m/$armor_regex/) {
-        return decode_base64($1);
+    my $blocks = 0;
+    my $binary;
+    while ($data =~ m/$armor_regex/g) {
+        $binary .= decode_base64($1);
+        $blocks++;
     }
-    return;
+    if ($blocks > 1) {
+        uscan_warn "Found multiple concatenated ASCII Armor blocks in\n"
+          . "  $filename, which is not an interoperable construct.\n"
+          . "  See <https://tests.sequoia-pgp.org/results.html#ASCII_Armor>.\n"
+          . "  Please concatenate them into a single ASCII Armor block. For example:\n"
+          . "    sq keyring merge --overwrite --output $filename \\\n"
+          . "      $filename";
+    }
+    return $binary;
 }
 
 sub _pgp_armor_checksum {
@@ -175,7 +186,8 @@ sub new {
               or uscan_die("Can't open keyring file $keyring");
             read $inkeyring, my $keycontent, -s $inkeyring;
             close $inkeyring;
-            my $binkey = _pgp_unarmor_data('PUBLIC KEY BLOCK', $keycontent);
+            my $binkey
+              = _pgp_unarmor_data('PUBLIC KEY BLOCK', $keycontent, $keyring);
             if ($binkey) {
                 open my $outkeyring, '>:raw', $newkeyring
                   or uscan_die("Can't write to temporary keyring $newkeyring");
