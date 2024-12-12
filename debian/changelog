@@ -1,9 +1,21 @@
-devscripts (2.24.7) UNRELEASED; urgency=medium
+devscripts (2.24.7) unstable; urgency=medium
 
-  * Start 2.24.7 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Guillem Jover ]
+  * Devscripts::Uscan::Keyring: Handle and warn on concatenated ASCII Armor
+    blocks. Closes: #1089548.
 
- -- Holger Levsen <holger@debian.org>  Sat, 07 Dec 2024 13:48:05 +0100
+  [ Jochen Sprickerhof ]
+  * debsnap: downgrade dscverify to a warning. Closes: #1089060.
+  * debrebuild: put dsc into the same directory as the buildinfo.
+
+  [ Lee Garrett ]
+  * Install devscripts man page to section 7.
+  * gitignore devscripts man page again.
+
+  [ Holger Levsen ]
+  * Add Closes: for #1064707 to 2.24.2 d/changelog entry.
+
+ -- Holger Levsen <holger@debian.org>  Thu, 12 Dec 2024 16:41:45 +0100
 
 devscripts (2.24.6) unstable; urgency=medium
 
