@@ -156,6 +156,7 @@ use File::Temp   qw(tempfile tempdir);
 use Dpkg::Control;
 use Dpkg::Vendor qw(get_current_vendor);
 use Dpkg::IPC;
+use Dpkg::Path qw(find_command);
 use English;
 
 my $progname = basename($0);
@@ -639,7 +640,7 @@ if (!$use_ceve and !$opt_without_ceve) {
 }
 
 if ($use_ceve) {
-    if (system('command -v grep-dctrl >/dev/null 2>&1')) {
+    if (!find_command('grep-dctrl')) {
         die
 "$progname: Fatal error. grep-dctrl is not available.\nPlease install the 'dctrl-tools' package.\n";
     }

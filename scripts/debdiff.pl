@@ -19,6 +19,7 @@ use strict;
 use warnings;
 use Cwd;
 use Dpkg::IPC;
+use Dpkg::Path qw(find_command);
 use File::Copy qw(cp move);
 use File::Basename;
 use File::Spec;
@@ -634,12 +635,9 @@ if ($type eq 'deb') {
     }
 
     # Do we have interdiff?
-    system("command -v interdiff >/dev/null 2>&1");
-    my $use_interdiff = ($? == 0) ? 1 : 0;
-    system("command -v diffstat >/dev/null 2>&1");
-    my $have_diffstat = ($? == 0) ? 1 : 0;
-    system("command -v wdiff >/dev/null 2>&1");
-    my $have_wdiff = ($? == 0) ? 1 : 0;
+    my $use_interdiff = !!find_command('interdiff');
+    my $have_diffstat = !!find_command('diffstat');
+    my $have_wdiff    = !!find_command('wdiff');
 
     my ($fh, $filename) = tempfile(
         "debdiffXXXXXX",
@@ -1067,7 +1065,7 @@ if (defined $singledeb[1] and defined $singledeb[2]) {
 
 exit $exit_status unless (@CommonDebs > 0) and $compare_control;
 
-unless (system("command -v wdiff >/dev/null 2>&1") == 0) {
+if (!find_command('wdiff')) {
     warn "Can't compare control files; wdiff package not installed\n";
     exit $exit_status;
 }

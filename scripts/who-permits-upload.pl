@@ -19,6 +19,7 @@
 
 use strict;
 use Dpkg::Control;
+use Dpkg::Path qw(find_command);
 use LWP::UserAgent;
 use Encode::Locale;
 use Encode;
@@ -35,8 +36,7 @@ our $DM_URL = "https://ftp-master.debian.org/dm.txt";
 our $KEYRING
   = "/usr/share/keyrings/debian-keyring.gpg:/usr/share/keyrings/debian-maintainers.gpg";
 our $TYPE = "package";
-our $GPG  = first { !system('sh', '-c', "command -v $_ >/dev/null 2>&1") }
-  qw(gpg2 gpg);
+our $GPG  = first { find_command($_) } qw(gpg2 gpg);
 our ($HELP, @ARGUMENTS, @DM_DATA, %GPG_CACHE);
 
 binmode STDIN,  ':encoding(console_in)';

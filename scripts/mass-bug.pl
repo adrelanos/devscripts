@@ -162,7 +162,8 @@ use warnings;
 use Getopt::Long qw(:config bundling permute no_getopt_compat);
 use Text::Wrap;
 use File::Basename;
-use POSIX qw(locale_h strftime);
+use Dpkg::Path qw(find_command);
+use POSIX      qw(locale_h strftime);
 
 setlocale(LC_TIME, "C");    # so that strftime is locale independent
 
@@ -264,7 +265,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
             warn
 "BTS_SENDMAIL_COMMAND contained funny characters: $cmd\nReverting to default value /usr/sbin/sendmail\n";
             $config_vars{'BTS_SENDMAIL_COMMAND'} = '/usr/sbin/sendmail';
-        } elsif (system("command -v $cmd >/dev/null 2>&1") != 0) {
+        } elsif (!find_command($cmd)) {
             warn
 "BTS_SENDMAIL_COMMAND $cmd could not be executed.\nReverting to default value /usr/sbin/sendmail\n";
             $config_vars{'BTS_SENDMAIL_COMMAND'} = '/usr/sbin/sendmail';
@@ -369,7 +370,7 @@ EOM
               or die "$progname: error running sendmail: $!\n";
         }
     } else {    # No $from
-        unless (system("command -v mail >/dev/null 2>&1") == 0) {
+        if (!find_command('mail')) {
             die
 "$progname: You need to either specify an email address (say using DEBEMAIL)\n or have the mailx/mailutils package installed to send mail!\n";
         }
@@ -461,7 +462,7 @@ if ($opt_sendmail) {
             warn
 "--sendmail command contained funny characters: $cmd\nReverting to default value $sendmailcmd\n";
             undef $opt_sendmail;
-        } elsif (system("command -v $cmd >/dev/null 2>&1") != 0) {
+        } elsif (!find_command($cmd)) {
             warn
 "--sendmail command $cmd could not be executed.\nReverting to default value $sendmailcmd\n";
             undef $opt_sendmail;

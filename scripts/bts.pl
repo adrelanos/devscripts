@@ -57,7 +57,8 @@ use IO::File;
 use IO::Handle;
 use Devscripts::DB_File_Lock;
 use Devscripts::Debbugs;
-use Fcntl qw(O_RDWR O_RDONLY O_CREAT F_SETFD);
+use Dpkg::Path qw(find_command);
+use Fcntl      qw(O_RDWR O_RDONLY O_CREAT F_SETFD);
 use Getopt::Long;
 use Encode;
 # Need support for ; as query param separator
@@ -549,7 +550,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
         unless ($cmd =~ /^~?[A-Za-z0-9_\-\+\.\/]*$/) {
             die
 "BTS_SENDMAIL_COMMAND contained funny characters: $cmd\nPlease fix the configuration file.\n";
-        } elsif (system("command -v $cmd >/dev/null 2>&1") != 0) {
+        } elsif (!find_command($cmd)) {
             die
 "BTS_SENDMAIL_COMMAND $cmd could not be executed.\nPlease fix the configuration file.\n";
         }
@@ -686,7 +687,7 @@ if ($opt_sendmail) {
         my $cmd = (split ' ', $opt_sendmail)[0];
         unless ($cmd =~ /^~?[A-Za-z0-9_\-\+\.\/]*$/) {
             die "--sendmail command contained funny characters: $cmd\n";
-        } elsif (system("command -v $cmd >/dev/null 2>&1") != 0) {
+        } elsif (!find_command($cmd)) {
             die "--sendmail command $cmd could not be executed.\n";
         }
     }
@@ -2956,7 +2957,7 @@ sub mailto {
     if (defined($from) || $noaction) {
         send_mail($from, $to, '', $subject, $body);
     } else {    # No $from
-        unless (system("command -v mailx >/dev/null 2>&1") == 0) {
+        if (!find_command('mailx')) {
             die
 "$progname: You need to either specify an email address (say using DEBEMAIL)\nor have the bsd-mailx package (or another package providing mailx) installed\nto send mail!\n";
         }
