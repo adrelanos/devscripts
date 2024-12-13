@@ -30,7 +30,7 @@
 package Pod::BTS;
 use strict;
 
-use base qw(Pod::Text);
+use parent qw(Pod::Text);
 
 sub cmd_i { return '<' . $_[2] . '>' }
 
