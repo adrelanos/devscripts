@@ -1,9 +1,16 @@
-devscripts (2.24.8) UNRELEASED; urgency=medium
+devscripts (2.24.8) unstable; urgency=medium
 
-  * Start 2.24.8 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Guillem Jover ]
+  * debsign: Ensure future GnuPG interop by forcing OpenPGP compliant behavior.
+    Closes: #1070197.
 
- -- Holger Levsen <holger@debian.org>  Thu, 12 Dec 2024 16:46:08 +0100
+  [ Gioele Barabucci ]
+  * wrap-and-sort: Sort build-system packages first. Closes: #1049943.
+  * test/test_wrap-and-sort:
+    - Allow testing parameters.
+    - Test that build systems are listed first.
+
+ -- Holger Levsen <holger@debian.org>  Wed, 18 Dec 2024 13:52:45 +0100
 
 devscripts (2.24.7) unstable; urgency=medium
 
