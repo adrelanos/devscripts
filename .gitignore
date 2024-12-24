@@ -67,8 +67,6 @@ scripts/debsign
 scripts/debsnap
 scripts/debuild
 scripts/dep3changelog
-scripts/desktop2menu
-scripts/desktop2menu.1
 scripts/devscripts.chdist
 scripts/devscripts.debchange
 scripts/devscripts.debsign

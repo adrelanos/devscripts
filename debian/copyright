@@ -196,11 +196,6 @@ Files: scripts/dep3changelog.pl
 Copyright: 2010, Steve Langasek <vorlon@debian.org>
 License: GPL-2+
 
-Files: scripts/desktop2menu.pl
-Copyright: 2007, Sune Vuorela <debian@pusling.com>
- 2007, Adam D. Barratt <adam@adam-barratt.org.uk>
-License: GPL-2+
-
 Files: scripts/devscripts/proxy.py
 Copyright: 2024 Johannes Schauer Marin Rodrigues <josch@debian.org>
 License: Expat

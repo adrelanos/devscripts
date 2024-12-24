@@ -171,9 +171,6 @@ And now, in alphabetical order, the scripts:
 
 - dep3changelog: generate a changelog entry from a DEP3-style patch header.
 
-- desktop2menu: given a freedesktop.org desktop file, generate a skeleton
-  for a menu file. [libfile-desktopentry-perl]
-
 - dget: Downloads Debian source and binary packages. Point at a .changes or
   .dsc to download all references files. Specify a package name to download
   it from the configured apt repository. [wget | curl]
