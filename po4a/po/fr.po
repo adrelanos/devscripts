@@ -14,7 +14,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
-"POT-Creation-Date: 2024-12-05 14:26+0000\n"
+"POT-Creation-Date: 2024-12-25 16:04+0000\n"
 "PO-Revision-Date: 2024-09-12 13:37+0400\n"
 "Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -87,11 +87,10 @@ msgstr "DEBIAN"
 #: ../scripts/debdiff-apply.1:17 ../scripts/debi.1:2 ../scripts/debrepro.pod:1
 #: ../scripts/debrelease.1:2 ../scripts/deb-why-removed.pl:196
 #: ../scripts/debrsign.1:2 ../scripts/debsign.1:2 ../scripts/debsnap.1:3
-#: ../scripts/debuild.1:2 ../scripts/desktop2menu.pl:24
-#: ../scripts/dep3changelog.1:2 ../doc/devscripts.7:2 ../scripts/dget.pl:571
-#: ../scripts/diff2patches.1:2 ../scripts/dpkg-depcheck.1:2
-#: ../scripts/dpkg-genbuilddeps.1:2 ../doc/edit-patch.1:2
-#: ../scripts/dscextract.1:2 ../scripts/dscverify.1:2
+#: ../scripts/debuild.1:2 ../scripts/dep3changelog.1:2 ../doc/devscripts.7:2
+#: ../scripts/dget.pl:571 ../scripts/diff2patches.1:2
+#: ../scripts/dpkg-depcheck.1:2 ../scripts/dpkg-genbuilddeps.1:2
+#: ../doc/edit-patch.1:2 ../scripts/dscextract.1:2 ../scripts/dscverify.1:2
 #: ../scripts/getbuildlog.1:2 ../scripts/git-deborig.pl:20
 #: ../scripts/grep-excuses.1:2 ../scripts/hardening-check.pl:521
 #: ../scripts/list-unreleased.1:2 ../scripts/ltnu.pod:1
@@ -130,8 +129,7 @@ msgstr ""
 #: ../scripts/debdiff-apply.1:20 ../scripts/debi.1:4 ../scripts/debrepro.pod:5
 #: ../scripts/debrelease.1:4 ../scripts/deb-why-removed.pl:200
 #: ../scripts/debrsign.1:4 ../scripts/debsign.1:4 ../scripts/debsnap.1:6
-#: ../scripts/debuild.1:4 ../scripts/desktop2menu.pl:28
-#: ../scripts/dep3changelog.1:4 ../scripts/dget.pl:575
+#: ../scripts/debuild.1:4 ../scripts/dep3changelog.1:4 ../scripts/dget.pl:575
 #: ../scripts/dpkg-depcheck.1:4 ../scripts/dpkg-genbuilddeps.1:4
 #: ../doc/edit-patch.1:6 ../scripts/dscextract.1:4 ../scripts/dscverify.1:4
 #: ../scripts/getbuildlog.1:4 ../scripts/git-deborig.pl:24
@@ -171,10 +169,10 @@ msgstr "B<annotate-output> [I<options>] [--] I<programme> [I<paramètres> ...]"
 #: ../scripts/debrelease.1:6 ../scripts/deb-reversion.dbk:82
 #: ../scripts/deb-why-removed.pl:204 ../scripts/debrsign.1:7
 #: ../scripts/debsign.1:6 ../scripts/debsnap.1:14 ../scripts/debuild.1:10
-#: ../scripts/desktop2menu.pl:34 ../scripts/dep3changelog.1:6
-#: ../doc/devscripts.7:4 ../scripts/dget.pl:585 ../scripts/diff2patches.1:10
-#: ../scripts/dpkg-depcheck.1:6 ../scripts/dpkg-genbuilddeps.1:6
-#: ../doc/edit-patch.1:11 ../scripts/dscextract.1:6 ../scripts/dscverify.1:6
+#: ../scripts/dep3changelog.1:6 ../doc/devscripts.7:4 ../scripts/dget.pl:585
+#: ../scripts/diff2patches.1:10 ../scripts/dpkg-depcheck.1:6
+#: ../scripts/dpkg-genbuilddeps.1:6 ../doc/edit-patch.1:11
+#: ../scripts/dscextract.1:6 ../scripts/dscverify.1:6
 #: ../scripts/getbuildlog.1:8 ../scripts/git-deborig.pl:28
 #: ../scripts/grep-excuses.1:6 ../scripts/hardening-check.pl:532
 #: ../scripts/list-unreleased.1:6 ../scripts/ltnu.pod:13
@@ -554,19 +552,18 @@ msgstr ""
 #: ../scripts/debdiff.1:259 ../scripts/debi.1:133 ../scripts/debrepro.pod:175
 #: ../scripts/debrelease.1:136 ../scripts/deb-reversion.dbk:292
 #: ../scripts/debrsign.1:70 ../scripts/debsign.1:144 ../scripts/debuild.1:459
-#: ../scripts/desktop2menu.pl:52 ../scripts/dep3changelog.1:26
-#: ../scripts/dget.pl:754 ../scripts/diff2patches.1:48
-#: ../scripts/dpkg-genbuilddeps.1:36 ../scripts/dscextract.1:32
-#: ../scripts/dscverify.1:83 ../scripts/getbuildlog.1:41
-#: ../scripts/git-deborig.pl:83 ../scripts/grep-excuses.1:63
-#: ../scripts/hardening-check.pl:668 ../scripts/list-unreleased.1:21
-#: ../scripts/manpage-alert.1:28 ../scripts/mass-bug.pl:566
-#: ../scripts/mergechanges.1:28 ../scripts/mk-build-deps.pl:141
-#: ../scripts/mk-origtargz.pl:213 ../scripts/namecheck.pl:24
-#: ../scripts/nmudiff.1:125 ../scripts/origtargz.pl:166
-#: ../scripts/plotchangelog.1:126 ../scripts/pts-subscribe.1:56
-#: ../scripts/rc-alert.1:125 ../scripts/rmadison.pl:408
-#: ../scripts/salsa.pl:1097 ../scripts/svnpath.pl:96
+#: ../scripts/dep3changelog.1:26 ../scripts/dget.pl:754
+#: ../scripts/diff2patches.1:48 ../scripts/dpkg-genbuilddeps.1:36
+#: ../scripts/dscextract.1:32 ../scripts/dscverify.1:83
+#: ../scripts/getbuildlog.1:41 ../scripts/git-deborig.pl:83
+#: ../scripts/grep-excuses.1:63 ../scripts/hardening-check.pl:668
+#: ../scripts/list-unreleased.1:21 ../scripts/manpage-alert.1:28
+#: ../scripts/mass-bug.pl:566 ../scripts/mergechanges.1:28
+#: ../scripts/mk-build-deps.pl:141 ../scripts/mk-origtargz.pl:213
+#: ../scripts/namecheck.pl:24 ../scripts/nmudiff.1:125
+#: ../scripts/origtargz.pl:166 ../scripts/plotchangelog.1:126
+#: ../scripts/pts-subscribe.1:56 ../scripts/rc-alert.1:125
+#: ../scripts/rmadison.pl:408 ../scripts/salsa.pl:1097 ../scripts/svnpath.pl:96
 #: ../scripts/transition-check.pl:81 ../scripts/uscan.pl:2172
 #: ../scripts/uupdate.1:196 ../scripts/whodepends.1:19
 #: ../scripts/who-uploads.1:73 ../scripts/who-permits-upload.pl:162
@@ -579,11 +576,11 @@ msgstr "AUTEUR"
 #. type: Plain text
 #: ../scripts/annotate-output.1:120
 msgid ""
-"This manual page was written by Jeroen van Wolffelaar E<lt>jeroen@wolffelaar."
-"nlE<gt> and can be redistributed under the terms of the GPL version 2.  The "
-"B<annotate-output> script itself was re-written by Johannes Schauer Marin "
-"Rodrigues E<lt>josch@debian.orgE<gt> and can be redistributed under the "
-"terms of the Expat license."
+"This manual page was written by Jeroen van Wolffelaar "
+"E<lt>jeroen@wolffelaar.nlE<gt> and can be redistributed under the terms of "
+"the GPL version 2.  The B<annotate-output> script itself was re-written by "
+"Johannes Schauer Marin Rodrigues E<lt>josch@debian.orgE<gt> and can be "
+"redistributed under the terms of the Expat license."
 msgstr ""
 "Cette page de manuel a été écrite par  Jeroen van Wolffelaar "
 "E<lt>jeroen@wolffelaar.nlE<gt> et peut être redistribuée sous les termes de "
@@ -1467,8 +1464,8 @@ msgid ""
 "B<show> [I<options>] [I<bug number> | I<package> | I<maintainer> | B<:> ] "
 "[I<opt>B<=>I<val> ...]"
 msgstr ""
-"B<show> [I<options>] [I<numéro_de_bogue> | I<paquet> | I<responsable> | B<:"
-"> ] [I<opt>B<=>I<val> ...]"
+"B<show> [I<options>] [I<numéro_de_bogue> | I<paquet> | I<responsable> | "
+"B<:> ] [I<opt>B<=>I<val> ...]"
 
 #. type: =item
 #: ../scripts/bts.pl:822
@@ -1504,8 +1501,8 @@ msgid ""
 "B<bugs> [I<options>] [I<bug_number> | I<package> | I<maintainer> | B<:> ] "
 "[I<opt>B<=>I<val> ...]"
 msgstr ""
-"B<bugs> [I<options>] [I<numéro_de_bogue> | I<paquet> | I<responsable> | B<:"
-"> ] [I<opt>B<=>I<val> ...]"
+"B<bugs> [I<options>] [I<numéro_de_bogue> | I<paquet> | I<responsable> | "
+"B<:> ] [I<opt>B<=>I<val> ...]"
 
 #. type: =item
 #: ../scripts/bts.pl:838
@@ -1668,8 +1665,9 @@ msgstr "B<:>"
 #: ../scripts/bts.pl:896
 msgid ""
 "Details of the bug tracking system itself, along with a bug-request page "
-"with more options than this script, can be found on https://bugs.debian."
-"org/.  This page itself will be opened if the command 'bts bugs :' is used."
+"with more options than this script, can be found on https://"
+"bugs.debian.org/.  This page itself will be opened if the command 'bts "
+"bugs :' is used."
 msgstr ""
 "Les détails concernant le système de suivi de bogues, ainsi qu'une page de "
 "recherche dans les bogues contenant plus d'options que ce script, peuvent "
@@ -1690,10 +1688,10 @@ msgid ""
 "synonym for release-critical/other/all.html."
 msgstr ""
 "Afficher le sommaire des pages du BTS concernant les rapports de bogues "
-"critiques pour la prochaine publication. C'est un synonyme pour https://bugs."
-"debian.org/release-critical/index.html. Il est aussi possible d'indiquer "
-"release-critical/debian/main.html et de même RC est synonyme de release-"
-"critical/other/all.html."
+"critiques pour la prochaine publication. C'est un synonyme pour https://"
+"bugs.debian.org/release-critical/index.html. Il est aussi possible "
+"d'indiquer release-critical/debian/main.html et de même RC est synonyme de "
+"release-critical/other/all.html."
 
 #. type: textblock
 #: ../scripts/bts.pl:910
@@ -1980,8 +1978,8 @@ msgstr ""
 #. type: textblock
 #: ../scripts/bts.pl:1097
 msgid ""
-"For example, to select the set of bugs submitted by jrandomdeveloper@example."
-"com and tagged B<wontfix>, one would use"
+"For example, to select the set of bugs submitted by "
+"jrandomdeveloper@example.com and tagged B<wontfix>, one would use"
 msgstr ""
 "Par exemple, pour sélectionner l'ensemble des bogues envoyés par "
 "undéveloppeur@example.com qui ont l'étiquette B<wontfix>, on utilisera"
@@ -2016,8 +2014,8 @@ msgid ""
 "B<status> [I<bug> | B<file:>I<file> | B<fields:>I<field>[B<,>I<field> ...] | "
 "B<verbose>] ..."
 msgstr ""
-"B<status> [I<bogue> | B<file:>I<fichier> | B<fields:>I<champ>[B<,"
-">I<champ> ...] | B<verbose>] ..."
+"B<status> [I<bogue> | B<file:>I<fichier> | "
+"B<fields:>I<champ>[B<,>I<champ> ...] | B<verbose>] ..."
 
 #. type: textblock
 #: ../scripts/bts.pl:1122
@@ -2179,8 +2177,8 @@ msgstr "B<reassign> I<bogue> [I<bogue> ...] I<paquet> [I<version>]"
 #: ../scripts/bts.pl:1372
 msgid ""
 "Reassign a I<bug> or a number of bugs to a different I<package>.  The "
-"I<version> field is optional; see the explanation at L<https://www.debian."
-"org/Bugs/server-control>."
+"I<version> field is optional; see the explanation at L<https://"
+"www.debian.org/Bugs/server-control>."
 msgstr ""
 "Réassigner un I<bogue> ou un ensemble de bogues à un I<paquet> différent. Le "
 "champ I<version> est optionnel ; veuillez consulter les explications sur "
@@ -2362,20 +2360,20 @@ msgstr "va supprimer toutes les étiquettes du I<bogue> indiqué."
 #: ../scripts/bts.pl:1582
 #, fuzzy
 #| msgid ""
-#| "Adding/removing the B<security> tag will add \"team\\@security.debian."
-#| "org\" to the Cc list of the control email."
+#| "Adding/removing the B<security> tag will add "
+#| "\"team\\@security.debian.org\" to the Cc list of the control email."
 msgid ""
 "Adding/removing the B<security> tag will add \"team@security.debian.org\" to "
 "the Cc list of the control email."
 msgstr ""
-"L’ajout ou suppression de l’étiquette B<security> ajoutera \"team\\@security."
-"debian.org\" en copie du message de contrôle."
+"L’ajout ou suppression de l’étiquette B<security> ajoutera "
+"\"team\\@security.debian.org\" en copie du message de contrôle."
 
 #. type: textblock
 #: ../scripts/bts.pl:1585
 msgid ""
-"The list of valid tags and their significance is available at L<https://www."
-"debian.org/Bugs/Developer#tags>. The current valid tags are:"
+"The list of valid tags and their significance is available at L<https://"
+"www.debian.org/Bugs/Developer#tags>. The current valid tags are:"
 msgstr ""
 "La liste des étiquettes valables et leur signification sont disponibles à "
 "l'adresse L<https://www.debian.org/Bugs/Developer#tags>. Les étiquettes "
@@ -2800,8 +2798,8 @@ msgstr "B<spamreport> est synonyme de B<reportspam>."
 #. type: =item
 #: ../scripts/bts.pl:2178
 msgid ""
-"B<cache> [I<options>] [I<maint_email> | I<pkg> | B<src:>I<pkg> | B<from:"
-">I<submitter>]"
+"B<cache> [I<options>] [I<maint_email> | I<pkg> | B<src:>I<pkg> | "
+"B<from:>I<submitter>]"
 msgstr ""
 "B<cache> [I<options>] [I<adresse_resp.>] | I<paquet> | B<src:>I<paquet> | "
 "B<from:>I<rapporteur>]"
@@ -2893,8 +2891,8 @@ msgstr ""
 "acceptées : B<min> (le minimum), B<mbox> (télécharger le minimum plus la "
 "version mbox du rapport de bogue) ou B<full>. La seconde option qui modifie "
 "le comportement de la commande cache est B<--force-refresh> ou B<-f>, qui "
-"force le téléchargement, même si le rapport de bogue mis en cache est à jour."
-"L'option B<--include-resolved> indique si les rapports de bogue marqués "
+"force le téléchargement, même si le rapport de bogue mis en cache est à "
+"jour.L'option B<--include-resolved> indique si les rapports de bogue marqués "
 "comme étant résolus doivent être téléchargés lors de la mise en cache."
 
 #. type: textblock
@@ -2942,8 +2940,8 @@ msgid ""
 "B<cleancache from:>I<submitter> | B<tag:>I<tag> | B<usertag:>I<tag> | "
 "I<number> | B<ALL>"
 msgstr ""
-"B<cleancache from:>I<rapporteur> | B<tag:>I<étiquette> | B<usertag:"
-">I<étiquette> | I<numéro> | B<ALL>"
+"B<cleancache from:>I<rapporteur> | B<tag:>I<étiquette> | "
+"B<usertag:>I<étiquette> | I<numéro> | B<ALL>"
 
 #. type: textblock
 #: ../scripts/bts.pl:2362
@@ -3081,12 +3079,12 @@ msgid ""
 "Environment variable settings are ignored for this purpose.  The currently "
 "recognised variables are:"
 msgstr ""
-"Les deux fichiers de configuration I</etc/devscripts.conf> et I<~/."
-"devscripts> sont chargés dans cet ordre par un interpréteur de commandes "
-"pour définir les variables de configuration. Des options de ligne de "
-"commande peuvent être utilisées pour écraser les paramètres des fichiers de "
-"configuration. Les paramètres des variables d'environnement sont ignorés à "
-"cette fin. Les variables actuellement reconnues sont :"
+"Les deux fichiers de configuration I</etc/devscripts.conf> et "
+"I<~/.devscripts> sont chargés dans cet ordre par un interpréteur de "
+"commandes pour définir les variables de configuration. Des options de ligne "
+"de commande peuvent être utilisées pour écraser les paramètres des fichiers "
+"de configuration. Les paramètres des variables d'environnement sont ignorés "
+"à cette fin. Les variables actuellement reconnues sont :"
 
 #. type: =item
 #: ../scripts/bts.pl:4237
@@ -3342,8 +3340,8 @@ msgid ""
 "more information about the BTS."
 msgstr ""
 "Veuillez consulter L<https://www.debian.org/Bugs/server-control> pour plus "
-"de détails sur comment contrôler le BTS avec des courriers et L<https://www."
-"debian.org/Bugs/> pour plus d'informations sur le BTS."
+"de détails sur comment contrôler le BTS avec des courriers et L<https://"
+"www.debian.org/Bugs/> pour plus d'informations sur le BTS."
 
 #. type: textblock
 #: ../scripts/bts.pl:4336
@@ -3478,8 +3476,8 @@ msgstr "B<-s>, B<--sudo>"
 #: ../scripts/build-rdeps.pl:58
 msgid "Use sudo when running apt-get update. Has no effect if -u is omitted."
 msgstr ""
-"Utiliser sudo pour l'exécution de \"apt-get update\". Ça n'a aucun effet si -"
-"u n'est pas utilisée."
+"Utiliser sudo pour l'exécution de \"apt-get update\". Ça n'a aucun effet si "
+"-u n'est pas utilisée."
 
 #. type: =item
 #: ../scripts/build-rdeps.pl:60
@@ -3735,8 +3733,8 @@ msgstr ""
 
 #. type: =head1
 #: ../scripts/build-rdeps.pl:735 ../scripts/debcommit.pl:961
-#: ../scripts/desktop2menu.pl:43 ../scripts/namecheck.pl:30
-#: ../scripts/svnpath.pl:92 ../scripts/transition-check.pl:72
+#: ../scripts/namecheck.pl:30 ../scripts/svnpath.pl:92
+#: ../scripts/transition-check.pl:72
 msgid "LICENSE"
 msgstr "LICENCE"
 
@@ -4300,8 +4298,8 @@ msgid ""
 msgstr ""
 "B<checkbashisms> a été initialement écrit sous forme de script shell par "
 "Yann Dirson E<lt>I<dirson@debian.org>E<gt> et a été réécrit en Perl avec "
-"beaucoup plus de fonctionnalités par Julian Gilbey E<lt>I<jdg@debian."
-"org>E<gt>."
+"beaucoup plus de fonctionnalités par Julian Gilbey "
+"E<lt>I<jdg@debian.org>E<gt>."
 
 #. type: TH
 #: ../scripts/cowpoke.1:5
@@ -5360,13 +5358,13 @@ msgstr "B<cvs-debc> [I<options>] [I<paquet> ...]"
 #: ../scripts/cvs-debc.1:17
 msgid ""
 "B<cvs-debc> is run from the CVS working directory after B<cvs-buildpackage> "
-"or B<cvs-debuild>.  It uses the B<cvs-buildpackage> system to locate the I<."
-"changes> file generated in that run.  It then displays information about the "
-"I<.deb> files which were generated in that run, by running B<dpkg-deb -I> "
-"and B<dpkg-deb -c> on every I<.deb> archive listed in the I<.changes> file, "
-"assuming that all of the I<.deb> archives live in the same directory as the "
-"I<.changes> file.  It is useful for ensuring that the expected files have "
-"ended up in the Debian package."
+"or B<cvs-debuild>.  It uses the B<cvs-buildpackage> system to locate the "
+"I<.changes> file generated in that run.  It then displays information about "
+"the I<.deb> files which were generated in that run, by running B<dpkg-deb "
+"-I> and B<dpkg-deb -c> on every I<.deb> archive listed in the I<.changes> "
+"file, assuming that all of the I<.deb> archives live in the same directory "
+"as the I<.changes> file.  It is useful for ensuring that the expected files "
+"have ended up in the Debian package."
 msgstr ""
 "B<cvs-debc> est exécuté après B<cvs-buildpackage> ou B<cvs-debuild> depuis "
 "le répertoire de travail CVS. Il utilise le système B<cvs-buildpackage> pour "
@@ -5427,8 +5425,8 @@ msgstr "B<-a>I<architecture-debian>, B<-t>I<type-de-système-GNU>"
 msgid ""
 "See B<dpkg-architecture>(1) for a description of these options.  They affect "
 "the search for the I<.changes> file.  They are provided to mimic the "
-"behaviour of B<dpkg-buildpackage> when determining the name of the I<."
-"changes> file."
+"behaviour of B<dpkg-buildpackage> when determining the name of the "
+"I<.changes> file."
 msgstr ""
 "Veuillez consulter B<dpkg-architecture>(1) pour une description de ces "
 "options. Ces options affectent la recherche du fichier I<.changes>. Elles "
@@ -5578,13 +5576,13 @@ msgstr "B<cvs-debi> [I<options>] [I<paquet> ...]"
 #: ../scripts/cvs-debi.1:16
 msgid ""
 "B<cvs-debi> is run from the CVS working directory after B<cvs-buildpackage> "
-"or B<cvs-debuild>.  It uses the B<cvs-buildpackage> system to locate the I<."
-"changes> file generated in that run.  It then runs B<debpkg -i> on every I<."
-"deb> archive listed in the I<.changes> file to install them, assuming that "
-"all of the I<.deb> archives live in the same directory as the I<.changes> "
-"file.  Note that you probably don't want to run this program on a I<."
-"changes> file relating to a different architecture after cross-compiling the "
-"package!"
+"or B<cvs-debuild>.  It uses the B<cvs-buildpackage> system to locate the "
+"I<.changes> file generated in that run.  It then runs B<debpkg -i> on every "
+"I<.deb> archive listed in the I<.changes> file to install them, assuming "
+"that all of the I<.deb> archives live in the same directory as the "
+"I<.changes> file.  Note that you probably don't want to run this program on "
+"a I<.changes> file relating to a different architecture after cross-"
+"compiling the package!"
 msgstr ""
 "B<cvs-debi> est exécuté après B<cvs-buildpackage> ou B<cvs-debuild> depuis "
 "le répertoire de travail CVS. Il utilise le système B<cvs-buildpackage> pour "
@@ -5592,8 +5590,8 @@ msgstr ""
 "installe ensuite avec B<debpkg -i> toutes les archives I<.deb> listées dans "
 "le fichier I<.changes>, en supposant que toutes ces archives I<.deb> se "
 "trouvent dans le même répertoire que le fichier I<.changes>. Remarquez que "
-"vous ne voulez sûrement pas utiliser ce programme pour le fichier I<."
-"changes> d'une autre architecture qui aurait été créé après avoir cross-"
+"vous ne voulez sûrement pas utiliser ce programme pour le fichier "
+"I<.changes> d'une autre architecture qui aurait été créé après avoir cross-"
 "compilé le paquet !"
 
 #. type: Plain text
@@ -6216,8 +6214,9 @@ msgid ""
 "This program was written by Romain Francoise E<lt>rfrancoise@debian.orgE<gt> "
 "and is released under the GPL, version 2 or later."
 msgstr ""
-"Ce programme a été écrit par Romain Françoise E<lt>rfrancoise@debian."
-"orgE<gt> et est distribué sous licence GPL, version 2 ou ultérieure."
+"Ce programme a été écrit par Romain Françoise "
+"E<lt>rfrancoise@debian.orgE<gt> et est distribué sous licence GPL, version 2 "
+"ou ultérieure."
 
 #. type: TH
 #: ../scripts/dd-list.1:16
@@ -6402,8 +6401,8 @@ msgid ""
 msgstr ""
 "Lire les informations de paquets à partir des I<fichiers_Sources> indiqués. "
 "Cela peut être indiqué plusieurs fois. Les fichiers peuvent être compressés "
-"avec gz, bzip2 ou xz. Si le nom de fichier ne se termine pas par I<.gz>, I<."
-"bz2> ou I<.xz>, alors l'option B<-z> doit être utilisée."
+"avec gz, bzip2 ou xz. Si le nom de fichier ne se termine pas par I<.gz>, "
+"I<.bz2> ou I<.xz>, alors l'option B<-z> doit être utilisée."
 
 #. type: Plain text
 #: ../scripts/dd-list.1:90
@@ -6792,8 +6791,8 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:104 ../scripts/deb2docker.1:92
 msgid ""
-"A Desktop launcher is created as /tmp/xeyes/launchers/x11-apps-terminal."
-"desktop"
+"A Desktop launcher is created as /tmp/xeyes/launchers/x11-apps-"
+"terminal.desktop"
 msgstr ""
 
 #. type: TP
@@ -6816,8 +6815,8 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:113 ../scripts/deb2docker.1:101
 msgid ""
-"echo \\[lq]sed -i `s/main/main contrib non-free/g' /etc/apt/sources."
-"list\\[rq] E<gt> pre.sh"
+"echo \\[lq]sed -i `s/main/main contrib non-free/g' /etc/apt/sources.list\\"
+"[rq] E<gt> pre.sh"
 msgstr ""
 
 #. type: Plain text
@@ -6848,8 +6847,8 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:127
 msgid ""
-"apptainer run \\[en]nv /tmp/apptainer-pyhst2/pyhst2.sif nvidia-smi "
-"\\[ga]\\[ga]\\[ga]"
+"apptainer run \\[en]nv /tmp/apptainer-pyhst2/pyhst2.sif nvidia-smi \\[ga]\\"
+"[ga]\\[ga]"
 msgstr ""
 
 #. type: SH
@@ -7025,21 +7024,21 @@ msgid ""
 "for ensuring that the expected files have ended up in the Debian package."
 msgstr ""
 "B<debc> détermine la version d'un paquet et affiche des informations "
-"concernant les fichiers I<.deb> et I<.udeb> produits. Si un fichier I<."
-"changes> est indiqué en ligne de commande, le nom du fichier doit se "
+"concernant les fichiers I<.deb> et I<.udeb> produits. Si un fichier "
+"I<.changes> est indiqué en ligne de commande, le nom du fichier doit se "
 "terminer par I<.changes>, puisque c'est comme cela que le programme le "
 "différencie d'un nom de paquet. Sinon, B<debc> doit être appelé depuis le "
-"répertoire du code source. Dans ce cas, il recherchera un fichier I<."
-"changes> correspondant à la version du paquet ; pour cela, il détermine le "
-"nom et la version grâce au fichier I<changelog>, et l'architecture est "
+"répertoire du code source. Dans ce cas, il recherchera un fichier "
+"I<.changes> correspondant à la version du paquet ; pour cela, il détermine "
+"le nom et la version grâce au fichier I<changelog>, et l'architecture est "
 "cherchée comme B<dpkg-buildpackage>(1) le ferait. Il exécute ensuite B<dpkg-"
 "deb -I> et B<dpkg-deb -c> pour toutes les archives I<.deb> listées dans le "
 "fichier I<.changes> pour afficher des informations sur le contenu des "
 "fichiers I<.deb> et I<.udeb>. Il place devant tous les fichiers I<.deb> ou "
-"I<.udeb> le nom du fichier. Il suppose que toutes ces archives I<.deb> ou I<."
-"udeb> se trouvent dans le même répertoire que le fichier I<.changes>. C'est "
-"utile pour s'assurer que tous les fichiers attendus se trouvent dans le "
-"paquet Debian."
+"I<.udeb> le nom du fichier. Il suppose que toutes ces archives I<.deb> ou "
+"I<.udeb> se trouvent dans le même répertoire que le fichier I<.changes>. "
+"C'est utile pour s'assurer que tous les fichiers attendus se trouvent dans "
+"le paquet Debian."
 
 #. type: Plain text
 #: ../scripts/debc.1:28
@@ -7260,8 +7259,8 @@ msgid ""
 "settings are ignored for this purpose.  The currently recognised variables "
 "are:"
 msgstr ""
-"Les deux fichiers de configuration I</etc/devscripts.conf> et I<~/."
-"devscripts> sont évalués dans cet ordre pour régler les variables de "
+"Les deux fichiers de configuration I</etc/devscripts.conf> et "
+"I<~/.devscripts> sont évalués dans cet ordre pour régler les variables de "
 "configuration. Des options de ligne de commande peuvent être utilisées pour "
 "écraser les paramètres des fichiers de configuration. Les variables "
 "d'environnement sont ignorées à cette fin. Les variables actuellement "
@@ -7421,13 +7420,13 @@ msgid ""
 msgstr ""
 "B<debchange> peut également créer des entrées de changelog permettant de "
 "fermer des bogues, en utilisant l'option B<--closes>. Le BTS, ou Debian Bug "
-"Tracking System (système de suivi de bogues Debian, https://bugs.debian."
-"org/), est interrogé pour déterminer le titre du bogue et le paquet dans "
-"lequel il apparaît. Ce comportement peut être modifié en utilisant l'option "
-"B<--noquery> ou en positionnant la variable de configuration "
-"B<DEBCHANGE_QUERY_BTS> à I<no>, comme décrit ci-dessus. Dans tous les cas, "
-"l'éditeur (voir ci-dessus) est toujours appelé pour permettre une "
-"modification de l'entrée, mais le fichier I<changelog> est créé, que des "
+"Tracking System (système de suivi de bogues Debian, https://"
+"bugs.debian.org/), est interrogé pour déterminer le titre du bogue et le "
+"paquet dans lequel il apparaît. Ce comportement peut être modifié en "
+"utilisant l'option B<--noquery> ou en positionnant la variable de "
+"configuration B<DEBCHANGE_QUERY_BTS> à I<no>, comme décrit ci-dessus. Dans "
+"tous les cas, l'éditeur (voir ci-dessus) est toujours appelé pour permettre "
+"une modification de l'entrée, mais le fichier I<changelog> est créé, que des "
 "modifications aient été faites ou non. Une entrée supplémentaire peut être "
 "fournie en ligne de commande en plus de l'entrée fermant le bogue."
 
@@ -8807,9 +8806,9 @@ msgid ""
 "Work in authenticated mode; this means that for known repositories (mainly "
 "those hosted on S<I<https://salsa.debian.org>>) URL rewriting is attempted "
 "before checking out, to ensure that the repository can be committed to. For "
-"example, for Git repositories hosted on Salsa this means that S<I<git@salsa."
-"debian.org:...git>> will be used instead of S<I<https://salsa.debian.org/..."
-"git>>."
+"example, for Git repositories hosted on Salsa this means that "
+"S<I<git@salsa.debian.org:...git>> will be used instead of S<I<https://"
+"salsa.debian.org/...git>>."
 msgstr ""
 "Utiliser le mode authentifié ; cela signifie que pour les dépôts connus "
 "(principalement ceux hébergés sur S<I<https://salsa.debian.org>>), une ré-"
@@ -9062,12 +9061,12 @@ msgid ""
 "Environment variable settings are ignored for this purpose. The currently "
 "recognised variables are:"
 msgstr ""
-"Les deux fichiers de configuration I</etc/devscripts.conf> et I<~/."
-"devscripts> sont chargés dans cet ordre par un interpréteur de commandes "
-"pour définir les variables de configuration. Des options de ligne de "
-"commande peuvent être utilisées pour écraser les paramètres des fichiers de "
-"configuration. Les paramètres des variables d'environnement sont ignorés à "
-"cette fin. Les variables actuellement reconnues sont :"
+"Les deux fichiers de configuration I</etc/devscripts.conf> et "
+"I<~/.devscripts> sont chargés dans cet ordre par un interpréteur de "
+"commandes pour définir les variables de configuration. Des options de ligne "
+"de commande peuvent être utilisées pour écraser les paramètres des fichiers "
+"de configuration. Les paramètres des variables d'environnement sont ignorés "
+"à cette fin. Les variables actuellement reconnues sont :"
 
 #. type: =item
 #: ../scripts/debcheckout.pl:190
@@ -9157,8 +9156,8 @@ msgid ""
 "a package will be downloaded.  See the B<--source> option for a description "
 "of the values."
 msgstr ""
-"Cette variable détermine le scenario pour télécharger ou non le fichier I<."
-"orig.tar.gz> associé à un paquet. Consultez l'option B<--source> pour une "
+"Cette variable détermine le scenario pour télécharger ou non le fichier "
+"I<.orig.tar.gz> associé à un paquet. Consultez l'option B<--source> pour une "
 "description des valeurs."
 
 #. type: =item
@@ -9243,21 +9242,21 @@ msgstr ""
 #: ../scripts/debclean.1:25
 msgid ""
 "Also, if the B<--cleandebs> option is given, then in every directory "
-"containing a Debian source tree, all files named *.deb, *.changes and *."
-"build are removed.  The .dsc, .diff.gz and the (.orig).tar.gz files are not "
-"touched so that the release can be reconstructed if necessary, and the ."
-"upload files are left so that B<debchange> functions correctly.  The B<--"
-"nocleandebs> option prevents this extra cleaning behaviour and the B<--"
+"containing a Debian source tree, all files named *.deb, *.changes and "
+"*.build are removed.  The .dsc, .diff.gz and the (.orig).tar.gz files are "
+"not touched so that the release can be reconstructed if necessary, and "
+"the .upload files are left so that B<debchange> functions correctly.  The "
+"B<--nocleandebs> option prevents this extra cleaning behaviour and the B<--"
 "cleandebs> option forces it.  The default is not to clean these files."
 msgstr ""
 "En outre, si l'option B<--cleandebs> est donnée, alors dans chaque "
 "répertoire contenant une arborescence source Debian, tous les fichiers "
-"nommés *.deb, *.changes et *.build sont supprimés. Les fichiers .dsc, .diff."
-"gz et (.orig).tar.gz ne sont pas touchés afin que la version puisse être "
-"reconstruite si nécessaire et les fichiers .upload sont laissés pour que "
-"B<debchange> fonctionne correctement. L'option B<--nocleandebs> empêche ce "
-"comportement de nettoyage supplémentaire et l'option B<--cleandebs> le "
-"force. Par défaut, le nettoyage n'est pas réalisé."
+"nommés *.deb, *.changes et *.build sont supprimés. Les "
+"fichiers .dsc, .diff.gz et (.orig).tar.gz ne sont pas touchés afin que la "
+"version puisse être reconstruite si nécessaire et les fichiers .upload sont "
+"laissés pour que B<debchange> fonctionne correctement. L'option B<--"
+"nocleandebs> empêche ce comportement de nettoyage supplémentaire et l'option "
+"B<--cleandebs> le force. Par défaut, le nettoyage n'est pas réalisé."
 
 #. type: Plain text
 #: ../scripts/debclean.1:27
@@ -9869,8 +9868,8 @@ msgstr "B<debdiff> [I<options>] ... I<dsc1 dsc2>"
 #. type: Plain text
 #: ../scripts/debdiff.1:26
 msgid ""
-"B<debdiff> takes the names of two Debian package files (I<.deb>s or I<."
-"udeb>s) on the command line and compares their contents (considering only "
+"B<debdiff> takes the names of two Debian package files (I<.deb>s or "
+"I<.udeb>s) on the command line and compares their contents (considering only "
 "the files in the main package, not the maintenance scripts).  It shows which "
 "files have been introduced and which removed between the two package files, "
 "and is therefore useful for spotting files which may have been inadvertently "
@@ -9902,8 +9901,8 @@ msgstr ""
 #: ../scripts/debdiff.1:40
 msgid ""
 "B<debdiff> can also handle changes between groups of I<.deb> files in two "
-"ways.  The first is to specify two I<.changes> files.  In this case, the I<."
-"deb> files listed in the I<.changes> file will be compared, by taking the "
+"ways.  The first is to specify two I<.changes> files.  In this case, the "
+"I<.deb> files listed in the I<.changes> file will be compared, by taking the "
 "contents of all of the listed I<.deb> files together.  (The I<.deb> files "
 "listed are assumed to be in the same directory as the I<.changes> file.)  "
 "The second way is to list the I<.deb> files of interest specifically using "
@@ -9911,10 +9910,10 @@ msgid ""
 "into smaller packages and one wishes to ensure that nothing is lost in the "
 "interim."
 msgstr ""
-"B<debdiff> peut aussi gérer les changements entre des groupes de fichiers I<."
-"deb> de deux façons. La première consiste à indiquer deux fichiers I<."
-"changes>. Dans ce cas, les fichiers I<.deb> listés dans les fichiers I<."
-"changes> seront comparés, en considérant ensemble le contenu de tous les "
+"B<debdiff> peut aussi gérer les changements entre des groupes de fichiers "
+"I<.deb> de deux façons. La première consiste à indiquer deux fichiers "
+"I<.changes>. Dans ce cas, les fichiers I<.deb> listés dans les fichiers "
+"I<.changes> seront comparés, en considérant ensemble le contenu de tous les "
 "fichiers I<.deb>. Il est supposé que les fichiers I<.deb> se trouvent dans "
 "le même répertoire que le fichier I<.changes>. La deuxième façon consiste à "
 "indiquer la liste de fichiers I<.deb> avec la syntaxe B<--from> ... (depuis) "
@@ -9944,8 +9943,8 @@ msgid ""
 msgstr ""
 "Si deux paquets source (fichiers I<.dsc>) sont fournis à B<debdiff>, il "
 "comparera le contenu des paquets source. Si les paquets source ne diffèrent "
-"que par leur numéro de version Debian (c'est-à-dire que les fichiers I<.orig."
-"tar.gz> sont identiques dans les deux fichiers I<.dsc>), alors "
+"que par leur numéro de version Debian (c'est-à-dire que les fichiers "
+"I<.orig.tar.gz> sont identiques dans les deux fichiers I<.dsc>), alors "
 "B<interdiff>(1) sera utilisé pour comparer les deux fichiers de rustine si "
 "ce programme est disponible sur le système, sinon, B<diff> sera utilisé sur "
 "les deux arborescences des sources."
@@ -10137,10 +10136,10 @@ msgstr "B<--show-moved>"
 #. type: Plain text
 #: ../scripts/debdiff.1:116
 msgid ""
-"If multiple I<.deb> files are specified on the command line, either using I<."
-"changes> files or the B<--from>/B<--to> syntax, then this option will also "
-"show which files (if any) have moved between packages.  (The package names "
-"are simply determined from the names of the I<.deb> files.)"
+"If multiple I<.deb> files are specified on the command line, either using "
+"I<.changes> files or the B<--from>/B<--to> syntax, then this option will "
+"also show which files (if any) have moved between packages.  (The package "
+"names are simply determined from the names of the I<.deb> files.)"
 msgstr ""
 "Si plusieurs fichiers I<.deb> sont fournis sur la ligne de commande, que la "
 "syntaxe utilisée soit des fichiers I<.changes> soit la syntaxe B<--from>/B<--"
@@ -10350,14 +10349,14 @@ msgid ""
 "Environment variable settings are ignored for this purpose.  The currently "
 "recognised variables are:"
 msgstr ""
-"Les deux fichiers de configuration I</etc/devscripts.conf> et I<~/."
-"devscripts> sont évalués dans cet ordre par un interpréteur de commandes "
-"(\"shell\") pour placer les variables de configuration. Des options de ligne "
-"de commande peuvent être utilisées pour neutraliser les paramètres des "
-"fichiers de configuration. Les paramètres des variables d'environnement sont "
-"ignorés à cette fin. Si la première option donnée en ligne de commande est "
-"B<--noconf>, alors ces fichiers ne sont pas évalués. Les variables "
-"actuellement identifiées sont :"
+"Les deux fichiers de configuration I</etc/devscripts.conf> et "
+"I<~/.devscripts> sont évalués dans cet ordre par un interpréteur de "
+"commandes (\"shell\") pour placer les variables de configuration. Des "
+"options de ligne de commande peuvent être utilisées pour neutraliser les "
+"paramètres des fichiers de configuration. Les paramètres des variables "
+"d'environnement sont ignorés à cette fin. Si la première option donnée en "
+"ligne de commande est B<--noconf>, alors ces fichiers ne sont pas évalués. "
+"Les variables actuellement identifiées sont :"
 
 #. type: TP
 #: ../scripts/debdiff.1:194
@@ -10865,15 +10864,15 @@ msgstr ""
 "fichier I<.changes> est fourni sur la ligne de commande, le nom du fichier "
 "doit se terminer par I<.changes>, puisque c'est comme cela que le programme "
 "le différencie d'un nom de paquet. Sinon, B<debi> doit être appelé depuis le "
-"répertoire du code source. Dans ce cas, il recherchera un fichier I<."
-"changes> correspondant à la version du paquet (en déterminant le nom et la "
-"version grâce au fichier I<changelog>, et l'architecture est cherchée comme "
-"B<dpkg-buildpackage>(1) le fait). Il installe ensuite avec B<dpkg -i> toutes "
-"les archives I<.deb> listées dans le fichier I<.changes>, en supposant que "
-"toutes ces archives I<.deb> se trouvent dans le même répertoire que le "
-"fichier I<.changes>. Remarquez que vous ne voulez sûrement pas utiliser ce "
-"programme pour le fichier I<.changes> d'une autre architecture qui aurait "
-"été créé après intercompilation du paquet !"
+"répertoire du code source. Dans ce cas, il recherchera un fichier "
+"I<.changes> correspondant à la version du paquet (en déterminant le nom et "
+"la version grâce au fichier I<changelog>, et l'architecture est cherchée "
+"comme B<dpkg-buildpackage>(1) le fait). Il installe ensuite avec B<dpkg -i> "
+"toutes les archives I<.deb> listées dans le fichier I<.changes>, en "
+"supposant que toutes ces archives I<.deb> se trouvent dans le même "
+"répertoire que le fichier I<.changes>. Remarquez que vous ne voulez sûrement "
+"pas utiliser ce programme pour le fichier I<.changes> d'une autre "
+"architecture qui aurait été créé après intercompilation du paquet !"
 
 #. type: Plain text
 #: ../scripts/debi.1:28
@@ -10982,15 +10981,15 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debi.1:124
 msgid ""
-"This specifies the directory in which to look for the I<.changes> and I<."
-"deb> files, and is either an absolute path or relative to the top of the "
+"This specifies the directory in which to look for the I<.changes> and "
+"I<.deb> files, and is either an absolute path or relative to the top of the "
 "source tree.  This corresponds to the B<--debs-dir> command line option.  "
 "This directive could be used, for example, if you always use B<pbuilder> or "
 "B<svn-buildpackage> to build your packages.  Note that it also affects "
 "B<debrelease>(1) in the same way, hence the strange name of the option."
 msgstr ""
-"Indiquer le répertoire dans lequel chercher les fichiers I<.changes> et I<."
-"deb>, avec soit un chemin absolu, soit un chemin relatif à la racine du "
+"Indiquer le répertoire dans lequel chercher les fichiers I<.changes> et "
+"I<.deb>, avec soit un chemin absolu, soit un chemin relatif à la racine du "
 "répertoire racine. Cela correspond à l'option en ligne de commande B<--debs-"
 "dir>. Cette directive peut être utilisée par exemple si vous utilisez "
 "systématiquement B<pbuilder> ou B<svn-buildpackage> pour construire vos "
@@ -11006,17 +11005,17 @@ msgstr "B<devscripts.conf>(5)"
 #. type: Plain text
 #: ../scripts/debi.1:138
 msgid ""
-"B<debi> was originally written by Christoph Lameter E<lt>clameter@debian."
-"orgE<gt>.  The now-defunct script B<debit> was originally written by James "
-"R. Van Zandt E<lt>jrv@vanzandt.mv.comE<gt>.  They have been moulded into one "
-"script together with B<debc>(1) and parts extensively modified by Julian "
-"Gilbey E<lt>jdg@debian.orgE<gt>."
+"B<debi> was originally written by Christoph Lameter "
+"E<lt>clameter@debian.orgE<gt>.  The now-defunct script B<debit> was "
+"originally written by James R. Van Zandt E<lt>jrv@vanzandt.mv.comE<gt>.  "
+"They have been moulded into one script together with B<debc>(1) and parts "
+"extensively modified by Julian Gilbey E<lt>jdg@debian.orgE<gt>."
 msgstr ""
-"B<debi> a été initialement écrit par Christoph Lameter E<lt>clameter@debian."
-"orgE<gt>. Le script B<debit> (qui n'est désormais plus utilisé) a été écrit "
-"par James R. Van Zandt E<lt>jrv@vanzandt.mv.comE<gt>. Ils ont été rassemblés "
-"en un script, avec B<debc>(1), et ont été fortement modifiés par Julian "
-"Gilbey E<lt>jdg@debian.orgE<gt>."
+"B<debi> a été initialement écrit par Christoph Lameter "
+"E<lt>clameter@debian.orgE<gt>. Le script B<debit> (qui n'est désormais plus "
+"utilisé) a été écrit par James R. Van Zandt E<lt>jrv@vanzandt.mv.comE<gt>. "
+"Ils ont été rassemblés en un script, avec B<debc>(1), et ont été fortement "
+"modifiés par Julian Gilbey E<lt>jdg@debian.orgE<gt>."
 
 #. type: textblock
 #: ../scripts/debrepro.pod:3
@@ -11448,8 +11447,8 @@ msgstr "B<debrelease> [I<options_debrelease>] [I<options_dupload/dput>]"
 msgid ""
 "B<debrelease> is a simple wrapper around B<dupload> or B<dput>.  It is "
 "called from within the source code tree of a package, and figures out the "
-"current version of a package.  It then looks for the corresponding I<."
-"changes> file (which lists the files needed to upload in order to release "
+"current version of a package.  It then looks for the corresponding "
+"I<.changes> file (which lists the files needed to upload in order to release "
 "the package) in the parent directory of the source code tree and calls "
 "B<dupload> or B<dput> with the I<.changes> file as parameter in order to "
 "perform the actual uploading."
@@ -11459,8 +11458,8 @@ msgstr ""
 "paquet, et détermine la version actuelle d'un paquet. Il recherche ensuite "
 "un fichier I<.changes> correspondant (qui liste les fichiers nécessaires à "
 "l'envoi à l'archive Debian) dans le répertoire parent de l'arborescence du "
-"code source, et appelle ensuite B<dupload> ou B<dput> avec le fichier I<."
-"changes> en paramètre de façon à réaliser l'envoi (\"upload\")."
+"code source, et appelle ensuite B<dupload> ou B<dput> avec le fichier "
+"I<.changes> en paramètre de façon à réaliser l'envoi (\"upload\")."
 
 #. type: Plain text
 #: ../scripts/debrelease.1:20
@@ -11521,10 +11520,10 @@ msgstr ""
 msgid ""
 "See B<dpkg-architecture>(1) for a description of these options.  They affect "
 "the search for the I<.changes> file.  They are provided to mimic the "
-"behaviour of B<dpkg-buildpackage> when determining the name of the I<."
-"changes> file.  If a plain B<-t> is given, it is taken to be the B<dupload> "
-"host-specifying option, and therefore signifies the end of the B<debrelease>-"
-"specific options."
+"behaviour of B<dpkg-buildpackage> when determining the name of the "
+"I<.changes> file.  If a plain B<-t> is given, it is taken to be the "
+"B<dupload> host-specifying option, and therefore signifies the end of the "
+"B<debrelease>-specific options."
 msgstr ""
 "Veuillez consulter B<dpkg-architecture>(1) pour une description de ces "
 "options. Ces options affectent la recherche du fichier I<.changes>. Elles "
@@ -11573,15 +11572,15 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debrelease.1:125
 msgid ""
-"This specifies the directory in which to look for the I<.changes> and I<."
-"deb> files, and is either an absolute path or relative to the top of the "
+"This specifies the directory in which to look for the I<.changes> and "
+"I<.deb> files, and is either an absolute path or relative to the top of the "
 "source tree.  This corresponds to the B<--debs-dir> command line option.  "
 "This directive could be used, for example, if you always use B<pbuilder> or "
 "B<svn-buildpackage> to build your packages.  Note that it also affects "
 "B<debc>(1) and B<debi>(1)."
 msgstr ""
-"Indiquer le répertoire dans lequel chercher les fichiers I<.changes> et I<."
-"deb> avec soit un chemin absolu, soit un chemin relatif à la racine du "
+"Indiquer le répertoire dans lequel chercher les fichiers I<.changes> et "
+"I<.deb> avec soit un chemin absolu, soit un chemin relatif à la racine du "
 "répertoire racine. Cela correspond à l'option en ligne de commande B<--debs-"
 "dir>. Cette directive peut être utilisée par exemple si vous utilisez "
 "systématiquement B<pbuilder> ou B<svn-buildpackage> pour construire vos "
@@ -11762,8 +11761,8 @@ msgstr ""
 "le contenu du fichier <filename>.deb</filename>. Cela peut être réalisé soit "
 "en lançant la commande <command>&dhcommand;</command> comme superutilisateur "
 "soit en lançant <citerefentry><refentrytitle>fakeroot</refentrytitle> "
-"<manvolnum>1</manvolnum></citerefentry>, comme \"fakeroot &dhcommand; toto."
-"deb\"."
+"<manvolnum>1</manvolnum></citerefentry>, comme \"fakeroot &dhcommand; "
+"toto.deb\"."
 
 #. type: Content of: <refentry><refsect1><para>
 #: ../scripts/deb-reversion.dbk:113
@@ -12209,13 +12208,13 @@ msgstr ""
 msgid ""
 "B<debrsign> takes either an unsigned I<.dsc> file or an unsigned I<.changes> "
 "file and the associated unsigned I<.dsc> file (found by replacing the "
-"architecture name and I<.changes> by I<.dsc>) if it appears in the I<."
-"changes> file and signs them by copying them to the remote machine using "
+"architecture name and I<.changes> by I<.dsc>) if it appears in the "
+"I<.changes> file and signs them by copying them to the remote machine using "
 "B<ssh>(1) and remotely running B<debsign>(1) on that machine.  All options "
 "not listed below are passed to the B<debsign> program on the remote machine."
 msgstr ""
-"B<debrsign> prend soit un fichier I<.dsc> non signé soit un fichier I<."
-"changes> non signé et son fichier I<.dsc> non signé associé (obtenu en "
+"B<debrsign> prend soit un fichier I<.dsc> non signé soit un fichier "
+"I<.changes> non signé et son fichier I<.dsc> non signé associé (obtenu en "
 "remplaçant le nom de l'architecture et l'extension I<.changes> en I<.dsc>) "
 "s'il apparaît dans le fichier I<.changes>, et les signe en les copiant sur "
 "la machine distante en utilisant B<ssh>(1) et en exécutant à distance "
@@ -12230,24 +12229,24 @@ msgid ""
 "to look for in the parent directory."
 msgstr ""
 "Si un fichier I<.changes> ou I<.dsc> est fourni, il est signé. Sinon, "
-"I<debian/changelog> est analysé pour déterminer le nom du fichier I<."
-"changes> à rechercher dans le répertoire parent."
+"I<debian/changelog> est analysé pour déterminer le nom du fichier "
+"I<.changes> à rechercher dans le répertoire parent."
 
 # NOTE: presque identique
 #. type: Plain text
 #: ../scripts/debrsign.1:25
 msgid ""
 "This utility is useful if a developer must build a package on one machine "
-"where it is unsafe to sign it; they need then only transfer the small I<."
-"dsc> and I<.changes> files to a safe machine and then use the B<debsign> "
+"where it is unsafe to sign it; they need then only transfer the small "
+"I<.dsc> and I<.changes> files to a safe machine and then use the B<debsign> "
 "program to sign them before transferring them back.  This program automates "
 "this process."
 msgstr ""
 "Cet utilitaire permet à un développeur de construire un paquet sur une "
 "machine où il serait dangereux (du point de vue de la sécurité) de réaliser "
-"une signature. Il suffit de transférer les petits fichiers I<.dsc> et I<."
-"changes> sur une machine sûre et d'utiliser le programme B<debsign> pour les "
-"signer avant de les renvoyer. Ce programme automatise ce processus."
+"une signature. Il suffit de transférer les petits fichiers I<.dsc> et "
+"I<.changes> sur une machine sûre et d'utiliser le programme B<debsign> pour "
+"les signer avant de les renvoyer. Ce programme automatise ce processus."
 
 #. type: Plain text
 #: ../scripts/debrsign.1:30
@@ -12264,8 +12263,8 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debrsign.1:35 ../scripts/debsign.1:72
 msgid ""
-"Look for a source-only I<.changes> file instead of a binary-build I<."
-"changes> file."
+"Look for a source-only I<.changes> file instead of a binary-build "
+"I<.changes> file."
 msgstr ""
 "Chercher un fichier I<.changes> uniquement pour le source plutôt qu'un "
 "fichier I<.changes> correspondant à un paquet binaire."
@@ -12363,12 +12362,12 @@ msgid ""
 "and replace the original values in the parent file."
 msgstr ""
 "B<debsign> imite les aspects (et les bogues) concernant la signature de "
-"B<dpkg-buildpackage>(1). Il prend un fichier I<.dsc>, I<.buildinfo> ou I<."
-"changes> et le signe ainsi que les fichiers I<.dsc>, I<.buildinfo>, ou I<."
-"changes> enfants qu'il mentionne directement ou indirectement, en utilisant "
-"GNU Privacy Guard. Il fait attention à calculer la taille et la somme de "
-"contrôle de tous les nouveaux fichiers enfants signés et remplace les "
-"valeurs originales dans le fichier parent."
+"B<dpkg-buildpackage>(1). Il prend un fichier I<.dsc>, I<.buildinfo> ou "
+"I<.changes> et le signe ainsi que les fichiers I<.dsc>, I<.buildinfo>, ou "
+"I<.changes> enfants qu'il mentionne directement ou indirectement, en "
+"utilisant GNU Privacy Guard. Il fait attention à calculer la taille et la "
+"somme de contrôle de tous les nouveaux fichiers enfants signés et remplace "
+"les valeurs originales dans le fichier parent."
 
 #. type: Plain text
 #: ../scripts/debsign.1:18
@@ -12396,10 +12395,10 @@ msgstr ""
 #: ../scripts/debsign.1:36
 msgid ""
 "This utility is useful if a developer must build a package on one machine "
-"where it is unsafe to sign it; they need then only transfer the small I<."
-"dsc>, I<.buildinfo> and I<.changes> files to a safe machine and then use the "
-"B<debsign> program to sign them before transferring them back.  This process "
-"can be automated in two ways.  If the files to be signed live on the "
+"where it is unsafe to sign it; they need then only transfer the small "
+"I<.dsc>, I<.buildinfo> and I<.changes> files to a safe machine and then use "
+"the B<debsign> program to sign them before transferring them back.  This "
+"process can be automated in two ways.  If the files to be signed live on the "
 "B<remote> machine, the B<-r> option may be used to copy them to the local "
 "machine and back again after signing.  If the files live on the B<local> "
 "machine, then they may be transferred to the remote machine for signing "
@@ -12410,8 +12409,8 @@ msgid ""
 msgstr ""
 "Cet utilitaire permet à un développeur de construire un paquet sur une "
 "machine où il serait dangereux (du point de vue de la sécurité) de réaliser "
-"une signature. Il suffit de transférer les petits fichiers I<.dsc>, I<."
-"buildinfo> et I<.changes> sur une machine sûre et d'utiliser le programme "
+"une signature. Il suffit de transférer les petits fichiers I<.dsc>, "
+"I<.buildinfo> et I<.changes> sur une machine sûre et d'utiliser le programme "
 "B<debsign> pour les signer avant de les renvoyer. Ce processus peut être "
 "automatisé de deux façons. Si les fichiers à signer se trouvent sur la "
 "machine B<distante>, l'option B<-r> peut être utilisée pour les copier sur "
@@ -12444,9 +12443,9 @@ msgid ""
 "The files to be signed live on the specified remote host.  In this case, a "
 "I<.dsc>, I<.buildinfo> or I<.changes> file must be explicitly named, with an "
 "absolute directory or one relative to the remote home directory.  B<scp> "
-"will be used for the copying.  The [I<username>B<@>]I<remotehost>B<:"
-">I<filename> syntax is permitted as an alternative.  Wildcards (B<*> etc.) "
-"are allowed."
+"will be used for the copying.  The "
+"[I<username>B<@>]I<remotehost>B<:>I<filename> syntax is permitted as an "
+"alternative.  Wildcards (B<*> etc.) are allowed."
 msgstr ""
 "Les fichiers à signer se trouvent sur l'hôte distant indiqué. Dans ce cas, "
 "un fichier I<.dsc>, I<.buildinfo> ou I<.changes> doit être explicitement "
@@ -12633,8 +12632,8 @@ msgid ""
 "B<sha256sum>(1), B<scp>(1), B<devscripts.conf>(5)"
 msgstr ""
 "B<debrsign>(1), B<debuild>(1), B<dpkg-architecture>(1), B<dpkg-"
-"buildpackage>(1), B<gpg>(1), B<gpg2>(1), B<md5sum>(1), B<sha1sum>(1),"
-"B<sha256sum>(1), B<scp>(1), B<devscripts.conf>(5)"
+"buildpackage>(1), B<gpg>(1), B<gpg2>(1), B<md5sum>(1), "
+"B<sha1sum>(1),B<sha256sum>(1), B<scp>(1), B<devscripts.conf>(5)"
 
 #. type: TH
 #: ../scripts/debsnap.1:2
@@ -12690,8 +12689,8 @@ msgid ""
 "The only publicly available snapshot archive is currently located at "
 "I<https://snapshot.debian.org>"
 msgstr ""
-"La seule archive publique disponible se trouve sur I<http://snapshot.debian."
-"org>"
+"La seule archive publique disponible se trouve sur I<http://"
+"snapshot.debian.org>"
 
 #. type: Plain text
 #: ../scripts/debsnap.1:24
@@ -12885,8 +12884,8 @@ msgstr "L'URL de base pour l'archive d'instantanés (\"snapshots\")."
 #: ../scripts/debsnap.1:101
 msgid "If unset this defaults to I<https://snapshot.debian.org>"
 msgstr ""
-"Si elle n'est pas définie, la valeur par défaut est I<http://snapshot.debian."
-"org>"
+"Si elle n'est pas définie, la valeur par défaut est I<http://"
+"snapshot.debian.org>"
 
 #. type: Plain text
 #: ../scripts/debsnap.1:108
@@ -13846,14 +13845,14 @@ msgid ""
 "these files.  Environment variable settings are ignored when these "
 "configuration files are read.  The currently recognised variables are:"
 msgstr ""
-"Les deux fichiers de configuration I</etc/devscripts.conf> et I<~/."
-"devscripts> sont évalués dans cet ordre par un interpréteur de commandes "
-"(\"shell\") pour placer les variables de configuration. Des options de ligne "
-"de commande peuvent être utilisées pour neutraliser les paramètres des "
-"fichiers de configuration. Les paramètres des variables d'environnement sont "
-"ignorés à cette fin. Si la première option donnée en ligne de commande est "
-"B<--noconf>, alors ces fichiers ne sont pas évalués. Les variables "
-"actuellement identifiées sont :"
+"Les deux fichiers de configuration I</etc/devscripts.conf> et "
+"I<~/.devscripts> sont évalués dans cet ordre par un interpréteur de "
+"commandes (\"shell\") pour placer les variables de configuration. Des "
+"options de ligne de commande peuvent être utilisées pour neutraliser les "
+"paramètres des fichiers de configuration. Les paramètres des variables "
+"d'environnement sont ignorés à cette fin. Si la première option donnée en "
+"ligne de commande est B<--noconf>, alors ces fichiers ne sont pas évalués. "
+"Les variables actuellement identifiées sont :"
 
 #. type: TP
 #: ../scripts/debuild.1:335
@@ -14172,67 +14171,6 @@ msgstr ""
 "Le programme B<debuild> a été initialement écrit par Christoph Lameter "
 "E<lt>clameter@debian.orgE<gt>. La version actuelle a été écrite par Julian "
 "Gilbey E<lt>jdg@debian.orgE<gt>."
-
-#. type: textblock
-#: ../scripts/desktop2menu.pl:26
-msgid "desktop2menu - create a menu file skeleton from a desktop file"
-msgstr ""
-"desktop2menu - Créer un modèle de fichier menu à partir d'un fichier desktop"
-
-#. type: textblock
-#: ../scripts/desktop2menu.pl:30
-msgid "B<desktop2menu> B<--help>|B<--version>"
-msgstr "B<desktop2menu> B<--help>|B<--version>"
-
-#. type: textblock
-#: ../scripts/desktop2menu.pl:32
-msgid "B<desktop2menu> I<desktop file> [I<package name>]"
-msgstr "B<desktop2menu> I<fichier desktop> [I<nom paquet>]"
-
-#. type: textblock
-#: ../scripts/desktop2menu.pl:36
-msgid ""
-"B<desktop2menu> generates a skeleton menu file from the supplied freedesktop."
-"org desktop file."
-msgstr ""
-"B<desktop2menu> génère un corps de fichier menu à partir d'un fichier "
-"desktop freedesktop.org."
-
-#. type: textblock
-#: ../scripts/desktop2menu.pl:39
-msgid ""
-"The package name to be used in the menu file may be passed as an additional "
-"argument. If it is not supplied then B<desktop2menu> will attempt to derive "
-"the package name from the data in the desktop file."
-msgstr ""
-"Le nom de paquet à utiliser dans le fichier menu peut être fourni dans un "
-"paramètre supplémentaire. S'il n'est pas fourni, alors B<desktop2menu> "
-"essaiera de trouver le nom du paquet en fonction des données du fichier "
-"desktop."
-
-#. type: textblock
-#: ../scripts/desktop2menu.pl:45
-msgid ""
-"This program is Copyright (C) 2007 by Sune Vuorela <debian@pusling.com>. It "
-"was modified by Adam D. Barratt <adam@adam-barratt.org.uk> for the "
-"devscripts package.  This program comes with ABSOLUTELY NO WARRANTY.  You "
-"are free to redistribute this code under the terms of the GNU General Public "
-"License, version 2 or later."
-msgstr ""
-"Ce programme est Copyright (C) 2007 Sune Vuorela <debian@pusling.com>. Il a "
-"été modifié par Adam D. Barratt <adam@adam-barratt.org.uk> pour le paquet "
-"devscripts. Ce programme est fourni SANS AUCUNE GARANTIE. Vous êtes libre de "
-"redistribuer ce code sous les termes de la licence publique générale GNU "
-"(GNU General Public Licence), version 2 ou ultérieure."
-
-#. type: textblock
-#: ../scripts/desktop2menu.pl:54
-msgid ""
-"Sune Vuorela <debian@pusling.com> with modifications by Adam D. Barratt "
-"<adam@adam-barratt.org.uk>"
-msgstr ""
-"Sune Vuorela <debian@pusling.com> avec des modifications de Adam D. Barratt "
-"<adam@adam-barratt.org.uk>"
 
 #. type: TH
 #: ../scripts/dep3changelog.1:1
@@ -14571,8 +14509,8 @@ msgid ""
 "run a given command replacing the name of a .changes or .dsc file with each "
 "of the files referenced therein. *"
 msgstr ""
-"exécuter une commande donnée en remplaçant le nom d'un fichier .changes ou ."
-"dsc par chaque fichier référencé. *"
+"exécuter une commande donnée en remplaçant le nom d'un fichier .changes "
+"ou .dsc par chaque fichier référencé. *"
 
 #. type: IP
 #: ../doc/devscripts.7:53
@@ -15002,44 +14940,29 @@ msgstr ""
 #. type: IP
 #: ../doc/devscripts.7:103
 #, no-wrap
-msgid "I<desktop2menu>(1)"
-msgstr "B<desktop2menu>(1)"
-
-#. type: Plain text
-#: ../doc/devscripts.7:105
-msgid ""
-"given a freedesktop.org desktop file, generate a skeleton for a menu file. "
-"[libfile-desktopentry-perl]"
-msgstr ""
-"à partir d'un fichier desktop freedesktop.org, produire un corps de fichier "
-"menu. [libfile-desktopentry-perl]"
-
-#. type: IP
-#: ../doc/devscripts.7:105
-#, no-wrap
 msgid "I<dget>(1)"
 msgstr "B<dget>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:107
+#: ../doc/devscripts.7:105
 msgid ""
 "Downloads Debian source and binary packages. Point at a .changes or .dsc to "
 "download all references files. Specify a package name to download it from "
 "the configured apt repository. [wget | curl]"
 msgstr ""
-"Télécharge les paquets source et binaires Debian. Pointe sur un fichier ."
-"changes ou .dsc pour télécharger tous les fichiers de référence. Indiquer un "
-"nom de paquet pour le télécharger depuis le référentiel apt configuré. [wget "
-"| curl]"
+"Télécharge les paquets source et binaires Debian. Pointe sur un "
+"fichier .changes ou .dsc pour télécharger tous les fichiers de référence. "
+"Indiquer un nom de paquet pour le télécharger depuis le référentiel apt "
+"configuré. [wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.7:107
+#: ../doc/devscripts.7:105
 #, no-wrap
 msgid "I<diff2patches>(1)"
 msgstr "B<diff2patches>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:109
+#: ../doc/devscripts.7:107
 msgid ""
 "extracts patches from a .diff.gz file placing them under debian/ or, if "
 "present, debian/patches. [patchutils]"
@@ -15048,13 +14971,13 @@ msgstr ""
 "debian/patches s'il existe. [patchutils]"
 
 #. type: IP
-#: ../doc/devscripts.7:109
+#: ../doc/devscripts.7:107
 #, no-wrap
 msgid "I<dpkg-depcheck, dpkg-genbuilddeps>(1)"
 msgstr "B<dpkg-depcheck>, B<dpkg-genbuilddeps>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:111
+#: ../doc/devscripts.7:109
 msgid ""
 "Runs a specified command (such as debian/rules build) or dpkg-buildpackage, "
 "respectively, to determine the packages used during the build process.  This "
@@ -15069,24 +14992,24 @@ msgstr ""
 "etc. du fichier debian/control. [build-essential, strace]"
 
 #. type: IP
-#: ../doc/devscripts.7:111
+#: ../doc/devscripts.7:109
 #, no-wrap
 msgid "I<dscextract>(1)"
 msgstr "B<dscextract>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:113
+#: ../doc/devscripts.7:111
 msgid "extract a single file from a Debian source package. [patchutils]"
 msgstr "extraire un seul fichier d'un paquet source Debian. [patchutils]"
 
 #. type: IP
-#: ../doc/devscripts.7:113
+#: ../doc/devscripts.7:111
 #, no-wrap
 msgid "I<dscverify>(1)"
 msgstr "B<dscverify>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:115
+#: ../doc/devscripts.7:113
 msgid ""
 "check the signature and MD5 sums of a dsc file against the most current "
 "Debian keyring on your system. [gnupg | gnupg2, debian-keyring]"
@@ -15096,13 +15019,13 @@ msgstr ""
 "keyring]"
 
 #. type: IP
-#: ../doc/devscripts.7:115
+#: ../doc/devscripts.7:113
 #, no-wrap
 msgid "I<edit-patch>(1)"
 msgstr "B<edit-patch>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:117
+#: ../doc/devscripts.7:115
 msgid ""
 "add/edit a patch for a source package and commit the changes. [quilt | "
 "dpatch | cdbs]"
@@ -15111,26 +15034,26 @@ msgstr ""
 "modifications. [quilt | dpatch | cdbs]"
 
 #. type: IP
-#: ../doc/devscripts.7:117
+#: ../doc/devscripts.7:115
 #, no-wrap
 msgid "I<getbuildlog>(1)"
 msgstr "B<getbuildlog>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:119
+#: ../doc/devscripts.7:117
 msgid "download package build logs from Debian auto-builders. [wget]"
 msgstr ""
 "télécharger les journaux de construction de paquet des serveurs Debian de "
 "construction automatique. [wget]"
 
 #. type: IP
-#: ../doc/devscripts.7:119
+#: ../doc/devscripts.7:117
 #, no-wrap
 msgid "I<git-deborig>(1)"
 msgstr "B<git-deborig>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:121
+#: ../doc/devscripts.7:119
 msgid ""
 "try to produce Debian orig.tar using git-archive(1). [libdpkg-perl, libgit-"
 "wrapper-perl, liblist-compare-perl, libstring-shellquote-perl, libtry-tiny-"
@@ -15141,13 +15064,13 @@ msgstr ""
 "libtry-tiny-perl]"
 
 #. type: IP
-#: ../doc/devscripts.7:121
+#: ../doc/devscripts.7:119
 #, no-wrap
 msgid "I<grep-excuses>(1)"
 msgstr "B<grep-excuses>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:123
+#: ../doc/devscripts.7:121
 msgid ""
 "grep britney's excuses to find out what is happening to your packages. "
 "[libdbd-pg-perl, libterm-size-perl, libyaml-syck-perl, wget, w3m]"
@@ -15156,36 +15079,36 @@ msgstr ""
 "perl, libterm-size-perl, libyaml-syck-perl, wget, w3m]"
 
 #. type: IP
-#: ../doc/devscripts.7:123
+#: ../doc/devscripts.7:121
 #, no-wrap
 msgid "I<hardening-check>(1)"
 msgstr "B<hardening-check>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:125
+#: ../doc/devscripts.7:123
 msgid "report the hardening characteristics of a set of binaries."
 msgstr ""
 "rapporter les caractéristiques de sécurisation d'un ensemble de binaires."
 
 #. type: IP
-#: ../doc/devscripts.7:125
+#: ../doc/devscripts.7:123
 #, no-wrap
 msgid "I<list-unreleased>(1)"
 msgstr "B<list-unreleased>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:127
+#: ../doc/devscripts.7:125
 msgid "searches for packages marked UNRELEASED in their changelog."
 msgstr "recherche les paquets marqués UNRELEASED dans leur changelog."
 
 #. type: IP
-#: ../doc/devscripts.7:127
+#: ../doc/devscripts.7:125
 #, no-wrap
 msgid "I<ltnu (Long Time No Upload)>(1)"
 msgstr "I<ltnu (Long Time No Upload)>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:129
+#: ../doc/devscripts.7:127
 msgid ""
 "List all uploads of packages by the given uploader or maintainer and display "
 "them ordered by the last upload of that package, oldest uploads first."
@@ -15194,35 +15117,35 @@ msgstr ""
 "responsable, et les afficher à partir du dernier envoi."
 
 #. type: IP
-#: ../doc/devscripts.7:129
+#: ../doc/devscripts.7:127
 #, no-wrap
 msgid "I<manpage-alert>(1)"
 msgstr "B<manpage-alert>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:131
+#: ../doc/devscripts.7:129
 msgid "locate binaries without corresponding manpages. [man-db]"
 msgstr "trouver des programmes sans page de manuel. [man-db]"
 
 #. type: IP
-#: ../doc/devscripts.7:131
+#: ../doc/devscripts.7:129
 #, no-wrap
 msgid "I<mass-bug>(1)"
 msgstr "B<mass-bug>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:133
+#: ../doc/devscripts.7:131
 msgid "mass-file bug reports. [bsd-mailx | mailx]"
 msgstr "soumettre en masse des rapports de bogue. [bsd-mailx | mailx]"
 
 #. type: IP
-#: ../doc/devscripts.7:133
+#: ../doc/devscripts.7:131
 #, no-wrap
 msgid "I<mergechanges>(1)"
 msgstr "B<mergechanges>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:135
+#: ../doc/devscripts.7:133
 msgid ""
 "merge .changes files from the same release but built on different "
 "architectures."
@@ -15231,13 +15154,13 @@ msgstr ""
 "plusieurs architectures."
 
 #. type: IP
-#: ../doc/devscripts.7:135
+#: ../doc/devscripts.7:133
 #, no-wrap
 msgid "I<mk-build-deps>(1)"
 msgstr "B<mk-build-deps>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:137
+#: ../doc/devscripts.7:135
 msgid ""
 "Given a package name and/or control file, generate a binary package which "
 "may be installed to satisfy the build-dependencies of the given package. "
@@ -15248,13 +15171,13 @@ msgstr ""
 "construction d'un paquet. [equivs]"
 
 #. type: IP
-#: ../doc/devscripts.7:137
+#: ../doc/devscripts.7:135
 #, no-wrap
 msgid "I<mk-origtargz>(1)"
 msgstr "B<mk-origtargz>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:139
+#: ../doc/devscripts.7:137
 msgid ""
 "Rename upstream tarball, optionally changing the compression and removing "
 "unwanted files. [libfile-which-perl, unzip, xz-utils, file]"
@@ -15264,24 +15187,24 @@ msgstr ""
 "file]"
 
 #. type: IP
-#: ../doc/devscripts.7:139
+#: ../doc/devscripts.7:137
 #, no-wrap
 msgid "I<namecheck>(1)"
 msgstr "B<namecheck>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:141
+#: ../doc/devscripts.7:139
 msgid "Check project names are not already taken."
 msgstr "Vérifier la disponibilité des noms de projet."
 
 #. type: IP
-#: ../doc/devscripts.7:141
+#: ../doc/devscripts.7:139
 #, no-wrap
 msgid "I<nmudiff>(1)"
 msgstr "B<nmudiff>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:143
+#: ../doc/devscripts.7:141
 msgid ""
 "prepare a diff of this version (presumably an NMU against the previously "
 "released version (as per the changelog) and submit the diff to the BTS. "
@@ -15291,13 +15214,13 @@ msgstr ""
 "(d'après de changelog) et l'envoie vers le BTS. [patchutils, mutt]"
 
 #. type: IP
-#: ../doc/devscripts.7:143
+#: ../doc/devscripts.7:141
 #, no-wrap
 msgid "I<origtargz>(1)"
 msgstr "B<origtargz>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:145
+#: ../doc/devscripts.7:143
 msgid ""
 "fetch the orig tarball of a Debian package from various sources, and unpack "
 "it. [pristine-tar, pristine-lfs]"
@@ -15306,13 +15229,13 @@ msgstr ""
 "dépaqueter. [pristine-tar, pristine-lfs]"
 
 #. type: IP
-#: ../doc/devscripts.7:145
+#: ../doc/devscripts.7:143
 #, no-wrap
 msgid "I<plotchangelog>(1)"
 msgstr "B<plotchangelog>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:147
+#: ../doc/devscripts.7:145
 msgid ""
 "display information from a changelog graphically using gnuplot. [libtimedate-"
 "perl, gnuplot]"
@@ -15321,13 +15244,13 @@ msgstr ""
 "utilisant gnuplot. [libtimedate-perl, gnuplot]"
 
 #. type: IP
-#: ../doc/devscripts.7:147
+#: ../doc/devscripts.7:145
 #, no-wrap
 msgid "I<pts-subscribe>(1)"
 msgstr "B<pts-subscribe>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:149
+#: ../doc/devscripts.7:147
 msgid ""
 "subscribe to the PTS (Package Tracking System) for a limited period of time. "
 "[bsd-mailx | mailx, at]"
@@ -15336,26 +15259,26 @@ msgstr ""
 "| mailx, at]"
 
 #. type: IP
-#: ../doc/devscripts.7:149
+#: ../doc/devscripts.7:147
 #, no-wrap
 msgid "I<rc-alert>(1)"
 msgstr "B<rc-alert>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:151
+#: ../doc/devscripts.7:149
 msgid "list installed packages which have release-critical bugs. [wget | curl]"
 msgstr ""
 "afficher la liste des paquets installés ayant des bogues empêchant leur "
 "intégration dans la prochaine distribution. [wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.7:151
+#: ../doc/devscripts.7:149
 #, no-wrap
 msgid "I<reproducible-check>(1)"
 msgstr "B<reproducible-check>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:153
+#: ../doc/devscripts.7:151
 msgid ""
 "reports on the reproducible status of installed packages. For more details "
 "please see E<lt>https://reproducible-builds.orgE<gt>."
@@ -15364,13 +15287,13 @@ msgstr ""
 "plus, voir E<lt>https://reproducible-builds.orgE<gt>."
 
 #. type: IP
-#: ../doc/devscripts.7:153
+#: ../doc/devscripts.7:151
 #, no-wrap
 msgid "I<rmadison>(1)"
 msgstr "B<rmadison>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:155
+#: ../doc/devscripts.7:153
 msgid ""
 "remotely query the Debian archive database about packages. [liburi-perl, "
 "wget | curl]"
@@ -15379,24 +15302,24 @@ msgstr ""
 "wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.7:155
+#: ../doc/devscripts.7:153
 #, no-wrap
 msgid "I<sadt>(1)"
 msgstr "B<sadt>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:157
+#: ../doc/devscripts.7:155
 msgid "run DEP-8 tests. [python3-debian, autodep8]"
 msgstr "exécuter des tests DEP-8. [python3-debian, autodep8]"
 
 #. type: IP
-#: ../doc/devscripts.7:157
+#: ../doc/devscripts.7:155
 #, no-wrap
 msgid "I<salsa>(1)"
 msgstr "I<salsa>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:159
+#: ../doc/devscripts.7:157
 msgid ""
 "manipulates salsa.debian.org repositories and users [libgitlab-api-v4-perl]"
 msgstr ""
@@ -15404,13 +15327,13 @@ msgstr ""
 "v4-perl]"
 
 #. type: IP
-#: ../doc/devscripts.7:159
+#: ../doc/devscripts.7:157
 #, no-wrap
 msgid "I<suspicious-source>(1)"
 msgstr "B<suspicious-source>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:161
+#: ../doc/devscripts.7:159
 msgid ""
 "output a list of files which are not common source files. [python3-magic]"
 msgstr ""
@@ -15418,13 +15341,13 @@ msgstr ""
 "[python3-magic]"
 
 #. type: IP
-#: ../doc/devscripts.7:161
+#: ../doc/devscripts.7:159
 #, no-wrap
 msgid "I<svnpath>(1)"
 msgstr "B<svnpath>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:163
+#: ../doc/devscripts.7:161
 msgid ""
 "Prints the path to the Subversion repository of a Subversion checkout. Also "
 "supports calculating the paths for branches and tags in a repository "
@@ -15436,13 +15359,13 @@ msgstr ""
 "pour générer des tags svn. [subversion]"
 
 #. type: IP
-#: ../doc/devscripts.7:163
+#: ../doc/devscripts.7:161
 #, no-wrap
 msgid "I<tagpending>(1)"
 msgstr "B<tagpending>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:165
+#: ../doc/devscripts.7:163
 msgid ""
 "runs from a Debian source tree and tags bugs that are to be closed in the "
 "latest changelog as pending. [libsoap-lite-perl]"
@@ -15452,13 +15375,13 @@ msgstr ""
 "changelog. [libsoap-lite-perl]"
 
 #. type: IP
-#: ../doc/devscripts.7:165
+#: ../doc/devscripts.7:163
 #, no-wrap
 msgid "I<transition-check>(1)"
 msgstr "B<transition-check>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:167
+#: ../doc/devscripts.7:165
 msgid ""
 "Check a list of source packages for involvement in transitions for which "
 "uploads to unstable are currently blocked. [libwww-perl, libyaml-syck-perl]"
@@ -15468,13 +15391,13 @@ msgstr ""
 "syck-perl]"
 
 #. type: IP
-#: ../doc/devscripts.7:167
+#: ../doc/devscripts.7:165
 #, no-wrap
 msgid "I<uscan>(1)"
 msgstr "B<uscan>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:169
+#: ../doc/devscripts.7:167
 #, fuzzy
 #| msgid ""
 #| "Automatically scan for and download upstream updates.  Uscan can also "
@@ -15506,13 +15429,13 @@ msgstr ""
 "libmoo-perl, libwww-perl, unzip, xz-utils]*"
 
 #. type: IP
-#: ../doc/devscripts.7:169
+#: ../doc/devscripts.7:167
 #, no-wrap
 msgid "I<uupdate>(1)"
 msgstr "B<uupdate>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:171
+#: ../doc/devscripts.7:169
 msgid ""
 "Update the package with an archive or patches from an upstream author.  This "
 "will be of help if you have to update your package.  It will try to apply "
@@ -15524,13 +15447,13 @@ msgstr ""
 "résultat. [patch]"
 
 #. type: IP
-#: ../doc/devscripts.7:171
+#: ../doc/devscripts.7:169
 #, no-wrap
 msgid "I<what-patch>(1)"
 msgstr "B<what-patch>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:173
+#: ../doc/devscripts.7:171
 msgid ""
 "determine what patch system, if any, a source package is using. [patchutils]"
 msgstr ""
@@ -15538,24 +15461,24 @@ msgstr ""
 "source. [patchutils]"
 
 #. type: IP
-#: ../doc/devscripts.7:173
+#: ../doc/devscripts.7:171
 #, no-wrap
 msgid "I<whodepends>(1)"
 msgstr "B<whodepends>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:175
+#: ../doc/devscripts.7:173
 msgid "check which maintainers' packages depend on a package."
 msgstr "vérifier quels paquets (et responsables) dépendent d'un autre paquet."
 
 #. type: IP
-#: ../doc/devscripts.7:175
+#: ../doc/devscripts.7:173
 #, no-wrap
 msgid "I<who-permits-upload>(1)"
 msgstr "B<who-permits-upload>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:177
+#: ../doc/devscripts.7:175
 msgid ""
 "Retrieve information about Debian Maintainer access control lists. [gnupg | "
 "gnupg2, libencode-locale-perl, libwww-perl, debian-keyring]"
@@ -15565,13 +15488,13 @@ msgstr ""
 "debian-keyring]"
 
 #. type: IP
-#: ../doc/devscripts.7:177
+#: ../doc/devscripts.7:175
 #, no-wrap
 msgid "I<who-uploads>(1)"
 msgstr "B<who-uploads>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:179
+#: ../doc/devscripts.7:177
 msgid ""
 "determine the most recent uploaders of a package to the Debian archive. "
 "[gnupg | gnupg2, debian-keyring, debian-maintainers, wget]"
@@ -15580,13 +15503,13 @@ msgstr ""
 "l'archive Debian. [gnupg | gnupg2, debian-keyring, debian-maintainers, wget]"
 
 #. type: IP
-#: ../doc/devscripts.7:179
+#: ../doc/devscripts.7:177
 #, no-wrap
 msgid "I<wnpp-alert>(1)"
 msgstr "B<wnpp-alert>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:181
+#: ../doc/devscripts.7:179
 msgid ""
 "list installed packages which are orphaned or up for adoption. [wget | curl]"
 msgstr ""
@@ -15594,13 +15517,13 @@ msgstr ""
 "[wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.7:181
+#: ../doc/devscripts.7:179
 #, no-wrap
 msgid "I<wnpp-check>(1)"
 msgstr "B<wnpp-check>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:183
+#: ../doc/devscripts.7:181
 msgid ""
 "check whether there is an open request for packaging or intention to package "
 "bug for a package. [wget | curl]"
@@ -15609,13 +15532,13 @@ msgstr ""
 "travail (ITP) est ouvert pour un paquet. [wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.7:183
+#: ../doc/devscripts.7:181
 #, no-wrap
 msgid "I<wrap-and-sort>(1)"
 msgstr "B<wrap-and-sort>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:184
+#: ../doc/devscripts.7:182
 msgid "wrap long lines and sort items in packaging files. [python3-debian]"
 msgstr ""
 "couper les lignes longues et trier les items des fichiers d'empaquetage. "
@@ -15648,8 +15571,8 @@ msgstr ""
 "B<dget> télécharge des paquets Debian. Avec la première forme, B<dget> "
 "télécharge l'adresse passée. Si cette adresse pointe vers un fichier .dsc "
 "ou .changes, B<dget> agit comme une sorte de B<wget> adapté aux paquets "
-"source : il télécharge aussi tous les fichiers référencés dans le fichier ."
-"dsc/.changes. Le paquet source téléchargé est ensuite vérifié avec "
+"source : il télécharge aussi tous les fichiers référencés dans le "
+"fichier .dsc/.changes. Le paquet source téléchargé est ensuite vérifié avec "
 "B<dscverify> puis dépaqueté avec B<dpkg-source> si la vérification a réussi."
 
 #. type: textblock
@@ -15662,10 +15585,11 @@ msgid ""
 "extracted from the output of C<apt-cache showsrc package>."
 msgstr ""
 "Avec la seconde forme, B<dget> télécharge un paquet I<binaire> (c'est-à-dire "
-"un fichier I<.deb>) depuis le miroir Debian configuré dans /etc/apt/sources."
-"lists(.d). Si un numéro de version est indiqué, cette version du paquet est "
-"téléchargée. Avec B<--all>, la liste de tous les binaires pour le paquet "
-"source I<paquet> est extraite de la sortie de C<apt-cache showsrc paquet>."
+"un fichier I<.deb>) depuis le miroir Debian configuré dans /etc/apt/"
+"sources.lists(.d). Si un numéro de version est indiqué, cette version du "
+"paquet est téléchargée. Avec B<--all>, la liste de tous les binaires pour le "
+"paquet source I<paquet> est extraite de la sortie de C<apt-cache showsrc "
+"paquet>."
 
 #. type: textblock
 #: ../scripts/dget.pl:601
@@ -15701,14 +15625,14 @@ msgid ""
 "source --print-uris>.  Download backends used are B<curl> and B<wget>, "
 "looked for in that order."
 msgstr ""
-"Avant de télécharger les fichiers référencés dans les fichiers .dsc et ."
-"changes, et avant de télécharger des paquets binaires, B<dget> vérifie si "
-"les fichiers existent déjà. Si c'est le cas, les sommes de contrôle MD5 sont "
-"comparées afin d'éviter de gâcher de la bande passante. B<dget> cherche "
+"Avant de télécharger les fichiers référencés dans les fichiers .dsc "
+"et .changes, et avant de télécharger des paquets binaires, B<dget> vérifie "
+"si les fichiers existent déjà. Si c'est le cas, les sommes de contrôle MD5 "
+"sont comparées afin d'éviter de gâcher de la bande passante. B<dget> cherche "
 "également si les fichiers sont dans I</var/cache/apt/archives> ou un des "
 "répertoires fournis avec l'option B<--path> ou dans les fichiers de "
-"configuration (voir ci-dessous). Enfin, si le téléchargement d'un fichier (."
-"orig).tar.gz ou .diff.gz échoue, dget consulte B<apt-get source --print-"
+"configuration (voir ci-dessous). Enfin, si le téléchargement d'un fichier "
+"(.orig).tar.gz ou .diff.gz échoue, dget consulte B<apt-get source --print-"
 "uris>. Les programmes de téléchargement utilisés sont B<curl> et B<wget>, "
 "recherchés dans cet ordre."
 
@@ -15884,12 +15808,12 @@ msgid ""
 "Environment variable settings are ignored for this purpose.  The currently "
 "recognised variable is:"
 msgstr ""
-"Les deux fichiers de configuration I</etc/devscripts.conf> et I<~/."
-"devscripts> sont chargés dans cet ordre par un interpréteur de commandes "
-"pour définir les variables de configuration. Des options de ligne de "
-"commande peuvent être utilisées pour écraser les paramètres des fichiers de "
-"configuration. Les paramètres des variables d'environnement sont ignorés à "
-"cette fin. La variable actuellement reconnue est :"
+"Les deux fichiers de configuration I</etc/devscripts.conf> et "
+"I<~/.devscripts> sont chargés dans cet ordre par un interpréteur de "
+"commandes pour définir les variables de configuration. Des options de ligne "
+"de commande peuvent être utilisées pour écraser les paramètres des fichiers "
+"de configuration. Les paramètres des variables d'environnement sont ignorés "
+"à cette fin. La variable actuellement reconnue est :"
 
 #. type: =item
 #: ../scripts/dget.pl:709
@@ -16000,13 +15924,13 @@ msgstr ""
 #. type: textblock
 #: ../scripts/dget.pl:756
 msgid ""
-"This program is Copyright (C) 2005-2013 by Christoph Berg <myon@debian."
-"org>.  Modifications are Copyright (C) 2005-06 by Julian Gilbey <jdg@debian."
-"org>."
+"This program is Copyright (C) 2005-2013 by Christoph Berg "
+"<myon@debian.org>.  Modifications are Copyright (C) 2005-06 by Julian Gilbey "
+"<jdg@debian.org>."
 msgstr ""
 "Ce programme est Copyright (C) 2005-2013 Christoph Berg <myon@debian.org>. "
-"Les modifications sont Copyright (C) 2005-2006 Julian Gilbey <jdg@debian."
-"org>."
+"Les modifications sont Copyright (C) 2005-2006 Julian Gilbey "
+"<jdg@debian.org>."
 
 #. type: textblock
 #: ../scripts/dget.pl:759 ../scripts/tagpending.pl:434
@@ -16478,14 +16402,14 @@ msgid ""
 "can be used to override configuration file settings.  Environment variable "
 "settings are ignored for this purpose.  The currently recognised variable is:"
 msgstr ""
-"Les deux fichiers de configuration I</etc/devscripts.conf> et I<~/."
-"devscripts> sont évalués dans cet ordre par un interpréteur de commandes "
-"pour placer les variables de configuration. Des options de ligne de commande "
-"peuvent être utilisées pour neutraliser les paramètres des fichiers de "
-"configuration. Les paramètres des variables d'environnement sont ignorés à "
-"cette fin. Si la première option donnée en ligne de commande est B<--"
-"noconf>, alors ces fichiers ne sont pas évalués. Les variables actuellement "
-"identifiées sont :"
+"Les deux fichiers de configuration I</etc/devscripts.conf> et "
+"I<~/.devscripts> sont évalués dans cet ordre par un interpréteur de "
+"commandes pour placer les variables de configuration. Des options de ligne "
+"de commande peuvent être utilisées pour neutraliser les paramètres des "
+"fichiers de configuration. Les paramètres des variables d'environnement sont "
+"ignorés à cette fin. Si la première option donnée en ligne de commande est "
+"B<--noconf>, alors ces fichiers ne sont pas évalués. Les variables "
+"actuellement identifiées sont :"
 
 #. type: TP
 #: ../scripts/dpkg-depcheck.1:108
@@ -16580,8 +16504,8 @@ msgid ""
 "used for the arch independent parts of the build and which for the arch "
 "dependent parts, not does it attempt to determine which versions of packages "
 "are required.  It should be able to run under B<fakeroot> rather than being "
-"run as root, as B<fakeroot dpkg-genbuilddeps>, or B<dpkg-genbuilddeps -"
-"rfakeroot>."
+"run as root, as B<fakeroot dpkg-genbuilddeps>, or B<dpkg-genbuilddeps "
+"-rfakeroot>."
 msgstr ""
 "Ce programme encapsule les appels à B<dpkg-depcheck>(1). Il doit être "
 "exécuté depuis la racine d'une arborescence de construction d'un paquet "
@@ -16639,15 +16563,15 @@ msgstr "La B<Charte Debian>, sections Build-Depends, etc."
 msgid ""
 "The original B<dpkg-genbuilddeps> was written by Ben Collins "
 "E<lt>bcollins@debian.orgE<gt>.  The current version is a simple wrapper "
-"around B<dpkg-depcheck> written by Bill Allombert E<lt>ballombe@debian."
-"orgE<gt>.  This manual page was written by Julian Gilbey E<lt>jdg@debian."
-"orgE<gt>."
+"around B<dpkg-depcheck> written by Bill Allombert "
+"E<lt>ballombe@debian.orgE<gt>.  This manual page was written by Julian "
+"Gilbey E<lt>jdg@debian.orgE<gt>."
 msgstr ""
 "La version initiale de B<dpkg-genbuilddeps> a été écrite par Ben Collins "
 "E<lt>bcollins@debian.orgE<gt>. La version actuelle est un simple \"wrapper\" "
-"autour de B<dpkg-depcheck> écrit par Bill Allombert E<lt>ballombe@debian."
-"orgE<gt>. Cette page de manuel a été écrite par Julian Gilbey "
-"E<lt>jdg@debian.orgE<gt>."
+"autour de B<dpkg-depcheck> écrit par Bill Allombert "
+"E<lt>ballombe@debian.orgE<gt>. Cette page de manuel a été écrite par Julian "
+"Gilbey E<lt>jdg@debian.orgE<gt>."
 
 #. type: TH
 #: ../doc/edit-patch.1:1
@@ -16740,22 +16664,24 @@ msgstr ""
 #. type: Plain text
 #: ../doc/edit-patch.1:40
 msgid ""
-"B<edit-patch> was written by Daniel Holbach E<lt>daniel.holbach@canonical."
-"comE<gt>, Michael Vogt E<lt>michael.vogt@canonical.comE<gt>, and David "
-"Futcher E<lt>bobbo@ubuntu.comE<gt>."
+"B<edit-patch> was written by Daniel Holbach "
+"E<lt>daniel.holbach@canonical.comE<gt>, Michael Vogt "
+"E<lt>michael.vogt@canonical.comE<gt>, and David Futcher "
+"E<lt>bobbo@ubuntu.comE<gt>."
 msgstr ""
-"B<edit-patch> a été écrit par Daniel Holbach E<lt>I<daniel.holbach@canonical."
-"com>E<gt>, Michael Vogt E<lt>I<michael.vogt@canonical.com>E<gt> et David "
-"Futcher E<lt>I<bobbo@ubuntu.com>E<gt>."
+"B<edit-patch> a été écrit par Daniel Holbach "
+"E<lt>I<daniel.holbach@canonical.com>E<gt>, Michael Vogt "
+"E<lt>I<michael.vogt@canonical.com>E<gt> et David Futcher "
+"E<lt>I<bobbo@ubuntu.com>E<gt>."
 
 #. type: Plain text
 #: ../doc/edit-patch.1:42
 msgid ""
-"This manual page was written by Andrew Starr-Bochicchio E<lt>a.starr.b@gmail."
-"comE<gt>."
+"This manual page was written by Andrew Starr-Bochicchio "
+"E<lt>a.starr.b@gmail.comE<gt>."
 msgstr ""
-"Cette page de manuel a été écrite par Andrew Starr-Bochicchio E<lt>I<a.starr."
-"b@gmail.com>E<gt>."
+"Cette page de manuel a été écrite par Andrew Starr-Bochicchio "
+"E<lt>I<a.starr.b@gmail.com>E<gt>."
 
 #. type: Plain text
 #: ../doc/edit-patch.1:43
@@ -16791,16 +16717,16 @@ msgid ""
 "large tarballs.  It is most useful for files in the I<debian/> subdirectory."
 msgstr ""
 "B<dscextract> lit un seul fichier à partir d'un paquet source Debian. L'idée "
-"est de regarder seulement les fichiers I<.diff.gz> (format source 1.0) ou I<."
-"debian.tar.gz/bz2> (format source 3.0) si possible, en évitant ainsi de "
+"est de regarder seulement les fichiers I<.diff.gz> (format source 1.0) ou "
+"I<.debian.tar.gz/bz2> (format source 3.0) si possible, en évitant ainsi de "
 "dépaqueter de grosses archives. C'est particulièrement utile pour les "
 "fichiers du sous-répertoire I<debian/>."
 
 #. type: Plain text
 #: ../scripts/dscextract.1:14
 msgid ""
-"I<file> is relative to the first level directory contained in the package, i."
-"e. with the first component stripped."
+"I<file> is relative to the first level directory contained in the package, "
+"i.e. with the first component stripped."
 msgstr ""
 "I<fichier> est relatif au répertoire de premier niveau contenu dans le "
 "paquet, c'est-à-dire une fois enlevé le premier répertoire."
@@ -16814,8 +16740,8 @@ msgstr "B<-f>"
 #. type: Plain text
 #: ../scripts/dscextract.1:20
 msgid ""
-"\"Fast\" mode. For source format 1.0, avoid to fall back scanning the I<."
-"orig.tar.gz> file if I<file> was not found in the I<.diff.gz>.  (For 3.0 "
+"\"Fast\" mode. For source format 1.0, avoid to fall back scanning the "
+"I<.orig.tar.gz> file if I<file> was not found in the I<.diff.gz>.  (For 3.0 "
 "packages, it is assumed that I<debian/*> are exactly the contents of "
 "I<debian.tar.gz/bz2>.)"
 msgstr ""
@@ -16874,22 +16800,22 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/dscverify.1:17
 msgid ""
-"B<dscverify> checks that the GPG signatures on the given I<.changes>, I<."
-"buildinfo> or I<.dsc> files are good signatures made by keys in the current "
-"Debian keyrings, found in the I<debian-keyring> package.  (Additional "
-"keyrings can be specified using the B<--keyring> option any number of "
-"times.)  It then checks that the other files listed in the I<.changes>, I<."
-"buildinfo> or I<.dsc> files have the correct sizes and checksums (MD5 plus "
-"SHA1 and SHA256 if the latter are present).  The exit status is 0 if there "
-"are no problems and non-zero otherwise."
+"B<dscverify> checks that the GPG signatures on the given I<.changes>, "
+"I<.buildinfo> or I<.dsc> files are good signatures made by keys in the "
+"current Debian keyrings, found in the I<debian-keyring> package.  "
+"(Additional keyrings can be specified using the B<--keyring> option any "
+"number of times.)  It then checks that the other files listed in the "
+"I<.changes>, I<.buildinfo> or I<.dsc> files have the correct sizes and "
+"checksums (MD5 plus SHA1 and SHA256 if the latter are present).  The exit "
+"status is 0 if there are no problems and non-zero otherwise."
 msgstr ""
-"B<dscverify> vérifie que les signatures GPG des fichiers I<.changes>, I<."
-"buildinfo> ou I<.dsc> sont des signatures correctes effectuées avec des "
+"B<dscverify> vérifie que les signatures GPG des fichiers I<.changes>, "
+"I<.buildinfo> ou I<.dsc> sont des signatures correctes effectuées avec des "
 "clefs du trousseau de clefs Debian actuel, que l'on peut trouver dans le "
 "paquet I<debian-keyring>. (Des trousseaux supplémentaires peuvent être "
 "précisés avec l'option B<--keyring> autant de fois que nécessaire.) Il "
-"vérifie ensuite que les fichiers listés dans les fichiers I<.changes>, I<."
-"buildinfo> ou I<.dsc> ont une taille et des sommes de contrôle (MD5 plus "
+"vérifie ensuite que les fichiers listés dans les fichiers I<.changes>, "
+"I<.buildinfo> ou I<.dsc> ont une taille et des sommes de contrôle (MD5 plus "
 "SHA1 et SHA256 si ces dernières sont présentes) correctes. La valeur de "
 "retour vaut B<0> s'il n'y a pas de problème et une valeur non nulle dans le "
 "cas contraire."
@@ -16955,14 +16881,14 @@ msgid ""
 "command line option given is B<--noconf> or B<--no-conf>, then these files "
 "will not be read.  The currently recognised variable is:"
 msgstr ""
-"Les deux fichiers de configuration I</etc/devscripts.conf> et I<~/."
-"devscripts> sont évalués dans cet ordre par un interpréteur de commandes "
-"(\"shell\") pour placer les variables de configuration. Des options de ligne "
-"de commande peuvent être utilisées pour neutraliser les paramètres des "
-"fichiers de configuration. Les paramètres des variables d'environnement sont "
-"ignorés à cette fin. Si la première option donnée en ligne de commande est "
-"B<--noconf> ou B<--no-conf>, alors ces fichiers ne sont pas évalués. Les "
-"variables actuellement identifiées sont :"
+"Les deux fichiers de configuration I</etc/devscripts.conf> et "
+"I<~/.devscripts> sont évalués dans cet ordre par un interpréteur de "
+"commandes (\"shell\") pour placer les variables de configuration. Des "
+"options de ligne de commande peuvent être utilisées pour neutraliser les "
+"paramètres des fichiers de configuration. Les paramètres des variables "
+"d'environnement sont ignorés à cette fin. Si la première option donnée en "
+"ligne de commande est B<--noconf> ou B<--no-conf>, alors ces fichiers ne "
+"sont pas évalués. Les variables actuellement identifiées sont :"
 
 #. type: TP
 #: ../scripts/dscverify.1:50
@@ -17065,10 +16991,10 @@ msgid ""
 "and posted on the debian-devel@lists.debian.org mailing list, with several "
 "modifications by Julian Gilbey E<lt>jdg@debian.orgE<gt>."
 msgstr ""
-"B<dscverify> a été écrit par Roderick Schertler E<lt>roderick@argon."
-"orgE<gt>, et posté sur la liste de diffusion debian-devel@lists.debian.org. "
-"Certaines modifications ont été apportées par Julian Gilbey E<lt>jdg@debian."
-"orgE<gt>."
+"B<dscverify> a été écrit par Roderick Schertler "
+"E<lt>roderick@argon.orgE<gt>, et posté sur la liste de diffusion debian-"
+"devel@lists.debian.org. Certaines modifications ont été apportées par Julian "
+"Gilbey E<lt>jdg@debian.orgE<gt>."
 
 #. type: TH
 #: ../scripts/getbuildlog.1:1
@@ -17610,8 +17536,8 @@ msgid ""
 "begins. This reduces the possible areas of memory in a program that can be "
 "used by an attacker that performs a successful memory corruption exploit."
 msgstr ""
-"Cela indique que l'exécutable a été construit avec les options B<-Wl,-z,"
-"relro> pour que les marquages ELF (RELRO) demandent que l'éditeur de liens "
+"Cela indique que l'exécutable a été construit avec les options B<-Wl,-"
+"z,relro> pour que les marquages ELF (RELRO) demandent que l'éditeur de liens "
 "au moment de l'exécution marque toutes les zones de la table de réadressage "
 "en \"lecture seule\" si les translations d'adresses ont été résolues avant "
 "le début de l'exécution. Cela réduit le nombre de zones de mémoire d'un "
@@ -18689,8 +18615,8 @@ msgstr ""
 "option n'est pas passée, retourner à la valeur donnée par B<--host-arch>. Si "
 "ni cette option ni B<--host-arch> ne sont utilisées, mais que les "
 "dépendances de construction (Build-Depends) renferment des restrictions "
-"d'architectures, utiliser la valeur affichée par \"dpkg-architecture -"
-"qDEB_HOST_ARCH\". Autrement, utiliser I<all>."
+"d'architectures, utiliser la valeur affichée par \"dpkg-architecture "
+"-qDEB_HOST_ARCH\". Autrement, utiliser I<all>."
 
 #. type: textblock
 #: ../scripts/mk-build-deps.pl:70
@@ -18723,9 +18649,9 @@ msgid ""
 "create a binary package that is able to satisfy crossbuild dependencies."
 msgstr ""
 "Configurer l'architecture de l'hôte pour laquelle le paquet binaire est "
-"construit. La valeur par défaut est celle affichée par \"dpkg-architecture -"
-"qDEB_HOST_ARCH\". Utiliser cette option pour créer un paquet binaire capable "
-"de satisfaire des dépendances de construction croisée."
+"construit. La valeur par défaut est celle affichée par \"dpkg-architecture "
+"-qDEB_HOST_ARCH\". Utiliser cette option pour créer un paquet binaire "
+"capable de satisfaire des dépendances de construction croisée."
 
 #. type: textblock
 #: ../scripts/mk-build-deps.pl:82
@@ -19027,10 +18953,10 @@ msgid ""
 "copyright>."
 msgstr ""
 "Supprimer les fichiers correspondant aux motifs de I<fichier> qui devrait "
-"être au format d’un fichier I<copyright> Debian (B<Format: https://www."
-"debian.org/doc/packaging-manuals/copyright-format/1.0/> pour être exact). "
-"Les erreurs d’analyse de ce fichier sont ignorées silencieusement, comme "
-"c’est le cas avec F<debian/copyright>."
+"être au format d’un fichier I<copyright> Debian (B<Format: https://"
+"www.debian.org/doc/packaging-manuals/copyright-format/1.0/> pour être "
+"exact). Les erreurs d’analyse de ce fichier sont ignorées silencieusement, "
+"comme c’est le cas avec F<debian/copyright>."
 
 #. type: textblock
 #: ../scripts/mk-origtargz.pl:100
@@ -19772,8 +19698,8 @@ msgid ""
 "changes> for the patch system in use (e.g. source format \"3.0 (quilt)\"), "
 "and will even remove all patches from the package when no patch system is in "
 "use (the original \"1.0\" source format). Some VCS control files outside "
-"F<debian/> preserved (F<.bzr-builddeb>, F<.bzr-ignore>, F<.gitignore>, F<."
-"hgignore>), if stored in VCS."
+"F<debian/> preserved (F<.bzr-builddeb>, F<.bzr-ignore>, F<.gitignore>, "
+"F<.hgignore>), if stored in VCS."
 msgstr ""
 "Lorsqu'une archive amont doit être dépaquetée, B<origtargz> retirera tous "
 "les fichiers et répertoires du répertoire actuel sauf le répertoire "
@@ -19783,8 +19709,8 @@ msgstr ""
 "source \"3.0 (quilt)\") et que tous les correctifs seront retirés du paquet "
 "si aucun système n'est utilisé (pour le format source d'origine \"1.0\"). "
 "Certains fichiers du système de contrôle de versions, hors de F<debian/>, "
-"sont conservés (F<.bzr-builddeb>, F<.bzr-ignore>, F<.gitignore> ou F<."
-"hgignore>) s'ils sont gardés dans le système de contrôle de versions."
+"sont conservés (F<.bzr-builddeb>, F<.bzr-ignore>, F<.gitignore> ou "
+"F<.hgignore>) s'ils sont gardés dans le système de contrôle de versions."
 
 #. type: textblock
 #: ../scripts/origtargz.pl:82
@@ -19809,9 +19735,9 @@ msgstr ""
 #: ../scripts/origtargz.pl:90
 msgid ""
 "A similar tool to unpack orig tarballs is B<uupdate>(1). B<uupdate> creates "
-"a new working directory, unpacks the tarball, and applies the Debian F<.diff."
-"gz> changes. In contrast, B<origtargz> uses the current directory, keeping "
-"VCS metadata."
+"a new working directory, unpacks the tarball, and applies the Debian "
+"F<.diff.gz> changes. In contrast, B<origtargz> uses the current directory, "
+"keeping VCS metadata."
 msgstr ""
 "Un outil similaire pour dépaqueter les archives amont est B<uupdate>(1). "
 "B<uupdate> crée un nouveau répertoire de travail, dépaquette l'archive et "
@@ -19859,15 +19785,15 @@ msgid ""
 "Unpack the downloaded orig tarball to the current directory, replacing "
 "everything except the debian directory. Existing files are removed, except "
 "for F<debian/> and VCS files. Preserved are: F<.bzr>, F<.bzrignore>, F<.bzr-"
-"builddeb>, F<.git>, F<.gitignore>, F<.hg>, F<.hgignore>, F<_darcs> and F<."
-"svn>."
+"builddeb>, F<.git>, F<.gitignore>, F<.hg>, F<.hgignore>, F<_darcs> and "
+"F<.svn>."
 msgstr ""
 "Dépaqueter l'archive amont téléchargée dans le répertoire actuel, en "
 "remplaçant tout sauf le répertoire I<debian>. Les fichiers existants sont "
 "supprimés, sauf le répertoire F<debian> et les fichiers du système de "
 "contrôle de versions. Sont gardés : F<.bzr>, F<.bzrignore>, F<.bzr-"
-"builddeb>, F<.git>, F<.gitignore>, F<.hg>, F<.hgignore>, F<_darcs> et F<."
-"svn>."
+"builddeb>, F<.git>, F<.gitignore>, F<.hg>, F<.hgignore>, F<_darcs> et "
+"F<.svn>."
 
 #. type: =item
 #: ../scripts/origtargz.pl:119
@@ -19918,9 +19844,10 @@ msgstr "B<-t>, B<--tar-only>"
 #: ../scripts/origtargz.pl:140
 msgid ""
 "When using B<apt-get source>, pass B<--tar-only> to it. The default is to "
-"download the full source package including F<.dsc> and F<.diff.gz> or F<."
-"debian.tar.gz> components so B<debdiff> can be used to diff the last upload "
-"to the next one. With B<--tar-only>, only download the F<.orig.tar.*> file."
+"download the full source package including F<.dsc> and F<.diff.gz> or "
+"F<.debian.tar.gz> components so B<debdiff> can be used to diff the last "
+"upload to the next one. With B<--tar-only>, only download the F<.orig.tar.*> "
+"file."
 msgstr ""
 "En utilisant B<apt-get source>, lui passer B<--tar-only>. L'action par "
 "défaut est de télécharger le paquet source complet, y compris les composants "
@@ -20257,14 +20184,14 @@ msgid ""
 "variable settings are ignored when these configuration files are read.  The "
 "currently recognised variables are:"
 msgstr ""
-"Les deux fichiers de configuration I</etc/devscripts.conf> et I<~/."
-"devscripts> sont évalués dans cet ordre par un interpréteur de commandes "
-"(\"shell\") pour placer les variables de configuration. Des options de ligne "
-"de commande peuvent être utilisées pour neutraliser les paramètres des "
-"fichiers de configuration. Les paramètres des variables d'environnement sont "
-"ignorés à cette fin. Si la première option donnée en ligne de commande est "
-"B<--no-conf>, alors ces fichiers ne sont pas évalués. Les variables "
-"actuellement identifiées sont :"
+"Les deux fichiers de configuration I</etc/devscripts.conf> et "
+"I<~/.devscripts> sont évalués dans cet ordre par un interpréteur de "
+"commandes (\"shell\") pour placer les variables de configuration. Des "
+"options de ligne de commande peuvent être utilisées pour neutraliser les "
+"paramètres des fichiers de configuration. Les paramètres des variables "
+"d'environnement sont ignorés à cette fin. Si la première option donnée en "
+"ligne de commande est B<--no-conf>, alors ces fichiers ne sont pas évalués. "
+"Les variables actuellement identifiées sont :"
 
 #. type: TP
 #: ../scripts/plotchangelog.1:113
@@ -20275,8 +20202,8 @@ msgstr "B<PLOTCHANGELOG_OPTIONS>"
 #. type: Plain text
 #: ../scripts/plotchangelog.1:118
 msgid ""
-"This is a space-separated list of options to always use, for example B<-l -"
-"b>.  Do not include B<-g> or B<--gnuplot> among this list as it may be "
+"This is a space-separated list of options to always use, for example B<-l "
+"-b>.  Do not include B<-g> or B<--gnuplot> among this list as it may be "
 "ignored; see the next variable instead."
 msgstr ""
 "Liste d'options à toujours utiliser. Les options sont séparées par des "
@@ -20423,8 +20350,8 @@ msgstr "Équivaut à fournir une option B<--until>."
 #: ../scripts/pts-subscribe.1:56
 msgid ""
 "B<at>(1), information about the Package Tracking System in the Developer's "
-"Reference at https://www.debian.org/doc/developers-reference/resources."
-"html#pkg-tracking-system"
+"Reference at https://www.debian.org/doc/developers-reference/"
+"resources.html#pkg-tracking-system"
 msgstr ""
 "B<at>(1), informations à propos du système de suivi des paquets (PTS) dans "
 "la Référence du Développeur à https://www.debian.org/doc/manuals/developers-"
@@ -20461,8 +20388,8 @@ msgid ""
 "B<rc-alert> [I<inclusion options>] [B<--debtags> [I<tag>[B<,>I<tag> ...]]] "
 "[B<--popcon>] [I<package> ...]"
 msgstr ""
-"B<rc-alert> [I<options d'inclusion>] [B<--debtags> [I<étiquette>[B<,"
-">I<étiquette> ...]]] [B<--popcon>] [I<paquet> ...]"
+"B<rc-alert> [I<options d'inclusion>] [B<--debtags> "
+"[I<étiquette>[B<,>I<étiquette> ...]]] [B<--popcon>] [I<paquet> ...]"
 
 #. type: Plain text
 #: ../scripts/rc-alert.1:8
@@ -20849,14 +20776,14 @@ msgstr "B<debtags>(1) B<popbugs>(1) B<popularity-contest>(8)"
 #: ../scripts/rc-alert.1:129
 msgid ""
 "B<rc-alert> was written by Anthony DeRobertis and modified by Julian Gilbey "
-"E<lt>jdg@debian.orgE<gt> and Adam D. Barratt E<lt>adam@adam-barratt.org."
-"ukE<gt> for the devscripts package. Debtags and popcon functionality was "
-"added by Jan Hauke Rahm E<lt>info@jhr-online.deE<gt>."
+"E<lt>jdg@debian.orgE<gt> and Adam D. Barratt E<lt>adam@adam-"
+"barratt.org.ukE<gt> for the devscripts package. Debtags and popcon "
+"functionality was added by Jan Hauke Rahm E<lt>info@jhr-online.deE<gt>."
 msgstr ""
 "B<rc-alert> a été écrit par Anthony DeRobertis et a été modifié par Julian "
-"Gilbey E<lt>jdg@debian.orgE<gt> et Adam D. Barratt E<lt>adam@adam-barratt."
-"org.ukE<gt> pour le paquet devscripts. Les fonctionnalités debtags et popcon "
-"ont été ajoutées par Jan Hauke Rahm E<lt>info@jhr-online.deE<gt>."
+"Gilbey E<lt>jdg@debian.orgE<gt> et Adam D. Barratt E<lt>adam@adam-"
+"barratt.org.ukE<gt> pour le paquet devscripts. Les fonctionnalités debtags "
+"et popcon ont été ajoutées par Jan Hauke Rahm E<lt>info@jhr-online.deE<gt>."
 
 #. type: textblock
 #: ../scripts/rmadison.pl:262
@@ -21364,15 +21291,15 @@ msgid ""
 "B<salsa> is designed to create and configure projects and repositories on "
 "L<https://salsa.debian.org> as well as to manage group members."
 msgstr ""
-"B<salsa> a été conçu pour créer et configurer les dépôts de L<https://salsa."
-"debian.org> et gérer les utilisateurs et groupes."
+"B<salsa> a été conçu pour créer et configurer les dépôts de L<https://"
+"salsa.debian.org> et gérer les utilisateurs et groupes."
 
 #. type: textblock
 #: ../scripts/salsa.pl:33
 msgid ""
 "A Salsa token is required, except for search* commands, and must be set in "
-"command line I<(see below)>, or in your configuration file I<(~/."
-"devscripts)>:"
+"command line I<(see below)>, or in your configuration file "
+"I<(~/.devscripts)>:"
 msgstr ""
 "Un jeton Salsa est nécessaire, excepté pour les commandes \"search*\", et "
 "doit être inséré dans la ligne de commande I<(voir ci-dessus)>, ou dans le "
@@ -21441,8 +21368,8 @@ msgid ""
 "This allows for example to use dpt(1) configuration file (~/.dpt.conf) which "
 "contains:"
 msgstr ""
-"Ceci permet par exemple d'utiliser le fichier de configuration de dpt(1) (~/."
-"dpt.conf) qui contient :"
+"Ceci permet par exemple d'utiliser le fichier de configuration de dpt(1) "
+"(~/.dpt.conf) qui contient :"
 
 #. type: verbatim
 #: ../scripts/salsa.pl:55
@@ -21935,8 +21862,8 @@ msgstr ""
 #: ../scripts/salsa.pl:225
 msgid "\"upstream\" branch (or whatever is set to upstream-branch in gbp.conf)"
 msgstr ""
-"branche \"upstream\" (ou celle indiqué dans upstream-branch du fichier gbp."
-"conf)"
+"branche \"upstream\" (ou celle indiqué dans upstream-branch du fichier "
+"gbp.conf)"
 
 #. type: =item
 #: ../scripts/salsa.pl:227
@@ -22528,8 +22455,8 @@ msgstr "B<--cache-file>"
 #. type: textblock
 #: ../scripts/salsa.pl:450
 msgid ""
-"File to store cached values. An empty value disables cache.  Default: C<~/."
-"cache/salsa.json>."
+"File to store cached values. An empty value disables cache.  Default: "
+"C<~/.cache/salsa.json>."
 msgstr ""
 "Fichier où stocker les valeurs cachées. Une valeur vide désactive le cache. "
 "Défaut : B<~/.cache/salsa.json>."
@@ -24431,9 +24358,9 @@ msgstr ""
 #. type: textblock
 #: ../scripts/svnpath.pl:44
 msgid ""
-"If you have an atypical layout and it does not work, you can add a F<~/."
-"svnpath> file. This file is perl code, which can modify the path in $url.  "
-"For example, the author uses this file:"
+"If you have an atypical layout and it does not work, you can add a "
+"F<~/.svnpath> file. This file is perl code, which can modify the path in "
+"$url.  For example, the author uses this file:"
 msgstr ""
 "Si vous avez une configuration inhabituelle et que cela ne fonctionne pas, "
 "vous pouvez ajouter un fichier F<~/.svnpath>. Ce fichier est du code perl, "
@@ -24731,8 +24658,8 @@ msgid ""
 "This code is copyright by Adam D. Barratt <I<adam@adam-barratt.org.uk>>, all "
 "rights reserved."
 msgstr ""
-"Ce programme est soumis au copyright de Adam D. Barratt <I<adam@adam-barratt."
-"org.uk>>, Tous droits réservés."
+"Ce programme est soumis au copyright de Adam D. Barratt <I<adam@adam-"
+"barratt.org.uk>>, Tous droits réservés."
 
 #. type: textblock
 #: ../scripts/transition-check.pl:83
@@ -24848,8 +24775,8 @@ msgstr ""
 #: ../scripts/uscan.pl:81
 msgid ""
 "* For a multiple upstream tarball (MUT) package, the secondary upstream "
-"tarball will instead be named I<< ../<spkg>_<oversion>.orig-<component>.tar."
-"gz >>."
+"tarball will instead be named I<< ../<spkg>_<oversion>.orig-"
+"<component>.tar.gz >>."
 msgstr ""
 "* Pour un paquet MUT (\"multiple upstream tarball\" - archive amont "
 "multiple), l'archive amont secondaire sera plutôt nommée I<< ../"
@@ -24879,8 +24806,8 @@ msgstr "Veuillez noter les informations suivantes."
 #. type: =item
 #: ../scripts/uscan.pl:99
 msgid ""
-"* For simplicity, the compression method used in examples is B<gzip> with B<."
-"gz> suffix.  Other methods such as B<xz>, B<bzip2>, and B<lzma> with "
+"* For simplicity, the compression method used in examples is B<gzip> with "
+"B<.gz> suffix.  Other methods such as B<xz>, B<bzip2>, and B<lzma> with "
 "corresponding B<xz>, B<bz2> and B<lzma> suffixes may also be used."
 msgstr ""
 "* Pour des raisons de simplicité, la méthode de compression utilisée dans "
@@ -25455,8 +25382,8 @@ msgid ""
 "Set the name of the secondary source tarball as I<< <spkg>_<oversion>.orig-"
 "<component>.tar.gz >> for a MUT package."
 msgstr ""
-"Configurer le nom de l'archive source secondaire comme I<< <spkg>_<oversion>."
-"orig-<composante>.tar.gz >> pour un paquet MUT."
+"Configurer le nom de l'archive source secondaire comme I<< "
+"<spkg>_<oversion>.orig-<composante>.tar.gz >> pour un paquet MUT."
 
 #. type: =item
 #: ../scripts/uscan.pl:333
@@ -25477,9 +25404,9 @@ msgstr ""
 #. type: textblock
 #: ../scripts/uscan.pl:338
 msgid ""
-"When using B<ctype=nodejs>, uscan tries to find a version in C<package."
-"json>, when using B<ctype=perl>, uscan tries to find a version in C<META."
-"json>.  If a version is found, it is used as current version for this "
+"When using B<ctype=nodejs>, uscan tries to find a version in "
+"C<package.json>, when using B<ctype=perl>, uscan tries to find a version in "
+"C<META.json>.  If a version is found, it is used as current version for this "
 "component, regardless version found in Debian version string. This permits a "
 "better change detection when using I<ignore> or I<checksum> as Debian "
 "version."
@@ -25665,8 +25592,8 @@ msgstr ""
 "I<motif_correspondant> est réglé à B<refs/tags/>I<étiquette-"
 "motif_correspondant>, B<uscan> télécharge le fichier source à partir de "
 "B<refs/tags/>I<étiquette-correspondante> du dépôt git. La version amont est "
-"extraite en concaténant les parties correspondantes de B<(> ... B<)> avec B<."
-">. Voir L<EXEMPLES DE FICHIER DE VEILLE>."
+"extraite en concaténant les parties correspondantes de B<(> ... B<)> avec "
+"B<.>. Voir L<EXEMPLES DE FICHIER DE VEILLE>."
 
 #. type: textblock
 #: ../scripts/uscan.pl:415
@@ -26259,8 +26186,8 @@ msgid ""
 "Syntactic shorthand for B<uversionmangle=>I<rules>B<, "
 "dversionmangle=>I<rules>"
 msgstr ""
-"Il s'agit d'un raccourci syntactique pour B<uversionmangle=>I<règles>,"
-"B<dversionmangle>=I<règles>"
+"Il s'agit d'un raccourci syntactique pour "
+"B<uversionmangle=>I<règles>,B<dversionmangle>=I<règles>"
 
 #. type: =item
 #: ../scripts/uscan.pl:640
@@ -26272,8 +26199,8 @@ msgstr "B<hrefdecode=percent-encoding>"
 msgid ""
 "Convert the selected upstream tarball href string from the percent-encoded "
 "hexadecimal string to the decoded normal URL string for obfuscated web "
-"sites.  Only B<percent-encoding> is available and it is decoded with B<s/"
-"%([A-Fa-f\\d]{2})/chr hex $1/eg>."
+"sites.  Only B<percent-encoding> is available and it is decoded with B<s/%"
+"([A-Fa-f\\d]{2})/chr hex $1/eg>."
 msgstr ""
 "Convertir la chaîne des références href de l'archive amont sélectionnée de "
 "lachaîne hexadécimale encodée en pourcent vers la chaîne de l'URL normale "
@@ -26601,9 +26528,9 @@ msgstr "* B<< DL-2.04/toto-2.04.tar.gz >>"
 msgid ""
 "Here the matching string of B<(.+)> in I<matching-pattern> is considered as "
 "the candidate upstream version.  If there are multiple matching strings of "
-"capturing patterns in I<matching-pattern>, they are all concatenated with B<."
-"> (period) to form the candidate upstream version.  Make sure to use the non-"
-"capturing regex such as B<(?:[\\d\\.]+?)> instead for the variable text "
+"capturing patterns in I<matching-pattern>, they are all concatenated with "
+"B<.> (period) to form the candidate upstream version.  Make sure to use the "
+"non-capturing regex such as B<(?:[\\d\\.]+?)> instead for the variable text "
 "matching part unrelated to the version."
 msgstr ""
 "Ici, la chaîne de sélection B<(.+)> dans I<motif-correspondant> est "
@@ -26676,8 +26603,8 @@ msgid ""
 msgstr ""
 "Si plusieurs références href d'archive amont correspondant à une version "
 "unique existent avec différentes extensions, c'est la plus forte compression "
-"qui est choisie. (Ordre de priorité : B<< tar.xz > tar.lzma > tar.bz2 > tar."
-"gz >>.)"
+"qui est choisie. (Ordre de priorité : B<< tar.xz > tar.lzma > tar.bz2 > "
+"tar.gz >>.)"
 
 #. type: textblock
 #: ../scripts/uscan.pl:825
@@ -26893,8 +26820,8 @@ msgstr ""
 #. type: textblock
 #: ../scripts/uscan.pl:912
 msgid ""
-"So the combined options are set as B<opts=\"dversionmangle=s/\\+dfsg\\d*$// ,"
-"repacksuffix=+dfsg\">, instead."
+"So the combined options are set as B<opts=\"dversionmangle=s/\\"
+"+dfsg\\d*$// ,repacksuffix=+dfsg\">, instead."
 msgstr ""
 "Alors, les options sont plutôt ainsi combinées B<opts=\"dversionmangle=s/\\"
 "+dfsg\\d*$// , repacksuffix=+dfsg\">."
@@ -26926,8 +26853,9 @@ msgid ""
 ">> from F<debian/changelog>."
 msgstr ""
 "Veuillez noter que l'option B<--find> est ici utilisée dans la mesure où "
-"B<mk-origtargz> a déjà été invoquée pour construire le fichier B<*.orig.tar."
-"gz>. B<uscan> choisit I<< bar >> à partir de F<debian/changelog>."
+"B<mk-origtargz> a déjà été invoquée pour construire le fichier "
+"B<*.orig.tar.gz>. B<uscan> choisit I<< bar >> à partir de F<debian/"
+"changelog>."
 
 #. type: textblock
 #: ../scripts/uscan.pl:932
@@ -27262,9 +27190,10 @@ msgstr ""
 "Pour le paquet source amont principal B<toto-2.0.tar.gz> et les paquets "
 "source amont secondaires B<tototiti-2.0.tar.gz> et B<tototitiz-2.0.tar.gz> "
 "qui installent dans les répertoires F<titi/> and F<titiz/>, ce fichier de "
-"veille télécharge et crée le fichier Debian B<orig.tar>, B<toto_2.0.orig.tar."
-"gz>, B<toto_2.0.orig-titi.tar.gz> et B<toto_2.0.orig-titiz.tar.gz>. Les "
-"fichiers de signature de ces archives amont sont aussi vérifiées."
+"veille télécharge et crée le fichier Debian B<orig.tar>, "
+"B<toto_2.0.orig.tar.gz>, B<toto_2.0.orig-titi.tar.gz> et B<toto_2.0.orig-"
+"titiz.tar.gz>. Les fichiers de signature de ces archives amont sont aussi "
+"vérifiées."
 
 #. type: =head2
 #: ../scripts/uscan.pl:1047
@@ -28543,18 +28472,18 @@ msgstr "EXEMPLES DE FICHIER DE COPYRIGHT"
 #: ../scripts/uscan.pl:1488
 msgid ""
 "Here is an example for the F<debian/copyright> file which initiates "
-"automatic repackaging of the upstream tarball into I<< <spkg>_<oversion>."
-"orig.tar.gz >> (In F<debian/copyright>, the B<Files-Excluded> and B<Files-"
-"Excluded->I<component> stanzas are a part of the first paragraph and there "
-"is a blank line before the following paragraphs which contain B<Files> and "
-"other stanzas.):"
+"automatic repackaging of the upstream tarball into I<< "
+"<spkg>_<oversion>.orig.tar.gz >> (In F<debian/copyright>, the B<Files-"
+"Excluded> and B<Files-Excluded->I<component> stanzas are a part of the first "
+"paragraph and there is a blank line before the following paragraphs which "
+"contain B<Files> and other stanzas.):"
 msgstr ""
 "Voici un exemple de fichier F<debian/copyright> qui déclenche le "
-"rempaquetage automatique de l'archive amont en I<< <spkg>_<oversion>.orig."
-"tar.gz >> (dans F<debian/copyright>, les alinéas B<Files-Excluded> et "
-"B<Files-Excluded->I<component> font partie du premier paragraphe et il "
-"existe un ligne vide avant les paragraphes suivants qui contiennent B<Files> "
-"et d'autres alinéas.) :"
+"rempaquetage automatique de l'archive amont en I<< "
+"<spkg>_<oversion>.orig.tar.gz >> (dans F<debian/copyright>, les alinéas "
+"B<Files-Excluded> et B<Files-Excluded->I<component> font partie du premier "
+"paragraphe et il existe un ligne vide avant les paragraphes suivants qui "
+"contiennent B<Files> et d'autres alinéas.) :"
 
 #. type: verbatim
 #: ../scripts/uscan.pl:1495
@@ -28599,8 +28528,8 @@ msgid ""
 ">>:"
 msgstr ""
 "Voici un autre exemple de fichier F<debian/copyright> qui déclenche le "
-"rempaquetage automatique d'archives amont multiples en I<< <spkg>_<oversion>."
-"orig.tar.gz >> et I<< <spkg>_<oversion>.orig-bar.tar.gz >>:"
+"rempaquetage automatique d'archives amont multiples en I<< "
+"<spkg>_<oversion>.orig.tar.gz >> et I<< <spkg>_<oversion>.orig-bar.tar.gz >>:"
 
 #. type: verbatim
 #: ../scripts/uscan.pl:1511
@@ -28822,9 +28751,9 @@ msgstr "B<--conffile>, B<--conf-file>"
 #. type: textblock
 #: ../scripts/uscan.pl:1602
 msgid ""
-"Add or replace default configuration files (C</etc/devscripts.conf> and C<~/."
-"devscripts>). This can only be used as the first option given on the command-"
-"line."
+"Add or replace default configuration files (C</etc/devscripts.conf> and "
+"C<~/.devscripts>). This can only be used as the first option given on the "
+"command-line."
 msgstr ""
 "Ajoute ou remplace les fichiers de configuration par défaut (C</etc/"
 "devscripts.conf> and C<~/.devscripts>). L'option ne peut être utilisée qu'en "
@@ -29526,14 +29455,14 @@ msgid ""
 "noconf>, then these files will not be read. The currently recognized "
 "variables are:"
 msgstr ""
-"Les deux fichiers de configuration F</etc/devscripts.conf> et F<~/."
-"devscripts> sont évalués dans cet ordre par un interpréteur de commandes "
-"(\"shell\") pour placer les variables de configuration. Des options de ligne "
-"de commande peuvent être utilisées pour neutraliser les paramètres des "
-"fichiers de configuration. Les paramètres des variables d'environnement sont "
-"ignorés à cette fin. Si la première option donnée en ligne de commande est "
-"B<--noconf>, alors ces fichiers ne sont pas évalués. Les variables "
-"actuellement identifiées sont :"
+"Les deux fichiers de configuration F</etc/devscripts.conf> et "
+"F<~/.devscripts> sont évalués dans cet ordre par un interpréteur de "
+"commandes (\"shell\") pour placer les variables de configuration. Des "
+"options de ligne de commande peuvent être utilisées pour neutraliser les "
+"paramètres des fichiers de configuration. Les paramètres des variables "
+"d'environnement sont ignorés à cette fin. Si la première option donnée en "
+"ligne de commande est B<--noconf>, alors ces fichiers ne sont pas évalués. "
+"Les variables actuellement identifiées sont :"
 
 #. type: =item
 #: ../scripts/uscan.pl:1905
@@ -30076,8 +30005,8 @@ msgid ""
 "upstream-version> I<version> B<../>I<spkg>B<_>I<version>B<.orig.tar.gz>\"."
 msgstr ""
 "* B<uscan> invoque B<uupdate> standard comme ceci : \"B<uupdate> B<--no-"
-"symlink --upstream-version> I<version> B<../>I<spkg>B<_>I<version>B<.orig."
-"tar.gz>\"."
+"symlink --upstream-version> I<version> B<../"
+">I<spkg>B<_>I<version>B<.orig.tar.gz>\"."
 
 #. type: =item
 #: ../scripts/uscan.pl:2143
@@ -30215,19 +30144,19 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/uupdate.1:32
 msgid ""
-"Currently supported source code file types are I<.tar.gz>, I<.tar.bz2>, I<."
-"tar.Z>, I<.tgz>, I<.tar>, I<.tar.lzma>, I<.tar.xz>, I<.7z> and I<.zip> "
+"Currently supported source code file types are I<.tar.gz>, I<.tar.bz2>, "
+"I<.tar.Z>, I<.tgz>, I<.tar>, I<.tar.lzma>, I<.tar.xz>, I<.7z> and I<.zip> "
 "archives.  Also supported are already unpacked source code archives; simply "
 "give the path of the source code directory.  Supported patch file types are "
 "B<gzip>-compressed, B<bzip2>-compressed, B<lzma>-compressed, B<xz>-"
 "compressed and uncompressed patch files.  The file types are identified by "
 "the file names, so they must use the standard suffixes."
 msgstr ""
-"Les types de fichier pris en charge pour le code source sont les archives I<."
-"tar.gz>, I<.tar.bz2>, I<.tar.Z>, I<.tgz>, I<.tar>, I<.tar.lzma>, I<.tar.xz>, "
-"I<.7z> et I<.zip>. Les archives de code source non compressées sont "
-"également gérées, il suffit dans ce cas de donner le nom du répertoire du "
-"code source. Les types de fichier pour les rustines sont les fichiers non "
+"Les types de fichier pris en charge pour le code source sont les archives "
+"I<.tar.gz>, I<.tar.bz2>, I<.tar.Z>, I<.tgz>, I<.tar>, I<.tar.lzma>, "
+"I<.tar.xz>, I<.7z> et I<.zip>. Les archives de code source non compressées "
+"sont également gérées, il suffit dans ce cas de donner le nom du répertoire "
+"du code source. Les types de fichier pour les rustines sont les fichiers non "
 "compressés ou compressés avec B<gzip>, B<bzip2>, B<lzma>, ou B<xz>. Le type "
 "de fichier est identifié par le nom du fichier, qui doit donc utiliser un "
 "suffixe standard."
@@ -30612,8 +30541,8 @@ msgid ""
 "program will eventually exit with non-zero exit status."
 msgstr ""
 "L'archive source actuelle (I<.orig.tar.gz>) est décompressée et la rustine "
-"est appliquée aux sources originelles. En cas de succès, le répertoire I<."
-"orig> est renommé de façon à refléter le nouveau numéro de version, et le "
+"est appliquée aux sources originelles. En cas de succès, le répertoire "
+"I<.orig> est renommé de façon à refléter le nouveau numéro de version, et le "
 "répertoire source Debian actuel est copié vers un répertoire avec le nouveau "
 "numéro de version. Sinon, le processus est interrompu. La rustine est "
 "appliquée à la nouvelle copie du répertoire source Debian. Le fichier "
@@ -30990,8 +30919,8 @@ msgid ""
 "used."
 msgstr ""
 "Récupérer le fichier de droits de DM depuis l’URL fournie. Quand cette "
-"option n’est pas présente, la valeur par défaut I<https://ftp-master.debian."
-"org/dm.txt> est utilisée."
+"option n’est pas présente, la valeur par défaut I<https://ftp-"
+"master.debian.org/dm.txt> est utilisée."
 
 #. type: textblock
 #: ../scripts/who-permits-upload.pl:73
@@ -31353,18 +31282,20 @@ msgstr ""
 #: ../scripts/wnpp-check.1:42
 msgid ""
 "B<wnpp-check> was written by David Paleino E<lt>d.paleino@gmail.comE<gt>; "
-"this man page was written by Adam D. Barratt E<lt>adam@adam-barratt.org."
-"ukE<gt> for the devscripts package.  B<wnpp-check> was originally based on "
-"B<wnpp-alert>, which was written by Arthur Korn E<lt>arthur@korn.chE<gt> and "
-"modified by Julian Gilbey E<lt>jdg@debian.orgE<gt> for the devscripts "
-"package.  Both scripts are in the public domain."
+"this man page was written by Adam D. Barratt E<lt>adam@adam-"
+"barratt.org.ukE<gt> for the devscripts package.  B<wnpp-check> was "
+"originally based on B<wnpp-alert>, which was written by Arthur Korn "
+"E<lt>arthur@korn.chE<gt> and modified by Julian Gilbey "
+"E<lt>jdg@debian.orgE<gt> for the devscripts package.  Both scripts are in "
+"the public domain."
 msgstr ""
 "B<wnpp-check> a été écrit par David Paleino E<lt>d.paleino@gmail.comE<gt> ; "
-"cette page de manuel a été écrite par Adam D. Barratt E<lt>adam@adam-barratt."
-"org.ukE<gt> pour le paquet devscripts. B<wnpp-check> a été créé à partir de "
-"B<wnpp-alert>, qui a été écrit par Arthur Korn E<lt>arthur@korn.chE<gt> et "
-"modifié par Julian Gilbey E<lt>jdg@debian.orgE<gt> pour le paquet "
-"devscripts. Les deux scripts sont dans le domaine publique."
+"cette page de manuel a été écrite par Adam D. Barratt E<lt>adam@adam-"
+"barratt.org.ukE<gt> pour le paquet devscripts. B<wnpp-check> a été créé à "
+"partir de B<wnpp-alert>, qui a été écrit par Arthur Korn "
+"E<lt>arthur@korn.chE<gt> et modifié par Julian Gilbey "
+"E<lt>jdg@debian.orgE<gt> pour le paquet devscripts. Les deux scripts sont "
+"dans le domaine publique."
 
 #. type: TH
 #: ../doc/wrap-and-sort.1:15
@@ -31391,17 +31322,17 @@ msgid ""
 "B<wrap-and-sort> wraps the package lists in Debian control files. By default "
 "the lists will only split into multiple lines if the entries are longer than "
 "the maximum line length limit of 79 characters. B<wrap-and-sort> sorts the "
-"package lists in Debian control files and all I<.dirs>, I<.docs>, I<."
-"examples>, I<.info>, I<.install>, I<.links>, I<.maintscript>, and I<."
-"manpages> files. Beside that B<wrap-and-sort> removes trailing spaces in "
+"package lists in Debian control files and all I<.dirs>, I<.docs>, "
+"I<.examples>, I<.info>, I<.install>, I<.links>, I<.maintscript>, and "
+"I<.manpages> files. Beside that B<wrap-and-sort> removes trailing spaces in "
 "these files."
 msgstr ""
 "B<wrap-and-sort> renvoie à la ligne les listes de paquets des fichiers de "
 "contrôle Debian. Par défaut, les listes ne seront coupées que si les entrées "
 "sont plus longues que la taille maximale de ligne, c’est-à-dire "
 "79 caractères. B<wrap-and-sort> trie la liste de paquets des fichiers de "
-"contrôle Debian et de tous les fichiers I<.dirs>, I<.docs>, I<.examples>, I<."
-"info>, I<.install>, I<.links>, I<.maintscript> et I<.manpages>. De plus, "
+"contrôle Debian et de tous les fichiers I<.dirs>, I<.docs>, I<.examples>, "
+"I<.info>, I<.install>, I<.links>, I<.maintscript> et I<.manpages>. De plus, "
 "B<wrap-and-sort> supprime les espaces de fin de ligne de ces fichiers."
 
 #. type: Plain text
@@ -31752,6 +31683,65 @@ msgid ""
 msgstr ""
 "Cette page de manuel a été écrite pour le paquet B<devscripts> par le "
 "responsable du paquet, Julian Gilbey E<lt>jdg@debian.orgE<gt>."
+
+#~ msgid "desktop2menu - create a menu file skeleton from a desktop file"
+#~ msgstr ""
+#~ "desktop2menu - Créer un modèle de fichier menu à partir d'un fichier "
+#~ "desktop"
+
+#~ msgid "B<desktop2menu> B<--help>|B<--version>"
+#~ msgstr "B<desktop2menu> B<--help>|B<--version>"
+
+#~ msgid "B<desktop2menu> I<desktop file> [I<package name>]"
+#~ msgstr "B<desktop2menu> I<fichier desktop> [I<nom paquet>]"
+
+#~ msgid ""
+#~ "B<desktop2menu> generates a skeleton menu file from the supplied "
+#~ "freedesktop.org desktop file."
+#~ msgstr ""
+#~ "B<desktop2menu> génère un corps de fichier menu à partir d'un fichier "
+#~ "desktop freedesktop.org."
+
+#~ msgid ""
+#~ "The package name to be used in the menu file may be passed as an "
+#~ "additional argument. If it is not supplied then B<desktop2menu> will "
+#~ "attempt to derive the package name from the data in the desktop file."
+#~ msgstr ""
+#~ "Le nom de paquet à utiliser dans le fichier menu peut être fourni dans un "
+#~ "paramètre supplémentaire. S'il n'est pas fourni, alors B<desktop2menu> "
+#~ "essaiera de trouver le nom du paquet en fonction des données du fichier "
+#~ "desktop."
+
+#~ msgid ""
+#~ "This program is Copyright (C) 2007 by Sune Vuorela <debian@pusling.com>. "
+#~ "It was modified by Adam D. Barratt <adam@adam-barratt.org.uk> for the "
+#~ "devscripts package.  This program comes with ABSOLUTELY NO WARRANTY.  You "
+#~ "are free to redistribute this code under the terms of the GNU General "
+#~ "Public License, version 2 or later."
+#~ msgstr ""
+#~ "Ce programme est Copyright (C) 2007 Sune Vuorela <debian@pusling.com>. Il "
+#~ "a été modifié par Adam D. Barratt <adam@adam-barratt.org.uk> pour le "
+#~ "paquet devscripts. Ce programme est fourni SANS AUCUNE GARANTIE. Vous "
+#~ "êtes libre de redistribuer ce code sous les termes de la licence publique "
+#~ "générale GNU (GNU General Public Licence), version 2 ou ultérieure."
+
+#~ msgid ""
+#~ "Sune Vuorela <debian@pusling.com> with modifications by Adam D. Barratt "
+#~ "<adam@adam-barratt.org.uk>"
+#~ msgstr ""
+#~ "Sune Vuorela <debian@pusling.com> avec des modifications de Adam D. "
+#~ "Barratt <adam@adam-barratt.org.uk>"
+
+#, no-wrap
+#~ msgid "I<desktop2menu>(1)"
+#~ msgstr "B<desktop2menu>(1)"
+
+#~ msgid ""
+#~ "given a freedesktop.org desktop file, generate a skeleton for a menu "
+#~ "file. [libfile-desktopentry-perl]"
+#~ msgstr ""
+#~ "à partir d'un fichier desktop freedesktop.org, produire un corps de "
+#~ "fichier menu. [libfile-desktopentry-perl]"
 
 #~ msgid ""
 #~ "A script that provided a .buildinfo file reports the instructions on how "
