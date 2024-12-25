@@ -1,9 +1,18 @@
-devscripts (2.24.9) UNRELEASED; urgency=medium
+devscripts (2.24.9) unstable; urgency=medium
 
-  * Start 2.24.9 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Guilhem Moulin ]
+  * debdiff: Always call dpkg-source(1) when `--apply-patches` is set.
+    Closes: #1091228.
 
- -- Holger Levsen <holger@debian.org>  Wed, 18 Dec 2024 13:55:45 +0100
+  [ Philip Rinn ]
+  * scripts/desktop2menu.pl: remove script. Since 2017 Policy states 'If
+    a package installs a FreeDesktop desktop entry, it must not also install
+    a Debian menu entry.' so there is no use case for this script anymore.
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Wed, 25 Dec 2024 17:05:05 +0100
 
 devscripts (2.24.8) unstable; urgency=medium
 
