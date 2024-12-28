@@ -242,6 +242,10 @@ class Control:
         """Returns the value of the XSBC-Original-Maintainer field."""
         return self.paragraphs[0].get("XSBC-Original-Maintainer")
 
+    @property
+    def uses_different_style_tool(self):
+        return self.paragraphs[0].get("X-Style")
+
     def dump(self):
         if self.is_roundtrip_safe:
             content = self._dump_rts_file()

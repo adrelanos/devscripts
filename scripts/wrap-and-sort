@@ -514,6 +514,14 @@ def main():
         parser.error(f"Specified files not found: {', '.join(not_found)}")
 
     if not args.files:
+        dctrl = os.path.join(args.debian_directory, "control")
+        control = Control(dctrl) if os.path.isfile(dctrl) else None
+        if control is not None and control.uses_different_style_tool:
+            print(
+                "The package declares it style via `X-Style`."
+                " Please use `debputy reformat` instead."
+            )
+            sys.exit(1)
         args.files = get_files(args.debian_directory)
 
     modified_files = wrap_and_sort(args)
