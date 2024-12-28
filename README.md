@@ -45,17 +45,6 @@ And now, in alphabetical order, the scripts:
   optionally also signing and uploading the result to an incoming queue.
   [ssh-client]
 
-- cvs-debi, cvs-debc: wrappers around debi and debc respectively (see below)
-  which allow them to be called from the CVS working directory.
-  [cvs-buildpackage]
-
-- cvs-debrelease: wrapper around debrelease which allows it to be called
-  from the CVS working directory. [cvs-buildpackage, dupload | dput,
-  ssh-client]
-
-- cvs-debuild: A wrapper for cvs-buildpackage to use debuild as its package
-  building program. [cvs-buildpackage, lintian, gnupg |gnupg2]
-
 - dcmd: run a given command replacing the name of a .changes or .dsc file
   with each of the files referenced therein. *
 

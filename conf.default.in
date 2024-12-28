@@ -127,22 +127,6 @@
 #
 # No variables currently; see cowpoke.conf and cowpoke(1)
 
-##### cvs-debc
-#
-# No variables currently
-
-##### cvs-debi
-#
-# No variables currently
-
-##### cvs-debrelease
-#
-# No variables currently
-
-##### cvs-debuild
-#
-# No variables currently
-
 ##### dd-list
 #
 # No variables currently

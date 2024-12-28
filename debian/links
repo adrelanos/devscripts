@@ -1,4 +1,3 @@
-/usr/bin/cvs-debi				/usr/bin/cvs-debc
 /usr/bin/debi					/usr/bin/debc
 /usr/share/devscripts/conf.default		/usr/share/doc/devscripts/devscripts.conf.ex
 

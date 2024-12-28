@@ -33,9 +33,6 @@ scripts/chdist
 scripts/chdist.1
 scripts/checkbashisms
 scripts/cowpoke
-scripts/cvs-debi
-scripts/cvs-debrelease
-scripts/cvs-debuild
 scripts/dcmd
 scripts/dd-list
 scripts/deb-reversion

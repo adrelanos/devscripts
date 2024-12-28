@@ -127,7 +127,6 @@ Suggests:
  bsd-mailx | mailx,
  build-essential,
  check-all-the-things,
- cvs-buildpackage,
  debhelper,
  diffoscope,
  disorderfs,
