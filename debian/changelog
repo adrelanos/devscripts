@@ -1,9 +1,12 @@
-devscripts (2.24.10) UNRELEASED; urgency=medium
+devscripts (2.24.10) unstable; urgency=medium
 
-  * Start 2.24.10 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Niels Thykier ]
+  * wrap-and-sort: Detect `X-Style` and abort with a helpful message.
 
- -- Holger Levsen <holger@debian.org>  Wed, 25 Dec 2024 17:15:06 +0100
+  [ Philip Rinn ]
+  * Add sopv | gpgv as build-dependency (<!nocheck>). Closes: #1091596.
+
+ -- Holger Levsen <holger@debian.org>  Tue, 31 Dec 2024 14:40:21 +0100
 
 devscripts (2.24.9) unstable; urgency=medium
 
