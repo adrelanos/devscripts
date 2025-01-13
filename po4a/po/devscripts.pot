@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2024-12-25 16:04+0000\n"
+"POT-Creation-Date: 2025-01-13 08:15+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,12 +24,11 @@ msgstr ""
 
 #. type: TH
 #: ../scripts/annotate-output.1:1 ../scripts/archpath.1:1
-#: ../scripts/checkbashisms.1:1 ../scripts/cvs-debc.1:1 ../scripts/cvs-debi.1:1
-#: ../scripts/cvs-debrelease.1:1 ../scripts/cvs-debuild.1:1 ../scripts/dcmd.1:1
-#: ../scripts/debc.1:1 ../scripts/debchange.1:1 ../scripts/debclean.1:1
-#: ../scripts/debdiff.1:1 ../scripts/debdiff-apply.1:15 ../scripts/debi.1:1
-#: ../scripts/debrelease.1:1 ../scripts/debrsign.1:1 ../scripts/debsign.1:1
-#: ../scripts/debuild.1:1 ../scripts/dep3changelog.1:1 ../doc/devscripts.7:1
+#: ../scripts/checkbashisms.1:1 ../scripts/dcmd.1:1 ../scripts/debc.1:1
+#: ../scripts/debchange.1:1 ../scripts/debclean.1:1 ../scripts/debdiff.1:1
+#: ../scripts/debdiff-apply.1:15 ../scripts/debi.1:1 ../scripts/debrelease.1:1
+#: ../scripts/debrsign.1:1 ../scripts/debsign.1:1 ../scripts/debuild.1:1
+#: ../scripts/dep3changelog.1:1 ../doc/devscripts.7:1
 #: ../scripts/dpkg-genbuilddeps.1:1 ../doc/edit-patch.1:1
 #: ../scripts/dscextract.1:1 ../scripts/dscverify.1:1
 #: ../scripts/getbuildlog.1:1 ../scripts/grep-excuses.1:1
@@ -46,12 +45,11 @@ msgstr ""
 
 #. type: TH
 #: ../scripts/annotate-output.1:1 ../scripts/archpath.1:1
-#: ../scripts/checkbashisms.1:1 ../scripts/cvs-debc.1:1 ../scripts/cvs-debi.1:1
-#: ../scripts/cvs-debrelease.1:1 ../scripts/cvs-debuild.1:1 ../scripts/dcmd.1:1
-#: ../scripts/debc.1:1 ../scripts/debchange.1:1 ../scripts/debclean.1:1
-#: ../scripts/debdiff.1:1 ../scripts/debdiff-apply.1:15 ../scripts/debi.1:1
-#: ../scripts/debrelease.1:1 ../scripts/debrsign.1:1 ../scripts/debsign.1:1
-#: ../scripts/debuild.1:1 ../scripts/dep3changelog.1:1 ../doc/devscripts.7:1
+#: ../scripts/checkbashisms.1:1 ../scripts/dcmd.1:1 ../scripts/debc.1:1
+#: ../scripts/debchange.1:1 ../scripts/debclean.1:1 ../scripts/debdiff.1:1
+#: ../scripts/debdiff-apply.1:15 ../scripts/debi.1:1 ../scripts/debrelease.1:1
+#: ../scripts/debrsign.1:1 ../scripts/debsign.1:1 ../scripts/debuild.1:1
+#: ../scripts/dep3changelog.1:1 ../doc/devscripts.7:1
 #: ../scripts/dpkg-depcheck.1:1 ../scripts/dpkg-genbuilddeps.1:1
 #: ../doc/edit-patch.1:1 ../scripts/dscextract.1:1 ../scripts/dscverify.1:1
 #: ../scripts/getbuildlog.1:1 ../scripts/grep-excuses.1:1
@@ -69,12 +67,11 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:2 ../scripts/archpath.1:2 ../scripts/bts.pl:39
 #: ../scripts/build-rdeps.pl:22 ../scripts/chdist.pl:18
-#: ../scripts/checkbashisms.1:2 ../scripts/cowpoke.1:18 ../scripts/cvs-debc.1:2
-#: ../scripts/cvs-debi.1:2 ../scripts/cvs-debrelease.1:2
-#: ../scripts/cvs-debuild.1:2 ../scripts/dcmd.1:2 ../scripts/dd-list.1:18
-#: ../scripts/deb2apptainer.1:3 ../scripts/deb2docker.1:3 ../scripts/debc.1:2
-#: ../scripts/debchange.1:2 ../scripts/debcheckout.pl:24
-#: ../scripts/debclean.1:2 ../scripts/debcommit.pl:3 ../scripts/debdiff.1:2
+#: ../scripts/checkbashisms.1:2 ../scripts/cowpoke.1:18 ../scripts/dcmd.1:2
+#: ../scripts/dd-list.1:18 ../scripts/deb2apptainer.1:3
+#: ../scripts/deb2docker.1:3 ../scripts/debc.1:2 ../scripts/debchange.1:2
+#: ../scripts/debcheckout.pl:24 ../scripts/debclean.1:2
+#: ../scripts/debcommit.pl:3 ../scripts/debdiff.1:2
 #: ../scripts/debdiff-apply.1:17 ../scripts/debi.1:2 ../scripts/debrepro.pod:1
 #: ../scripts/debrelease.1:2 ../scripts/deb-why-removed.pl:196
 #: ../scripts/debrsign.1:2 ../scripts/debsign.1:2 ../scripts/debsnap.1:3
@@ -110,12 +107,11 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:4 ../scripts/archpath.1:4 ../scripts/bts.pl:191
 #: ../scripts/build-rdeps.pl:26 ../scripts/chdist.pl:22
-#: ../scripts/checkbashisms.1:4 ../scripts/cowpoke.1:20 ../scripts/cvs-debc.1:4
-#: ../scripts/cvs-debi.1:4 ../scripts/cvs-debrelease.1:4
-#: ../scripts/cvs-debuild.1:4 ../scripts/dcmd.1:4 ../scripts/dd-list.1:21
-#: ../scripts/deb2apptainer.1:7 ../scripts/deb2docker.1:6 ../scripts/debc.1:4
-#: ../scripts/debchange.1:4 ../scripts/debcheckout.pl:28
-#: ../scripts/debclean.1:4 ../scripts/debcommit.pl:7 ../scripts/debdiff.1:4
+#: ../scripts/checkbashisms.1:4 ../scripts/cowpoke.1:20 ../scripts/dcmd.1:4
+#: ../scripts/dd-list.1:21 ../scripts/deb2apptainer.1:7
+#: ../scripts/deb2docker.1:6 ../scripts/debc.1:4 ../scripts/debchange.1:4
+#: ../scripts/debcheckout.pl:28 ../scripts/debclean.1:4
+#: ../scripts/debcommit.pl:7 ../scripts/debdiff.1:4
 #: ../scripts/debdiff-apply.1:20 ../scripts/debi.1:4 ../scripts/debrepro.pod:5
 #: ../scripts/debrelease.1:4 ../scripts/deb-why-removed.pl:200
 #: ../scripts/debrsign.1:4 ../scripts/debsign.1:4 ../scripts/debsnap.1:6
@@ -149,12 +145,11 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:6 ../scripts/archpath.1:12
 #: ../scripts/bts.pl:195 ../scripts/build-rdeps.pl:30 ../scripts/chdist.pl:33
-#: ../scripts/checkbashisms.1:8 ../scripts/cowpoke.1:24 ../scripts/cvs-debc.1:6
-#: ../scripts/cvs-debi.1:6 ../scripts/cvs-debrelease.1:7
-#: ../scripts/cvs-debuild.1:7 ../scripts/dcmd.1:6 ../scripts/dd-list.1:26
-#: ../scripts/deb2apptainer.1:12 ../scripts/deb2docker.1:10 ../scripts/debc.1:6
-#: ../scripts/debchange.1:8 ../scripts/debcheckout.pl:40
-#: ../scripts/debclean.1:6 ../scripts/debcommit.pl:11 ../scripts/debdiff.1:15
+#: ../scripts/checkbashisms.1:8 ../scripts/cowpoke.1:24 ../scripts/dcmd.1:6
+#: ../scripts/dd-list.1:26 ../scripts/deb2apptainer.1:12
+#: ../scripts/deb2docker.1:10 ../scripts/debc.1:6 ../scripts/debchange.1:8
+#: ../scripts/debcheckout.pl:40 ../scripts/debclean.1:6
+#: ../scripts/debcommit.pl:11 ../scripts/debdiff.1:15
 #: ../scripts/debdiff-apply.1:27 ../scripts/debi.1:6 ../scripts/debrepro.pod:9
 #: ../scripts/debrelease.1:6 ../scripts/deb-reversion.dbk:82
 #: ../scripts/deb-why-removed.pl:204 ../scripts/debrsign.1:7
@@ -201,10 +196,8 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:17 ../scripts/bts.pl:247
 #: ../scripts/build-rdeps.pl:48 ../scripts/chdist.pl:40
-#: ../scripts/checkbashisms.1:23 ../scripts/cowpoke.1:29
-#: ../scripts/cvs-debc.1:24 ../scripts/cvs-debi.1:28
-#: ../scripts/cvs-debrelease.1:21 ../scripts/cvs-debuild.1:32
-#: ../scripts/dcmd.1:15 ../scripts/dd-list.1:58 ../scripts/deb2apptainer.1:24
+#: ../scripts/checkbashisms.1:23 ../scripts/cowpoke.1:29 ../scripts/dcmd.1:15
+#: ../scripts/dd-list.1:58 ../scripts/deb2apptainer.1:24
 #: ../scripts/deb2docker.1:22 ../scripts/debc.1:64 ../scripts/debchange.1:149
 #: ../scripts/debcheckout.pl:68 ../scripts/debclean.1:63
 #: ../scripts/debcommit.pl:19 ../scripts/debdiff.1:52
@@ -457,11 +450,9 @@ msgstr ""
 
 #. type: SH
 #: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4330
-#: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379
-#: ../scripts/cvs-debc.1:58 ../scripts/cvs-debi.1:62
-#: ../scripts/cvs-debrelease.1:64 ../scripts/cvs-debuild.1:53
-#: ../scripts/dcmd.1:107 ../scripts/deb2apptainer.1:130
-#: ../scripts/deb2docker.1:106 ../scripts/debc.1:125 ../scripts/debchange.1:482
+#: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:107
+#: ../scripts/deb2apptainer.1:130 ../scripts/deb2docker.1:106
+#: ../scripts/debc.1:125 ../scripts/debchange.1:482
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
 #: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:251
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
@@ -508,14 +499,13 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:115 ../scripts/archpath.1:54
 #: ../scripts/build-rdeps.pl:743 ../scripts/checkbashisms.1:74
-#: ../scripts/cowpoke.1:385 ../scripts/cvs-debc.1:63 ../scripts/cvs-debi.1:67
-#: ../scripts/cvs-debrelease.1:68 ../scripts/cvs-debuild.1:58
-#: ../scripts/dcmd.1:110 ../scripts/dd-list.1:107 ../scripts/debc.1:129
-#: ../scripts/debchange.1:488 ../scripts/debcheckout.pl:236
-#: ../scripts/debclean.1:113 ../scripts/debcommit.pl:968
-#: ../scripts/debdiff.1:259 ../scripts/debi.1:133 ../scripts/debrepro.pod:175
-#: ../scripts/debrelease.1:136 ../scripts/deb-reversion.dbk:292
-#: ../scripts/debrsign.1:70 ../scripts/debsign.1:144 ../scripts/debuild.1:459
+#: ../scripts/cowpoke.1:385 ../scripts/dcmd.1:110 ../scripts/dd-list.1:107
+#: ../scripts/debc.1:129 ../scripts/debchange.1:489
+#: ../scripts/debcheckout.pl:236 ../scripts/debclean.1:113
+#: ../scripts/debcommit.pl:968 ../scripts/debdiff.1:259 ../scripts/debi.1:133
+#: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136
+#: ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70
+#: ../scripts/debsign.1:144 ../scripts/debuild.1:459
 #: ../scripts/dep3changelog.1:26 ../scripts/dget.pl:754
 #: ../scripts/diff2patches.1:48 ../scripts/dpkg-genbuilddeps.1:36
 #: ../scripts/dscextract.1:32 ../scripts/dscverify.1:83
@@ -1192,8 +1182,7 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: ../scripts/bts.pl:447 ../scripts/cvs-debrelease.1:57
-#: ../scripts/cvs-debuild.1:38 ../scripts/debc.1:95 ../scripts/debchange.1:390
+#: ../scripts/bts.pl:447 ../scripts/debc.1:95 ../scripts/debchange.1:390
 #: ../scripts/debclean.1:80 ../scripts/debdiff.1:166 ../scripts/debi.1:101
 #: ../scripts/debrelease.1:95 ../scripts/debsign.1:95 ../scripts/debuild.1:258
 #: ../scripts/dpkg-depcheck.1:92 ../scripts/dscverify.1:24
@@ -1205,13 +1194,12 @@ msgid "B<--no-conf>, B<--noconf>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/bts.pl:449 ../scripts/cvs-debrelease.1:61 ../scripts/debc.1:99
-#: ../scripts/debchange.1:394 ../scripts/debclean.1:84 ../scripts/debdiff.1:170
-#: ../scripts/debi.1:105 ../scripts/debrelease.1:99 ../scripts/debsign.1:99
-#: ../scripts/debuild.1:262 ../scripts/dpkg-depcheck.1:96
-#: ../scripts/dscverify.1:28 ../scripts/grep-excuses.1:19
-#: ../scripts/mass-bug.pl:123 ../scripts/nmudiff.1:76 ../scripts/uupdate.1:60
-#: ../scripts/who-uploads.1:45
+#: ../scripts/bts.pl:449 ../scripts/debc.1:99 ../scripts/debchange.1:394
+#: ../scripts/debclean.1:84 ../scripts/debdiff.1:170 ../scripts/debi.1:105
+#: ../scripts/debrelease.1:99 ../scripts/debsign.1:99 ../scripts/debuild.1:262
+#: ../scripts/dpkg-depcheck.1:96 ../scripts/dscverify.1:28
+#: ../scripts/grep-excuses.1:19 ../scripts/mass-bug.pl:123
+#: ../scripts/nmudiff.1:76 ../scripts/uupdate.1:60 ../scripts/who-uploads.1:45
 msgid ""
 "Do not read any configuration files.  This can only be used as the first "
 "option given on the command-line."
@@ -4345,423 +4333,6 @@ msgid "B<cowpoke> was written by Ron E<lt>I<ron@debian.org>E<gt>."
 msgstr ""
 
 #. type: TH
-#: ../scripts/cvs-debc.1:1 ../scripts/cvs-debrelease.1:1
-#, no-wrap
-msgid "CVS-DEBC"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:4
-msgid "cvs-debc - view contents of a cvs-buildpackage/cvs-debuild generated package"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:6
-msgid "B<cvs-debc> [I<options>] [I<package> ...]"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:17
-msgid ""
-"B<cvs-debc> is run from the CVS working directory after B<cvs-buildpackage> "
-"or B<cvs-debuild>.  It uses the B<cvs-buildpackage> system to locate the "
-"I<.changes> file generated in that run.  It then displays information about "
-"the I<.deb> files which were generated in that run, by running B<dpkg-deb "
-"-I> and B<dpkg-deb -c> on every I<.deb> archive listed in the I<.changes> "
-"file, assuming that all of the I<.deb> archives live in the same directory "
-"as the I<.changes> file.  It is useful for ensuring that the expected files "
-"have ended up in the Debian package."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:20
-msgid ""
-"If a list of packages is given on the command line, then only those debs "
-"with names in this list of packages will be processed."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:24 ../scripts/cvs-debi.1:23
-#: ../scripts/cvs-debrelease.1:21
-msgid ""
-"Note that unlike B<cvs-buildpackage>, the only way to specify the source "
-"package name is with the B<-P> option; you cannot simply have it as the last "
-"command-line parameter."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:28 ../scripts/cvs-debi.1:32
-msgid ""
-"All current B<cvs-buildpackage> options are silently accepted; however, only "
-"the ones listed below have any effect.  For more details on all of them, see "
-"the B<cvs-buildpackage>(1) manpage."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debc.1:28 ../scripts/cvs-debi.1:32
-#: ../scripts/cvs-debrelease.1:30 ../scripts/debc.1:65 ../scripts/debi.1:65
-#: ../scripts/debrelease.1:67 ../scripts/debrsign.1:35 ../scripts/debsign.1:72
-#, no-wrap
-msgid "B<-a>I<debian-architecture>, B<-t>I<GNU-system-type>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:34 ../scripts/cvs-debi.1:38
-#: ../scripts/cvs-debrelease.1:36 ../scripts/debc.1:71 ../scripts/debi.1:71
-#: ../scripts/debrsign.1:41 ../scripts/debsign.1:78
-msgid ""
-"See B<dpkg-architecture>(1) for a description of these options.  They affect "
-"the search for the I<.changes> file.  They are provided to mimic the "
-"behaviour of B<dpkg-buildpackage> when determining the name of the "
-"I<.changes> file."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debc.1:34 ../scripts/cvs-debi.1:38
-#: ../scripts/cvs-debrelease.1:36
-#, no-wrap
-msgid "B<-M>I<module>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:37 ../scripts/cvs-debi.1:41
-#: ../scripts/cvs-debrelease.1:39
-msgid "The name of the CVS module."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debc.1:37 ../scripts/cvs-debi.1:41
-#: ../scripts/cvs-debrelease.1:39
-#, no-wrap
-msgid "B<-P>I<package>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:40 ../scripts/cvs-debi.1:44
-#: ../scripts/cvs-debrelease.1:42
-msgid "The name of the package."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debc.1:40 ../scripts/cvs-debi.1:44
-#: ../scripts/cvs-debrelease.1:42
-#, no-wrap
-msgid "B<-V>I<version>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:43 ../scripts/cvs-debi.1:47
-#: ../scripts/cvs-debrelease.1:45
-msgid "The version number of the package."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debc.1:43 ../scripts/cvs-debi.1:47
-#: ../scripts/cvs-debrelease.1:45
-#, no-wrap
-msgid "B<-T>I<tag>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:46 ../scripts/cvs-debi.1:50
-#: ../scripts/cvs-debrelease.1:48
-msgid "The CVS tag to use for exporting sources."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debc.1:46 ../scripts/cvs-debi.1:50
-#: ../scripts/cvs-debrelease.1:48
-#, no-wrap
-msgid "B<-R>I<root\\ directory>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:49 ../scripts/cvs-debi.1:53
-#: ../scripts/cvs-debrelease.1:51
-msgid "Root of the original sources archive."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debc.1:49 ../scripts/cvs-debi.1:53
-#: ../scripts/cvs-debrelease.1:51
-#, no-wrap
-msgid "B<-W>I<work directory>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:52 ../scripts/cvs-debi.1:56
-#: ../scripts/cvs-debrelease.1:54
-msgid "The full path name for the cvs-buildpackage working directory."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debc.1:52 ../scripts/cvs-debi.1:56
-#: ../scripts/cvs-debrelease.1:54
-#, no-wrap
-msgid "B<-x>I<prefix>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:55 ../scripts/cvs-debi.1:59
-#: ../scripts/cvs-debrelease.1:57
-msgid "This option provides the CVS default module prefix."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debc.1:55 ../scripts/cvs-debi.1:59
-#: ../scripts/cvs-debrelease.1:61 ../scripts/debc.1:99 ../scripts/debi.1:105
-#: ../scripts/debrsign.1:50
-#, no-wrap
-msgid "B<--help>, B<--version>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:58 ../scripts/cvs-debi.1:62
-#: ../scripts/cvs-debrelease.1:64 ../scripts/debc.1:102 ../scripts/debi.1:108
-#: ../scripts/debrsign.1:53
-msgid "Show help message and version information respectively."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:63
-msgid "B<cvs-buildpackage>(1), B<cvs-debi>(1), B<cvs-debuild>(1), B<debc>(1)"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debc.1:67 ../scripts/cvs-debi.1:71
-msgid ""
-"B<cvs-buildpackage> was written by Manoj Srivastava, and the current version "
-"of B<debi> was written by Julian Gilbey E<lt>jdg@debian.orgE<gt>.  They have "
-"been combined into this program by Julian Gilbey."
-msgstr ""
-
-#. type: TH
-#: ../scripts/cvs-debi.1:1
-#, no-wrap
-msgid "CVS-DEBI"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debi.1:4
-msgid "cvs-debi - install cvs-buildpackage/cvs-debuild generated package"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debi.1:6
-msgid "B<cvs-debi> [I<options>] [I<package> ...]"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debi.1:16
-msgid ""
-"B<cvs-debi> is run from the CVS working directory after B<cvs-buildpackage> "
-"or B<cvs-debuild>.  It uses the B<cvs-buildpackage> system to locate the "
-"I<.changes> file generated in that run.  It then runs B<debpkg -i> on every "
-"I<.deb> archive listed in the I<.changes> file to install them, assuming "
-"that all of the I<.deb> archives live in the same directory as the "
-"I<.changes> file.  Note that you probably don't want to run this program on "
-"a I<.changes> file relating to a different architecture after "
-"cross-compiling the package!"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debi.1:19 ../scripts/debi.1:24
-msgid ""
-"If a list of packages is given on the command line, then only those debs "
-"with names in this list of packages will be installed."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debi.1:28
-msgid ""
-"Since installing a package requires root privileges, B<debi> calls B<debpkg> "
-"rather than B<dpkg> directly.  Thus B<debi> will only be useful if it is "
-"either being run as root or B<debpkg> can be run as root.  See B<debpkg>(1) "
-"for more details."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debi.1:67
-msgid "B<cvs-buildpackage>(1), B<cvs-debc>(1), B<cvs-debuild>(1), B<debi>(1)"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debrelease.1:4
-msgid "cvs-debrelease - upload a cvs-buildpackage/cvs-debuild generated package"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debrelease.1:7
-msgid ""
-"B<cvs-debrelease> [I<cvs-debrelease options>] [B<--dopts> [I<dupload/dput "
-"options>]]"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debrelease.1:17
-msgid ""
-"B<cvs-debrelease> is run from the CVS working directory after "
-"B<cvs-buildpackage> or B<cvs-debuild>.  It uses the B<cvs-buildpackage> "
-"system to locate the I<.changes> file generated in that run.  It then "
-"uploads the package using B<debrelease>(1), which in turn calls either "
-"B<dupload> or B<dput>.  Note that the B<--dopts> option must be specified to "
-"distinguish the B<cvs-debrelease> options from the B<dupload> or B<dput> "
-"options.  Also, the B<devscripts> configuration files will be read, as "
-"described in the B<debrelease>(1) manpage."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debrelease.1:26
-msgid ""
-"All current B<cvs-buildpackage> options are silently accepted; however, only "
-"the ones listed below have any effect.  For more details on all of them, see "
-"the B<cvs-buildpackage>(1) manpage.  All B<debrelease> options (as listed "
-"below) are also accepted."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debrelease.1:26 ../scripts/debrelease.1:57
-#, no-wrap
-msgid "B<--dupload>, B<--dput>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debrelease.1:30 ../scripts/debrelease.1:61
-msgid "This specifies which uploader program to use; the default is B<dupload>."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debrelease.1:68
-msgid "B<cvs-buildpackage>(1), B<cvs-debuild>(1), B<debrelease>(1)"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debrelease.1:72
-msgid ""
-"B<cvs-buildpackage> was written by Manoj Srivastava, and the current version "
-"of B<debrelease> was written by Julian Gilbey E<lt>jdg@debian.orgE<gt>.  "
-"They have been combined into this program by Julian Gilbey."
-msgstr ""
-
-#. type: TH
-#: ../scripts/cvs-debuild.1:1
-#, no-wrap
-msgid "CVS-DEBUILD"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:4
-msgid "cvs-debuild - build a Debian package using cvs-buildpackage and debuild"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:7
-msgid ""
-"B<cvs-debuild> [I<debuild options>] [I<cvs-buildpackage options>] "
-"[B<--lintian-opts> I<lintian options>]"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:13
-msgid ""
-"B<cvs-debuild> is a wrapper around B<cvs-buildpackage> to run it with "
-"B<debuild> as the package-building program.  (This cannot simply be "
-"accomplished using the B<-C> option of B<cvs-buildpackage>, as it does not "
-"know how to handle all of the special B<debuild> options.)"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:22
-msgid ""
-"The program simply stashes the B<debuild> and B<lintian> options, and passes "
-"them to B<debuild> when it is called by B<cvs-buildpackage>.  All of the "
-"standard B<debuild> options may be used (as listed below), but note that the "
-"root command specified by any B<--rootcmd> or B<-r> command-line option will "
-"be passed as an option to B<cvs-buildpackage>.  The first non-B<debuild> "
-"option detected will signal the start of the B<cvs-buildpackage> options."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:29
-msgid ""
-"The selection of the root command is slightly subtle: if there are any "
-"command-line options, these will be used.  If not, then if "
-"B<cvs-buildpackage> is set up to use a default root command, that will be "
-"used.  Finally, if neither of these are the case, then B<debuild> will use "
-"its procedures to determine an appropriate command, as described in its "
-"documentation."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:32
-msgid ""
-"See the manpages for B<debuild>(1) and B<cvs-buildpackage> for more "
-"information about the behaviour of each."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:38
-msgid ""
-"The following are the B<debuild> options recognised by B<cvs-debuild>.  All "
-"B<cvs-buildpackage> and B<lintian> options are simply passed to the "
-"appropriate program.  For explanations of the meanings of these variables, "
-"see B<debuild>(1)."
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debuild.1:40 ../scripts/debuild.1:262
-#, no-wrap
-msgid "B<--rootcmd=>I<gain-root-command>, B<-r>I<gain-root-command>"
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debuild.1:42 ../scripts/debuild.1:265
-#, no-wrap
-msgid "B<--preserve-env>"
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debuild.1:44 ../scripts/debuild.1:268
-#, no-wrap
-msgid "B<--preserve-envvar=>I<var>, B<-e>I<var>"
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debuild.1:46 ../scripts/debuild.1:275
-#, no-wrap
-msgid "B<--set-envvar=>I<var>B<=>I<value>, B<-e>I<var>B<=>I<value>"
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debuild.1:48
-#, no-wrap
-msgid "B<--lintian>, B<--no-lintian>"
-msgstr ""
-
-#. type: TP
-#: ../scripts/cvs-debuild.1:50
-#, no-wrap
-msgid "B<--ignore-dirname>, B<--check-dirname>"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:53
-msgid "These should not be needed, but it is provided nevertheless."
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:58
-msgid ""
-"B<cvs-buildpackage>(1), B<debuild>(1), B<dpkg-buildpackage>(1), "
-"B<lintian>(1)"
-msgstr ""
-
-#. type: Plain text
-#: ../scripts/cvs-debuild.1:59
-msgid "This program was written by Julian Gilbey E<lt>jdg@debian.orgE<gt>."
-msgstr ""
-
-#. type: TH
 #: ../scripts/dcmd.1:1
 #, no-wrap
 msgid "DCMD"
@@ -5936,6 +5507,23 @@ msgid ""
 msgstr ""
 
 #. type: TP
+#: ../scripts/debc.1:65 ../scripts/debi.1:65 ../scripts/debrelease.1:67
+#: ../scripts/debrsign.1:35 ../scripts/debsign.1:72
+#, no-wrap
+msgid "B<-a>I<debian-architecture>, B<-t>I<GNU-system-type>"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/debc.1:71 ../scripts/debi.1:71 ../scripts/debrsign.1:41
+#: ../scripts/debsign.1:78
+msgid ""
+"See B<dpkg-architecture>(1) for a description of these options.  They affect "
+"the search for the I<.changes> file.  They are provided to mimic the "
+"behaviour of B<dpkg-buildpackage> when determining the name of the "
+"I<.changes> file."
+msgstr ""
+
+#. type: TP
 #: ../scripts/debc.1:71 ../scripts/debdiff.1:170 ../scripts/debi.1:71
 #: ../scripts/debrelease.1:81
 #, no-wrap
@@ -6001,6 +5589,17 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debc.1:95
 msgid "List the filenames of the .deb packages, and do not display their contents."
+msgstr ""
+
+#. type: TP
+#: ../scripts/debc.1:99 ../scripts/debi.1:105 ../scripts/debrsign.1:50
+#, no-wrap
+msgid "B<--help>, B<--version>"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/debc.1:102 ../scripts/debi.1:108 ../scripts/debrsign.1:53
+msgid "Show help message and version information respectively."
 msgstr ""
 
 #. type: Plain text
@@ -6780,7 +6379,7 @@ msgstr ""
 #: ../scripts/debchange.1:356
 msgid ""
 "Should all changes made by the same author be merged into the same changelog "
-"section? Default is no; see the discussion above and also the "
+"section? Default is yes; see the discussion above and also the "
 "B<DEBCHANGE_MULTIMAINT_MERGE> configuration file option below."
 msgstr ""
 
@@ -7081,12 +6680,14 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/debchange.1:488
-msgid "B<debc>(1), B<debclean>(1), B<dput>(1), B<dupload>(1), B<devscripts.conf>(5)"
+#: ../scripts/debchange.1:489
+msgid ""
+"B<debc>(1), B<debclean>(1), B<dput>(1), B<dupload>(1), "
+"B<devscripts.conf>(5), B<gbp-dch>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/debchange.1:491
+#: ../scripts/debchange.1:492
 msgid ""
 "The original author was Christoph Lameter E<lt>clameter@debian.orgE<gt>.  "
 "Many substantial changes and improvements were made by Julian Gilbey "
@@ -8826,6 +8427,13 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
+#: ../scripts/debi.1:24
+msgid ""
+"If a list of packages is given on the command line, then only those debs "
+"with names in this list of packages will be installed."
+msgstr ""
+
+#. type: Plain text
 #: ../scripts/debi.1:28
 msgid ""
 "Since installing a package requires root privileges, B<debi> will only be "
@@ -9326,6 +8934,17 @@ msgid ""
 "by two configuration file variables B<DEVSCRIPTS_CHECK_DIRNAME_LEVEL> and "
 "B<DEVSCRIPTS_CHECK_DIRNAME_REGEX>, and their corresponding command-line "
 "options B<--check-dirname-level> and B<--check-dirname-regex>."
+msgstr ""
+
+#. type: TP
+#: ../scripts/debrelease.1:57
+#, no-wrap
+msgid "B<--dupload>, B<--dput>"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/debrelease.1:61
+msgid "This specifies which uploader program to use; the default is B<dupload>."
 msgstr ""
 
 #. type: TP
@@ -11014,14 +10633,32 @@ msgstr ""
 msgid "For details, see above."
 msgstr ""
 
+#. type: TP
+#: ../scripts/debuild.1:262
+#, no-wrap
+msgid "B<--rootcmd=>I<gain-root-command>, B<-r>I<gain-root-command>"
+msgstr ""
+
 #. type: Plain text
 #: ../scripts/debuild.1:265
 msgid "Command to gain root (or fake root) privileges."
 msgstr ""
 
+#. type: TP
+#: ../scripts/debuild.1:265
+#, no-wrap
+msgid "B<--preserve-env>"
+msgstr ""
+
 #. type: Plain text
 #: ../scripts/debuild.1:268
 msgid "Do not clean the environment, except for PATH."
+msgstr ""
+
+#. type: TP
+#: ../scripts/debuild.1:268
+#, no-wrap
+msgid "B<--preserve-envvar=>I<var>, B<-e>I<var>"
 msgstr ""
 
 #. type: Plain text
@@ -11034,6 +10671,12 @@ msgstr ""
 msgid ""
 "If I<var> ends in an asterisk (\"*\") then all variables with names that "
 "match the portion of I<var> before the asterisk will be preserved."
+msgstr ""
+
+#. type: TP
+#: ../scripts/debuild.1:275
+#, no-wrap
+msgid "B<--set-envvar=>I<var>B<=>I<value>, B<-e>I<var>B<=>I<value>"
 msgstr ""
 
 #. type: Plain text
@@ -11655,100 +11298,61 @@ msgstr ""
 #. type: IP
 #: ../doc/devscripts.7:45
 #, no-wrap
-msgid "I<cvs-debi, cvs-debc>(1)"
-msgstr ""
-
-#. type: Plain text
-#: ../doc/devscripts.7:47
-msgid ""
-"wrappers around debi and debc respectively (see below) which allow them to "
-"be called from the CVS working directory. [cvs-buildpackage]"
-msgstr ""
-
-#. type: IP
-#: ../doc/devscripts.7:47
-#, no-wrap
-msgid "I<cvs-debrelease>(1)"
-msgstr ""
-
-#. type: Plain text
-#: ../doc/devscripts.7:49
-msgid ""
-"wrapper around debrelease which allows it to be called from the CVS working "
-"directory. [cvs-buildpackage, dupload | dput, ssh-client]"
-msgstr ""
-
-#. type: IP
-#: ../doc/devscripts.7:49
-#, no-wrap
-msgid "I<cvs-debuild>(1)"
-msgstr ""
-
-#. type: Plain text
-#: ../doc/devscripts.7:51
-msgid ""
-"A wrapper for cvs-buildpackage to use debuild as its package building "
-"program. [cvs-buildpackage, lintian, gnupg |gnupg2]"
-msgstr ""
-
-#. type: IP
-#: ../doc/devscripts.7:51
-#, no-wrap
 msgid "I<dcmd>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:53
+#: ../doc/devscripts.7:47
 msgid ""
 "run a given command replacing the name of a .changes or .dsc file with each "
 "of the files referenced therein. *"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:53
+#: ../doc/devscripts.7:47
 #, no-wrap
 msgid "I<dd-list>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:55
+#: ../doc/devscripts.7:49
 msgid "given a list of packages, pretty-print it ordered by maintainer. *"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:55
+#: ../doc/devscripts.7:49
 #, no-wrap
 msgid "I<debbisect>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:57
+#: ../doc/devscripts.7:51
 msgid ""
 "bisect snapshot.debian.org to find which change in the archive introduced a "
 "certain problem. [debvm, mmdebstrap, python3-debian]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:57
+#: ../doc/devscripts.7:51
 #, no-wrap
 msgid "I<debc>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:59
+#: ../doc/devscripts.7:53
 msgid ""
 "List contents of current package.  Do this after a successful \"debuild\" to "
 "see if the package looks all right."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:59
+#: ../doc/devscripts.7:53
 #, no-wrap
 msgid "I<debchange (abbreviation dch)>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:61
+#: ../doc/devscripts.7:55
 msgid ""
 "Modifies debian/changelog and manages version numbers for you.  It will "
 "either increment the version number or add an entry for the current version, "
@@ -11757,24 +11361,24 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:61
+#: ../doc/devscripts.7:55
 #, no-wrap
 msgid "I<debcheckout>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:63
+#: ../doc/devscripts.7:57
 msgid "checkout the development repository of a Debian package. *"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:63
+#: ../doc/devscripts.7:57
 #, no-wrap
 msgid "I<debclean>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:65
+#: ../doc/devscripts.7:59
 msgid ""
 "Clean a Debian source tree.  Debclean will clean all Debian source trees "
 "below the current directory, and if requested, also remove all files that "
@@ -11784,13 +11388,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:65
+#: ../doc/devscripts.7:59
 #, no-wrap
 msgid "I<debcommit>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:67
+#: ../doc/devscripts.7:61
 msgid ""
 "Commits changes to cvs, darcs, svn, svk, tla, bzr, git, or hg, using new "
 "entries in debian/changelog as the commit message. Also supports tagging "
@@ -11799,13 +11403,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:67
+#: ../doc/devscripts.7:61
 #, no-wrap
 msgid "I<debdiff>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:69
+#: ../doc/devscripts.7:63
 msgid ""
 "A program which examines two .deb files or two .changes files and reports on "
 "any difference found in their file lists.  Useful for ensuring that no files "
@@ -11815,13 +11419,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:69
+#: ../doc/devscripts.7:63
 #, no-wrap
 msgid "I<debdiff-apply>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:71
+#: ../doc/devscripts.7:65
 msgid ""
 "Apply unified diffs of two Debian source packages, such as those generated "
 "by debdiff, to a target Debian source package. Any changes to "
@@ -11832,13 +11436,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:71
+#: ../doc/devscripts.7:65
 #, no-wrap
 msgid "I<debftbfs>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:73
+#: ../doc/devscripts.7:67
 msgid ""
 "list source packages which have FTBFS bugs filed against them and print them "
 "with the bug number and title. [postgresql-client, python3-debian, "
@@ -11846,13 +11450,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:73
+#: ../doc/devscripts.7:67
 #, no-wrap
 msgid "I<debi>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:75
+#: ../doc/devscripts.7:69
 msgid ""
 "Installs the current package by using dpkg.  It assumes that the current "
 "package has just been built (for example by debuild), and the .deb lives in "
@@ -11862,13 +11466,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:75
+#: ../doc/devscripts.7:69
 #, no-wrap
 msgid "I<debootsnap>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:77
+#: ../doc/devscripts.7:71
 msgid ""
 "Combines debootstrap and snapshot.debian.org to create a chroot containing "
 "exactly the requested selection of packages. This can be used to re-create a "
@@ -11879,13 +11483,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:77
+#: ../doc/devscripts.7:71
 #, no-wrap
 msgid "I<debrelease>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:79
+#: ../doc/devscripts.7:73
 msgid ""
 "A wrapper around dupload or dput which figures out which version to upload, "
 "and then calls dupload or dput to actually perform the upload. [dupload | "
@@ -11893,13 +11497,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:79
+#: ../doc/devscripts.7:73
 #, no-wrap
 msgid "I<debrebuild>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:81
+#: ../doc/devscripts.7:75
 msgid ""
 "Given a buildinfo file, builds the referenced source package in an "
 "environment documented in the provided buildinfo file. The build can be "
@@ -11909,13 +11513,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:81
+#: ../doc/devscripts.7:75
 #, no-wrap
 msgid "I<debrepro>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:83
+#: ../doc/devscripts.7:77
 msgid ""
 "A script that tests reproducibility of Debian packages. It will build a "
 "given source directory twice, with a set of variation between the first and "
@@ -11926,13 +11530,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:83
+#: ../doc/devscripts.7:77
 #, no-wrap
 msgid "I<debrsign>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:85
+#: ../doc/devscripts.7:79
 msgid ""
 "This transfers a .changes/.dsc pair to a remote machine for signing, and "
 "runs debsign on the remote machine over an SSH connection. [gnupg | gnupg2, "
@@ -11940,13 +11544,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:85
+#: ../doc/devscripts.7:79
 #, no-wrap
 msgid "I<debsign>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:87
+#: ../doc/devscripts.7:81
 msgid ""
 "Use GNU Privacy Guard to sign the changes (and possibly dsc) files created "
 "by running dpkg-buildpackage with no-sign options.  Useful if you are "
@@ -11956,24 +11560,24 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:87
+#: ../doc/devscripts.7:81
 #, no-wrap
 msgid "I<debsnap>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:89
+#: ../doc/devscripts.7:83
 msgid "grab packages from https://snapshot.debian.org [libwww-perl, libjson-perl]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:89
+#: ../doc/devscripts.7:83
 #, no-wrap
 msgid "I<debuild>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:91
+#: ../doc/devscripts.7:85
 msgid ""
 "A wrapper for building a package (i.e., dpkg-buildpackage) to avoid problems "
 "with insufficient permissions and wrong paths etc. Debuild will set up the "
@@ -11983,81 +11587,81 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:91
+#: ../doc/devscripts.7:85
 #, no-wrap
 msgid "I<deb-janitor>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:93
+#: ../doc/devscripts.7:87
 msgid "command-line client for interacting with the Debian Janitor."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:93
+#: ../doc/devscripts.7:87
 #, no-wrap
 msgid "I<deb-reversion>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:95
+#: ../doc/devscripts.7:89
 msgid ""
 "increases a binary package version number and repacks the package, useful "
 "for porters and the like."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:95
+#: ../doc/devscripts.7:89
 #, no-wrap
 msgid "I<deb-why-removed>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:97
+#: ../doc/devscripts.7:91
 msgid "shows the reason a package was removed from the archive. [libdpkg-perl]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:97
+#: ../doc/devscripts.7:91
 #, no-wrap
 msgid "I<deb2apptainer>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:99
+#: ../doc/devscripts.7:93
 msgid "build a Singularity/Apptainer image with given Debian packages."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:99
+#: ../doc/devscripts.7:93
 #, no-wrap
 msgid "I<deb2docker>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:101
+#: ../doc/devscripts.7:95
 msgid "build a docker image with given Debian packages. [docker.io]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:101
+#: ../doc/devscripts.7:95
 #, no-wrap
 msgid "I<dep3changelog>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:103
+#: ../doc/devscripts.7:97
 msgid "generate a changelog entry from a DEP3-style patch header."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:103
+#: ../doc/devscripts.7:97
 #, no-wrap
 msgid "I<dget>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:105
+#: ../doc/devscripts.7:99
 msgid ""
 "Downloads Debian source and binary packages. Point at a .changes or .dsc to "
 "download all references files. Specify a package name to download it from "
@@ -12065,26 +11669,26 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:105
+#: ../doc/devscripts.7:99
 #, no-wrap
 msgid "I<diff2patches>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:107
+#: ../doc/devscripts.7:101
 msgid ""
 "extracts patches from a .diff.gz file placing them under debian/ or, if "
 "present, debian/patches. [patchutils]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:107
+#: ../doc/devscripts.7:101
 #, no-wrap
 msgid "I<dpkg-depcheck, dpkg-genbuilddeps>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:109
+#: ../doc/devscripts.7:103
 msgid ""
 "Runs a specified command (such as debian/rules build) or dpkg-buildpackage, "
 "respectively, to determine the packages used during the build process.  This "
@@ -12094,61 +11698,61 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:109
+#: ../doc/devscripts.7:103
 #, no-wrap
 msgid "I<dscextract>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:111
+#: ../doc/devscripts.7:105
 msgid "extract a single file from a Debian source package. [patchutils]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:111
+#: ../doc/devscripts.7:105
 #, no-wrap
 msgid "I<dscverify>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:113
+#: ../doc/devscripts.7:107
 msgid ""
 "check the signature and MD5 sums of a dsc file against the most current "
 "Debian keyring on your system. [gnupg | gnupg2, debian-keyring]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:113
+#: ../doc/devscripts.7:107
 #, no-wrap
 msgid "I<edit-patch>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:115
+#: ../doc/devscripts.7:109
 msgid ""
 "add/edit a patch for a source package and commit the changes. [quilt | "
 "dpatch | cdbs]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:115
+#: ../doc/devscripts.7:109
 #, no-wrap
 msgid "I<getbuildlog>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:117
+#: ../doc/devscripts.7:111
 msgid "download package build logs from Debian auto-builders. [wget]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:117
+#: ../doc/devscripts.7:111
 #, no-wrap
 msgid "I<git-deborig>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:119
+#: ../doc/devscripts.7:113
 msgid ""
 "try to produce Debian orig.tar using git-archive(1). [libdpkg-perl, "
 "libgit-wrapper-perl, liblist-compare-perl, libstring-shellquote-perl, "
@@ -12156,96 +11760,96 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:119
+#: ../doc/devscripts.7:113
 #, no-wrap
 msgid "I<grep-excuses>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:121
+#: ../doc/devscripts.7:115
 msgid ""
 "grep britney's excuses to find out what is happening to your "
 "packages. [libdbd-pg-perl, libterm-size-perl, libyaml-syck-perl, wget, w3m]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:121
+#: ../doc/devscripts.7:115
 #, no-wrap
 msgid "I<hardening-check>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:123
+#: ../doc/devscripts.7:117
 msgid "report the hardening characteristics of a set of binaries."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:123
+#: ../doc/devscripts.7:117
 #, no-wrap
 msgid "I<list-unreleased>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:125
+#: ../doc/devscripts.7:119
 msgid "searches for packages marked UNRELEASED in their changelog."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:125
+#: ../doc/devscripts.7:119
 #, no-wrap
 msgid "I<ltnu (Long Time No Upload)>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:127
+#: ../doc/devscripts.7:121
 msgid ""
 "List all uploads of packages by the given uploader or maintainer and display "
 "them ordered by the last upload of that package, oldest uploads first."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:127
+#: ../doc/devscripts.7:121
 #, no-wrap
 msgid "I<manpage-alert>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:129
+#: ../doc/devscripts.7:123
 msgid "locate binaries without corresponding manpages. [man-db]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:129
+#: ../doc/devscripts.7:123
 #, no-wrap
 msgid "I<mass-bug>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:131
+#: ../doc/devscripts.7:125
 msgid "mass-file bug reports. [bsd-mailx | mailx]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:131
+#: ../doc/devscripts.7:125
 #, no-wrap
 msgid "I<mergechanges>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:133
+#: ../doc/devscripts.7:127
 msgid ""
 "merge .changes files from the same release but built on different "
 "architectures."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:133
+#: ../doc/devscripts.7:127
 #, no-wrap
 msgid "I<mk-build-deps>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:135
+#: ../doc/devscripts.7:129
 msgid ""
 "Given a package name and/or control file, generate a binary package which "
 "may be installed to satisfy the build-dependencies of the given "
@@ -12253,37 +11857,37 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:135
+#: ../doc/devscripts.7:129
 #, no-wrap
 msgid "I<mk-origtargz>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:137
+#: ../doc/devscripts.7:131
 msgid ""
 "Rename upstream tarball, optionally changing the compression and removing "
 "unwanted files. [libfile-which-perl, unzip, xz-utils, file]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:137
+#: ../doc/devscripts.7:131
 #, no-wrap
 msgid "I<namecheck>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:139
+#: ../doc/devscripts.7:133
 msgid "Check project names are not already taken."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:139
+#: ../doc/devscripts.7:133
 #, no-wrap
 msgid "I<nmudiff>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:141
+#: ../doc/devscripts.7:135
 msgid ""
 "prepare a diff of this version (presumably an NMU against the previously "
 "released version (as per the changelog) and submit the diff to the "
@@ -12291,122 +11895,122 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:141
+#: ../doc/devscripts.7:135
 #, no-wrap
 msgid "I<origtargz>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:143
+#: ../doc/devscripts.7:137
 msgid ""
 "fetch the orig tarball of a Debian package from various sources, and unpack "
 "it. [pristine-tar, pristine-lfs]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:143
+#: ../doc/devscripts.7:137
 #, no-wrap
 msgid "I<plotchangelog>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:145
+#: ../doc/devscripts.7:139
 msgid ""
 "display information from a changelog graphically using "
 "gnuplot. [libtimedate-perl, gnuplot]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:145
+#: ../doc/devscripts.7:139
 #, no-wrap
 msgid "I<pts-subscribe>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:147
+#: ../doc/devscripts.7:141
 msgid ""
 "subscribe to the PTS (Package Tracking System) for a limited period of "
 "time. [bsd-mailx | mailx, at]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:147
+#: ../doc/devscripts.7:141
 #, no-wrap
 msgid "I<rc-alert>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:149
+#: ../doc/devscripts.7:143
 msgid "list installed packages which have release-critical bugs. [wget | curl]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:149
+#: ../doc/devscripts.7:143
 #, no-wrap
 msgid "I<reproducible-check>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:151
+#: ../doc/devscripts.7:145
 msgid ""
 "reports on the reproducible status of installed packages. For more details "
 "please see E<lt>https://reproducible-builds.orgE<gt>."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:151
+#: ../doc/devscripts.7:145
 #, no-wrap
 msgid "I<rmadison>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:153
+#: ../doc/devscripts.7:147
 msgid ""
 "remotely query the Debian archive database about packages. [liburi-perl, "
 "wget | curl]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:153
+#: ../doc/devscripts.7:147
 #, no-wrap
 msgid "I<sadt>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:155
+#: ../doc/devscripts.7:149
 msgid "run DEP-8 tests. [python3-debian, autodep8]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:155
+#: ../doc/devscripts.7:149
 #, no-wrap
 msgid "I<salsa>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:157
+#: ../doc/devscripts.7:151
 msgid "manipulates salsa.debian.org repositories and users [libgitlab-api-v4-perl]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:157
+#: ../doc/devscripts.7:151
 #, no-wrap
 msgid "I<suspicious-source>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:159
+#: ../doc/devscripts.7:153
 msgid "output a list of files which are not common source files. [python3-magic]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:159
+#: ../doc/devscripts.7:153
 #, no-wrap
 msgid "I<svnpath>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:161
+#: ../doc/devscripts.7:155
 msgid ""
 "Prints the path to the Subversion repository of a Subversion checkout. Also "
 "supports calculating the paths for branches and tags in a repository "
@@ -12414,39 +12018,39 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:161
+#: ../doc/devscripts.7:155
 #, no-wrap
 msgid "I<tagpending>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:163
+#: ../doc/devscripts.7:157
 msgid ""
 "runs from a Debian source tree and tags bugs that are to be closed in the "
 "latest changelog as pending. [libsoap-lite-perl]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:163
+#: ../doc/devscripts.7:157
 #, no-wrap
 msgid "I<transition-check>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:165
+#: ../doc/devscripts.7:159
 msgid ""
 "Check a list of source packages for involvement in transitions for which "
 "uploads to unstable are currently blocked. [libwww-perl, libyaml-syck-perl]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:165
+#: ../doc/devscripts.7:159
 #, no-wrap
 msgid "I<uscan>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:167
+#: ../doc/devscripts.7:161
 msgid ""
 "Automatically scan for and download upstream updates.  Uscan can also call a "
 "program such as uupdate to attempt to update the Debianised version based on "
@@ -12459,13 +12063,13 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:167
+#: ../doc/devscripts.7:161
 #, no-wrap
 msgid "I<uupdate>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:169
+#: ../doc/devscripts.7:163
 msgid ""
 "Update the package with an archive or patches from an upstream author.  This "
 "will be of help if you have to update your package.  It will try to apply "
@@ -12473,85 +12077,85 @@ msgid ""
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:169
+#: ../doc/devscripts.7:163
 #, no-wrap
 msgid "I<what-patch>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:171
+#: ../doc/devscripts.7:165
 msgid "determine what patch system, if any, a source package is using. [patchutils]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:171
+#: ../doc/devscripts.7:165
 #, no-wrap
 msgid "I<whodepends>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:173
+#: ../doc/devscripts.7:167
 msgid "check which maintainers' packages depend on a package."
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:173
+#: ../doc/devscripts.7:167
 #, no-wrap
 msgid "I<who-permits-upload>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:175
+#: ../doc/devscripts.7:169
 msgid ""
 "Retrieve information about Debian Maintainer access control lists. [gnupg | "
 "gnupg2, libencode-locale-perl, libwww-perl, debian-keyring]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:175
+#: ../doc/devscripts.7:169
 #, no-wrap
 msgid "I<who-uploads>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:177
+#: ../doc/devscripts.7:171
 msgid ""
 "determine the most recent uploaders of a package to the Debian "
 "archive. [gnupg | gnupg2, debian-keyring, debian-maintainers, wget]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:177
+#: ../doc/devscripts.7:171
 #, no-wrap
 msgid "I<wnpp-alert>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:179
+#: ../doc/devscripts.7:173
 msgid "list installed packages which are orphaned or up for adoption. [wget | curl]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:179
+#: ../doc/devscripts.7:173
 #, no-wrap
 msgid "I<wnpp-check>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:181
+#: ../doc/devscripts.7:175
 msgid ""
 "check whether there is an open request for packaging or intention to package "
 "bug for a package. [wget | curl]"
 msgstr ""
 
 #. type: IP
-#: ../doc/devscripts.7:181
+#: ../doc/devscripts.7:175
 #, no-wrap
 msgid "I<wrap-and-sort>(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../doc/devscripts.7:182
+#: ../doc/devscripts.7:176
 msgid "wrap long lines and sort items in packaging files. [python3-debian]"
 msgstr ""
 
@@ -20792,7 +20396,7 @@ msgstr ""
 #. type: textblock
 #: ../scripts/uscan.pl:419
 msgid ""
-"If I<matching-pattern> is set to B<refs/heads/>I<branch>, B<uscan> downloads "
+"If I<matching-pattern> is set to B<heads/>I<branch>, B<uscan> downloads "
 "source from the named I<branch> of the git repository."
 msgstr ""
 
