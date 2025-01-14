@@ -1,9 +1,24 @@
-devscripts (2.25.1) UNRELEASED; urgency=medium
+devscripts (2.25.1) unstable; urgency=medium
 
-  * Start 2.25.1 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Otto Kekäläinen ]
+  * debchange: enable multimaint-merge by default.
 
- -- Holger Levsen <holger@debian.org>  Tue, 31 Dec 2024 14:44:01 +0100
+  [ Philip Rinn ]
+  * Remove cvs-* scripts.
+
+  [ Andreas Metzler ]
+  * uscan: fix docs for downloading a specific branch in git mode.
+
+  [ Jacob Mealey ]
+  * Cleanup perltidy changes, add perl tidy diff to test output.
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+  [ nick black ]
+  * Ignore po4a/pt.
+
+ -- Holger Levsen <holger@debian.org>  Tue, 14 Jan 2025 11:20:25 +0100
 
 devscripts (2.24.10) unstable; urgency=medium
 
