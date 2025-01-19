@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
 "POT-Creation-Date: 2025-01-13 08:15+0000\n"
-"PO-Revision-Date: 2020-04-25 23:04+0200\n"
-"Last-Translator: Chris Leick <c.leick@vollbio.de>\n"
+"PO-Revision-Date: 2025-01-23 18:02+0100\n"
+"Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -139,10 +139,8 @@ msgstr "ÜBERSICHT"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:6
-#, fuzzy
-#| msgid "B<annotate-output> [I<options>] I<program> [I<args> ...]"
 msgid "B<annotate-output> [I<options> ...] [--] I<program> [I<args> ...]"
-msgstr "B<annotate-output> [I<Optionen>] I<Programm> [I<Argumente> …]"
+msgstr "B<annotate-output> [I<Optionen> …] I<Programm> [I<Argumente> …]"
 
 #. type: SH
 #: ../scripts/annotate-output.1:6 ../scripts/archpath.1:12
@@ -187,6 +185,10 @@ msgid ""
 "prepends printed lines with a format string followed by an indicator for the "
 "stream on which the line was printed followed by a colon and a single space."
 msgstr ""
+"B<annotate-output> führt I<Programm> mit I<Argumente> als Argumente aus und "
+"stellt den ausgegebenen Zeilen eine Formatzeichenkette gefolgt von einem "
+"Indikator, auf welchem Datenstrom die Zeile ausgegeben wurde, gefolgt von "
+"einem Doppelpunkt und einem Leerzeichen voran."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:15
@@ -194,6 +196,9 @@ msgid ""
 "The stream indicators are B<I> for information from B<annotate-output> as "
 "well as B<O> for STDOUT and B<E> for STDERR from I<program>."
 msgstr ""
+"Die Indikatoren für den jeweiligen Datenstrom sind B<I> für Informationen "
+"von B<annotate-output>, B<O> für die Standardausgabe (STDOUT) und B<E> für "
+"die Standardfehlerausgabe (STDERR) des I<Programm>s."
 
 #. type: SH
 #: ../scripts/annotate-output.1:17 ../scripts/bts.pl:247
@@ -243,17 +248,22 @@ msgid ""
 "by a single space. May be overridden by later options that specify the "
 "format string."
 msgstr ""
+"Eine Formatzeichenkette die Konvertierungskennzeichner des B<date>(1)-"
+"Hilfsprogramms beinhalten kann. Die ausgegebene Zeichenkette ist von dem "
+"folgenden Datenstrom-Indikator durch ein Leerzeichen getrennt und kann "
+"durch spätere Optionen, die die Formatzeichenkette spezifizieren, außer "
+"Kraft gesetzt werden."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:26
 msgid "Defaults to \"%H:%M:%S\"."
-msgstr ""
+msgstr "Standardmäßig »%H:%M:%S«."
 
 #. type: TP
 #: ../scripts/annotate-output.1:26
 #, no-wrap
 msgid "B<--raw-date-format> I<FORMAT>"
-msgstr ""
+msgstr "B<--raw-date-format> I<FORMAT>"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:32
@@ -263,18 +273,24 @@ msgid ""
 "stream indicator. May be overridden by later options that specify the format "
 "string."
 msgstr ""
+"Eine Formatzeichenkette die Konvertierungskennzeichner des B<date>(1)-"
+"Hilfsprogramms beinhalten kann. Es gibt kein Trennzeichen zwischen der "
+"ausgegebenen Zeichenkette und dem folgenden Datenstrom-Indikator. Kann "
+"durch spätere Optionen überschrieben werden, die die Formatzeichenkette "
+"spezifizieren."
 
 #. type: TP
 #: ../scripts/annotate-output.1:32
-#, fuzzy, no-wrap
-#| msgid "B<--mr>"
+#, no-wrap
 msgid "B<-->"
-msgstr "B<--mr>"
+msgstr "B<-->"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:35
 msgid "Ends option parsing (unless it is itself an argument to an option)."
 msgstr ""
+"Beendet das Auswerten von Optionen (wenn es selbst kein Argument einer "
+"Option ist)."
 
 #. type: TP
 #: ../scripts/annotate-output.1:35 ../scripts/chdist.pl:44
@@ -290,10 +306,8 @@ msgstr "B<-h>, B<--help>"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:38
-#, fuzzy
-#| msgid "Display a help message and exit."
 msgid "Display a help message."
-msgstr "zeigt eine Hilfenachricht und beendet sich."
+msgstr "Zeigt eine Hilfenachricht."
 
 #. type: SH
 #: ../scripts/annotate-output.1:39 ../scripts/debrepro.pod:144
@@ -311,6 +325,9 @@ msgid ""
 "exit status of I<program>; otherwise, B<annotate-output> shall exit with one "
 "of the following values:"
 msgstr ""
+"Wenn I<Programm> ausgeführt wird, wird der Exit-Status von B<annotate-"
+"output> zu dem Exit-Status von I<Programm>; andernfalls kann B<annotate-"
+"output> mit einem der folgenden Werte enden:"
 
 #. type: TP
 #: ../scripts/annotate-output.1:43 ../scripts/dscextract.1:21
@@ -321,45 +338,41 @@ msgstr "0"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:46
-#, fuzzy
-#| msgid "B<-h>, B<--help>"
 msgid "B<-h> or B<--help> was used."
-msgstr "B<-h>, B<--help>"
+msgstr "B<-h> oder B<--help> wurde verwendet."
 
 #. type: TP
 #: ../scripts/annotate-output.1:46
 #, no-wrap
 msgid "125"
-msgstr ""
+msgstr "125"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:49
-#, fuzzy
-#| msgid "An error occurred, like I<dscfile> was not found."
 msgid "An error occurred in B<annotate-output>."
-msgstr "Es ist ein Fehler, wie I<Dsc-Datei> wurde nicht gefunden, aufgetreten."
+msgstr "Es ist ein Fehler in B<annotate-output> aufgetreten."
 
 #. type: TP
 #: ../scripts/annotate-output.1:49
 #, no-wrap
 msgid "126"
-msgstr ""
+msgstr "126"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:52
 msgid "I<program> was found but could not be invoked."
-msgstr ""
+msgstr "I<Programm> wurde gefunden, konnte aber nicht ausgeführt werden."
 
 #. type: TP
 #: ../scripts/annotate-output.1:52
 #, no-wrap
 msgid "127"
-msgstr ""
+msgstr "127"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:55
 msgid "I<program> could not be found or was not specified."
-msgstr ""
+msgstr "I<Programm> konnte nicht gefunden werden oder wurde nicht angegeben."
 
 #. type: =head1
 #: ../scripts/annotate-output.1:56 ../scripts/dscextract.1:30
@@ -392,33 +405,22 @@ msgstr ""
 #: ../scripts/annotate-output.1:68
 #, no-wrap
 msgid "CAVEATS AND BUGS"
-msgstr ""
+msgstr "WARNUNGEN UND FEHLER"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:72
-#, fuzzy
-#| msgid ""
-#| "Since stdout and stderr are processed in parallel, it can happen that "
-#| "some lines received on stdout will show up before later-printed stderr "
-#| "lines (and vice-versa)."
 msgid ""
 "Since STDOUT and STDERR are processed in parallel, it can happen that some "
 "lines received on STDOUT will show up before later-printed STDERR lines (and "
 "vice-versa)."
 msgstr ""
-"Da die Standardausgabe (Stdout) und die Standardfehlerausgabe (Stderr) "
+"Da die Standardausgabe (STDOUT) und die Standardfehlerausgabe (STDERR) "
 "parallel verarbeitet werden, kann es vorkommen, dass einige Zeilen, die auf "
-"der Standardausgabe empfangen werden, vor später ausgegebenen Zeilen auf der "
-"Standardfehlerausgabe erscheinen (und umgekehrt)."
+"der Standardausgabe empfangen werden, vor später ausgegebenen Zeilen auf "
+"der Standardfehlerausgabe erscheinen (und umgekehrt)."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:77
-#, fuzzy
-#| msgid ""
-#| "This is unfortunately very hard to fix with the current annotation "
-#| "strategy.  A fix would involve switching to PTRACE'ing the process.  "
-#| "Giving nice a (much) higher priority over the executed program could "
-#| "however cause this behaviour to show up less frequently."
 msgid ""
 "This is unfortunately very hard to fix with the current annotation "
 "strategy.  A fix would involve switching to PTRACE'ing the process.  Giving "
@@ -426,9 +428,9 @@ msgid ""
 "behaviour to show up less frequently."
 msgstr ""
 "Dies ist leider sehr schwer mit der derzeitigen Kommentierungsstrategie zu "
-"beheben. Eine Fehlerbehebung würde ein PTRACE des Prozesses einbeziehen, "
-"»nice« eine (viel) höhere Priorität über das ausgeführte Programm zu geben, "
-"könnte jedoch dazu führen, dass sich dieses Verhalten seltener zeigt."
+"beheben. Eine Fehlerbehebung würde ein PTRACE des Prozesses einbeziehen. "
+"Wenn Sie dem Programm per »nice« eine (viel) höhere Priorität geben, kann "
+"dies jedoch die Häufigkeit verringern."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:80
@@ -436,6 +438,8 @@ msgid ""
 "B<annotate-output> expects I<program> to output (text) lines (as specified "
 "by POSIX) to STDOUT and STDERR."
 msgstr ""
+"B<annotate-output> erwartet von I<Programm> eine Ausgabe von (Text-)Zeilen "
+"(wie durch POSIX spezifiziert) auf STDOUT und STDERR."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:85
@@ -445,25 +449,22 @@ msgid ""
 "are printed that contain bytes that do not form valid characters in the "
 "current locale."
 msgstr ""
+"Insbesondere führt es zu undefiniertem Verhalten, wenn Zeilen mit NUL Bytes "
+"ausgegeben werden. Es kann des Weiteren zu undefiniertem Verhalten führen, "
+"wenn Zeilen mit Bytes ausgegeben werden, die ungültige Zeichen in der "
+"aktuell eingestellten Locale darstellen."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:89
-#, fuzzy
-#| msgid ""
-#| "The program does not work as well when the output is not linewise.  In "
-#| "particular, when an interactive program asks for input, the question "
-#| "might not be shown until after you have answered it.  This will give the "
-#| "impression that the annotated program has hung, while it has not."
 msgid ""
 "When an interactive I<program> asks for input, the question might not be "
 "shown until after you have answered it.  This will give the impression that "
 "I<program> has hung, while it has not."
 msgstr ""
-"Das Programm funktioniert auch dann nicht, wenn die Ausgabe nicht "
-"zeilenweise erfolgt. Insbesondere, wenn ein interaktives Programm auf eine "
-"Eingabe wartet, könnte es sein, dass die Frage erst angezeigt wird, nachdem "
-"Sie sie beantwortet haben. Dies wird den Eindruck vermitteln, dass das "
-"Programm sich aufgehängt hat, was aber nicht der Fall ist."
+"Wenn ein interaktives I<Programm> auf eine Eingabe wartet, kann es sein, "
+"dass die Frage erst angezeigt wird, nachdem Sie sie beantwortet haben. Das "
+"kann den Eindruck vermitteln, dass I<Programm> sich aufgehängt hat, was "
+"aber nicht der Fall ist."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:96
@@ -475,6 +476,13 @@ msgid ""
 "respectively the caller of B<annotate-output>) and set the `export` "
 "attribute on them."
 msgstr ""
+"B<annotate-output> ist als Skript in der Shell Command Language "
+"implementiert. Shells setzen beim Starten normalerweise einige "
+"(Shell-)Variablen und können das Attribut »export« für einige Variablen "
+"setzen. Des Weiteren initialisieren sie (Shell-)Variablen aus ihrer eigenen "
+"Umgebung (wie durch das aufrufende Programm der Shell bzw. das aufrufende "
+"Programm von B<annotate-output> gesetzt) und setzen das Attribut »export« "
+"für diese."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:100
@@ -483,6 +491,9 @@ msgid ""
 "set the environment (variables) of I<program>, they may get overridden or "
 "additional ones may get added by the shell."
 msgstr ""
+"Daraus folgt, dass wenn das aufrufende Programm von B<annotate-output> "
+"Umgebungsvariablen für I<Programm> setzen möchte, diese überschrieben "
+"werden oder zusätzliche Variablen durch die Shell gesetzt werden können."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:106
@@ -493,6 +504,12 @@ msgid ""
 "from the shell. No assumptions can thus be made on whether such environment "
 "variables will be exported correctly or at all to I<program>."
 msgstr ""
+"Weiterhin können Umgebungsvariablen prinzipiell Namen haben (z.B. ».«), die "
+"keine validen Shell-Variablennamen sind. POSIX spezifiziert nicht, ob "
+"solche Umgebungsvariablen von einer Shell zu einem gestarteten Programmen "
+"exportiert werden. Es können daher keine Annahmen getroffen werden, ob "
+"solche Umgebungsvariablen korrekt oder überhaupt zu I<Programm> exportiert "
+"werden."
 
 #. type: SH
 #: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4330
@@ -536,17 +553,12 @@ msgstr "UNTERSTÜTZUNG"
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:114
-#, fuzzy
-#| msgid ""
-#| "This program is community-supported (meaning: you'll need to fix it "
-#| "yourself).  Patches are however appreciated, as is any feedback (positive "
-#| "or negative)."
 msgid ""
 "B<annotate-output> is community-supported (meaning: you'll need to fix it "
 "yourself).  Patches are however appreciated, as is any feedback (positive or "
 "negative)."
 msgstr ""
-"Dieses Programm wird von der Gemeinschaft unterstützt (heißt: Sie müssen "
+"B<annotate-output> wird von der Gemeinschaft unterstützt (heißt: Sie müssen "
 "selbst Fehler beheben). Patches werden jedoch gewürdigt, wie auch andere "
 "(positive oder negative) Rückmeldung."
 
@@ -590,6 +602,11 @@ msgid ""
 "Johannes Schauer Marin Rodrigues E<lt>josch@debian.orgE<gt> and can be "
 "redistributed under the terms of the Expat license."
 msgstr ""
+"Diese Handbuchseite wurde von Jeroen van Wolffelaar E<lt>jeroen@wolffelaar "
+"geschrieben. nlE<gt> und kann unter Einhaltung der GPL Version 2 "
+"weiterverbreitet werden.  Das B<annotate-output> Skript wurde von Johannes "
+"Schauer Marin Rodrigues E<lt>josch@debian.orgE<gt> neu geschrieben und kann "
+"unter Einhaltung der Expat-Lizenz weiterverbreitet werden."
 
 #. type: TH
 #: ../scripts/archpath.1:1
