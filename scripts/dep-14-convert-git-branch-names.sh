@@ -35,7 +35,7 @@ declare DEBUG=""
 declare dep14_debian_branch="debian/latest"
 
 stderr() {
-  echo "$*" >&2
+  echo "$@" >&2
 }
 
 error() {
@@ -200,7 +200,7 @@ find_upstream_branch() {
 
       # Get the branch names that decent from the merge commit
       merge_branches=$(git branch --list --format="%(refname:short)" --contains $parent2)
-      #echo "merge_branches: $merge_branches"
+      #debug "merge_branches: $merge_branches"
 
       for branch in $merge_branches
       do
@@ -275,7 +275,7 @@ git check-ref-format --branch "$dep14_debian_branch" >/dev/null
 # Check if package is native
 if grep -qF native debian/source/format 2>/dev/null
 then
-  echo "DEP-14 is not applicable to native Debian packages."
+  stderr "DEP-14 is not applicable to native Debian packages."
   grep -HF native debian/source/format
   exit 0
 fi
@@ -283,9 +283,9 @@ fi
 # Check for problematic upstream remote
 if git remote get-url upstream > /dev/null 2>&1
 then
-  echo "WARNING: There is a remote called 'upstream', which may interfere with branch names 'upstream/*'."
-  echo "Please rename the remote by running: git remote rename upstream upstreamvcs"
-  echo
+  stderr "WARNING: There is a remote called 'upstream', which may interfere with branch names 'upstream/*'."
+  stderr "Please rename the remote by running: git remote rename upstream upstreamvcs"
+  stderr
 fi
 
 # Check branch count
@@ -293,16 +293,16 @@ local_branches=$(git branch --list --format="%(refname:short)")
 branch_count=$(echo "$local_branches" | wc -l)
 if [[ "$branch_count" -gt 1 ]]
 then
-  echo "The git repository has the following local branches:" $local_branches
-  echo
+  stderr "The git repository has the following local branches:" $local_branches
+  stderr
 else
-  echo "ERROR: To identify the correct debian and upstream branches, there needs to be at least two local branches." >&2
-  echo "Currently there are only: " $local_branches >&2
+  error "To identify the correct debian and upstream branches, there needs to be at least two local branches."
+  stderr "Currently there are only: " $local_branches
   exit 1
 fi
 
 # Print DEP-14 requirements
-cat << 'EOF'
+cat >/dev/stderr << 'EOF'
 In DEP-14, these branches must exist in the Debian packaging repository:
 
 * debian/latest   Used to create the *.debian.tar.xz that contains the Debian
@@ -322,18 +322,18 @@ Other branches may also exist, but are not required.
 EOF
 
 # Check debian/latest branch
-echo -n "-> Branch ${dep14_debian_branch}: "
+stderr -n "-> Branch ${dep14_debian_branch}: "
 if git show-ref --verify --quiet refs/heads/${dep14_debian_branch}
 then
-  echo "exists"
+  stderr "exists"
   debian_branch="${dep14_debian_branch}"
 else
-  echo -n "missing"
+  stderr -n "missing"
   debian_branch=$(find_debian_branch)
 
   if [[ -n "$debian_branch" ]]
   then
-    echo ", presumably '$debian_branch' should be renamed"
+    stderr ", presumably '$debian_branch' should be renamed"
     COMMANDS+=("git branch -m $debian_branch ${dep14_debian_branch}")
 
     # Get Salsa project name primarily from git remote
@@ -362,23 +362,23 @@ else
       COMMANDS+=("salsa update_repo $SALSA_PROJECT --rename-head --source-branch=$debian_branch --dest-branch=${dep14_debian_branch}")
     fi
   else
-    echo
+    stderr
     die "Could not find the current debian branch"
   fi
 fi
 
 # Check upstream/latest branch
-echo -n "-> Branch upstream/latest: "
+stderr -n "-> Branch upstream/latest: "
 if git show-ref --verify --quiet refs/heads/upstream/latest
 then
-  echo "exists"
+  stderr "exists"
 else
-  echo -n "missing"
+  stderr -n "missing"
   upstream_branch=$(find_upstream_branch "$debian_branch")
 
   if [[ -n "$upstream_branch" ]]
   then
-    echo ", presumably '$upstream_branch' should be renamed"
+    stderr ", presumably '$upstream_branch' should be renamed"
     COMMANDS+=("git branch -m $upstream_branch upstream/latest")
 
     if [[ -n "$SALSA_PROJECT" ]]
@@ -389,22 +389,22 @@ else
       COMMANDS+=("salsa rename_branch $SALSA_PROJECT --source-branch=temporary --dest-branch=upstream/latest")
     fi
   else
-    echo
+    stderr
     die "Could not find the current upstream branch"
   fi
 fi
 
 # Check gbp.conf configuration
-echo -n "-> Configuration file debian/gbp.conf: "
+stderr -n "-> Configuration file debian/gbp.conf: "
 if git ls-tree -r "$debian_branch" 2>&1 | grep "debian/gbp.conf" > /dev/null
 then
-  echo -n "exists "
+  stderr -n "exists "
   if git show "$debian_branch:debian/gbp.conf" | grep -qP "^debian-branch[[:space:]]*=[[:space:]]*${dep14_debian_branch}" &&
      git show "$debian_branch:debian/gbp.conf" | grep -qP "^upstream-branch[[:space:]]*=[[:space:]]*upstream/latest"
   then
-    echo "and 'debian-branch' and 'upstream-branch' are correctly configured"
+    stderr "and 'debian-branch' and 'upstream-branch' are correctly configured"
   else
-    echo "but 'debian-branch' or 'upstream-branch' does not have correct values"
+    stderr "but 'debian-branch' or 'upstream-branch' does not have correct values"
     COMMANDS+=("git checkout ${dep14_debian_branch}")
 
     if git show "$debian_branch:debian/gbp.conf" | grep -qP "^debian-branch[[:space:]]*="
@@ -422,7 +422,7 @@ then
     fi
   fi
 else
-  echo "missing"
+  stderr "missing"
   COMMANDS+=("git checkout ${dep14_debian_branch}")
   COMMANDS+=('echo "[DEFAULT]" > debian/gbp.conf')
   COMMANDS+=("echo \"debian-branch = ${dep14_debian_branch}\" >> debian/gbp.conf")
@@ -442,16 +442,16 @@ then
 fi
 
 # Blank newline to make output more readable
-echo
+stderr
 
 # Handle results
 if [[ ${#COMMANDS[@]} -eq 0 ]]
 then
-  echo "Repository is DEP-14 compliant."
+  stderr "Repository is DEP-14 compliant."
 else
   if [[ -z "$APPLY" ]]
   then
-    echo "Run the following commands to make the repository follow DEP-14:"
+    stderr "Run the following commands to make the repository follow DEP-14:"
     printf "    %s\n" "${COMMANDS[@]}"
   else
     die "Using --apply has not yet been implemented"
@@ -462,8 +462,8 @@ fi
 
 if [[ -n "$SALSA_PROJECT" ]]
 then
-  echo
-  echo "For accurate results, ensure your local git checkout is in sync with Salsa project $SALSA_PROJECT."
+  stderr
+  stderr "For accurate results, ensure your local git checkout is in sync with Salsa project $SALSA_PROJECT."
 fi
 
 
