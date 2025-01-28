@@ -46,6 +46,7 @@ usage() {
   printf "%s\n" \
 "Usage: $PROGNAME [options]
   Options:
+    --apply     Actually apply changes (use with care)
     --debug     Display debug information while running
     -h, --help  Display this help message
     --version   Display version information"
