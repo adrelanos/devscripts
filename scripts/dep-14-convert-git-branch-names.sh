@@ -338,12 +338,22 @@ else
     # Get Salsa project name primarily from git remote
     SALSA_PROJECT=$(git ls-remote --get-url | grep -oP "git@salsa.debian.org:\K(.*)[^.git]" || true)
 
+    # If nothing matched, maybe there's another remote
+    if [[ -z "$SALSA_PROJECT" ]]
+    then
+      if [[ -n "$DEBUG" ]]
+      then
+        echo "DEBUG: Current git remote not on Salsa, check other remotes" >&2
+      fi
+      SALSA_PROJECT=$(git remote show -n | while read -r remote; do git ls-remote --get-url "$remote" | grep -oP "git@salsa.debian.org:\K(.*)[^.git]" && break || true; done)
+    fi
+
     # If nothing matched, fall back to Vcs-Git field
     if [[ -z "$SALSA_PROJECT" ]]
     then
       if [[ -n "$DEBUG" ]]
       then
-        echo "DEBUG: Current git remote not on Salsa, using Vcs-Git for SALSA_PROJECT instead" >&2
+        echo "DEBUG: No git remote on Salsa, using Vcs-Git for SALSA_PROJECT instead" >&2
       fi
       SALSA_PROJECT=$(git show "$debian_branch:debian/control" | grep -oP "Vcs-Git: https://salsa.debian.org/\K(.*)[^.git]" || true)
     fi
