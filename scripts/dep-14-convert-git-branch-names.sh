@@ -32,6 +32,8 @@ declare upstream_branch=""
 declare APPLY=""
 declare DEBUG=""
 
+declare dep14_debian_branch="debian/latest"
+
 error() {
   echo "ERROR: $*" >&2
 }
@@ -312,11 +314,11 @@ Other branches may also exist, but are not required.
 EOF
 
 # Check debian/latest branch
-echo -n "-> Branch debian/latest: "
-if git show-ref --verify --quiet refs/heads/debian/latest
+echo -n "-> Branch ${dep14_debian_branch}: "
+if git show-ref --verify --quiet refs/heads/${dep14_debian_branch}
 then
   echo "exists"
-  debian_branch="debian/latest"
+  debian_branch="${dep14_debian_branch}"
 else
   echo -n "missing"
   debian_branch=$(find_debian_branch)
@@ -324,7 +326,7 @@ else
   if [[ -n "$debian_branch" ]]
   then
     echo ", presumably '$debian_branch' should be renamed"
-    COMMANDS+=("git branch -m $debian_branch debian/latest")
+    COMMANDS+=("git branch -m $debian_branch ${dep14_debian_branch}")
 
     # Get Salsa project name primarily from git remote
     SALSA_PROJECT=$(git ls-remote --get-url | grep -oP "git@salsa.debian.org:\K(.*)[^.git]" || true)
@@ -344,8 +346,8 @@ else
       # Unprotecting the branch is a bit ugly, but this is how 'salsa' in
       # devscripts works
       COMMANDS+=("salsa protect_branch $SALSA_PROJECT $debian_branch no # (intentionally fails with error 404 if branch wasn't protected)")
-      COMMANDS+=("salsa rename_branch $SALSA_PROJECT --source-branch=$debian_branch --dest-branch=debian/latest")
-      COMMANDS+=("salsa update_repo $SALSA_PROJECT --rename-head --source-branch=$debian_branch --dest-branch=debian/latest")
+      COMMANDS+=("salsa rename_branch $SALSA_PROJECT --source-branch=$debian_branch --dest-branch=${dep14_debian_branch}")
+      COMMANDS+=("salsa update_repo $SALSA_PROJECT --rename-head --source-branch=$debian_branch --dest-branch=${dep14_debian_branch}")
     fi
   else
     echo
@@ -385,19 +387,19 @@ echo -n "-> Configuration file debian/gbp.conf: "
 if git ls-tree -r "$debian_branch" 2>&1 | grep "debian/gbp.conf" > /dev/null
 then
   echo -n "exists "
-  if git show "$debian_branch:debian/gbp.conf" | grep -qP "^debian-branch[[:space:]]*=[[:space:]]*debian/latest" &&
+  if git show "$debian_branch:debian/gbp.conf" | grep -qP "^debian-branch[[:space:]]*=[[:space:]]*${dep14_debian_branch}" &&
      git show "$debian_branch:debian/gbp.conf" | grep -qP "^upstream-branch[[:space:]]*=[[:space:]]*upstream/latest"
   then
     echo "and 'debian-branch' and 'upstream-branch' are correctly configured"
   else
     echo "but 'debian-branch' or 'upstream-branch' does not have correct values"
-    COMMANDS+=("git checkout debian/latest")
+    COMMANDS+=("git checkout ${dep14_debian_branch}")
 
     if git show "$debian_branch:debian/gbp.conf" | grep -qP "^debian-branch[[:space:]]*="
     then
       COMMANDS+=("sed -i 's/^debian-branch[[:space:]]*=.*/debian-branch = debian\/latest/' debian/gbp.conf")
     else
-      COMMANDS+=('echo "debian-branch = debian/latest" >> debian/gbp.conf')
+      COMMANDS+=("echo \"debian-branch = ${dep14_debian_branch}\" >> debian/gbp.conf")
     fi
 
     if git show "$debian_branch:debian/gbp.conf" | grep -qP "^upstream-branch[[:space:]]*="
@@ -409,9 +411,9 @@ then
   fi
 else
   echo "missing"
-  COMMANDS+=("git checkout debian/latest")
+  COMMANDS+=("git checkout ${dep14_debian_branch}")
   COMMANDS+=('echo "[DEFAULT]" > debian/gbp.conf')
-  COMMANDS+=('echo "debian-branch = debian/latest" >> debian/gbp.conf')
+  COMMANDS+=("echo \"debian-branch = ${dep14_debian_branch}\" >> debian/gbp.conf")
   COMMANDS+=('echo "upstream-branch = upstream/latest" >> debian/gbp.conf')
 fi
 
