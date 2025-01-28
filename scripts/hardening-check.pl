@@ -11,22 +11,22 @@ use Symbol qw(gensym);
 use Term::ANSIColor;
 use IO::Select;
 
-my $skip_pie            = 0;
-my $skip_stackprotector = 0;
-my $skip_fortify        = 0;
-my $skip_relro          = 0;
-my $skip_bindnow        = 0;
-my $skip_cfprotection   = 0;
+my $skip_pie              = 0;
+my $skip_stackprotector   = 0;
+my $skip_fortify          = 0;
+my $skip_relro            = 0;
+my $skip_bindnow          = 0;
+my $skip_cfprotection     = 0;
 my $skip_branchprotection = 0;
-my $report_functions    = 0;
-my $find_libc_functions = 0;
-my $color               = 0;
-my $lintian             = 0;
-my $verbose             = 0;
-my $debug               = 0;
-my $quiet               = 0;
-my $help                = 0;
-my $man                 = 0;
+my $report_functions      = 0;
+my $find_libc_functions   = 0;
+my $color                 = 0;
+my $lintian               = 0;
+my $verbose               = 0;
+my $debug                 = 0;
+my $quiet                 = 0;
+my $help                  = 0;
+my $man                   = 0;
 
 GetOptions(
     "nopie|p+"               => \$skip_pie,
