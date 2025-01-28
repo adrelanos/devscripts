@@ -396,6 +396,7 @@ fi
 
 # Check gbp.conf configuration
 stderr -n "-> Configuration file debian/gbp.conf: "
+gbp_conf_defaultsection=false
 if git ls-tree -r "$debian_branch" 2>&1 | grep "debian/gbp.conf" > /dev/null
 then
   stderr -n "exists "
@@ -411,6 +412,7 @@ then
     then
       COMMANDS+=("sed -i 's/^debian-branch[[:space:]]*=.*/debian-branch = debian\/latest/' debian/gbp.conf")
     else
+      test "${gbp_conf_defaultsection}" == "true" || COMMANDS+=('echo "[DEFAULT]" >> debian/gbp.conf') && gbp_conf_defaultsection=true
       COMMANDS+=("echo \"debian-branch = ${dep14_debian_branch}\" >> debian/gbp.conf")
     fi
 
@@ -418,6 +420,7 @@ then
     then
       COMMANDS+=("sed -i 's/^upstream-branch[[:space:]]*=.*/upstream-branch = upstream\/latest/' debian/gbp.conf")
     else
+      test "${gbp_conf_defaultsection}" == "true" || COMMANDS+=('echo "[DEFAULT]" >> debian/gbp.conf') && gbp_conf_defaultsection=true
       COMMANDS+=('echo "upstream-branch = upstream/latest" >> debian/gbp.conf')
     fi
   fi
