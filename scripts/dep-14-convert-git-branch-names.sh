@@ -48,6 +48,8 @@ usage() {
   printf "%s\n" \
 "Usage: $PROGNAME [options]
   Options:
+    --packaging-branch <name>    Branch for main packaging (e.g. '${dep14_debian_branch}')
+
     --apply     Actually apply changes (use with care)
     --debug     Display debug information while running
     -h, --help  Display this help message
@@ -247,6 +249,11 @@ do
     --version)
       version
       exit 0
+      ;;
+    --packaging-branch)
+      shift
+      dep14_debian_branch="$1"
+      shift
       ;;
     --)
       shift
