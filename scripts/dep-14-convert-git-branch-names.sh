@@ -100,7 +100,7 @@ find_debian_branch() {
   fi
 
   # check debian/changelog on common branches
-  # and if the the changelog targeted 'unstable'
+  # and if the changelog targeted 'unstable'
   local branches="debian debian/sid debian/unstable debian/master master main"
 
   for branch in $branches
@@ -322,7 +322,7 @@ else
     echo ", presumably '$debian_branch' should be renamed"
     COMMANDS+=("git branch -m $debian_branch debian/latest")
 
-    # Get Salsa project name from primairly from git remote
+    # Get Salsa project name primarily from git remote
     SALSA_PROJECT=$(git ls-remote --get-url | grep -oP "git@salsa.debian.org:\K(.*)[^.git]" || true)
 
     # If nothing matched, fall back to Vcs-Git field
@@ -417,7 +417,7 @@ then
   COMMANDS+=('git commit -a -m "Update git repository layout to follow DEP-14"')
 fi
 
-# If any commands ran 'salsa', ensure remote deletes propagare to local git
+# If any commands ran 'salsa', ensure remote deletes propagate to local git
 if echo "${COMMANDS[@]}" | grep --quiet --fixed-strings 'salsa '
 then
   COMMANDS+=('git pull --prune')
@@ -449,7 +449,7 @@ then
 fi
 
 
-# Note the developers: Then testing changes to this script, a good way to test
+# Note the developers: When testing changes to this script, a good way to test
 # the integration with Salsa is to fork the project
 # https://salsa.debian.org/sudo-team/sudo, and in your
 # `path-to-fork/-/settings/repository` add `master` as a protected branch. This
