@@ -34,8 +34,24 @@ declare DEBUG=""
 
 declare dep14_debian_branch="debian/latest"
 
+stderr() {
+  echo "$*" >&2
+}
+
 error() {
-  echo "ERROR: $*" >&2
+  stderr "ERROR: $*"
+}
+
+debug() {
+    if [[ -n "$DEBUG" ]]
+    then
+      if [ -z "$*" ]
+      then
+        stderr
+      else
+        stderr "DEBUG: $*"
+      fi
+  fi
 }
 
 die() {
@@ -90,12 +106,7 @@ find_debian_branch() {
   if [[ -f debian/gbp.conf ]] && grep -q "^debian-branch" debian/gbp.conf
   then
     debian_branch=$(grep -oP "^debian-branch[[:space:]]*=[[:space:]]*\K.*" debian/gbp.conf)
-
-    if [[ -n "$DEBUG" ]]
-    then
-      echo
-      echo "DEBUG: debian/gbp.conf exists and has debian-branch '$debian_branch'" >&2
-    fi
+    debug "debian/gbp.conf exists and has debian-branch '$debian_branch'"
 
     if git rev-parse --verify "$debian_branch" > /dev/null 2>&1
     then
@@ -110,10 +121,7 @@ find_debian_branch() {
 
   for branch in $branches
   do
-    if [[ -n "$DEBUG" ]]
-    then
-      echo "DEBUG: Check debian/changelog on branch '$branch'" >&2
-    fi
+    debug "Check debian/changelog on branch '$branch'"
 
     # Check if the branch has debian/changelog
     local git_contents=$(git ls-tree -r $branch 2>&1 | grep "debian/changelog")
@@ -128,10 +136,7 @@ find_debian_branch() {
         grep -m 1 -o "[a-z-]*"
       )
 
-      if [[ -n "$DEBUG" ]]
-      then
-        echo "DEBUG: Found distribution '$distribution'" >&2
-      fi
+      debug "Found distribution '$distribution'"
 
       if [[ "$distribution" == "unstable" ]]
       then
@@ -177,11 +182,11 @@ find_upstream_branch() {
 
     if [[ -n "$DEBUG" ]]
     then
-      echo
-      echo "DEBUG: commit $commit" >&2
-      echo "DEBUG:" git log -1 --oneline $parent1 >&2
+      debug
+      debug "commit $commit"
+      debug git log -1 --oneline $parent1
       git log -1 --oneline $parent1 >&2
-      echo "DEBUG:" git log -1 --oneline $parent2 >&2
+      debug git log -1 --oneline $parent2
       git log -1 --oneline $parent2 >&2
     fi
 
@@ -191,10 +196,7 @@ find_upstream_branch() {
     # If there are changed files outside debian/, break the loop
     if [[ -n "$changed_files" ]]
     then
-      if [[ -n "$DEBUG" ]]
-      then
-        echo "DEBUG: First merge affecting files outside debian/: $commit" >&2
-      fi
+      debug "First merge affecting files outside debian/: $commit"
 
       # Get the branch names that decent from the merge commit
       merge_branches=$(git branch --list --format="%(refname:short)" --contains $parent2)
@@ -213,11 +215,7 @@ find_upstream_branch() {
         local git_contents=$(git ls-tree -r $branch 2>&1 | grep "debian/changelog")
         if [[ -z "$git_contents" ]]
         then
-          if [[ -n "$DEBUG" ]]
-          then
-            echo "DEBUG: Found branch '$branch' with no 'debian/changelog'" >&2
-          fi
-
+          debug "Found branch '$branch' with no 'debian/changelog'"
           upstream_branch="$branch"
           break
         fi
@@ -344,20 +342,14 @@ else
     # If nothing matched, maybe there's another remote
     if [[ -z "$SALSA_PROJECT" ]]
     then
-      if [[ -n "$DEBUG" ]]
-      then
-        echo "DEBUG: Current git remote not on Salsa, check other remotes" >&2
-      fi
+      debug "Current git remote not on Salsa, check other remotes"
       SALSA_PROJECT=$(git remote show -n | while read -r remote; do git ls-remote --get-url "$remote" | grep -oP "git@salsa.debian.org:\K(.*)[^.git]" && break || true; done)
     fi
 
     # If nothing matched, fall back to Vcs-Git field
     if [[ -z "$SALSA_PROJECT" ]]
     then
-      if [[ -n "$DEBUG" ]]
-      then
-        echo "DEBUG: No git remote on Salsa, using Vcs-Git for SALSA_PROJECT instead" >&2
-      fi
+      debug "No git remote on Salsa, using Vcs-Git for SALSA_PROJECT instead"
       SALSA_PROJECT=$(git show "$debian_branch:debian/control" | grep -oP "Vcs-Git: https://salsa.debian.org/\K(.*)[^.git]" || true)
     fi
 
