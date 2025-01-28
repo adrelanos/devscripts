@@ -14,7 +14,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
-"POT-Creation-Date: 2025-01-13 08:15+0000\n"
+"POT-Creation-Date: 2025-01-28 09:17+0000\n"
 "PO-Revision-Date: 2024-09-12 13:37+0400\n"
 "Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -17139,7 +17139,9 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/hardening-check.pl:617
-msgid "B<--nocfprotection>, B<-b>"
+#, fuzzy
+#| msgid "B<--nocfprotection>, B<-b>"
+msgid "B<--nocfprotection>, B<-x>"
 msgstr "B<--nocfprotection>, B<-b>"
 
 #. type: textblock

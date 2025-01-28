@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-01-13 08:15+0000\n"
+"POT-Creation-Date: 2025-01-28 09:17+0000\n"
 "PO-Revision-Date: 2025-01-23 18:02+0100\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -250,9 +250,9 @@ msgid ""
 msgstr ""
 "Eine Formatzeichenkette die Konvertierungskennzeichner des B<date>(1)-"
 "Hilfsprogramms beinhalten kann. Die ausgegebene Zeichenkette ist von dem "
-"folgenden Datenstrom-Indikator durch ein Leerzeichen getrennt und kann "
-"durch spätere Optionen, die die Formatzeichenkette spezifizieren, außer "
-"Kraft gesetzt werden."
+"folgenden Datenstrom-Indikator durch ein Leerzeichen getrennt und kann durch "
+"spätere Optionen, die die Formatzeichenkette spezifizieren, außer Kraft "
+"gesetzt werden."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:26
@@ -275,8 +275,8 @@ msgid ""
 msgstr ""
 "Eine Formatzeichenkette die Konvertierungskennzeichner des B<date>(1)-"
 "Hilfsprogramms beinhalten kann. Es gibt kein Trennzeichen zwischen der "
-"ausgegebenen Zeichenkette und dem folgenden Datenstrom-Indikator. Kann "
-"durch spätere Optionen überschrieben werden, die die Formatzeichenkette "
+"ausgegebenen Zeichenkette und dem folgenden Datenstrom-Indikator. Kann durch "
+"spätere Optionen überschrieben werden, die die Formatzeichenkette "
 "spezifizieren."
 
 #. type: TP
@@ -416,8 +416,8 @@ msgid ""
 msgstr ""
 "Da die Standardausgabe (STDOUT) und die Standardfehlerausgabe (STDERR) "
 "parallel verarbeitet werden, kann es vorkommen, dass einige Zeilen, die auf "
-"der Standardausgabe empfangen werden, vor später ausgegebenen Zeilen auf "
-"der Standardfehlerausgabe erscheinen (und umgekehrt)."
+"der Standardausgabe empfangen werden, vor später ausgegebenen Zeilen auf der "
+"Standardfehlerausgabe erscheinen (und umgekehrt)."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:77
@@ -463,8 +463,8 @@ msgid ""
 msgstr ""
 "Wenn ein interaktives I<Programm> auf eine Eingabe wartet, kann es sein, "
 "dass die Frage erst angezeigt wird, nachdem Sie sie beantwortet haben. Das "
-"kann den Eindruck vermitteln, dass I<Programm> sich aufgehängt hat, was "
-"aber nicht der Fall ist."
+"kann den Eindruck vermitteln, dass I<Programm> sich aufgehängt hat, was aber "
+"nicht der Fall ist."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:96
@@ -492,8 +492,8 @@ msgid ""
 "additional ones may get added by the shell."
 msgstr ""
 "Daraus folgt, dass wenn das aufrufende Programm von B<annotate-output> "
-"Umgebungsvariablen für I<Programm> setzen möchte, diese überschrieben "
-"werden oder zusätzliche Variablen durch die Shell gesetzt werden können."
+"Umgebungsvariablen für I<Programm> setzen möchte, diese überschrieben werden "
+"oder zusätzliche Variablen durch die Shell gesetzt werden können."
 
 #. type: Plain text
 #: ../scripts/annotate-output.1:106
@@ -505,8 +505,8 @@ msgid ""
 "variables will be exported correctly or at all to I<program>."
 msgstr ""
 "Weiterhin können Umgebungsvariablen prinzipiell Namen haben (z.B. ».«), die "
-"keine validen Shell-Variablennamen sind. POSIX spezifiziert nicht, ob "
-"solche Umgebungsvariablen von einer Shell zu einem gestarteten Programmen "
+"keine validen Shell-Variablennamen sind. POSIX spezifiziert nicht, ob solche "
+"Umgebungsvariablen von einer Shell zu einem gestarteten Programmen "
 "exportiert werden. Es können daher keine Annahmen getroffen werden, ob "
 "solche Umgebungsvariablen korrekt oder überhaupt zu I<Programm> exportiert "
 "werden."
@@ -17243,7 +17243,9 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/hardening-check.pl:617
-msgid "B<--nocfprotection>, B<-b>"
+#, fuzzy
+#| msgid "B<--nocfprotection>, B<-b>"
+msgid "B<--nocfprotection>, B<-x>"
 msgstr "B<--nocfprotection>, B<-b>"
 
 #. type: textblock

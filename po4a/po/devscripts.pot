@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-01-13 08:15+0000\n"
+"POT-Creation-Date: 2025-01-28 09:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -13839,7 +13839,7 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/hardening-check.pl:617
-msgid "B<--nocfprotection>, B<-b>"
+msgid "B<--nocfprotection>, B<-x>"
 msgstr ""
 
 #. type: textblock

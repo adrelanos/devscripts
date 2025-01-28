@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.23.6\n"
-"POT-Creation-Date: 2025-01-13 08:15+0000\n"
+"POT-Creation-Date: 2025-01-28 09:17+0000\n"
 "PO-Revision-Date: 2023-09-11 15:59+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -16930,7 +16930,9 @@ msgstr "Não requer que os binários verificados sejam compilados com BIND_NOW."
 
 #. type: =item
 #: ../scripts/hardening-check.pl:617
-msgid "B<--nocfprotection>, B<-b>"
+#, fuzzy
+#| msgid "B<--nocfprotection>, B<-b>"
+msgid "B<--nocfprotection>, B<-x>"
 msgstr "B<--nocfprotection>, B<-b>"
 
 #. type: textblock
