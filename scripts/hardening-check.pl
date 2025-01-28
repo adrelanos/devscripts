@@ -614,7 +614,7 @@ Do not require that the checked binaries be built with RELRO.
 
 Do not require that the checked binaries be built with BIND_NOW.
 
-=item B<--nocfprotection>, B<-b>
+=item B<--nocfprotection>, B<-x>
 
 Do not require that the checked binaries be built with control flow protection.
 
