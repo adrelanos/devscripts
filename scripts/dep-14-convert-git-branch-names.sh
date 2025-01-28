@@ -299,7 +299,10 @@ In DEP-14, these branches must exist in the Debian packaging repository:
                   uploaded to Debian unstable (or occasionally to experimental).
 * upstream/latest Used to create the *.orig.tar.gz that contains the unmodified
                   source code of the specific upstream release.
-* pristine-tar    Optional: Contains xdelta data for making the release tarball
+
+Optionally, DEP-14 suggests the following branch:
+
+* pristine-tar    Contains xdelta data for making the release tarball
                   bit-for-bit identical with the original one, so that the
                   upstream *.orig.tar.gz.asc signature can be validated.
 
