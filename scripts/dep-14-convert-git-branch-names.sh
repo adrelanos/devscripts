@@ -271,6 +271,9 @@ done
 # Main script execution starts here
 check_requirements
 
+# Check if we have a valid packaging branch name
+git check-ref-format --branch "$dep14_debian_branch" >/dev/null
+
 # Check if package is native
 if grep -qF native debian/source/format 2>/dev/null
 then
