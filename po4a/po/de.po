@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-01-28 09:17+0000\n"
+"POT-Creation-Date: 2025-01-28 09:21+0000\n"
 "PO-Revision-Date: 2025-01-23 18:02+0100\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -80,7 +80,7 @@ msgstr "DEBIAN"
 #: ../scripts/dpkg-depcheck.1:2 ../scripts/dpkg-genbuilddeps.1:2
 #: ../doc/edit-patch.1:2 ../scripts/dscextract.1:2 ../scripts/dscverify.1:2
 #: ../scripts/getbuildlog.1:2 ../scripts/git-deborig.pl:20
-#: ../scripts/grep-excuses.1:2 ../scripts/hardening-check.pl:521
+#: ../scripts/grep-excuses.1:2 ../scripts/hardening-check.pl:532
 #: ../scripts/list-unreleased.1:2 ../scripts/ltnu.pod:1
 #: ../scripts/manpage-alert.1:2 ../scripts/mass-bug.pl:21
 #: ../scripts/mergechanges.1:2 ../scripts/mk-build-deps.pl:24
@@ -119,7 +119,7 @@ msgstr "annotate-output - versieht Programmausgaben mit Zeit und Datenstrom"
 #: ../scripts/dpkg-depcheck.1:4 ../scripts/dpkg-genbuilddeps.1:4
 #: ../doc/edit-patch.1:6 ../scripts/dscextract.1:4 ../scripts/dscverify.1:4
 #: ../scripts/getbuildlog.1:4 ../scripts/git-deborig.pl:24
-#: ../scripts/grep-excuses.1:4 ../scripts/hardening-check.pl:525
+#: ../scripts/grep-excuses.1:4 ../scripts/hardening-check.pl:536
 #: ../scripts/list-unreleased.1:4 ../scripts/ltnu.pod:5
 #: ../scripts/manpage-alert.1:4 ../scripts/mass-bug.pl:25
 #: ../scripts/mergechanges.1:4 ../scripts/mk-build-deps.pl:28
@@ -159,7 +159,7 @@ msgstr "B<annotate-output> [I<Optionen> …] I<Programm> [I<Argumente> …]"
 #: ../scripts/dpkg-genbuilddeps.1:6 ../doc/edit-patch.1:11
 #: ../scripts/dscextract.1:6 ../scripts/dscverify.1:6
 #: ../scripts/getbuildlog.1:8 ../scripts/git-deborig.pl:28
-#: ../scripts/grep-excuses.1:6 ../scripts/hardening-check.pl:532
+#: ../scripts/grep-excuses.1:6 ../scripts/hardening-check.pl:543
 #: ../scripts/list-unreleased.1:6 ../scripts/ltnu.pod:13
 #: ../scripts/manpage-alert.1:6 ../scripts/mass-bug.pl:29
 #: ../scripts/mergechanges.1:6 ../scripts/mk-build-deps.pl:34
@@ -217,7 +217,7 @@ msgstr ""
 #: ../scripts/dpkg-depcheck.1:15 ../scripts/dscextract.1:14
 #: ../scripts/dscverify.1:17 ../scripts/getbuildlog.1:24
 #: ../scripts/git-deborig.pl:47 ../scripts/grep-excuses.1:14
-#: ../scripts/hardening-check.pl:593 ../scripts/list-unreleased.1:12
+#: ../scripts/hardening-check.pl:613 ../scripts/list-unreleased.1:12
 #: ../scripts/ltnu.pod:27 ../scripts/manpage-alert.1:12
 #: ../scripts/mass-bug.pl:59 ../scripts/mk-build-deps.pl:44
 #: ../scripts/mk-origtargz.pl:63 ../scripts/nmudiff.1:24
@@ -526,7 +526,7 @@ msgstr ""
 #: ../scripts/dget.pl:762 ../scripts/diff2patches.1:45
 #: ../scripts/dpkg-depcheck.1:118 ../scripts/dpkg-genbuilddeps.1:30
 #: ../scripts/dscverify.1:78 ../scripts/git-deborig.pl:79
-#: ../scripts/grep-excuses.1:61 ../scripts/hardening-check.pl:680
+#: ../scripts/grep-excuses.1:61 ../scripts/hardening-check.pl:704
 #: ../scripts/list-unreleased.1:19 ../scripts/ltnu.pod:105
 #: ../scripts/mk-origtargz.pl:209 ../scripts/nmudiff.1:121
 #: ../scripts/origtargz.pl:162 ../scripts/plotchangelog.1:124
@@ -576,7 +576,7 @@ msgstr ""
 #: ../scripts/diff2patches.1:48 ../scripts/dpkg-genbuilddeps.1:36
 #: ../scripts/dscextract.1:32 ../scripts/dscverify.1:83
 #: ../scripts/getbuildlog.1:41 ../scripts/git-deborig.pl:83
-#: ../scripts/grep-excuses.1:63 ../scripts/hardening-check.pl:668
+#: ../scripts/grep-excuses.1:63 ../scripts/hardening-check.pl:692
 #: ../scripts/list-unreleased.1:21 ../scripts/manpage-alert.1:28
 #: ../scripts/mass-bug.pl:566 ../scripts/mergechanges.1:28
 #: ../scripts/mk-build-deps.pl:141 ../scripts/mk-origtargz.pl:213
@@ -9884,7 +9884,7 @@ msgstr ""
 "oder relativ zur Wurzel des Quellverzeichnisses sein."
 
 #. type: =item
-#: ../scripts/debdiff.1:182 ../scripts/hardening-check.pl:621
+#: ../scripts/debdiff.1:182 ../scripts/hardening-check.pl:645
 #, no-wrap
 msgid "B<--quiet>, B<-q>"
 msgstr "B<--quiet>, B<-q>"
@@ -16967,7 +16967,7 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/grep-excuses.1:43 ../scripts/hardening-check.pl:647
+#: ../scripts/grep-excuses.1:43 ../scripts/hardening-check.pl:671
 #: ../scripts/salsa.pl:487
 #, no-wrap
 msgid "B<--debug>"
@@ -17020,18 +17020,18 @@ msgstr ""
 "E<lt>jdg@debian.orgE<gt>."
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:523
+#: ../scripts/hardening-check.pl:534
 msgid "hardening-check - check binaries for security hardening features"
 msgstr ""
 "hardening-check - prüft Binärdateien auf Sicherheitshärtungsfunktionalitäten"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:527
+#: ../scripts/hardening-check.pl:538
 msgid "hardening-check [options] [ELF ...]"
 msgstr "hardening-check [Optionen] [ELF …]"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:529
+#: ../scripts/hardening-check.pl:540
 msgid ""
 "Examine a given set of ELF binaries and check for several security hardening "
 "features, failing if they are not all found."
@@ -17041,7 +17041,7 @@ msgstr ""
 "nicht alle gefunden werden."
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:534
+#: ../scripts/hardening-check.pl:545
 msgid ""
 "This utility checks a given list of ELF binaries for several security "
 "hardening features that can be compiled into an executable. These features "
@@ -17052,13 +17052,13 @@ msgstr ""
 "Programm einkompiliert werden können. Diese Funktionalitäten sind:"
 
 #. type: =item
-#: ../scripts/hardening-check.pl:540
+#: ../scripts/hardening-check.pl:551
 msgid "B<Position Independent Executable>"
 msgstr "B<Positionsunabhängiges Programm>"
 
 # https://de.wikipedia.org/wiki/Position-independent_Code
 #. type: textblock
-#: ../scripts/hardening-check.pl:542
+#: ../scripts/hardening-check.pl:553
 msgid ""
 "This indicates that the executable was built in such a way (PIE) that the "
 "\"text\" section of the program can be relocated in memory. To take full "
@@ -17072,12 +17072,12 @@ msgstr ""
 "Adressverwürfelung) unterstützen."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:547
+#: ../scripts/hardening-check.pl:558
 msgid "B<Stack Protected>"
 msgstr "B<Geschützter Stapelverarbeitungsspeicher>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:549
+#: ../scripts/hardening-check.pl:560
 msgid ""
 "This indicates that there is evidence that the ELF was compiled with the "
 "L<gcc(1)> option B<-fstack-protector> (e.g. uses B<__stack_chk_fail>). The "
@@ -17089,7 +17089,7 @@ msgstr ""
 "Stapelverarbeitungsspeicherüberläufe sein."
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:553
+#: ../scripts/hardening-check.pl:564
 msgid ""
 "When an executable was built without any character arrays being allocated on "
 "the stack, this check will lead to false alarms (since there is no use of "
@@ -17101,12 +17101,12 @@ msgstr ""
 "es mit korrekten Optionen kompiliert wurde."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:558
+#: ../scripts/hardening-check.pl:569
 msgid "B<Fortify Source functions>"
 msgstr "B<Quellfunktionen verstärken>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:560
+#: ../scripts/hardening-check.pl:571
 msgid ""
 "This indicates that the executable was compiled with B<-D_FORTIFY_SOURCE=2> "
 "and B<-O1> or higher. This causes certain unsafe glibc functions with their "
@@ -17121,7 +17121,7 @@ msgstr ""
 "prüfende Version (z.B. B<__memcpy_chk> statt B<memcpy>) ersetzt werden."
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:566
+#: ../scripts/hardening-check.pl:577
 msgid ""
 "When an executable was built such that the fortified versions of the glibc "
 "functions are not useful (e.g. use is verified as safe at compile time, or "
@@ -17142,12 +17142,12 @@ msgstr ""
 "gegen Glibc gelinkt)."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:574
+#: ../scripts/hardening-check.pl:585
 msgid "B<Read-only relocations>"
 msgstr "B<Nur lesende Verlagerungen>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:576
+#: ../scripts/hardening-check.pl:587
 msgid ""
 "This indicates that the executable was build with B<-Wl,-z,relro> to have "
 "ELF markings (RELRO) that ask the runtime linker to mark any regions of the "
@@ -17164,12 +17164,12 @@ msgstr ""
 "verfälscht."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:583
+#: ../scripts/hardening-check.pl:594
 msgid "B<Immediate binding>"
 msgstr "B<Sofortanbindung>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:585
+#: ../scripts/hardening-check.pl:596
 msgid ""
 "This indicates that the executable was built with B<-Wl,-z,now> to have ELF "
 "markings (BIND_NOW) that ask the runtime linker to resolve all relocations "
@@ -17184,23 +17184,41 @@ msgstr ""
 "stehen."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:597
+#: ../scripts/hardening-check.pl:602
+#, fuzzy
+#| msgid "B<Stack Protected>"
+msgid "B<Branch Protection>"
+msgstr "B<Geschützter Stapelverarbeitungsspeicher>"
+
+#. type: textblock
+#: ../scripts/hardening-check.pl:604
+msgid ""
+"This indicates the executable was built with -mbranch-protection=standard.  "
+"On ARM processors, this provides additional control flow protections using "
+"Branch Target Instructions (BTI) that mark all valid branch locations and "
+"Pointer Authentication Codes (PAC) that sign and verify indirect branch "
+"targets. This helps prevent the use of exploits that work by causing a "
+"program to start executing code at an arbitrary location in memory."
+msgstr ""
+
+#. type: =item
+#: ../scripts/hardening-check.pl:617
 msgid "B<--nopie>, B<-p>"
 msgstr "B<--nopie>, B<-p>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:599
+#: ../scripts/hardening-check.pl:619
 msgid "Do not require that the checked binaries be built as PIE."
 msgstr ""
 "erfordert nicht, dass die geprüften Binärdateien als PIE gebaut wurden."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:601
+#: ../scripts/hardening-check.pl:621
 msgid "B<--nostackprotector>, B<-s>"
 msgstr "B<--nostackprotector>, B<-s>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:603
+#: ../scripts/hardening-check.pl:623
 msgid ""
 "Do not require that the checked binaries be built with the stack protector."
 msgstr ""
@@ -17208,48 +17226,48 @@ msgstr ""
 "Stapelverarbeitungsschutz gebaut werden."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:605
+#: ../scripts/hardening-check.pl:625
 msgid "B<--nofortify>, B<-f>"
 msgstr "B<--nofortify>, B<-f>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:607
+#: ../scripts/hardening-check.pl:627
 msgid "Do not require that the checked binaries be built with Fortify Source."
 msgstr ""
 "erfordert nicht, dass die geprüften Binärdateien mit Fortify Source gebaut "
 "werden."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:609
+#: ../scripts/hardening-check.pl:629
 msgid "B<--norelro>, B<-r>"
 msgstr "B<--norelro>, B<-r>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:611
+#: ../scripts/hardening-check.pl:631
 msgid "Do not require that the checked binaries be built with RELRO."
 msgstr ""
 "erfordert nicht, dass die geprüften Binärdateien mit RELRO gebaut werden."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:613
+#: ../scripts/hardening-check.pl:633
 msgid "B<--nobindnow>, B<-b>"
 msgstr "B<--nobindnow>, B<-b>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:615
+#: ../scripts/hardening-check.pl:635
 msgid "Do not require that the checked binaries be built with BIND_NOW."
 msgstr ""
 "erfordert nicht, dass die geprüften Binärdateien mit BIND_NOW gebaut werden."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:617
+#: ../scripts/hardening-check.pl:637
 #, fuzzy
 #| msgid "B<--nocfprotection>, B<-b>"
 msgid "B<--nocfprotection>, B<-x>"
 msgstr "B<--nocfprotection>, B<-b>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:619
+#: ../scripts/hardening-check.pl:639
 #, fuzzy
 #| msgid ""
 #| "Do not require that the checked binaries be built with the stack "
@@ -17261,39 +17279,58 @@ msgstr ""
 "erfordert nicht, dass die geprüften Binärdateien mit "
 "Stapelverarbeitungsschutz gebaut werden."
 
+#. type: =item
+#: ../scripts/hardening-check.pl:641
+#, fuzzy
+#| msgid "B<--nocfprotection>, B<-b>"
+msgid "B<--nobranchprotection>, B<-B>"
+msgstr "B<--nocfprotection>, B<-b>"
+
 #. type: textblock
-#: ../scripts/hardening-check.pl:623
+#: ../scripts/hardening-check.pl:643
+#, fuzzy
+#| msgid ""
+#| "Do not require that the checked binaries be built with the stack "
+#| "protector."
+msgid ""
+"Do not require that the checked binaries be built with branch protection."
+msgstr ""
+"erfordert nicht, dass die geprüften Binärdateien mit "
+"Stapelverarbeitungsschutz gebaut werden."
+
+#. type: textblock
+#: ../scripts/hardening-check.pl:647
 msgid "Only report failures."
 msgstr "meldet nur Fehlschläge."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:625 ../scripts/uscan.pl:1629
+#: ../scripts/hardening-check.pl:649 ../scripts/uscan.pl:1629
 msgid "B<--verbose>, B<-v>"
 msgstr "B<--verbose>, B<-v>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:627
+#: ../scripts/hardening-check.pl:651
 msgid "Report verbosely on failures."
 msgstr "meldet Fehlschläge detailliert."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:629
+#: ../scripts/hardening-check.pl:653
 msgid "B<--report-functions>, B<-R>"
 msgstr "B<--report-functions>, B<-R>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:631
+#: ../scripts/hardening-check.pl:655
 msgid "After the report, display all external functions needed by the ELF."
 msgstr ""
 "zeigt nach dem Bericht alle externen Funktionen, die vom ELF benötigt werden."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:633
+#: ../scripts/hardening-check.pl:657
 msgid "B<--find-libc-functions>, B<-F>"
 msgstr "B<--find-libc-functions>, B<-F>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:635
+#: ../scripts/hardening-check.pl:659
 msgid ""
 "Instead of the regular report, locate the libc for the first ELF on the "
 "command line and report all the known \"fortified\" functions exported by "
@@ -17304,59 +17341,59 @@ msgstr ""
 "der Libc exportiert werden, gemeldet."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:639
+#: ../scripts/hardening-check.pl:663
 msgid "B<--color>, B<-c>"
 msgstr "B<--color>, B<-c>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:641
+#: ../scripts/hardening-check.pl:665
 msgid "Enable colorized status output."
 msgstr "aktiviert eingefärbte Statusausgabe."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:643
+#: ../scripts/hardening-check.pl:667
 msgid "B<--lintian>, B<-l>"
 msgstr "B<--lintian>, B<-l>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:645
+#: ../scripts/hardening-check.pl:669
 msgid "Switch reporting to lintian-check-parsable output."
 msgstr ""
 "schaltet das Berichten auf »lintian-check-parsable«-Ausgabe (durch Lintian "
 "auswertbare Ausgabe)."
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:649
+#: ../scripts/hardening-check.pl:673
 msgid "Report some debugging during processing."
 msgstr "meldet während des Ausführung einige Fehlersuchausgaben."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:651
+#: ../scripts/hardening-check.pl:675
 msgid "B<--help>, B<-h>, B<-?>"
 msgstr "B<--help>, B<-h>, B<-?>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:653
+#: ../scripts/hardening-check.pl:677
 msgid "Print a brief help message and exit."
 msgstr "gibt eine kurze Hilfenachricht aus und wird beendet."
 
 #. type: =item
-#: ../scripts/hardening-check.pl:655
+#: ../scripts/hardening-check.pl:679
 msgid "B<--man>, B<-H>"
 msgstr "B<--man>, B<-H>"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:657
+#: ../scripts/hardening-check.pl:681
 msgid "Print the manual page and exit."
 msgstr "gibt die Handbuchseite aus und beendet sich."
 
 #. type: =head1
-#: ../scripts/hardening-check.pl:661
+#: ../scripts/hardening-check.pl:685
 msgid "RETURN VALUE"
 msgstr "RÜCKGABEWERT"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:663
+#: ../scripts/hardening-check.pl:687
 msgid ""
 "When all checked binaries have all checkable hardening features detected, "
 "this program will finish with an exit code of 0. If any check fails, the "
@@ -17369,22 +17406,22 @@ msgstr ""
 "Prüfungen können über Befehlszeilenoptionen deaktiviert werden."
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:670
+#: ../scripts/hardening-check.pl:694
 msgid "Kees Cook <kees@debian.org>"
 msgstr "Kees Cook <kees@debian.org>"
 
 #. type: =head1
-#: ../scripts/hardening-check.pl:672 ../scripts/salsa.pl:1101
+#: ../scripts/hardening-check.pl:696 ../scripts/salsa.pl:1101
 msgid "COPYRIGHT AND LICENSE"
 msgstr "COPYRIGHT UND LIZENZ"
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:674
+#: ../scripts/hardening-check.pl:698
 msgid "Copyright 2009-2013 Kees Cook <kees@debian.org>."
 msgstr "Copyright 2009-2013 Kees Cook <kees@debian.org>."
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:676
+#: ../scripts/hardening-check.pl:700
 msgid ""
 "This program is free software; you can redistribute it and/or modify it "
 "under the terms of the GNU General Public License as published by the Free "
@@ -17395,7 +17432,7 @@ msgstr ""
 "Software Foundation veröffentlicht wurde, weitergeben und/oder ändern."
 
 #. type: textblock
-#: ../scripts/hardening-check.pl:682
+#: ../scripts/hardening-check.pl:706
 msgid "L<gcc(1)>, L<hardening-wrapper(1)>"
 msgstr "L<gcc(1)>, L<hardening-wrapper(1)>"
 
