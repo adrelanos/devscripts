@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
 "POT-Creation-Date: 2025-08-13 20:39+0200\n"
-"PO-Revision-Date: 2025-05-05 15:21+0200\n"
+"PO-Revision-Date: 2025-07-25 15:40+0200\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
 "Language: de\n"
@@ -3763,14 +3763,12 @@ msgstr "chdist - Skript, um einfach mit mehreren Distributionen zu spielen"
 #. type: textblock
 #: ../scripts/chdist.pl:24
 msgid "B<chdist> [I<options>] [I<command>] [I<command parameters>]"
-msgstr "B<chdist> [I<Optionen>] [I<Befehl>] [I<Befehl Parameter>]"
+msgstr "B<chdist> [I<Optionen>] [I<Befehl>] [I<Befehlsparameter>]"
 
 #. type: textblock
 #: ../scripts/chdist.pl:26
-#, fuzzy
-#| msgid "B<chdist> [I<options>] [I<command>] [I<command parameters>]"
 msgid "B<chdist> [I<options>] I<DIST> I<command> [I<command parameters>]"
-msgstr "B<chdist> [I<Optionen>] [I<Befehl>] [I<Befehl Parameter>]"
+msgstr "B<chdist> [I<Optionen>] I<DISTRIBUTION> I<Befehl> [I<Befehlsparameter>]"
 
 #. type: textblock
 #: ../scripts/chdist.pl:28
@@ -3780,6 +3778,11 @@ msgid ""
 "may be any program available on the system and anything based on apt will be "
 "using the I<DIST> apt data."
 msgstr ""
+"Die zweite Form wird akzeptiert, wenn I<DISTRIBUTION> nicht in der unten "
+"aufgeführten Liste von Befehlen enthalten ist (siehe L</BEFEHLE>). In dem "
+"Fall kann I<Befehl> jedes auf dem System verfügbare Programm sein und alle "
+"auf apt basierenden Programme werden die apt-Daten aus I<DISTRIBUTION> "
+"verwenden."
 
 #. type: textblock
 #: ../scripts/chdist.pl:35
@@ -3803,7 +3806,7 @@ msgstr "stellt einen Aufruftext bereit."
 #. type: =item
 #: ../scripts/chdist.pl:48
 msgid "B<-d>, B<--data-dir> I<DIR>"
-msgstr "B<-d>, B<--data-dir> I<VERZ>"
+msgstr "B<-d>, B<--data-dir> I<VERZEICHNIS>"
 
 #. type: textblock
 #: ../scripts/chdist.pl:50
@@ -3844,7 +3847,7 @@ msgstr "B<apt> I<DISTRIBUTION> <B<update>|B<source>|B<show>|B<showsrc>|…>"
 #. type: textblock
 #: ../scripts/chdist.pl:72
 msgid "Run B<apt> inside I<DIST>"
-msgstr "führt B<apt> innerhalb I<DISTRIBUTION> aus."
+msgstr "führt B<apt> innerhalb von I<DISTRIBUTION> aus."
 
 #. type: =item
 #: ../scripts/chdist.pl:74
@@ -3854,7 +3857,7 @@ msgstr "B<apt-get> I<DISTRIBUTION> <B<update>|B<source>|…>"
 #. type: textblock
 #: ../scripts/chdist.pl:76
 msgid "Run B<apt-get> inside I<DIST>"
-msgstr "führt B<apt-get> innerhalb I<DISTRIBUTION> aus."
+msgstr "führt B<apt-get> innerhalb von I<DISTRIBUTION> aus."
 
 #. type: =item
 #: ../scripts/chdist.pl:78
@@ -3864,17 +3867,17 @@ msgstr "B<apt-cache> I<DISTRIBUTION> <B<show>|B<showsrc>|…>"
 #. type: textblock
 #: ../scripts/chdist.pl:80
 msgid "Run B<apt-cache> inside I<DIST>"
-msgstr "führt B<apt-cache> innerhalb I<DISTRIBUTION> aus."
+msgstr "führt B<apt-cache> innerhalb von I<DISTRIBUTION> aus."
 
 #. type: =item
 #: ../scripts/chdist.pl:82
 msgid "B<apt-file> I<DIST> <B<update>|B<search>|...>"
-msgstr "B<apt-file> I<DISTRIBUTION> <B<update>|B<source>|…>"
+msgstr "B<apt-file> I<DISTRIBUTION> <B<update>|B<search>|…>"
 
 #. type: textblock
 #: ../scripts/chdist.pl:84
 msgid "Run B<apt-file> inside I<DIST>"
-msgstr "führt B<apt-file> innerhalb I<DISTRIBUTION> aus."
+msgstr "führt B<apt-file> innerhalb von I<DISTRIBUTION> aus."
 
 #. type: =item
 #: ../scripts/chdist.pl:86
@@ -3884,14 +3887,12 @@ msgstr "B<apt-rdepends> I<DISTRIBUTION> […]"
 #. type: textblock
 #: ../scripts/chdist.pl:88
 msgid "Run B<apt-rdepends> inside I<DIST>"
-msgstr "führt B<apt-rdepends> innerhalb I<DISTRIBUTION> aus."
+msgstr "führt B<apt-rdepends> innerhalb von I<DISTRIBUTION> aus."
 
 #. type: =item
 #: ../scripts/chdist.pl:90
-#, fuzzy
-#| msgid "B<apt-rdepends> I<DIST> [...]"
 msgid "B<build-rdeps> I<DIST> [...]"
-msgstr "B<apt-rdepends> I<DISTRIBUTION> […]"
+msgstr "B<build-rdeps> I<DISTRIBUTION> […]"
 
 #. type: textblock
 #: ../scripts/chdist.pl:92
@@ -3900,6 +3901,10 @@ msgid ""
 "codename differ from the system origin and suite/codename then they need to "
 "be set using B<build-rdeps> options."
 msgstr ""
+"führt B<build-rdeps> innerhalb von I<DISTRIBUTION> aus. Wenn Ursprung und "
+"Suite/Codename von I<DISTRIBUTION> sich von Ursprung und Suite/Codename des "
+"Systems unterscheiden, müssen sie per Optionen an B<build-rdeps> übergeben "
+"werden."
 
 #. type: =item
 #: ../scripts/chdist.pl:97
@@ -3909,7 +3914,7 @@ msgstr "B<aptitude> I<DISTRIBUTION> […]"
 #. type: textblock
 #: ../scripts/chdist.pl:99
 msgid "Run B<aptitude> inside I<DIST>"
-msgstr "führt B<aptitude> innerhalb I<DISTRIBUTION> aus."
+msgstr "führt B<aptitude> innerhalb von I<DISTRIBUTION> aus."
 
 #. type: =item
 #: ../scripts/chdist.pl:101
@@ -3966,7 +3971,7 @@ msgid ""
 msgstr ""
 "dasselbe wie B<compare-packages>/B<compare-bin-packages>, führt aber "
 "zusätzlich B<dpkg --compare-versions> aus und zeigt an, wo das Paket neuer "
-"ist"
+"ist."
 
 #. type: =item
 #: ../scripts/chdist.pl:122
@@ -3976,7 +3981,7 @@ msgstr "B<compare-src-bin-packages> I<DISTRIBUTION>"
 #. type: textblock
 #: ../scripts/chdist.pl:124
 msgid "Compare sources and binaries for I<DIST>"
-msgstr "vergleicht die Quell- und Binärdateien für I<DISTRIBUTION>"
+msgstr "vergleicht die Quell- und Binärdateien für I<DISTRIBUTION>."
 
 #. type: =item
 #: ../scripts/chdist.pl:126
@@ -3990,7 +3995,7 @@ msgid ""
 "and display where the package is newer"
 msgstr ""
 "dasselbe wie B<compare-src-bin-packages>, führt aber zusätzlich B<dpkg --"
-"compare-versions> aus und zeigt an, wo das Paket neuer ist"
+"compare-versions> aus und zeigt an, wo das Paket neuer ist."
 
 #. type: =item
 #: ../scripts/chdist.pl:131
