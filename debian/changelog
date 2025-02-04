@@ -1,9 +1,39 @@
-devscripts (2.25.2) UNRELEASED; urgency=medium
+devscripts (2.25.2) unstable; urgency=medium
 
-  * Start 2.25.2 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Jochen Sprickerhof ]
+  * debrebuild: relax Rules-Requires-Root detection.
 
- -- Holger Levsen <holger@debian.org>  Tue, 14 Jan 2025 11:23:49 +0100
+  [ dann frazier ]
+  * scripts/hardening-check.pl:
+    - correct short arg for cfprotection in --help.
+    - detect branch protection in ARM binaries.
+    - make indention consistent.
+
+  [ Julien Plissonneau Duquène ]
+  * Apply uversionmangle rules to --download-version. Closes: #1087641.
+  * Add test case for --download-version with uversionmangle.
+
+  [ IOhannes m zmölnig (Debian/GNU) ]
+  * dep-14-convert: 
+    - more clearly mark the 'pristine-tar' branch as optional.
+    - document '--apply' flag.
+    - use a variable for the dep-14 compliant packaging branch.
+    - allow the user to override the packaging branch.
+    - fallback to other remotes if current remote is not on salsa.
+    - ensure that the packaging branch name is valid.
+    - 'debug' function to handle the debugging printout.
+    - ensure that branch settings go to gbp.conf's [DEFAULT] section.
+
+  [ Otto Kekäläinen ]
+  * dep-14-convert-git-branch-names: Automate git layout conversion.
+
+  [ Dorle Osterode ]
+  * (de) po4a/po/de.po: Update translation.
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Tue, 04 Feb 2025 22:56:37 +0100
 
 devscripts (2.25.1) unstable; urgency=medium
 
