@@ -196,6 +196,10 @@ Files: scripts/dep3changelog.pl
 Copyright: 2010, Steve Langasek <vorlon@debian.org>
 License: GPL-2+
 
+Files: scripts/dep-14-convert-git-branch-names*
+Copyright: 2025, Otto Kekäläinen <otto@debian.org>
+License: GPL-2+
+
 Files: scripts/devscripts/proxy.py
 Copyright: 2024 Johannes Schauer Marin Rodrigues <josch@debian.org>
 License: Expat

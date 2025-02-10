@@ -63,7 +63,19 @@ die() {
 usage() {
   printf "%s\n" \
 "Usage: $PROGNAME [options]
-  Options:
+
+This helper tool assists in renaming the branch names by printing the necessary
+git commands for local repository and salsa commands remote repository to rename
+the branches and to update the default git branch. It also prints commands to
+create a gbp.conf with matching branch names.
+
+As this script does not actually modify anything, so feel free to run this
+script in any Debian packaging repository to see what it outputs.
+
+For DEP-14 purpose and details, please see
+https://dep-team.pages.debian.net/deps/dep14/
+
+Options:
     --packaging-branch <name>    Branch for main packaging (e.g. '${dep14_debian_branch}')
 
     --debug     Display debug information while running
@@ -302,11 +314,13 @@ fi
 
 # Print DEP-14 requirements
 cat >/dev/stderr << 'EOF'
-In DEP-14, these branches must exist in the Debian packaging repository:
+In DEP-14, these branches should exist in the Debian packaging repository:
 
 * debian/latest   Used to create the *.debian.tar.xz that contains the Debian
                   packaging code from the debian/ directory, and which is
                   uploaded to Debian unstable (or occasionally to experimental).
+                  DEP-14 also allows using branch names debian/unstable
+                  or debian/experimental.
 * upstream/latest Used to create the *.orig.tar.gz that contains the unmodified
                   source code of the specific upstream release.
 
