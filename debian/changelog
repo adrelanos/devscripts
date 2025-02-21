@@ -1,9 +1,17 @@
-devscripts (2.25.3) UNRELEASED; urgency=medium
+devscripts (2.25.3) unstable; urgency=medium
 
-  * Start 2.25.3 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Andrius Merkys ]
+  * Support lzip decompression in uscan. Closes: #1061479.
 
- -- Holger Levsen <holger@debian.org>  Wed, 05 Feb 2025 01:04:47 +0100
+  [ Jochen Sprickerhof ]
+  * debrebuild: use $build_as_root_when_needed.
+  * Fix CI pipeline.
+
+  [ Holger Levsen ]
+  * Bump Standard-Version to 4.7.1, no changes needed.
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Fri, 21 Feb 2025 14:52:33 +0100
 
 devscripts (2.25.2) unstable; urgency=medium
 
