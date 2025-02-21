@@ -622,6 +622,7 @@ if ($builder eq "none") {
     # dependencies installed, so make running apt-get and apt-cache a no-op
     print $fh "\$apt_get = '/bin/true';\n";
     print $fh "\$apt_cache = '/bin/true';\n";
+    print $fh "\$build_as_root_when_needed = 1;\n";
     close $fh;
     my @cmd = (
         'env', "--chdir=$outdir", @environment, "SBUILD_CONFIG=$sbuildrc",
