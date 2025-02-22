@@ -567,7 +567,8 @@ sub build_equiv {
     deps_iterate($negative, $handle_native_archqual);
 
     my $pkgname;
-    my $buildess = "build-essential:$buildarch";
+    my $buildess = "build-essential";
+    $buildess .= ":$buildarch" if $packagearch ne "all";
     if ($buildarch eq $hostarch) {
         $pkgname = "$opts->{name}-$opts->{type}";
     } else {
