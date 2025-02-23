@@ -1,9 +1,14 @@
-devscripts (2.25.4) UNRELEASED; urgency=medium
+devscripts (2.25.4) unstable; urgency=medium
 
-  * Start 2.25.4 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Jochen Sprickerhof ]
+  * CI: switch to salsa-ci.
+  * Add missing lzip dependency in autopkgtests. Closes: #1098681.
 
- -- Holger Levsen <holger@debian.org>  Fri, 21 Feb 2025 14:53:55 +0100
+  [ Holger Levsen ]
+  * mk-build-deps: only specify arch if needed. Closes: #1058049. Thanks to
+    Stephen Gildea for the patch.
+
+ -- Holger Levsen <holger@debian.org>  Sun, 23 Feb 2025 15:25:16 +0100
 
 devscripts (2.25.3) unstable; urgency=medium
 
