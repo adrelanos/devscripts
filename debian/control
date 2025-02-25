@@ -8,6 +8,7 @@ Uploaders:
  Holger Levsen <holger@debian.org>,
 Build-Depends:
  autodep8 <!nocheck>,
+ apt <!nocheck>,
  bash-completion,
  black <!nocheck>,
  debhelper-compat (= 13),
