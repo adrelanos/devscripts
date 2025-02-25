@@ -1,9 +1,16 @@
-devscripts (2.25.5) UNRELEASED; urgency=medium
+devscripts (2.25.5) unstable; urgency=medium
 
-  * Start 2.25.5 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Antonio Terceiro ]
+  * sadt: replace references to `adt-run` with `autopkgtest`.
 
- -- Holger Levsen <holger@debian.org>  Sun, 23 Feb 2025 15:27:42 +0100
+  [ Jochen Sprickerhof ]
+  * debrebuild: Don't set Rules-Requires-Root with new dpkg (>=1.22.13).
+  * Add missing test dependency on apt.
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Tue, 25 Feb 2025 12:48:38 +0100
 
 devscripts (2.25.4) unstable; urgency=medium
 
