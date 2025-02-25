@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-02-21 13:35+0000\n"
+"POT-Creation-Date: 2025-02-25 11:48+0000\n"
 "PO-Revision-Date: 2025-01-23 18:02+0100\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -20882,8 +20882,10 @@ msgstr "README.package-tests, bei Autopkgtest 2.7.2 mitgeliefert"
 
 #. type: textblock
 #: ../scripts/sadt.pod:76
-msgid "B<adt-run>(1)"
-msgstr "B<adt-run>(1)"
+#, fuzzy
+#| msgid "B<--autopkgtests>"
+msgid "B<autopkgtest>(1)"
+msgstr "B<--autopkgtests>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:5
@@ -31402,6 +31404,9 @@ msgid ""
 msgstr ""
 "Diese Handbuchseite wurde für das Paket B<devscripts> durch den "
 "Paketbetreuer Julian Gilbey E<lt>jdg@debian.orgE<gt> geschrieben."
+
+#~ msgid "B<adt-run>(1)"
+#~ msgstr "B<adt-run>(1)"
 
 #, no-wrap
 #~ msgid "CVS-DEBC"

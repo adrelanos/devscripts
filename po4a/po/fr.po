@@ -14,7 +14,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
-"POT-Creation-Date: 2025-02-21 13:35+0000\n"
+"POT-Creation-Date: 2025-02-25 11:48+0000\n"
 "PO-Revision-Date: 2024-09-12 13:37+0400\n"
 "Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -20766,8 +20766,10 @@ msgstr "README.package-tests distribué dans autopkgtest 2.7.2"
 
 #. type: textblock
 #: ../scripts/sadt.pod:76
-msgid "B<adt-run>(1)"
-msgstr "B<adt-run>(1)"
+#, fuzzy
+#| msgid "B<--autopkgtests>"
+msgid "B<autopkgtest>(1)"
+msgstr "B<--autopkgtest>"
 
 #. type: textblock
 #: ../scripts/salsa.pl:5
@@ -31254,6 +31256,9 @@ msgid ""
 msgstr ""
 "Cette page de manuel a été écrite pour le paquet B<devscripts> par le "
 "responsable du paquet, Julian Gilbey E<lt>jdg@debian.orgE<gt>."
+
+#~ msgid "B<adt-run>(1)"
+#~ msgstr "B<adt-run>(1)"
 
 #, no-wrap
 #~ msgid "CVS-DEBC"
