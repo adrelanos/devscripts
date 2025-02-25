@@ -1,3 +1,10 @@
+devscripts (2.25.6) UNRELEASED; urgency=medium
+
+  * Start 2.25.6 development. d/changelog entries will be written on
+    release using the git commit messages.
+
+ -- Holger Levsen <holger@debian.org>  Tue, 25 Feb 2025 13:20:31 +0100
+
 devscripts (2.25.5) unstable; urgency=medium
 
   [ Antonio Terceiro ]
