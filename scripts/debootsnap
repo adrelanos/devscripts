@@ -421,6 +421,7 @@ def run_mmdebstrap(
             "--variant=essential",
             "--include=debootsnap-dummy",
             "--format=tar",
+            "--skip=cleanup/reproducible",
             '--aptopt=Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig"',
             "--hook-dir=/usr/share/mmdebstrap/hooks/maybe-merged-usr",
             f"--customize={tmpdirname}/apt_install.sh",
