@@ -27,7 +27,7 @@ if [ "$DEB_HOST_OS" = "kfreebsd" ]; then
 fi
 DEB_HOST_ARCH="$(dpkg-architecture -qDEB_HOST_ARCH)"
 if [ "$DEB_HOST_ARCH" = "i386" ]; then
-    echo "To \"help\" Ubuntu that has a fondamentally broken i386 (so that we can't depend on svn), this test is simply skipped on i386."
+    echo "To \"help\" Ubuntu that has a fundamentally broken i386 (so that we can't depend on svn), this test is simply skipped on i386."
     exit 0
 fi
 

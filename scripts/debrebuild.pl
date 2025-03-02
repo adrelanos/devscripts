@@ -213,7 +213,7 @@ if (not $cdata->load($buildinfo)) {
 
 if ($cdata->get_option('is_pgp_signed')) {
     print(
-        "$buildinfo containes a GPG signature which has NOT been validated\n");
+        "$buildinfo contains a GPG signature which has NOT been validated\n");
 } else {
     print "$buildinfo was unsigned\n";
 }

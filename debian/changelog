@@ -134,7 +134,7 @@ devscripts (2.25.2) unstable; urgency=medium
   * scripts/hardening-check.pl:
     - correct short arg for cfprotection in --help.
     - detect branch protection in ARM binaries.
-    - make indention consistent.
+    - make indentation consistent.
 
   [ Julien Plissonneau Duquène ]
   * Apply uversionmangle rules to --download-version. Closes: #1087641.
@@ -518,7 +518,7 @@ devscripts (2.24.1) unstable; urgency=medium
 
   [ Paride Legovini ]
   * wrap-and-sort:
-    + Consisteny add --no-<action> options
+    + Consistently add --no-<action> options
     + Improve --help output by improving text consistency, always writing the
       default option, and hide the now deprecated --externa-rts-parser.
     + Update manpage with the new --no-<action> arguments
@@ -537,7 +537,7 @@ devscripts (2.24.1) unstable; urgency=medium
   [ Michael Prokop ]
   * README:
     + Update dependencies for debootsnap
-  * d/contro:
+  * d/control:
     + Add python3-pycurl to Suggests, used by debootsnap.  Closes: #1054571
 
   [ Agathe Porte ]
@@ -1008,7 +1008,7 @@ devscripts (2.22.2) unstable; urgency=medium
     + Introduce an experimental mode using the RTS parser available with
       python-debian >= 0.1.43.  This will let wrap-and-sort retain comments.
       This feature is opt-in with a new flag.  MR: !237
-    + Futher improvements to the RTS mode, now also supporting short indent
+    + Further improvements to the RTS mode, now also supporting short indent
       (-s) among others.  MR: !263
 
   [ Jelmer Vernooĳ ]
@@ -1161,7 +1161,7 @@ devscripts (2.21.5) unstable; urgency=medium
       uupdate, as `gbp import-orig` or similar tools already cover that;
       mixing gbp and uupdate leads to what people would not normally expect.
     + In the examples, also drop all needless usage of the "debian" version,
-      which is the default: it is my opion that such examples only lead to
+      which is the default: it is my option that such examples only lead to
       blind cargo-culting.
   * Declaratively build-depend on dh-sequence-python3 and drop --with python3.
   * Bump debhelper compat level to 13.
@@ -1222,7 +1222,7 @@ devscripts (2.21.4) unstable; urgency=medium
 
   [ Fabrice Fontaine ]
   * hardening-check:
-    + Handle emtpy symble table by returning an unknown result for the
+    + Handle empty symbol table by returning an unknown result for the
       stack-protector check.  MR: !223
 
   [ Yadd ]
@@ -1633,7 +1633,7 @@ devscripts (2.20.1) unstable; urgency=medium
     + Go back to use a real temporary file instead of a named pipe in
       chronic_sh.  This should also fix the Hurd FTBFS.
   * d/control:
-    + Use an alternative dependency to pylint | pylint3, to supprt backports.
+    + Use an alternative dependency to pylint | pylint3, to support backports.
     + Bump Standards-Version to 4.5.0, no changes needed.
   * Make the Python code compliant with pylint-2.4.4.  Closes: #945267
   * grep-excuses:
@@ -2755,7 +2755,7 @@ devscripts (2.17.10) unstable; urgency=medium
   * debian/source/options:
     + Remove the file, compression=xz has been the default for a long while.
   * debian/TODO:
-    + Remove the file, unusued (=> outdated) since 2008 and mostly empty.
+    + Remove the file, unused (=> outdated) since 2008 and mostly empty.
   * debian/rules:
     + Enable hardening build flags.  Closes: #873379
       Thanks Chris Lamb <lamby@debian.org> for the patch.
@@ -4494,7 +4494,7 @@ devscripts (2.13.3) unstable; urgency=low
     + fix "copyright ownership"
     + ignore "copyright statement"
     + ignore "copyright string"
-    + ignore coyright (claim|is|in), and fix test
+    + ignore copyright (claim|is|in), and fix test
     + ignore "copyright to"
 
  -- James McCoy <jamessan@debian.org>  Thu, 15 Aug 2013 20:00:57 -0400
@@ -4996,8 +4996,8 @@ devscripts (2.11.6) unstable; urgency=low
     (Closes: #666048, LP: #966867)
 
   [ Benjamin Drung ]
-  * cowpoke.1, deb-reversion.dbk, dscextract.1: Fix typos "occured",
-    "transfered", and "addtional". Thanks to A. Costa for the patches.
+  * cowpoke.1, deb-reversion.dbk, dscextract.1: Fix typos "occurred",
+    "transferred", and "additional". Thanks to A. Costa for the patches.
     (Closes: #655681)
   * debcommit:
     + Subversion 1.7 has only one .svn folder per working copy.
@@ -6522,7 +6522,7 @@ devscripts (2.10.40) unstable; urgency=low
   * licensecheck: Match a couple more variants on the wording of a
     3-clause BSD license. (Closes: #503378)
   * nmudiff: Require an explicit confirmation as to whether the generated
-    mail should be sent, rather than defauling to not sending it.
+    mail should be sent, rather than defaulting to not sending it.
     (Closes: #483657)
   * tagpending: Don't output a spurious empty line near the end of the
     changelog comments under some circumstances.
@@ -6545,7 +6545,7 @@ devscripts (2.10.40) unstable; urgency=low
     + add support to define custom rules for authenticated mode, this way
       personal repos can benefit from '-a' (Closes: #501568)
     + add -d/--details option to print extended information about
-      reopsitories, in machine parseable format. Implement dumping of
+      repositories, in machine parseable format. Implement dumping of
       TopGit-specific information for TopGit-enabled GIT repositories
     + initialize TopGit's automatically, for GIT repositories which are
       recognized as being managed with TopGit (Closes: #499264)
@@ -7542,7 +7542,7 @@ devscripts (2.10.17) unstable; urgency=low
   * debchange:
     + Modify --closes to use SOAP / Debbugs.pm
     + Add hardy (heron) to the list of supported Ubuntu distributions
-    + Use existing changelog data directly rather than re-using
+    + Use existing changelog data directly rather than reusing
       dpkg-parsechangelog's Changes: field and therefore don't apply any
       reformatting (Closes: #452806)
     + Use "etch-backports" instead of "Etch backports" in bpo changelog
@@ -8700,7 +8700,7 @@ devscripts (2.9.8) unstable; urgency=low
     (Closes: #328459)
   * uscan: correctly handle version 2 watchfiles with multiple groups
     (Closes: #327258)
-  * uupdate: handle csae of debian/ directory in upstream sources (Closes:
+  * uupdate: handle case of debian/ directory in upstream sources (Closes:
     #320836)
   * uupdate: fix --no-symlink option (Closes: #333390)
   * don't allow non-bash scripts in the package (Closes: #331223)
@@ -10353,7 +10353,7 @@ devscripts (1.0) unstable; urgency=low
   * release: Make scp not ask anything so release does not hang when scp
     wants a password.
   * #13908 Try to fix release so that it handles epochs.
-  * #13681 Fix manpage for release to indicate that no annoucements will be
+  * #13681 Fix manpage for release to indicate that no announcements will be
     generated when dupload is used.
   * #13777 no longer use printf in debchange (dch)
   * #13846 Output Format of release changed

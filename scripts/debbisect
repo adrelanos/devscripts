@@ -53,7 +53,7 @@
 # allow more than 1000 lines in this file
 # pylint: disable=C0302
 #
-# TODO: Adress invalid names
+# TODO: Address invalid names
 # pylint: disable=invalid-name
 
 import argparse

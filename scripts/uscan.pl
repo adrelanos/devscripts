@@ -1288,7 +1288,7 @@ B<uversionmangle> option: F<uversionmangle=s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>
 
 If upstream forget to tag a release for instance here the C<1.2.3> version corresponding
 to commit C<0123456789abcdf01234567890abcef012345678>, you could download it,
-using the following combinaison of B<oversionmangle>, B<filenamemangle>,
+using the following combination of B<oversionmangle>, B<filenamemangle>,
 B<downloadurlmangle> options:
 
   version=4

@@ -163,7 +163,7 @@ END
 makeUpstreamTar() {
     UPNAME=${1:-foo} # Upstream package name
     UPVER=${2:-1.0}  # upstream package version
-    COMPRESSION=${3:-gz} # archve compression type
+    COMPRESSION=${3:-gz} # archive compression type
     TYPE=${4:-non-native} # set this if native-type upstream
     OLDDIR=`pwd`
     mkdir -p "$TEMP_PKG_DIR"/$REPOPATH/$POOLPATH/$UPNAME-$UPVER
