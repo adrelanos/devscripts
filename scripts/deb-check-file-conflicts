@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# pylint: disable=invalid-name
 
 #  Copyright © 2016 Maximiliano Curia <maxy@gnuservers.com.ar>
 
@@ -32,11 +33,8 @@ import os
 import subprocess
 import sys
 
-import debian.deb822 as deb822
-import debian.debfile as debfile
-import debian.debian_support as debian_support
-
-from junit_xml import TestSuite, TestCase
+from debian import deb822, debfile, debian_support
+from junit_xml import TestCase, TestSuite
 
 
 def get_pkg_file(lines):
@@ -82,9 +80,7 @@ def process_options():
         "-o",
         "--output",
         help="Output file",
-        default="{}/missing_breaks_replaces.xml".format(
-            os.environ.get("EXPORT_DIR", ".")
-        ),
+        default=f"{os.environ.get('EXPORT_DIR', '.')}/missing_breaks_replaces.xml",
     )
     args = arg_parser.parse_args()
 
@@ -96,58 +92,55 @@ def process_options():
     return args
 
 
-def process_entry(dirname, entry):
-    """ Process a single changes files entry """
-    logging.debug(entry["name"])
-    deb_filename = os.path.join(dirname, entry["name"])
-    deb = debfile.DebFile(deb_filename)
-
-    deb_control = deb.debcontrol()
-    logging.info(
-        "Processing: {} {}".format(
-            deb_control["Package"], deb_control["Version"]
-        )
-    )
-    name = deb_control["Package"]
-
+def get_package_relations(deb_control):
+    """Extract and parse package relation fields"""
     deb_replaces = deb_control.get("Replaces", "")
-    # deb_provides = deb_control.get('Provides', '')
     deb_breaks = deb_control.get("Breaks", "")
     deb_conflicts = deb_control.get("Conflicts", "")
 
-    breaks_rels = get_relations(deb_breaks)
-    conflicts_rels = get_relations(deb_conflicts)
-    replaces_rels = get_relations(deb_replaces)
+    return {
+        "breaks": get_relations(deb_breaks),
+        "conflicts": get_relations(deb_conflicts),
+        "replaces": get_relations(deb_replaces),
+    }
+
+
+def process_entry(dirname, entry):
+    """Process a single changes files entry"""
+    logging.debug(entry["name"])
+    deb_filename = os.path.join(dirname, entry["name"])
+
+    deb_control = debfile.DebFile(deb_filename).debcontrol()
+    name = deb_control["Package"]
+    logging.info("Processing: %s %s", name, deb_control["Version"])
+
+    relations = get_package_relations(deb_control)
 
     # apt-file now returns 1 if the files are not found, specially bothering
     # with the dbgsym packages (and the packages not yet uploaded)
-    completed_process = subprocess.run(
+    proc = subprocess.run(
         ["apt-file", "-D", "search", deb_filename],
         universal_newlines=True,
         stdout=subprocess.PIPE,
+        check=False,
     )
-    if completed_process.returncode and completed_process.stdout:
-        completed_process.check_returncode()
-    output = completed_process.stdout
-    interesting = get_pkg_file(output)
+    if proc.returncode and proc.stdout:
+        proc.check_returncode()
+    interesting = get_pkg_file(proc.stdout)
     result = []
-    for package_name in interesting:
-        if package_name == name:
-            continue
-        if package_name in conflicts_rels:
+    for pkg_name in interesting:
+        if pkg_name == name or pkg_name in relations["conflicts"]:
             # TODO check versions
             continue
-        if package_name in breaks_rels and package_name in replaces_rels:
+        if pkg_name in relations["breaks"] and pkg_name in relations["replaces"]:
             # TODO check versions
             continue
-        msg = "{a} conflicts with {b} files: {files}".format(
-            a=name, b=package_name, files=interesting[package_name]
-        )
+        msg = f"{name} conflicts with {pkg_name} files: {interesting[pkg_name]}"
         logging.error("Missing Breaks/Replaces found")
         logging.error(msg)
         result.append(msg)
 
-    return name, result, output
+    return name, result, proc.stdout
 
 
 def generate_test_cases(results):
@@ -163,13 +156,11 @@ def generate_test_cases(results):
 
 
 def main():
-    """ Check changes files for missing Breaks/Replaces using apt-file
-
-    """
+    """Check changes files for missing Breaks/Replaces using apt-file"""
     args = process_options()
     dirname = os.path.dirname(args.changes_file)
     results = {}
-    with open(args.changes_file) as changes_file:
+    with open(args.changes_file, encoding="utf-8") as changes_file:
         changes = deb822.Changes(changes_file)
         for entry in changes["Files"]:
             if not entry["name"].endswith(".deb"):
@@ -178,7 +169,7 @@ def main():
             results[name] = (result, output)
     test_cases = generate_test_cases(results)
     test_suite = TestSuite("check_for_missing_breaks_replaces", test_cases)
-    with open(args.output, "w") as output_file:
+    with open(args.output, "w", encoding="utf-8") as output_file:
         output_file.write(TestSuite.to_xml_string([test_suite]))
     return 1 if any(test_case.is_error() for test_case in test_cases) else 0
 
