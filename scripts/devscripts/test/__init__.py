@@ -22,6 +22,7 @@ import unittest
 # for setup(). As such, this list governs what setup() will end up installing
 # into /usr/bin.
 SCRIPTS = [
+    "deb-check-file-conflicts",
     "deb-janitor",
     "debbisect",
     "debdiff-apply",

@@ -145,6 +145,11 @@ And now, in alphabetical order, the scripts:
   Debuild will also run lintian to check that the package does not
   have any major policy violations. [lintian, gnupg]*
 
+- deb-check-file-conflicts: Check (using apt-file) if a
+  Debian package installs files in the exact same path as any other package, and
+  if there are Breaks/Replaces (or Conflicts) defined in debian/control to avoid
+  the package installation failing on file conflicts.
+
 - deb-janitor: command-line client for interacting with the Debian Janitor.
 
 - deb-reversion: increases a binary package version number and repacks the
