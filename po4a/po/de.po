@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
 "POT-Creation-Date: 2025-02-25 11:48+0000\n"
-"PO-Revision-Date: 2025-01-23 18:02+0100\n"
+"PO-Revision-Date: 2025-03-06 18:30+0100\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
 "Language: de\n"
@@ -1030,16 +1030,13 @@ msgstr "B<--cc-addr=>I<CC_E-MAIL_ADRESSE>"
 
 #. type: textblock
 #: ../scripts/bts.pl:303
-#, fuzzy
-#| msgid ""
-#| "Send carbon copies to a list of users. I<CC_EMAIL_ADDRESS> should be a "
-#| "comma-separated list of email addresses."
 msgid ""
 "Send carbon copies to a list of users. I<CC_EMAIL_ADDRESS> should be a comma-"
 "separated list of email addresses. Multiple options add more CCs."
 msgstr ""
 "sendet Kopien an eine Liste von Benutzern. I<CC_E-MAIL_ADRESSE> sollte eine "
-"durch Kommas getrennte Liste von E-Mail-Adressen sein."
+"durch Kommata getrennte Liste von E-Mail-Adressen sein. Mehrere Angaben "
+"dieser Option fügen mehr E-Mail-Adressen hinzu."
 
 #. type: =item
 #: ../scripts/bts.pl:306
@@ -1200,15 +1197,6 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/bts.pl:361
-#, fuzzy
-#| msgid ""
-#| "Note also that the use of the B<reassign> command may, when either B<--"
-#| "interactive> or B<--force-interactive> mode is enabled, lead to the "
-#| "automatic addition of a Cc to I<$newpackage>@packages.debian.org.  In "
-#| "these cases, the note above regarding relaying applies.  The submission "
-#| "interface (port 587) on reportbug.debian.org does not support relaying "
-#| "and, as such, should not be used as an SMTP server for B<bts> under the "
-#| "circumstances described in this paragraph."
 msgid ""
 "Note also that the use of the B<reassign> command may, when either B<--mutt> "
 "or B<--force-interactive> mode is enabled, lead to the automatic addition of "
@@ -1219,8 +1207,8 @@ msgid ""
 "paragraph."
 msgstr ""
 "Beachten Sie außerdem, dass die Benutzung des Befehls B<reassign>, wenn "
-"entweder der Modus B<--interactive> oder B<--force-interactive> aktiviert "
-"ist, dazu führen kann, dass ein Cc an I<$newpackage>@packages.debian.org "
+"entweder der Modus B<--mutt> oder B<--force-interactive> aktiviert ist, "
+"dazu führen kann, dass ein Cc an I<$newpackage>@packages.debian.org "
 "hinzugefügt wird. In diesen Fällen findet der Hinweis oben bezüglich "
 "Weiterleitung Anwendung. Die Übertragungsschnittstelle (Port 587) auf "
 "reportbug.debian.org unterstützt keine Weiterleitung und sollte als solche "
@@ -2181,11 +2169,6 @@ msgstr "B<submitter> I<Fehler> [I<Fehler>] … I<Absender-E-Mail-Adresse>"
 
 #. type: textblock
 #: ../scripts/bts.pl:1352
-#, fuzzy
-#| msgid ""
-#| "Change the submitter address of a I<bug> or a number of bugs, with B<!> "
-#| "meaning `use the address on the current email as the new submitter "
-#| "address'."
 msgid ""
 "Change the submitter address of a I<bug> or a number of bugs, with B<!> "
 "meaning \"use the address on the current email as the new submitter "
@@ -2387,16 +2370,12 @@ msgstr "alle Markierungen vom angegebenen I<Fehler> entfernen wird."
 
 #. type: textblock
 #: ../scripts/bts.pl:1582
-#, fuzzy
-#| msgid ""
-#| "Adding/removing the B<security> tag will add "
-#| "\"team\\@security.debian.org\" to the Cc list of the control email."
 msgid ""
 "Adding/removing the B<security> tag will add \"team@security.debian.org\" to "
 "the Cc list of the control email."
 msgstr ""
-"Das Hinzufügen/Entfernen der B<security>-Markierung wird der Cc-Liste der "
-"Steuerungs-E-Mail »team\\@security.debian.org« hinzufügen."
+"Das Hinzufügen/Entfernen der B<security>-Markierung wird »team@security."
+"debian.org« der Cc-Liste der Steuerungs-E-Mail hinzufügen."
 
 #. type: textblock
 #: ../scripts/bts.pl:1585
@@ -2712,16 +2691,12 @@ msgstr "B<owner> I<Fehler> I<Besitzer-E-Mail-Adresse>"
 
 #. type: textblock
 #: ../scripts/bts.pl:2042
-#, fuzzy
-#| msgid ""
-#| "Change the \"owner\" address of a I<bug>, with B<!> meaning `use the "
-#| "address on the current email as the new owner address'."
 msgid ""
 "Change the \"owner\" address of a I<bug>, with B<!> meaning \"use the "
 "address on the current email as the new owner address\"."
 msgstr ""
-"ändert die »Besitzer«-Adresse eines I<Fehler>s, wobei B<!> »benutze die "
-"Adresse der aktuellen E-Mail als neue Besitzeradresse« bedeutet."
+"ändert die »Besitzer«-Adresse eines I<Fehler>s. B<!> bedeutet »die Adresse "
+"der aktuellen E-Mail als neue Adresse des Einreichenden verwenden«."
 
 #. type: textblock
 #: ../scripts/bts.pl:2045
