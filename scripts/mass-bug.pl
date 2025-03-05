@@ -209,10 +209,10 @@ Valid options are:
 
    <template>             File containing email template; #PACKAGE# will
                           be replaced by the package name and #VERSION#
-			  with the corresponding version (or a blank
-			  string if the version was not specified)
+                          with the corresponding version (or a blank
+                          string if the version was not specified)
    <package-list>         File containing list of packages, one per line
-			  in the format package(_version)
+                          in the format package(_version)
 
   Ensure that you read the Developer\'s Reference on mass-filing bugs before
   using this script!
