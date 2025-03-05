@@ -122,6 +122,7 @@ $stdout = capture([
     '--control=block 123456 by -1',
     '--control=block -1 by 789012',
     '--no-wrap',
+    "--include=$srcdir/mass-bug/log",
     "$srcdir/mass-bug/template",
     "$srcdir/mass-bug/one-package",
 ]);
@@ -135,6 +136,8 @@ like($stdout, qr{^Usertags: bad wrong$}m);
 like($stdout, qr{^Control: block 123456 by -1$}m);
 like($stdout, qr{^Control: block -1 by 789012$}m);
 like($stdout, qr{^This long line gets word-wrapped because text/plain; format=flowed never really took off\.$}m);
+like($stdout, qr{^LOG LINE 1}m);
+like($stdout, qr{^LOG LINE 2}m);
 unlike($stdout, qr{^These short lines also get wrapped\.$}m);
 
 diag('Version numbers');

@@ -51,6 +51,10 @@ The components of the version number may be specified using #EPOCH#,
 #REVISION# the leading dash so that #EPOCH#UPSTREAM_VERSION##REVISION# is
 always the same as #VERSION#.
 
+If B<--include> has been passed, #INCLUDE# is replaced by the contents of
+the named file. This contents is also subject to text wrapping as described
+below.
+
 Note that text in the template will be automatically word-wrapped to 70
 columns, up to the start of a signature (indicated by S<'-- '> at the
 start of a line on its own). This is another reason to avoid including
@@ -122,6 +126,11 @@ Do not wrap the template to lines of 70 characters.
 
 Do not read any configuration files.  This can only be used as the
 first option given on the command-line.
+
+=item B<--include=FILENAME>
+
+Include the contents of B<FILENAME> in the template, replacing the #INCLUDE$
+placeholder. A %s in B<FILENAME> gets replaced by the current package name.
 
 =item B<--help>
 
@@ -207,10 +216,16 @@ Valid options are:
    --help                 Display this message
    --version              Display version and copyright info
 
+   --include="PATTERN"    Pattern specifying filename to be included in the
+                          template, replacing #INCLUDE#. %s in the pattern will
+                          be replaced with the package name, e.g.
+                          --include="logs/%s.log"
    <template>             File containing email template; #PACKAGE# will
-                          be replaced by the package name and #VERSION#
+                          be replaced by the package name, #VERSION#
                           with the corresponding version (or a blank
-                          string if the version was not specified)
+                          string if the version was not specified),
+                          and #INCLUDE# with the contents of the file
+                          specified by --include (if given).
    <package-list>         File containing list of packages, one per line
                           in the format package(_version)
 
@@ -300,6 +315,7 @@ sub gen_bug {
     my $nowrap        = shift;
     my $type          = shift;
     my $control       = shift;
+    my $include       = shift;
     my $version       = "";
     my $bugtext;
 
@@ -310,6 +326,17 @@ sub gen_bug {
     $epoch    ||= "";
     $revision ||= "";
 
+    if ($include) {
+        my $filename = sprintf($include, $package);
+        if (-r $filename) {
+            open(INCLUDE, $filename) or die("Cannot open $filename: $!");
+            my @lines = <INCLUDE>;
+            my $text  = join("", @lines);
+            chomp $text;
+            $template_text =~ s/#INCLUDE#/$text/g;
+            close INCLUDE;
+        }
+    }
     $template_text =~ s/#PACKAGE#/$package/g;
     $template_text =~ s/#VERSION#/$version/g;
     $template_text =~ s/#EPOCH#/$epoch/g;
@@ -400,7 +427,8 @@ my $usertags = "";
 my @control  = ();
 my $type     = "Package";
 my $opt_sendmail;
-my $nowrap = "";
+my $nowrap  = "";
+my $include = "";
 
 if (
     !GetOptions(
@@ -419,6 +447,7 @@ if (
         "no-wrap"        => sub { $nowrap = 1; },
         'noconf|no-conf' =>
           sub { die '--noconf must come first on the command line' },
+        'include=s' => \$include,
     )
 ) {
     usageerror();
@@ -505,8 +534,8 @@ sub showsample {
     print "Subject: " . gen_subject($subject, $package) . "\n";
     print "\n";
     print gen_bug(
-        $template_text, $package, $severity, $tags, $user,
-        $usertags,      $nowrap,  $type,     \@control
+        $template_text, $package, $severity, $tags,     $user,
+        $usertags,      $nowrap,  $type,     \@control, $include,
     ) . "\n";
 }
 
@@ -546,9 +575,9 @@ if ($mode eq 'display') {
         mailbts(
             gen_subject($subject, $package),
             gen_bug(
-                $template_text, $package, $severity,
-                $tags,          $user,    $usertags,
-                $nowrap,        $type,    \@control,
+                $template_text, $package,  $severity, $tags,
+                $user,          $usertags, $nowrap,   $type,
+                \@control,      $include,
             ),
             $submission_email,
             $from
