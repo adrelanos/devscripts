@@ -328,7 +328,7 @@ if [ ! -r ../${SOURCE}_${VERSION_NO_EPOCH}.dsc ]; then
 fi
 
 ret=0
-debdiff ../${SOURCE}_${OLDVERSION_NO_EPOCH}.dsc \
+debdiff --diffstat ../${SOURCE}_${OLDVERSION_NO_EPOCH}.dsc \
   ../${SOURCE}_${VERSION_NO_EPOCH}.dsc \
   > ../${SOURCE}-${VERSION_NO_EPOCH}-nmu.diff || ret=$?
 if [ $ret -ne 0 ] && [ $ret -ne 1 ]; then
