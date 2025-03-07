@@ -655,21 +655,24 @@ def upgrade_single_package(toupgrade, goodpkgs, badpkgs, good, bad, staticargs):
         if pkg not in goodpkgs or version != goodpkgs[pkg]:
             newupgraded.append(pkg)
     if not newupgraded:
-        logging.error("no difference -- this should never happen")
-        sys.exit(1)
-    elif len(newupgraded) == 1:
+        logging.error(
+            "no difference in installed packages -- something else must've changed"
+        )
+        return
+
+    if len(newupgraded) == 1:
         # the only upgraded package should be the one that was
         # requested to be upgraded
         assert newupgraded[0] == toupgrade
-    else:
-        print("  additional packages that got upgraded/installed at the same time:")
-        for newtoupgrade in newupgraded:
-            if newtoupgrade == toupgrade:
-                continue
-            print(
-                f"    {newtoupgrade} {goodpkgs.get(newtoupgrade, '(n.a.)')}"
-                f" -> {newbadpkgs[newtoupgrade]}"
-            )
+
+    print("  additional packages that got upgraded/installed at the same time:")
+    for newtoupgrade in newupgraded:
+        if newtoupgrade == toupgrade:
+            continue
+        print(
+            f"    {newtoupgrade} {goodpkgs.get(newtoupgrade, '(n.a.)')}"
+            f" -> {newbadpkgs[newtoupgrade]}"
+        )
 
 
 def parseargs():
