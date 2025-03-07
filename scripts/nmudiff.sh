@@ -396,7 +396,7 @@ else
 "Dear maintainer," \
 "I've prepared an NMU for $SOURCE (versioned as $VERSION) and" \
 "uploaded it to DELAYED/$NMUDIFF_DELAY. Please feel free to tell me if I" \
-"should delay it longer." \
+"should cancel it." \
 "Regards.")"
 fi
 
