@@ -109,6 +109,25 @@ check_requirements() {
   done
 }
 
+# Given the output from 'git ls-remote --get-url', parse the Salsa project slug
+# Examples:
+#   https://salsa.debian.org/games-team/vcmi.git => games-team/vcmi
+#   git@salsa.debian.org:games-team/vcmi.git     => games-team/vcmi
+find_salsa_remote() {
+  # Populate SALSA_PROJECT only if it contained a Salsa address, otherwise
+  # keep it empty to prevent garbage from being passed on
+  case "$1" in
+    "git@salsa.debian.org:"*)
+      SALSA_PROJECT="${1##git@salsa.debian.org:}"
+      ;;
+    "https://salsa.debian.org/"*)
+      SALSA_PROJECT="${1##https://salsa.debian.org/}"
+      ;;
+  esac
+  SALSA_PROJECT="${SALSA_PROJECT%%.git}"
+  echo $SALSA_PROJECT
+}
+
 # Find the most likely branch used for unstable uploads
 find_debian_branch() {
   local debian_branch=""
@@ -350,20 +369,25 @@ else
     COMMANDS+=("git branch -m $debian_branch ${dep14_debian_branch}")
 
     # Get Salsa project name primarily from git remote
-    SALSA_PROJECT=$(git ls-remote --get-url | grep -oP "git@salsa.debian.org:\K(.*)[^.git]" || true)
+    SALSA_PROJECT="$(find_salsa_remote "$(git ls-remote --get-url)")"
 
     # If nothing matched, maybe there's another remote
     if [[ -z "$SALSA_PROJECT" ]]
     then
       debug "Current git remote not on Salsa, check other remotes"
-      SALSA_PROJECT=$(git remote show -n | while read -r remote; do git ls-remote --get-url "$remote" | grep -oP "git@salsa.debian.org:\K(.*)[^.git]" && break || true; done)
+      SALSA_PROJECT=$(
+        git remote show -n | while read -r remote
+        do
+          find_salsa_remote "$(git ls-remote --get-url $remote)" && break || true
+        done
+      )
     fi
 
     # If nothing matched, fall back to Vcs-Git field
     if [[ -z "$SALSA_PROJECT" ]]
     then
       debug "No git remote on Salsa, using Vcs-Git for SALSA_PROJECT instead"
-      SALSA_PROJECT=$(git show "$debian_branch:debian/control" | grep -oP "Vcs-Git: https://salsa.debian.org/\K(.*)[^.git]" || true)
+      SALSA_PROJECT=$(find_salsa_remote "$(git show "$debian_branch:debian/control" | grep -oP 'Vcs-Git: \K(.+salsa\.debian\.org.+)')" || true)
     fi
 
     if [[ -n "$SALSA_PROJECT" ]]
