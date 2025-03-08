@@ -179,7 +179,7 @@ And now, in alphabetical order, the scripts:
   current Debian keyring on your system. [gnupg | gnupg2, debian-keyring]
 
 - edit-patch: add/edit a patch for a source package and commit the changes.
-  [quilt | dpatch | cdbs]
+  [quilt]
 
 - getbuildlog: download package build logs from Debian auto-builders. [wget]
 
