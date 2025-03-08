@@ -14544,11 +14544,10 @@ msgstr "B<edit-patch>(1)"
 #. type: Plain text
 #: ../doc/devscripts.7:109
 msgid ""
-"add/edit a patch for a source package and commit the changes. [quilt | "
-"dpatch | cdbs]"
+"add/edit a patch for a source package and commit the changes. [quilt]"
 msgstr ""
 "ajouter et éditer un correctif pour un paquet source et envoyer les "
-"modifications. [quilt | dpatch | cdbs]"
+"modifications. [quilt]"
 
 #. type: IP
 #: ../doc/devscripts.7:109

@@ -11730,8 +11730,7 @@ msgstr ""
 #. type: Plain text
 #: ../doc/devscripts.7:109
 msgid ""
-"add/edit a patch for a source package and commit the changes. [quilt | "
-"dpatch | cdbs]"
+"add/edit a patch for a source package and commit the changes. [quilt]"
 msgstr ""
 
 #. type: IP
