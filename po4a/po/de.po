@@ -30330,11 +30330,6 @@ msgstr ""
 "Das Ubuntu-MOTU-Team hat einige Dokumentation über Patch-System im Ubuntu-"
 "Wiki: I<https://wiki.ubuntu.com/PackagingGuide/PatchSystems>"
 
-#. type: Plain text
-#: ../doc/what-patch.1:42
-msgid "B<cdbs-edit-patch>(1), B<dbs-edit-patch>(1), B<dpatch-edit-patch>(1)"
-msgstr "B<cdbs-edit-patch>(1), B<dbs-edit-patch>(1), B<dpatch-edit-patch>(1)"
-
 #. type: TH
 #: ../scripts/whodepends.1:1
 #, no-wrap

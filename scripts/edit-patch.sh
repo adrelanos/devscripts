@@ -229,7 +229,6 @@ handle_file_patch() {
 
 # TODO:
 # - edit-patch --remove implementieren
-# - dbs patch system
 
 main() {
     # parse args
