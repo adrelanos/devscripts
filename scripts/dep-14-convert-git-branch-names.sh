@@ -66,7 +66,6 @@ usage() {
   Options:
     --packaging-branch <name>    Branch for main packaging (e.g. '${dep14_debian_branch}')
 
-    --apply     Actually apply changes (use with care)
     --debug     Display debug information while running
     -h, --help  Display this help message
     --version   Display version information"
