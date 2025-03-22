@@ -159,6 +159,7 @@ exists, update local repository.
   salsa --user yadd checkout devscripts
   salsa --group js-team checkout node-mongodb
   salsa checkout js-team/node-mongodb
+  salsa checkout https://salsa.debian.org/debian/devscripts.git
 
 You can clone more than one repository or all repositories of a group or a
 user:
