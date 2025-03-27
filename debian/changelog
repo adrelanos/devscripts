@@ -1,9 +1,34 @@
-devscripts (2.25.6) UNRELEASED; urgency=medium
+devscripts (2.25.6) unstable; urgency=medium
 
-  * Start 2.25.6 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Holger Levsen ]
+  * po4a/Makefile: fix build when parallel is more than 26, thanks to Jing Luo.
+    Closes: #1094811.
+  * nmudiff manpage: add missing space, thanks to Jakub Wilk. Closes: #1100854.
+  * Update Portuguese translation of devscripts's manpage, thanks to
+    Américo Monteiro. Closes: #1099978.
+  * Bump Standard-Version to 4.7.2, no changes needed.
+  * Update po4a.
 
- -- Holger Levsen <holger@debian.org>  Tue, 25 Feb 2025 13:20:31 +0100
+  [ Adrian Bunk ]
+  * nmudiff:
+    - add diffstat to the diff.
+    - improve wording of email.
+  * debchange: document --date in the manpage.
+
+  [ Dorle Osterode ]
+  * (de) po4a/po/de.po: update translation.
+
+  [ Alexandre Detiste ]
+  * scripts/edit-patch.sh, doc/what-patch.1 and README.md: remove support and
+    references for removed "dpatch" and "cdbs-edit-patch".
+
+  [ Otto Kekäläinen ]
+  * dep-14-convert:
+    - add man page and other documentation.
+    - fix bug and refactor Salsa project slug detection.
+    - revert: document '--apply' flag.
+
+ -- Holger Levsen <holger@debian.org>  Thu, 27 Mar 2025 23:29:41 +0100
 
 devscripts (2.25.5) unstable; urgency=medium
 
