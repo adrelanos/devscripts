@@ -644,21 +644,20 @@ if ($use_ceve) {
         die
 "$progname: Fatal error. grep-dctrl is not available.\nPlease install the 'dctrl-tools' package.\n";
     }
-
-    # set hostarch and buildarch if they have not been set yet
-    if (!$opt_hostarch) {
-        $opt_hostarch = `dpkg-architecture --query DEB_HOST_ARCH`;
-        chomp $opt_hostarch;
-    }
-    if (!$opt_buildarch) {
-        $opt_buildarch = `dpkg-architecture --query DEB_BUILD_ARCH`;
-        chomp $opt_buildarch;
-    }
     debug 'running with dose-ceve resolver';
-    debug "buildarch=$opt_buildarch hostarch=$opt_hostarch";
 } else {
     debug 'running with old resolver';
 }
+# set hostarch and buildarch if they have not been set yet
+if (!$opt_hostarch) {
+	$opt_hostarch = `dpkg-architecture --query DEB_HOST_ARCH`;
+	chomp $opt_hostarch;
+}
+if (!$opt_buildarch) {
+	$opt_buildarch = `dpkg-architecture --query DEB_BUILD_ARCH`;
+	chomp $opt_buildarch;
+}
+debug "buildarch=$opt_buildarch hostarch=$opt_hostarch";
 
 if ($opt_update) {
     debug 'Updating apt-cache before search';
