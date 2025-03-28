@@ -54,7 +54,10 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
             os.makedirs(
                 os.path.join(self.directory, chunk1, chunk2, timestamp), exist_ok=True
             )
-            os.symlink("../../../pool", linkname)
+            try:
+                os.symlink("../../../pool", linkname)
+            except FileExistsError:
+                pass
 
         cachedir = pathlib.Path(self.directory)
         path = cachedir / sanitizedpath
