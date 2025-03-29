@@ -650,12 +650,12 @@ if ($use_ceve) {
 }
 # set hostarch and buildarch if they have not been set yet
 if (!$opt_hostarch) {
-	$opt_hostarch = `dpkg-architecture --query DEB_HOST_ARCH`;
-	chomp $opt_hostarch;
+    $opt_hostarch = `dpkg-architecture --query DEB_HOST_ARCH`;
+    chomp $opt_hostarch;
 }
 if (!$opt_buildarch) {
-	$opt_buildarch = `dpkg-architecture --query DEB_BUILD_ARCH`;
-	chomp $opt_buildarch;
+    $opt_buildarch = `dpkg-architecture --query DEB_BUILD_ARCH`;
+    chomp $opt_buildarch;
 }
 debug "buildarch=$opt_buildarch hostarch=$opt_hostarch";
 
