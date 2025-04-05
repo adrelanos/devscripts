@@ -1,9 +1,13 @@
-devscripts (2.25.8) UNRELEASED; urgency=medium
+devscripts (2.25.8) unstable; urgency=medium
 
-  * Start 2.25.8 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Adrian Bunk ]
+  * debchange: LTS related fixes, current LTS release is bullseye.
 
- -- Holger Levsen <holger@debian.org>  Tue, 01 Apr 2025 22:37:02 +0200
+  [ Holger Levsen ]
+  * who-uploads: fetch data from tracker.d.o, patch thanks to gregor herrmann.
+    Closes: #1074038.
+
+ -- Holger Levsen <holger@debian.org>  Sat, 05 Apr 2025 20:29:06 +0200
 
 devscripts (2.25.7) unstable; urgency=medium
 
