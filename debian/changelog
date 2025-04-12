@@ -1,9 +1,9 @@
-devscripts (2.25.9) UNRELEASED; urgency=medium
+devscripts (2.25.9) unstable; urgency=medium
 
-  * Start 2.25.9 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Unit 193 ]
+  * debchange: Add '--sloppy' option for sloppy-backports.
 
- -- Holger Levsen <holger@debian.org>  Sat, 05 Apr 2025 20:32:38 +0200
+ -- Holger Levsen <holger@debian.org>  Sat, 12 Apr 2025 16:02:00 +0200
 
 devscripts (2.25.8) unstable; urgency=medium
 
