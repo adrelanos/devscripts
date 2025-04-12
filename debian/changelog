@@ -134,7 +134,7 @@ devscripts (2.25.2) unstable; urgency=medium
   * Add test case for --download-version with uversionmangle.
 
   [ IOhannes m zmölnig (Debian/GNU) ]
-  * dep-14-convert: 
+  * dep-14-convert:
     - more clearly mark the 'pristine-tar' branch as optional.
     - document '--apply' flag.
     - use a variable for the dep-14 compliant packaging branch.
