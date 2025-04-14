@@ -1274,7 +1274,8 @@ sub download_file_and_sig {
                 $self->parse_result->{base},
                 $self->pkg_dir,
                 $self->pkg,
-                $self->mode
+                $self->mode,
+                $self->gitrepo_dir,
             );
             if ($download_available) {
                 dehs_verbose
