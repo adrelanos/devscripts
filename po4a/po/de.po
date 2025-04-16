@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-04-16 10:13+0000\n"
+"POT-Creation-Date: 2025-04-16 15:41+0000\n"
 "PO-Revision-Date: 2025-03-06 18:30+0100\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -517,7 +517,7 @@ msgstr ""
 
 #. type: SH
 #: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4331
-#: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:107
+#: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:110
 #: ../scripts/deb2apptainer.1:130 ../scripts/deb2docker.1:106
 #: ../scripts/debc.1:125 ../scripts/debchange.1:486
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
@@ -569,7 +569,7 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:115 ../scripts/archpath.1:54
 #: ../scripts/build-rdeps.pl:743 ../scripts/checkbashisms.1:74
-#: ../scripts/cowpoke.1:385 ../scripts/dcmd.1:110 ../scripts/dd-list.1:107
+#: ../scripts/cowpoke.1:385 ../scripts/dcmd.1:113 ../scripts/dd-list.1:107
 #: ../scripts/debc.1:129 ../scripts/debchange.1:493
 #: ../scripts/debcheckout.pl:236 ../scripts/debclean.1:113
 #: ../scripts/debcommit.pl:968 ../scripts/debdiff.1:259 ../scripts/debi.1:133
@@ -5428,68 +5428,82 @@ msgstr "I<.dsc>-Datei auswählen"
 
 #. type: TP
 #: ../scripts/dcmd.1:22
+#, fuzzy, no-wrap
+#| msgid "B<--build>"
+msgid "B<--buildinfo>"
+msgstr "B<--build>"
+
+#. type: Plain text
+#: ../scripts/dcmd.1:25
+#, fuzzy
+#| msgid "Select the I<.dsc> file."
+msgid "Select the I<.buildinfo> file."
+msgstr "I<.dsc>-Datei auswählen"
+
+#. type: TP
+#: ../scripts/dcmd.1:25
 #, no-wrap
 msgid "B<--schanges>"
 msgstr "B<--schanges>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:25
+#: ../scripts/dcmd.1:28
 msgid "Select I<.changes> files for the 'source' architecture."
 msgstr "wählt I<.changes>-Dateien für die »Quell«architektur."
 
 #. type: TP
-#: ../scripts/dcmd.1:25
+#: ../scripts/dcmd.1:28
 #, no-wrap
 msgid "B<--bchanges>"
 msgstr "B<--bchanges>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:28
+#: ../scripts/dcmd.1:31
 msgid "Select I<.changes> files for binary architectures."
 msgstr "wählt I<.changes>-Dateien für Binärarchitekturen."
 
 #. type: TP
-#: ../scripts/dcmd.1:28
+#: ../scripts/dcmd.1:31
 #, no-wrap
 msgid "B<--changes>"
 msgstr "B<--changes>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:31
+#: ../scripts/dcmd.1:34
 msgid "Select I<.changes> files. Implies B<--schanges> and B<--bchanges>."
 msgstr ""
 "wählt I<.changes>-Dateien aus; impliziert B<--schanges> und B<--bchanges>."
 
 #. type: TP
-#: ../scripts/dcmd.1:31
+#: ../scripts/dcmd.1:34
 #, no-wrap
 msgid "B<--archdeb>"
 msgstr "B<--archdeb>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:34
+#: ../scripts/dcmd.1:37
 msgid "Select architecture-dependent binary packages (I<.deb> files)."
 msgstr "wählt architekturabhängige Binärpakete (I<.deb>-Dateien) aus."
 
 #. type: TP
-#: ../scripts/dcmd.1:34
+#: ../scripts/dcmd.1:37
 #, no-wrap
 msgid "B<--indepdeb>"
 msgstr "B<--indepdeb>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:37
+#: ../scripts/dcmd.1:40
 msgid "Select architecture-independent binary packages (I<.deb> files)."
 msgstr "wählt architekturunabhängige Binärpakete (I<.deb>-Dateien) aus."
 
 #. type: TP
-#: ../scripts/dcmd.1:37
+#: ../scripts/dcmd.1:40
 #, no-wrap
 msgid "B<--deb>"
 msgstr "B<--deb>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:40
+#: ../scripts/dcmd.1:43
 msgid ""
 "Select binary packages (I<.deb> files). Implies B<--archdeb> and B<--"
 "indepdeb>."
@@ -5498,64 +5512,64 @@ msgstr ""
 "indepdeb>."
 
 #. type: TP
-#: ../scripts/dcmd.1:40
+#: ../scripts/dcmd.1:43
 #, no-wrap
 msgid "B<--archudeb>"
 msgstr "B<--archudeb>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:43
+#: ../scripts/dcmd.1:46
 msgid "Select architecture-dependent I<.udeb> binary packages."
 msgstr "wählt architekturabhängige I<.udeb>-Binärpakete aus."
 
 #. type: TP
-#: ../scripts/dcmd.1:43
+#: ../scripts/dcmd.1:46
 #, no-wrap
 msgid "B<--indepudeb>"
 msgstr "B<--indepudeb>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:46
+#: ../scripts/dcmd.1:49
 msgid "Select architecture-independent I<.udeb> binary packages."
 msgstr "wählt architekturunabhängige I<.udeb>-Binärpakete aus."
 
 #. type: TP
-#: ../scripts/dcmd.1:46
+#: ../scripts/dcmd.1:49
 #, no-wrap
 msgid "B<--udeb>"
 msgstr "B<--udeb>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:49
+#: ../scripts/dcmd.1:52
 msgid ""
 "Select I<.udeb> binary packages. Implies B<--archudeb> and B<--indepudeb>."
 msgstr ""
 "wählt I<.udeb>-Binärpakete aus; impliziert B<--archudeb> und B<--indepudeb>."
 
 #. type: TP
-#: ../scripts/dcmd.1:49
+#: ../scripts/dcmd.1:52
 #, no-wrap
 msgid "B<--tar>,\\ B<--orig>"
 msgstr "B<--tar>, B<--orig>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:52
+#: ../scripts/dcmd.1:55
 msgid "Select the upstream I<.tar> file."
 msgstr "wählt die I<.tar>-Datei der Originalautoren aus."
 
 #. type: TP
-#: ../scripts/dcmd.1:52
+#: ../scripts/dcmd.1:55
 #, no-wrap
 msgid "B<--diff>,\\ B<--debtar>"
 msgstr "B<--diff>, B<--debtar>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:55
+#: ../scripts/dcmd.1:58
 msgid "Select the Debian I<.debian.tar> or I<.diff> file."
 msgstr "wählt die Debian-I<.debian.tar> oder Debian-I<.diff>-Datei aus."
 
 #. type: Plain text
-#: ../scripts/dcmd.1:58
+#: ../scripts/dcmd.1:61
 msgid ""
 "Each option may be prefixed by B<--no> to indicate that all files I<not> "
 "matching the specification should be selected."
@@ -5564,7 +5578,7 @@ msgstr ""
 "Dateien, die I<nicht> auf die Spezifikation passen, ausgewählt werden sollen."
 
 #. type: Plain text
-#: ../scripts/dcmd.1:62
+#: ../scripts/dcmd.1:65
 msgid ""
 "It is not possible to combine positive filtering options (e.g. B<--dsc>)  "
 "and negative filtering options (e.g. B<--no-changes>) in the same B<dcmd> "
@@ -5575,53 +5589,53 @@ msgstr ""
 "kombinieren."
 
 #. type: TP
-#: ../scripts/dcmd.1:62
+#: ../scripts/dcmd.1:65
 #, no-wrap
 msgid "B<--no-fail-on-missing>, B<-r>"
 msgstr "B<--no-fail-on-missing>, B<-r>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:65
+#: ../scripts/dcmd.1:68
 msgid "If any of the requested files were not found, do not output an error."
 msgstr ""
 "gibt keinen Fehler aus, falls irgendwelche angeforderten Dateien nicht "
 "gefunden werden."
 
 #. type: TP
-#: ../scripts/dcmd.1:65
+#: ../scripts/dcmd.1:68
 #, no-wrap
 msgid "B<--package>, B<-p>"
 msgstr "B<--package>, B<-p>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:68
+#: ../scripts/dcmd.1:71
 msgid "Output package name part only."
 msgstr "gibt nur den Paketnamensteil aus."
 
 #. type: TP
-#: ../scripts/dcmd.1:68
+#: ../scripts/dcmd.1:71
 #, no-wrap
 msgid "B<--sort>, B<-s>"
 msgstr "B<--sort>, B<-s>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:71
+#: ../scripts/dcmd.1:74
 msgid "Sort output alphabetically."
 msgstr "sortiert die Ausgabe alphabetisch."
 
 #. type: TP
-#: ../scripts/dcmd.1:71
+#: ../scripts/dcmd.1:74
 #, no-wrap
 msgid "B<--tac>, B<-t>"
 msgstr "B<--tac>, B<-t>"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:74
+#: ../scripts/dcmd.1:77
 msgid "Reverse output order."
 msgstr "kehrt die Reihenfolge der Ausgabe um."
 
 #. type: =head1
-#: ../scripts/dcmd.1:75 ../scripts/deb2apptainer.1:93
+#: ../scripts/dcmd.1:78 ../scripts/deb2apptainer.1:93
 #: ../scripts/deb2docker.1:81 ../scripts/debsnap.1:109 ../scripts/debuild.1:404
 #: ../scripts/dget.pl:729 ../scripts/getbuildlog.1:31 ../scripts/rc-alert.1:96
 #: ../scripts/who-permits-upload.pl:139
@@ -5630,12 +5644,12 @@ msgid "EXAMPLES"
 msgstr "BEISPIELE"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:77
+#: ../scripts/dcmd.1:80
 msgid "Copy the result of a build to another machine:"
 msgstr "das Ergebnis des Bauens auf einen anderen Rechner kopieren:"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:85
+#: ../scripts/dcmd.1:88
 #, no-wrap
 msgid ""
 "$ dcmd scp rcs_5.7-23_amd64.changes elegiac:/tmp\n"
@@ -5650,29 +5664,29 @@ msgstr ""
 "rcs_5.7-23.diff.gz              100%   12KB  11.7KB/s   00:00\n"
 "rcs_5.7-23_amd64.deb            100%  363KB 362.7KB/s   00:00\n"
 "rcs_5.7-23_amd64.changes        100% 1095     1.1KB/s   00:00\n"
-"$\n"
-
-#. type: Plain text
-#: ../scripts/dcmd.1:90
-#, no-wrap
-msgid ""
-"$ dcmd --diff --deb scp rcs_5.7-23_amd64.changes elegiac:/tmp\n"
-"rcs_5.7-23.diff.gz              100%   12KB  11.7KB/s   00:00\n"
-"rcs_5.7-23_amd64.deb            100%  363KB 362.7KB/s   00:00\n"
-"$\n"
-msgstr ""
-"$ dcmd --diff --deb scp rcs_5.7-23_amd64.changes elegiac:/tmp\n"
-"rcs_5.7-23.diff.gz              100%   12KB  11.7KB/s   00:00\n"
-"rcs_5.7-23_amd64.deb            100%  363KB 362.7KB/s   00:00\n"
 "$\n"
 
 #. type: Plain text
 #: ../scripts/dcmd.1:93
+#, no-wrap
+msgid ""
+"$ dcmd --diff --deb scp rcs_5.7-23_amd64.changes elegiac:/tmp\n"
+"rcs_5.7-23.diff.gz              100%   12KB  11.7KB/s   00:00\n"
+"rcs_5.7-23_amd64.deb            100%  363KB 362.7KB/s   00:00\n"
+"$\n"
+msgstr ""
+"$ dcmd --diff --deb scp rcs_5.7-23_amd64.changes elegiac:/tmp\n"
+"rcs_5.7-23.diff.gz              100%   12KB  11.7KB/s   00:00\n"
+"rcs_5.7-23_amd64.deb            100%  363KB 362.7KB/s   00:00\n"
+"$\n"
+
+#. type: Plain text
+#: ../scripts/dcmd.1:96
 msgid "Check the contents of a source package:"
 msgstr "den Inhalt eines Quellpakets prüfen:"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:100
+#: ../scripts/dcmd.1:103
 #, no-wrap
 msgid ""
 "$ dcmd md5sum rcs_5.7-23.dsc\n"
@@ -5688,7 +5702,7 @@ msgstr ""
 "$\n"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:105
+#: ../scripts/dcmd.1:108
 #, no-wrap
 msgid ""
 "$ dcmd --no-diff md5sum rcs_5.7-23.dsc\n"
@@ -5702,12 +5716,12 @@ msgstr ""
 "$\n"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:110
+#: ../scripts/dcmd.1:113
 msgid "B<dpkg-genchanges>(1), B<dpkg-source>(1)"
 msgstr "B<dpkg-genchanges>(1), B<dpkg-source>(1)"
 
 #. type: Plain text
-#: ../scripts/dcmd.1:112
+#: ../scripts/dcmd.1:115
 msgid ""
 "This program was written by Romain Francoise E<lt>rfrancoise@debian.orgE<gt> "
 "and is released under the GPL, version 2 or later."
