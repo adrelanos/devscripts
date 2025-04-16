@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.25.5\n"
-"POT-Creation-Date: 2025-04-16 09:26+0000\n"
+"POT-Creation-Date: 2025-04-16 10:13+0000\n"
 "PO-Revision-Date: 2025-03-09 20:04+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -222,7 +222,7 @@ msgstr ""
 #: ../scripts/git-deborig.pl:47 ../scripts/grep-excuses.1:14
 #: ../scripts/hardening-check.pl:613 ../scripts/list-unreleased.1:12
 #: ../scripts/ltnu.pod:27 ../scripts/manpage-alert.1:12
-#: ../scripts/mass-bug.pl:59 ../scripts/mk-build-deps.pl:44
+#: ../scripts/mass-bug.pl:63 ../scripts/mk-build-deps.pl:44
 #: ../scripts/mk-origtargz.pl:63 ../scripts/nmudiff.1:24
 #: ../scripts/origtargz.pl:100 ../scripts/plotchangelog.1:43
 #: ../scripts/pts-subscribe.1:18 ../scripts/rc-alert.1:17
@@ -577,7 +577,7 @@ msgstr ""
 #: ../scripts/getbuildlog.1:41 ../scripts/git-deborig.pl:83
 #: ../scripts/grep-excuses.1:63 ../scripts/hardening-check.pl:692
 #: ../scripts/list-unreleased.1:21 ../scripts/manpage-alert.1:28
-#: ../scripts/mass-bug.pl:567 ../scripts/mergechanges.1:28
+#: ../scripts/mass-bug.pl:596 ../scripts/mergechanges.1:28
 #: ../scripts/mk-build-deps.pl:141 ../scripts/mk-origtargz.pl:213
 #: ../scripts/namecheck.pl:24 ../scripts/nmudiff.1:125
 #: ../scripts/origtargz.pl:166 ../scripts/plotchangelog.1:126
@@ -1061,7 +1061,7 @@ msgstr ""
 "copy)."
 
 #. type: =item
-#: ../scripts/bts.pl:318 ../scripts/mass-bug.pl:112
+#: ../scripts/bts.pl:318 ../scripts/mass-bug.pl:116
 msgid "B<--sendmail=>I<SENDMAILCMD>"
 msgstr "B<--sendmail=>I<SENDMAILCMD>"
 
@@ -1421,7 +1421,7 @@ msgstr ""
 #: ../scripts/debclean.1:80 ../scripts/debdiff.1:166 ../scripts/debi.1:101
 #: ../scripts/debrelease.1:95 ../scripts/debsign.1:95 ../scripts/debuild.1:258
 #: ../scripts/dpkg-depcheck.1:92 ../scripts/dscverify.1:24
-#: ../scripts/grep-excuses.1:15 ../scripts/mass-bug.pl:121
+#: ../scripts/grep-excuses.1:15 ../scripts/mass-bug.pl:125
 #: ../scripts/nmudiff.1:72 ../scripts/rmadison.pl:346 ../scripts/uscan.pl:1620
 #: ../scripts/uupdate.1:56 ../scripts/who-uploads.1:41
 #, no-wrap
@@ -1433,7 +1433,7 @@ msgstr "B<--no-conf>, B<--noconf>"
 #: ../scripts/debclean.1:84 ../scripts/debdiff.1:170 ../scripts/debi.1:105
 #: ../scripts/debrelease.1:99 ../scripts/debsign.1:99 ../scripts/debuild.1:262
 #: ../scripts/dpkg-depcheck.1:96 ../scripts/dscverify.1:28
-#: ../scripts/grep-excuses.1:19 ../scripts/mass-bug.pl:123
+#: ../scripts/grep-excuses.1:19 ../scripts/mass-bug.pl:127
 #: ../scripts/nmudiff.1:76 ../scripts/uupdate.1:60 ../scripts/who-uploads.1:45
 msgid ""
 "Do not read any configuration files.  This can only be used as the first "
@@ -3024,7 +3024,7 @@ msgstr ""
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
 #: ../scripts/debsign.1:105 ../scripts/debuild.1:327 ../scripts/dget.pl:700
 #: ../scripts/dpkg-depcheck.1:102 ../scripts/dscverify.1:43
-#: ../scripts/grep-excuses.1:46 ../scripts/mass-bug.pl:141
+#: ../scripts/grep-excuses.1:46 ../scripts/mass-bug.pl:150
 #: ../scripts/nmudiff.1:92 ../scripts/plotchangelog.1:106
 #: ../scripts/pts-subscribe.1:42 ../scripts/rmadison.pl:355
 #: ../scripts/uupdate.1:107 ../scripts/who-uploads.1:51
@@ -3034,7 +3034,7 @@ msgstr "VARIÁVEIS DE CONFIGURAÇÃO"
 
 #. type: textblock
 #: ../scripts/bts.pl:4230 ../scripts/debcommit.pl:110
-#: ../scripts/mass-bug.pl:143
+#: ../scripts/mass-bug.pl:152
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
 "sourced by a shell in that order to set configuration variables.  Command "
@@ -3137,13 +3137,13 @@ msgstr ""
 "B<mutt>. O mesmo que a opção de linha de comandos B<--mailreader>."
 
 #. type: TP
-#: ../scripts/bts.pl:4272 ../scripts/mass-bug.pl:151 ../scripts/nmudiff.1:117
+#: ../scripts/bts.pl:4272 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:117
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4274 ../scripts/mass-bug.pl:153
+#: ../scripts/bts.pl:4274 ../scripts/mass-bug.pl:162
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of F</usr/"
 "sbin/sendmail>.  Same as the B<--sendmail> command line option."
@@ -3312,7 +3312,7 @@ msgstr "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 
 #. type: =head1
 #: ../scripts/bts.pl:4339 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
-#: ../scripts/mass-bug.pl:560 ../scripts/tagpending.pl:425
+#: ../scripts/mass-bug.pl:589 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "COPYRIGHT"
@@ -3329,7 +3329,7 @@ msgstr ""
 "<jdg@debian.org> e Copyright (C) 2007 Josh Triplett <josh@freedesktop.org>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4346 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:564
+#: ../scripts/bts.pl:4346 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -3592,7 +3592,7 @@ msgstr "Corre o modo de depuração"
 #. type: =item
 #: ../scripts/build-rdeps.pl:125 ../scripts/cowpoke.1:131
 #: ../scripts/debclean.1:87 ../scripts/diff2patches.1:22
-#: ../scripts/grep-excuses.1:23 ../scripts/mass-bug.pl:126
+#: ../scripts/grep-excuses.1:23 ../scripts/mass-bug.pl:135
 #: ../scripts/nmudiff.1:86 ../scripts/plotchangelog.1:92
 #: ../scripts/salsa.pl:544 ../scripts/uscan.pl:1840
 #, no-wrap
@@ -3612,7 +3612,7 @@ msgstr "Mostra informação de utilização."
 #: ../scripts/dep3changelog.1:19
 #: ../scripts/dep-14-convert-git-branch-names.1:45 ../scripts/diff2patches.1:25
 #: ../scripts/dscverify.1:40 ../scripts/grep-excuses.1:26
-#: ../scripts/mass-bug.pl:130 ../scripts/nmudiff.1:89
+#: ../scripts/mass-bug.pl:139 ../scripts/nmudiff.1:89
 #: ../scripts/plotchangelog.1:95 ../scripts/pts-subscribe.1:31
 #: ../scripts/rmadison.pl:342 ../scripts/uscan.pl:1844 ../scripts/uupdate.1:104
 #: ../scripts/who-uploads.1:48
@@ -3732,7 +3732,7 @@ msgstr ""
 "usar chroots, por exemplo."
 
 #. type: textblock
-#: ../scripts/chdist.pl:46 ../scripts/mass-bug.pl:128
+#: ../scripts/chdist.pl:46 ../scripts/mass-bug.pl:137
 msgid "Provide a usage message."
 msgstr "Fornece a mensagem de utilização."
 
@@ -3758,7 +3758,7 @@ msgstr "Escolhe a arquitectura (predefinição: `B<dpkg --print-architecture>`).
 
 #. type: textblock
 #: ../scripts/chdist.pl:58 ../scripts/deb-reversion.dbk:239
-#: ../scripts/mass-bug.pl:132 ../scripts/uscan.pl:1846
+#: ../scripts/mass-bug.pl:141 ../scripts/uscan.pl:1846
 msgid "Display version information."
 msgstr "Mostra informação da versão."
 
@@ -8089,7 +8089,7 @@ msgstr ""
 #. type: =head1
 #: ../scripts/debchange.1:472 ../scripts/dep3changelog.1:22
 #: ../doc/devscripts.7:16 ../doc/devscripts.7:20 ../scripts/ltnu.pod:68
-#: ../scripts/mass-bug.pl:136 ../scripts/mk-build-deps.pl:126
+#: ../scripts/mass-bug.pl:145 ../scripts/mk-build-deps.pl:126
 #, no-wrap
 msgid "ENVIRONMENT"
 msgstr "AMBIENTE"
@@ -9258,7 +9258,7 @@ msgstr ""
 "License, versão 2 ou posterior."
 
 #. type: textblock
-#: ../scripts/debcommit.pl:970 ../scripts/mass-bug.pl:569
+#: ../scripts/debcommit.pl:970 ../scripts/mass-bug.pl:598
 msgid "Joey Hess <joeyh@debian.org>"
 msgstr "Joey Hess <joeyh@debian.org>"
 
@@ -17799,6 +17799,14 @@ msgstr ""
 #. type: textblock
 #: ../scripts/mass-bug.pl:54
 msgid ""
+"If B<--include> has been passed, #INCLUDE# is replaced by the contents of "
+"the named file. This contents is also subject to text wrapping as described "
+"below."
+msgstr ""
+
+#. type: textblock
+#: ../scripts/mass-bug.pl:58
+msgid ""
 "Note that text in the template will be automatically word-wrapped to 70 "
 "columns, up to the start of a signature (indicated by S<'-- '> at the start "
 "of a line on its own). This is another reason to avoid including BTS pseudo-"
@@ -17810,7 +17818,7 @@ msgstr ""
 "BTS no seu modelo."
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:61
+#: ../scripts/mass-bug.pl:65
 msgid ""
 "B<mass-bug> examines the B<devscripts> configuration files as described "
 "below.  Command line options override the configuration file settings, "
@@ -17821,7 +17829,7 @@ msgstr ""
 "definições dos ficheiros de configuração."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:67
+#: ../scripts/mass-bug.pl:71
 msgid ""
 "B<--severity=>(B<wishlist>|B<minor>|B<normal>|B<important>|B<serious>|"
 "B<grave>|B<critical>)"
@@ -17830,7 +17838,7 @@ msgstr ""
 "B<grave>|B<critical>)"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:69
+#: ../scripts/mass-bug.pl:73
 msgid ""
 "Specify the severity with which bugs should be filed. Default is B<normal>."
 msgstr ""
@@ -17838,12 +17846,12 @@ msgstr ""
 "predefinição é B<normal>."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:72
+#: ../scripts/mass-bug.pl:76
 msgid "B<--display>"
 msgstr "B<--display>"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:74
+#: ../scripts/mass-bug.pl:78
 msgid ""
 "Fill out the templates for each package and display them all for "
 "verification. This is the default behavior."
@@ -17852,22 +17860,22 @@ msgstr ""
 "Este é o comportamento predefinido."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:77
+#: ../scripts/mass-bug.pl:81
 msgid "B<--send>"
 msgstr "B<--send>"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:79
+#: ../scripts/mass-bug.pl:83
 msgid "Actually send the bug reports."
 msgstr "Envia realmente os relatórios de bug."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:81
+#: ../scripts/mass-bug.pl:85
 msgid "B<--subject=\">I<bug subject>B<\">"
 msgstr "B<--subject=\">I<bug subject>B<\">"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:83
+#: ../scripts/mass-bug.pl:87
 msgid ""
 "Specify the subject of the bug report. The subject will be automatically "
 "prefixed with the name of the package that the bug is filed against."
@@ -17876,43 +17884,43 @@ msgstr ""
 "prefixado com o nome do pacote para o qual o bug é preenchido."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:86
+#: ../scripts/mass-bug.pl:90
 msgid "B<--tags>"
 msgstr "B<--tags>"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:88
+#: ../scripts/mass-bug.pl:92
 msgid "Set the BTS pseudo-header for tags."
 msgstr "Define o pseudo-cabeçalho BTS para etiquetas."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:90 ../scripts/salsa.pl:569
+#: ../scripts/mass-bug.pl:94 ../scripts/salsa.pl:569
 msgid "B<--user>"
 msgstr "B<--user>"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:92
+#: ../scripts/mass-bug.pl:96
 msgid "Set the BTS pseudo-header for a usertags' user."
 msgstr ""
 "Define o pseudo-cabeçalho BTS para as etiquetas-de-utilizador do utilizador.."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:94
+#: ../scripts/mass-bug.pl:98
 msgid "B<--usertags>"
 msgstr "B<--usertags>"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:96
+#: ../scripts/mass-bug.pl:100
 msgid "Set the BTS pseudo-header for usertags."
 msgstr "Define o pseudo-cabeçalho BTS para as etiquetas-de-utilizador."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:98
+#: ../scripts/mass-bug.pl:102
 msgid "B<--control=>I<COMMAND>"
 msgstr "B<--control=>I<COMMAND>"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:100
+#: ../scripts/mass-bug.pl:104
 msgid ""
 "Add a BTS control command. This option may be repeated to add multiple "
 "control commands. For example, if you are mass-bug-filing \"please stop "
@@ -17926,7 +17934,7 @@ msgstr ""
 "descontinuado, você pode usar:"
 
 #. type: verbatim
-#: ../scripts/mass-bug.pl:105
+#: ../scripts/mass-bug.pl:109
 #, no-wrap
 msgid ""
 "    mass-bug --control='block 123456 by -1' ...\n"
@@ -17936,12 +17944,12 @@ msgstr ""
 "\n"
 
 #. type: =item
-#: ../scripts/mass-bug.pl:107
+#: ../scripts/mass-bug.pl:111
 msgid "B<--source>"
 msgstr "B<--source>"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:109
+#: ../scripts/mass-bug.pl:113
 msgid ""
 "Specify that package names refer to source packages rather than binary "
 "packages."
@@ -17950,7 +17958,7 @@ msgstr ""
 "binários."
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:114
+#: ../scripts/mass-bug.pl:118
 msgid ""
 "Specify the B<sendmail> command.  The command will be split on white space "
 "and will not be passed to a shell.  Default is F</usr/sbin/sendmail>."
@@ -17960,17 +17968,31 @@ msgstr ""
 "sendmail>."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:117
+#: ../scripts/mass-bug.pl:121
 msgid "B<--no-wrap>"
 msgstr "B<--no-wrap>"
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:119
+#: ../scripts/mass-bug.pl:123
 msgid "Do not wrap the template to lines of 70 characters."
 msgstr "Não embrulha o modelo para linhas de 70 caracteres."
 
+#. type: =item
+#: ../scripts/mass-bug.pl:130
+#, fuzzy
+#| msgid "B<--mailreader=>I<READER>"
+msgid "B<--include=FILENAME>"
+msgstr "B<--mailreader=>I<READER>"
+
 #. type: textblock
-#: ../scripts/mass-bug.pl:138
+#: ../scripts/mass-bug.pl:132
+msgid ""
+"Include the contents of B<FILENAME> in the template, replacing the #INCLUDE$ "
+"placeholder. A %s in B<FILENAME> gets replaced by the current package name."
+msgstr ""
+
+#. type: textblock
+#: ../scripts/mass-bug.pl:147
 msgid ""
 "B<DEBEMAIL> and B<EMAIL> can be set in the environment to control the email "
 "address that the bugs are sent from."
@@ -17979,7 +18001,7 @@ msgstr ""
 "endereço de email do remetente dos bugs."
 
 #. type: textblock
-#: ../scripts/mass-bug.pl:562
+#: ../scripts/mass-bug.pl:591
 msgid "This program is Copyright (C) 2006 by Joey Hess <joeyh@debian.org>."
 msgstr "Este programa tem Copyright (C) 2006 de Joey Hess <joeyh@debian.org>."
 
