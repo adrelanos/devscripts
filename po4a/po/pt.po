@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.25.5\n"
-"POT-Creation-Date: 2025-03-31 08:26+0000\n"
+"POT-Creation-Date: 2025-04-16 07:47+0000\n"
 "PO-Revision-Date: 2025-03-09 20:04+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -27342,10 +27342,17 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:1289
+#, fuzzy
+#| msgid ""
+#| "If upstream forget to tag a release for instance here the C<1.2.3> "
+#| "version corresponding to commit "
+#| "C<0123456789abcdf01234567890abcef012345678>, you could download it, using "
+#| "the following combinaison of B<oversionmangle>, B<filenamemangle>, "
+#| "B<downloadurlmangle> options:"
 msgid ""
 "If upstream forget to tag a release for instance here the C<1.2.3> version "
 "corresponding to commit C<0123456789abcdf01234567890abcef012345678>, you "
-"could download it, using the following combinaison of B<oversionmangle>, "
+"could download it, using the following combination of B<oversionmangle>, "
 "B<filenamemangle>, B<downloadurlmangle> options:"
 msgstr ""
 "Se o autor se esquecer de etiquetar um lançamento por exemplo aqui a versão "
