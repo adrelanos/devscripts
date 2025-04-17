@@ -1,9 +1,30 @@
-devscripts (2.25.10) UNRELEASED; urgency=medium
+devscripts (2.25.10) unstable; urgency=medium
 
-  * Start 2.25.10 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Otto Kekäläinen ]
+  * New script: deb-check-file-conflicts.
+  * Update debsign example to a package that does not depend on Python 2.
+  * Apply 'wrap-and-sort -ast'.
+  * Fix misc typos.
 
- -- Holger Levsen <holger@debian.org>  Sat, 12 Apr 2025 16:03:46 +0200
+  [ Johannes Schauer Marin Rodrigues ]
+  * debbisect: do not error out if no packages changed from one timestamp to
+    the other.
+
+  [ Antonio Terceiro ]
+  * mass-bug: add option to include external files in the bug template.
+
+  [ Philip Rinn ]
+  * dcmd: document --buildinfo option. Closes: #895346.
+
+  [ Niels Thykier ]
+  * nmudiff: Support `--mua` commands (like `thunderbird`).
+
+  [ Holger Levsen ]
+  * README.md: shorten lines which cause too wide package descriptions. Thanks
+    lintian.
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Thu, 17 Apr 2025 10:40:41 +0200
 
 devscripts (2.25.9) unstable; urgency=medium
 
