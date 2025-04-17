@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-04-16 15:41+0000\n"
+"POT-Creation-Date: 2025-04-17 08:39+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -470,7 +470,7 @@ msgstr ""
 #: ../scripts/git-deborig.pl:79 ../scripts/grep-excuses.1:61
 #: ../scripts/hardening-check.pl:704 ../scripts/list-unreleased.1:19
 #: ../scripts/ltnu.pod:105 ../scripts/mk-origtargz.pl:209
-#: ../scripts/nmudiff.1:121 ../scripts/origtargz.pl:162
+#: ../scripts/nmudiff.1:127 ../scripts/origtargz.pl:162
 #: ../scripts/plotchangelog.1:124 ../scripts/pts-subscribe.1:51
 #: ../scripts/rc-alert.1:121 ../scripts/rmadison.pl:404 ../scripts/sadt.pod:74
 #: ../scripts/salsa.pl:1093 ../scripts/tagpending.pl:149
@@ -518,7 +518,7 @@ msgstr ""
 #: ../scripts/list-unreleased.1:21 ../scripts/manpage-alert.1:28
 #: ../scripts/mass-bug.pl:596 ../scripts/mergechanges.1:28
 #: ../scripts/mk-build-deps.pl:141 ../scripts/mk-origtargz.pl:213
-#: ../scripts/namecheck.pl:24 ../scripts/nmudiff.1:125
+#: ../scripts/namecheck.pl:24 ../scripts/nmudiff.1:131
 #: ../scripts/origtargz.pl:166 ../scripts/plotchangelog.1:126
 #: ../scripts/pts-subscribe.1:56 ../scripts/rc-alert.1:125
 #: ../scripts/rmadison.pl:408 ../scripts/salsa.pl:1097 ../scripts/svnpath.pl:96
@@ -1191,7 +1191,7 @@ msgstr ""
 #: ../scripts/debrelease.1:95 ../scripts/debsign.1:95 ../scripts/debuild.1:258
 #: ../scripts/dpkg-depcheck.1:92 ../scripts/dscverify.1:24
 #: ../scripts/grep-excuses.1:15 ../scripts/mass-bug.pl:125
-#: ../scripts/nmudiff.1:72 ../scripts/rmadison.pl:346 ../scripts/uscan.pl:1620
+#: ../scripts/nmudiff.1:78 ../scripts/rmadison.pl:346 ../scripts/uscan.pl:1620
 #: ../scripts/uupdate.1:56 ../scripts/who-uploads.1:41
 #, no-wrap
 msgid "B<--no-conf>, B<--noconf>"
@@ -1203,7 +1203,7 @@ msgstr ""
 #: ../scripts/debrelease.1:99 ../scripts/debsign.1:99 ../scripts/debuild.1:262
 #: ../scripts/dpkg-depcheck.1:96 ../scripts/dscverify.1:28
 #: ../scripts/grep-excuses.1:19 ../scripts/mass-bug.pl:127
-#: ../scripts/nmudiff.1:76 ../scripts/uupdate.1:60 ../scripts/who-uploads.1:45
+#: ../scripts/nmudiff.1:82 ../scripts/uupdate.1:60 ../scripts/who-uploads.1:45
 msgid ""
 "Do not read any configuration files.  This can only be used as the first "
 "option given on the command-line."
@@ -2515,7 +2515,7 @@ msgstr ""
 #: ../scripts/debsign.1:105 ../scripts/debuild.1:327 ../scripts/dget.pl:700
 #: ../scripts/dpkg-depcheck.1:102 ../scripts/dscverify.1:43
 #: ../scripts/grep-excuses.1:46 ../scripts/mass-bug.pl:150
-#: ../scripts/nmudiff.1:92 ../scripts/plotchangelog.1:106
+#: ../scripts/nmudiff.1:98 ../scripts/plotchangelog.1:106
 #: ../scripts/pts-subscribe.1:42 ../scripts/rmadison.pl:355
 #: ../scripts/uupdate.1:107 ../scripts/who-uploads.1:51
 #, no-wrap
@@ -2603,7 +2603,7 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: ../scripts/bts.pl:4272 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:117
+#: ../scripts/bts.pl:4272 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr ""
@@ -2986,7 +2986,7 @@ msgstr ""
 #: ../scripts/build-rdeps.pl:125 ../scripts/cowpoke.1:131
 #: ../scripts/debclean.1:87 ../scripts/diff2patches.1:22
 #: ../scripts/grep-excuses.1:23 ../scripts/mass-bug.pl:135
-#: ../scripts/nmudiff.1:86 ../scripts/plotchangelog.1:92
+#: ../scripts/nmudiff.1:92 ../scripts/plotchangelog.1:92
 #: ../scripts/salsa.pl:544 ../scripts/uscan.pl:1840
 #, no-wrap
 msgid "B<--help>"
@@ -3005,7 +3005,7 @@ msgstr ""
 #: ../scripts/dep3changelog.1:19
 #: ../scripts/dep-14-convert-git-branch-names.1:45 ../scripts/diff2patches.1:25
 #: ../scripts/dscverify.1:40 ../scripts/grep-excuses.1:26
-#: ../scripts/mass-bug.pl:139 ../scripts/nmudiff.1:89
+#: ../scripts/mass-bug.pl:139 ../scripts/nmudiff.1:95
 #: ../scripts/plotchangelog.1:95 ../scripts/pts-subscribe.1:31
 #: ../scripts/rmadison.pl:342 ../scripts/uscan.pl:1844 ../scripts/uupdate.1:104
 #: ../scripts/who-uploads.1:48
@@ -5621,7 +5621,7 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debc.1:108 ../scripts/debchange.1:415 ../scripts/debclean.1:99
 #: ../scripts/debi.1:114 ../scripts/debrelease.1:111 ../scripts/debrsign.1:63
-#: ../scripts/debsign.1:111 ../scripts/nmudiff.1:98
+#: ../scripts/debsign.1:111 ../scripts/nmudiff.1:104
 #: ../scripts/pts-subscribe.1:48 ../scripts/uupdate.1:113
 #: ../scripts/who-uploads.1:57
 msgid ""
@@ -6489,7 +6489,7 @@ msgstr ""
 #: ../scripts/debchange.1:406 ../scripts/debclean.1:90
 #: ../scripts/debrelease.1:102 ../scripts/debsign.1:102
 #: ../scripts/dep3changelog.1:19 ../scripts/dscverify.1:40
-#: ../scripts/nmudiff.1:89 ../scripts/pts-subscribe.1:31
+#: ../scripts/nmudiff.1:95 ../scripts/pts-subscribe.1:31
 #: ../scripts/uupdate.1:104 ../scripts/who-uploads.1:48
 msgid "Display a help message and exit successfully."
 msgstr ""
@@ -6498,7 +6498,7 @@ msgstr ""
 #: ../scripts/debchange.1:409 ../scripts/debclean.1:93
 #: ../scripts/debrelease.1:105 ../scripts/debsign.1:105
 #: ../scripts/dep3changelog.1:22 ../scripts/dscverify.1:43
-#: ../scripts/nmudiff.1:92 ../scripts/pts-subscribe.1:34
+#: ../scripts/nmudiff.1:98 ../scripts/pts-subscribe.1:34
 #: ../scripts/uupdate.1:107 ../scripts/who-uploads.1:51
 msgid "Display version and copyright information and exit successfully."
 msgstr ""
@@ -15500,11 +15500,26 @@ msgstr ""
 #. type: TP
 #: ../scripts/nmudiff.1:44
 #, no-wrap
+msgid "B<--mua> I<MUACMD>"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/nmudiff.1:50
+msgid ""
+"Use the given command as a mail user agent (MUA). The command will be split "
+"on white space and will be interpreted by the shell. The command will be "
+"given a I<mailto:> URL as first argument. The B<thunderbird> is a known "
+"example of a program that is compatible with this option."
+msgstr ""
+
+#. type: TP
+#: ../scripts/nmudiff.1:50
+#, no-wrap
 msgid "B<--sendmail> I<SENDMAILCMD>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:54
+#: ../scripts/nmudiff.1:60
 msgid ""
 "Specify the B<sendmail> command.  The command will be split on white space "
 "and will be interpreted by the shell.  Default is I</usr/sbin/sendmail>.  "
@@ -15516,13 +15531,13 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: ../scripts/nmudiff.1:54
+#: ../scripts/nmudiff.1:60
 #, no-wrap
 msgid "B<--from> I<EMAIL>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:62
+#: ../scripts/nmudiff.1:68
 msgid ""
 "If using the B<sendmail> (B<--no-mutt>) option, then the email to the BTS "
 "will be sent using the name and address in the environment variables "
@@ -15533,13 +15548,13 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: ../scripts/nmudiff.1:62
+#: ../scripts/nmudiff.1:68
 #, no-wrap
 msgid "B<--delay> I<DELAY>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:69
+#: ../scripts/nmudiff.1:75
 msgid ""
 "Indicate in the generated mail that the NMU has been uploaded to the DELAYED "
 "queue, with a delay of I<DELAY> days.  The default value is I<XX> which adds "
@@ -15549,59 +15564,59 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: ../scripts/nmudiff.1:69
+#: ../scripts/nmudiff.1:75
 #, no-wrap
 msgid "B<--no-delay>, B<--nodelay>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:72
+#: ../scripts/nmudiff.1:78
 msgid "Equivalent to B<--delay 0>."
 msgstr ""
 
 #. type: TP
-#: ../scripts/nmudiff.1:76
+#: ../scripts/nmudiff.1:82
 #, no-wrap
 msgid "B<--no-pending>, B<--nopending>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:79
+#: ../scripts/nmudiff.1:85
 msgid "Do not add the I<pending> tag."
 msgstr ""
 
 #. type: TP
-#: ../scripts/nmudiff.1:79
+#: ../scripts/nmudiff.1:85
 #, no-wrap
 msgid "B<--non-dd>, B<--nondd>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:82
+#: ../scripts/nmudiff.1:88
 msgid "Mention in the email that you require sponsorship."
 msgstr ""
 
 #. type: TP
-#: ../scripts/nmudiff.1:82
+#: ../scripts/nmudiff.1:88
 #, no-wrap
 msgid "B<--template> I<TEMPLATEFILE>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:86
+#: ../scripts/nmudiff.1:92
 msgid ""
 "Use content of TEMPLATEFILE for message body instead of default template.  "
 "If TEMPLATEFILE does not exist, default template is applied."
 msgstr ""
 
 #. type: TP
-#: ../scripts/nmudiff.1:98
+#: ../scripts/nmudiff.1:104
 #, no-wrap
 msgid "B<NMUDIFF_DELAY>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:104
+#: ../scripts/nmudiff.1:110
 msgid ""
 "If this is set to a number, e-mails generated by B<nmudiff> will by default "
 "mention an upload to the DELAYED queue, delayed for the specified number of "
@@ -15609,26 +15624,26 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: ../scripts/nmudiff.1:104
+#: ../scripts/nmudiff.1:110
 #, no-wrap
 msgid "B<NMUDIFF_MUTT>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:109
+#: ../scripts/nmudiff.1:115
 msgid ""
 "Can be I<yes> (default) or I<no>, and specifies whether to use B<mutt> (or "
 "B<neomutt>) to compose and send the message or not, as described above."
 msgstr ""
 
 #. type: TP
-#: ../scripts/nmudiff.1:109
+#: ../scripts/nmudiff.1:115
 #, no-wrap
 msgid "B<NMUDIFF_NEWREPORT>"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:117
+#: ../scripts/nmudiff.1:123
 msgid ""
 "This option controls whether a new bug report is made, or whether the diff "
 "is sent to the bugs closed by this NMU.  Can be I<maybe> (default), which "
@@ -15639,19 +15654,19 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:121
+#: ../scripts/nmudiff.1:127
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of "
 "I</usr/sbin/sendmail>.  Same as the B<--sendmail> command line option."
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:125
+#: ../scripts/nmudiff.1:131
 msgid "B<debdiff>(1), B<sensible-editor>(1), B<devscripts.conf>(5)"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/nmudiff.1:129
+#: ../scripts/nmudiff.1:135
 msgid ""
 "B<nmudiff> was written and is copyright 2006 by Steinar H. Gunderson and "
 "modified by Julian Gilbey E<lt>jdg@debian.orgE<gt>.  The software may be "
