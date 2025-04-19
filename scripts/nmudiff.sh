@@ -406,8 +406,8 @@ elif [ "$NMUDIFF_NONDD" = "yes" ]; then
 elif [ "$NMUDIFF_DELAY" = "0" ]; then
     BODY="$(printf "%s\n\n%s\n%s\n\n%s" \
 "Dear maintainer," \
-"I've prepared an NMU for $SOURCE (versioned as $VERSION). The diff" \
-"is attached to this message." \
+"I've uploaded an NMU for $SOURCE (versioned as $VERSION)." \
+"The diff is attached to this message." \
 "Regards.")"
 else
     BODY="$(printf "%s\n\n%s\n%s\n%s\n\n%s" \
