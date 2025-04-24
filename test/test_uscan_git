@@ -193,13 +193,13 @@ testGitUpstreamIgnoreExclusions() {
 }
 
 testGitSignedTagWithDestDir() {
-    DESTDIR=$TEMP_PKG_DIR/destdir
-    mkdir -p $DESTDIR
+    local destdir=$TEMP_PKG_DIR/destdir
+    mkdir -p $destdir
     helperLaunch "pgpmode=gittag" "" "--destdir $TEMP_PKG_DIR/destdir"
     local tarball=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$DESTDIR/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball is not created' "[ -f '$DESTDIR/$tarball' ]"
-    assertTrue 'pristine tarball is a symlink' "[ -L '$DESTDIR/$tarball' ]"
+    assertTrue 'downloaded tarfile not present' "[ -f '$destdir/${PKG}-2.0.tar.xz' ]"
+    assertTrue 'pristine tarball is not created' "[ -f '$destdir/$tarball' ]"
+    assertTrue 'pristine tarball is a symlink' "[ -L '$destdir/$tarball' ]"
     cleanup
 }
 
