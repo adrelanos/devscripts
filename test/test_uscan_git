@@ -112,7 +112,7 @@ makeDebianDirHead() {
     makeDebianDir "$WATCHARGS"
     cat <<END > "$TEMP_PKG_DIR/$PKG/debian/watch"
 version=4
-opts="mode=git,pretty=0.0+git%cd.%h" \
+opts="mode=git,$WATCHARGS,pretty=0.0+git%cd.%h" \
 file:///$TEMP_PKG_DIR/repo HEAD
 END
 }
