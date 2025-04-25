@@ -443,7 +443,7 @@ EOF
                     $self->downloader->pasv(1);
                 } elsif ($opt =~ /^\s*active\s*$/
                     or $opt =~ /^\s*nopasv\s*$/
-                    or $opt =~ /^s*nopassive\s*$/) {
+                    or $opt =~ /^\s*nopassive\s*$/) {
                     $self->downloader->pasv(0);
                 }
 
