@@ -233,7 +233,7 @@ Options:
          (default: changelog)
   --date <date>
          Use the specified date in the changelog entry being edited.
-         The date should be in RFC 5322 format.
+         The date must be in RFC 5322 format, i.e. as produced by \'date -R\'.
   --help, -h
          Display this help message and exit
   --version
