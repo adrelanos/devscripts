@@ -184,7 +184,7 @@ And now, in alphabetical order, the scripts:
   [patchutils]
 
 - dscverify: check the signature and MD5 sums of a dsc file against the most
-  current Debian keyring on your system. [gnupg, debian-keyring]
+  current Debian keyring on your system. [gnupg, debian-keyring, debian-tag2upload-keyring]
 
 - edit-patch: add/edit a patch for a source package and commit the changes.
   [quilt]
