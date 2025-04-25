@@ -203,9 +203,9 @@ testGitUpstreamIgnoreExclusions() {
 }
 
 testGitSignedTagWithDestDir() {
+    helperLaunch "pgpmode=gittag"
     local destdir=$TEMP_PKG_DIR/destdir
     mkdir -p $destdir
-    helperLaunch "pgpmode=gittag"
     runTest "--destdir $TEMP_PKG_DIR/destdir"
     local tarball=${PKG}_2.0.orig.tar.xz
     assertTrue 'downloaded tarfile not present' "[ -f '$destdir/${PKG}-2.0.tar.xz' ]"
