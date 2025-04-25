@@ -5,9 +5,9 @@
 # Américo Monteiro <a_monteiro@gmx.com>, 2020 - 2025.
 msgid ""
 msgstr ""
-"Project-Id-Version: devscripts 2.25.5\n"
-"POT-Creation-Date: 2025-04-25 07:58+0000\n"
-"PO-Revision-Date: 2025-03-09 20:04+0000\n"
+"Project-Id-Version: devscripts 2.25.10n"
+"POT-Creation-Date: 2025-04-17 08:39+0000\n"
+"PO-Revision-Date: 2025-04-20 18:26+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
 "Language: pt\n"
@@ -870,10 +870,12 @@ msgstr ""
 #: ../scripts/bts.pl:243
 #, no-wrap
 msgid ""
-" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\"\n"
+" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo"
+" option\"\n"
 "\n"
 msgstr ""
-" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\"\n"
+" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo"
+" option\"\n"
 "\n"
 
 #. type: textblock
@@ -4713,7 +4715,6 @@ msgstr "B<SIGN_KEYID>"
 
 #. type: Plain text
 #: ../scripts/cowpoke.1:194
-#, fuzzy
 #| msgid ""
 #| "If this option is set, it is expected to contain the gpg key ID to pass "
 #| "to B<debsign>(1) if the packages are to be remotely signed.  You will be "
@@ -4732,14 +4733,14 @@ msgid ""
 "specific basis using the I<arch>B<_>I<dist>B<_SIGN_KEYID> option described "
 "below, or per-invocation with the B<--sign> command line option."
 msgstr ""
-"Se esta opção estiver definida, espera-se que contenha o ID de chave gpg a "
-"passar ao B<debsign>(1) se os pacotes devem ser assinados remotamente. Ser-"
-"lhe-a pedido para confirmar se deseja assinar os pacotes após todas as "
-"compilações estarem completas. Se esta opção não estiver definida ou for uma "
-"string vazia, não será feito nenhuma tentativa de assinar pacotes. Pode ser "
-"sobreposta numa base especifica I<arch> e I<dist> usando a opção "
-"I<arch>B<_>I<dist>B<_SIGN_KEYID> descrita abaixo, ou por-invocação com a "
-"opção de linha de comandos B<--sign>."
+"Se esta opção estiver definida, espera-se que contenha o ID de chave "
+"OpenPGP a passar ao B<debsign>(1) se os pacotes devem ser assinados "
+"remotamente. Ser-lhe-a pedido para confirmar se deseja assinar os pacotes "
+"após todas as compilações estarem completas. Se esta opção não estiver "
+"definida ou for uma string vazia, não será feito nenhuma tentativa de "
+"assinar pacotes. Pode ser sobreposta numa base especifica I<arch> e I<dist> "
+"usando a opção I<arch>B<_>I<dist>B<_SIGN_KEYID> descrita abaixo, ou "
+"por-invocação com a opção de linha de comandos B<--sign>."
 
 #. type: TP
 #: ../scripts/cowpoke.1:195
@@ -4983,8 +4984,12 @@ msgstr "Matrizes bash são inicializadas usando o seguinte formato:"
 #. type: Plain text
 #: ../scripts/cowpoke.1:292
 #, no-wrap
-msgid "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
-msgstr "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
+msgid ""
+"    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc."
+" etc.\" )\n"
+msgstr ""
+"    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc."
+" etc.\" )\n"
 
 #. type: TP
 #: ../scripts/cowpoke.1:293
@@ -5314,17 +5319,16 @@ msgstr "Seleciona o ficheiro I<.dsc>."
 
 #. type: TP
 #: ../scripts/dcmd.1:22
-#, fuzzy, no-wrap
+#, no-wrap
 #| msgid "B<--build>"
 msgid "B<--buildinfo>"
-msgstr "B<--build>"
+msgstr "B<--buildinfo>"
 
 #. type: Plain text
 #: ../scripts/dcmd.1:25
-#, fuzzy
 #| msgid "Select the I<.dsc> file."
 msgid "Select the I<.buildinfo> file."
-msgstr "Seleciona o ficheiro I<.dsc>."
+msgstr "Seleciona o ficheiro I<.buildinfo>."
 
 #. type: TP
 #: ../scripts/dcmd.1:25
@@ -6199,8 +6203,12 @@ msgstr "apptainer sif list image.sif"
 #. type: TP
 #: ../scripts/deb2apptainer.1:94
 #, no-wrap
-msgid "Create a Singularity/Apptainer container with package \\f[I]x11-apps\\f[R] in directory \\f[I]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
-msgstr "Cria um contentor Singularity/Apptainer com o pacote \\f[I]x11-apps\\f[R] no directório \\f[I]/tmp/xeyes\\f[R], e lança \\f[I]xeyes\\f[R]:\\fR"
+msgid ""
+"Create a Singularity/Apptainer container with package \\f[I]x11-apps\\f[R] in"
+" directory \\f[I]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
+msgstr ""
+"Cria um contentor Singularity/Apptainer com o pacote \\f[I]x11-apps\\f[R] no"
+" directório \\f[I]/tmp/xeyes\\f[R], e lança \\f[I]xeyes\\f[R]:\\fR"
 
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:98
@@ -6224,8 +6232,12 @@ msgstr ""
 #. type: TP
 #: ../scripts/deb2apptainer.1:105
 #, no-wrap
-msgid "Create a Singularity/Apptainer container with \\f[I]x11-apps\\f[R] and \\f[I]meshlab\\fR"
-msgstr "Cria um contentor Singularity/Apptainer com \\f[I]x11-apps\\f[R] e \\f[I]meshlab\\fR"
+msgid ""
+"Create a Singularity/Apptainer container with \\f[I]x11-apps\\f[R] and"
+" \\f[I]meshlab\\fR"
+msgstr ""
+"Cria um contentor Singularity/Apptainer com \\f[I]x11-apps\\f[R] e"
+" \\f[I]meshlab\\fR"
 
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:108
@@ -6235,8 +6247,12 @@ msgstr "deb2apptainer x11-apps meshlab"
 #. type: TP
 #: ../scripts/deb2apptainer.1:108
 #, no-wrap
-msgid "Create a Singularity/Apptainer container making sure software channels are active:"
-msgstr "Cria um contentor Singularity/Apptainer certificando que os canais de software estão ativos:"
+msgid ""
+"Create a Singularity/Apptainer container making sure software channels are"
+" active:"
+msgstr ""
+"Cria um contentor Singularity/Apptainer certificando que os canais de"
+" software estão ativos:"
 
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:113 ../scripts/deb2docker.1:101
@@ -6255,8 +6271,12 @@ msgstr "deb2apptainer -p pre.sh x11-apps"
 #. type: TP
 #: ../scripts/deb2apptainer.1:115
 #, no-wrap
-msgid "Create a Singularity/Apptainer container based on specific Debian version, and make use of the GPU:"
-msgstr "Cria um contentor Singularity/Apptainer baseado em versão Debian específica, e faz uso da GPU:"
+msgid ""
+"Create a Singularity/Apptainer container based on specific Debian version,"
+" and make use of the GPU:"
+msgstr ""
+"Cria um contentor Singularity/Apptainer baseado em versão Debian específica,"
+" e faz uso da GPU:"
 
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:120
@@ -6362,8 +6382,12 @@ msgstr "DIR/Dockerfile"
 #. type: TP
 #: ../scripts/deb2docker.1:65
 #, no-wrap
-msgid "You need of course to have Docker installed and be part of the \\f[I]docker\\f[R] group:\\fR"
-msgstr "Claro que você precisa ter o Docker instalado e fazer parte do grupo \\f[I]docker\\f[R] :\\fR"
+msgid ""
+"You need of course to have Docker installed and be part of the"
+" \\f[I]docker\\f[R] group:\\fR"
+msgstr ""
+"Claro que você precisa ter o Docker instalado e fazer parte do grupo"
+" \\f[I]docker\\f[R] :\\fR"
 
 #. type: Plain text
 #: ../scripts/deb2docker.1:69
@@ -6403,8 +6427,12 @@ msgstr ""
 #. type: TP
 #: ../scripts/deb2docker.1:82
 #, no-wrap
-msgid "Create a Docker container with package \\f[I]x11-apps\\f[R] in directory \\f[I]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
-msgstr "Cria um contentor Docker com o pacote \\f[I]x11-apps\\f[R] no directório \\f[I]/tmp/xeyes\\f[R], e lança \\f[I]xeyes\\f[R]:\\fR"
+msgid ""
+"Create a Docker container with package \\f[I]x11-apps\\f[R] in directory"
+" \\f[I]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
+msgstr ""
+"Cria um contentor Docker com o pacote \\f[I]x11-apps\\f[R] no directório"
+" \\f[I]/tmp/xeyes\\f[R], e lança \\f[I]xeyes\\f[R]:\\fR"
 
 #. type: Plain text
 #: ../scripts/deb2docker.1:86
@@ -6414,7 +6442,8 @@ msgstr "deb2docker -o /tmp/xeyes x11-apps"
 #. type: TP
 #: ../scripts/deb2docker.1:93
 #, no-wrap
-msgid "Create a Docker container with \\f[I]x11-apps\\f[R] and \\f[I]meshlab\\fR"
+msgid ""
+"Create a Docker container with \\f[I]x11-apps\\f[R] and \\f[I]meshlab\\fR"
 msgstr "Cria um contentor Docker com \\f[I]x11-apps\\f[R] e \\f[I]meshlab\\fR"
 
 #. type: Plain text
@@ -6426,7 +6455,8 @@ msgstr "deb2docker x11-apps meshlab"
 #: ../scripts/deb2docker.1:96
 #, no-wrap
 msgid "Create a Docker container making sure software channels are active:"
-msgstr "Cria um contentor Docker certificando que os canais de software estão ativos:"
+msgstr ""
+"Cria um contentor Docker certificando que os canais de software estão ativos:"
 
 #. type: Plain text
 #: ../scripts/deb2docker.1:103
@@ -7490,7 +7520,8 @@ msgstr "B<--local>, B<-l>I<suffix>"
 #: ../scripts/debchange.1:272
 #, no-wrap
 msgid " Add a suffix to the Debian version number for a local build.\n"
-msgstr " Adiciona um sufixo ao número de versão Debian para uma compilação local.\n"
+msgstr ""
+" Adiciona um sufixo ao número de versão Debian para uma compilação local.\n"
 
 #. type: TP
 #: ../scripts/debchange.1:272
@@ -7871,25 +7902,23 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/debchange.1:399
-#, fuzzy, no-wrap
+#, no-wrap
 #| msgid "B<--nodate>, B<--no-date>"
 msgid "B<--date> I<date>"
-msgstr "B<--nodate>, B<--no-date>"
+msgstr "B<--date> I<data>"
 
 #. type: Plain text
 #: ../scripts/debchange.1:403
-#, fuzzy
 #| msgid ""
 #| "Use the specified urgency in the changelog entry being edited, instead of "
 #| "using the default \"B<medium>\" for new entries or the existing value for "
 #| "existing entries."
 msgid ""
-"Use the specified date in the changelog entry being edited.  The date must "
-"be in RFC 5322 format, i.e. as produced by I<date -R>."
+"Use the specified date in the changelog entry being edited.  The date should "
+"be in RFC 5322 format."
 msgstr ""
-"Usa a urgência especificada na entrada de changelog a ser editada, em vez de "
-"usar a predefinição \"B<medium>\" para novas entradas ou o valor existente "
-"para entradas existentes."
+"Usa a data especificada na entrada changelog a ser editada.  A data deve "
+"estar no formato RFC 5322."
 
 #. type: Plain text
 #: ../scripts/debchange.1:406 ../scripts/debclean.1:90
@@ -9021,7 +9050,6 @@ msgstr "B<--sign-commit>, B<--no-sign-commit>"
 
 #. type: textblock
 #: ../scripts/debcommit.pl:87
-#, fuzzy
 #| msgid ""
 #| "If this option is set, then the commits that debcommit creates will be "
 #| "signed using gnupg. Currently this is only supported by git, hg, and bzr."
@@ -9030,7 +9058,7 @@ msgid ""
 "OpenPGP signed. Currently this is only supported by git, hg, and bzr."
 msgstr ""
 "Se esta opção estiver definida, então os envios que o debcommit cria serão "
-"assinados usando gnupg. Actualmente isto só é suportado por git, hg, e bzr."
+"assinados  com OpenPGP. Actualmente isto só é suportado por git, hg, e bzr."
 
 #. type: =item
 #: ../scripts/debcommit.pl:90
@@ -9039,7 +9067,6 @@ msgstr "B<--sign-tags>, B<--no-sign-tags>"
 
 #. type: textblock
 #: ../scripts/debcommit.pl:92
-#, fuzzy
 #| msgid ""
 #| "If this option is set, then tags that debcommit creates will be signed "
 #| "using gnupg. Currently this is only supported by git."
@@ -9048,7 +9075,7 @@ msgid ""
 "signed. Currently this is only supported by git."
 msgstr ""
 "Se esta opção estiver definida, então as etiquetas que o debcommit cria "
-"serão assinadas usando gnupg. Actualmente isto só é suportado por git."
+"serão assinadas com OpenPGP. Actualmente isto só é suportado por git."
 
 #. type: =item
 #: ../scripts/debcommit.pl:95
@@ -12069,7 +12096,6 @@ msgstr ""
 
 #. type: Plain text
 #: ../scripts/debsign.1:143
-#, fuzzy
 #| msgid ""
 #| "B<debrsign>(1), B<debuild>(1), B<dpkg-architecture>(1), B<dpkg-"
 #| "buildpackage>(1), B<gpg>(1), B<gpg2>(1), B<md5sum>(1), B<sha1sum>(1), "
@@ -12080,8 +12106,8 @@ msgid ""
 "B<scp>(1), B<devscripts.conf>(5)"
 msgstr ""
 "B<debrsign>(1), B<debuild>(1), B<dpkg-architecture>(1), B<dpkg-"
-"buildpackage>(1), B<gpg>(1), B<gpg2>(1), B<md5sum>(1), B<sha1sum>(1), "
-"B<sha256sum>(1), B<scp>(1), B<devscripts.conf>(5)"
+"buildpackage>(1), B<gpg>(1), B<md5sum>(1), B<sha1sum>(1), B<sha256sum>(1), "
+"B<scp>(1), B<devscripts.conf>(5)"
 
 #. type: TH
 #: ../scripts/debsnap.1:2
@@ -12427,8 +12453,12 @@ msgstr ""
 #. type: TP
 #: ../scripts/debsnap.1:126
 #, no-wrap
-msgid "B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
-msgstr "B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
+msgid ""
+"B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a"
+" $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
+msgstr ""
+"B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a"
+" $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
 
 #. type: Plain text
 #: ../scripts/debsnap.1:129
@@ -13422,8 +13452,12 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debuild.1:373
 #, no-wrap
-msgid "DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -sa\"\n"
-msgstr "DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -sa\"\n"
+msgid ""
+"DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>'"
+" -sa\"\n"
+msgstr ""
+"DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>'"
+" -sa\"\n"
 
 #. type: Plain text
 #: ../scripts/debuild.1:378
@@ -13671,7 +13705,7 @@ msgstr "B<debchange>(1)"
 #: ../scripts/dep-14-convert-git-branch-names.1:1
 #, no-wrap
 msgid "DEP-14-CONVERT-GIT-BRANCH-NAMES"
-msgstr ""
+msgstr "DEP-14-CONVERT-GIT-BRANCH-NAMES"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:4
@@ -13679,6 +13713,8 @@ msgid ""
 "dep-14-convert-git-branch-names - Convert git repository branch names to "
 "follow DEP-14."
 msgstr ""
+"dep-14-convert-git-branch-names - Converte nomes de ramos de repositório "
+"git para seguirem DEP-14."
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:9
@@ -13688,6 +13724,11 @@ msgid ""
 "repository to rename the branches and to update the default git branch. It "
 "also prints commands to create a gbp.conf with matching branch names."
 msgstr ""
+"Esta ferramenta de ajuda assiste no renomear de nomes de ramos ao escrever "
+"os comandos git necessários para repositório local e comandos salsa para "
+"repositórios remotos para renomear os ramos e para actualizar o ramo git "
+"predefinido. Também escreve os comandos para criar um gbp.conf com "
+"nomes de ramos correspondentes."
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:12
@@ -13695,6 +13736,9 @@ msgid ""
 "As this script does not actually modify anything, so feel free to run this "
 "script in any Debian packaging repository to see what it outputs."
 msgstr ""
+"Como este script na realidade não modifica nada, esteja à vontade de "
+"correr este script em qualquer repositório de empacotamento Debian para "
+"ver quais os seus resultados."
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:17
@@ -13705,6 +13749,11 @@ msgid ""
 "development branch names as upstream projects typically do may lead into "
 "branch name conflicts."
 msgstr ""
+"O renomear e necessário pois git predefine 'main' como o nome de ramo. "
+"Anteriormente git usada 'master', e o git-buildpackage ainda usava 'master' "
+"como nome de ramo. Isto não é ideal para empacotamento Debian, pois usar "
+"o mesmo nome de ramo de desenvolvimento predefinido que os projetos de "
+"autor pode tipicamente levar a conflitos com nomes de ramos."
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:20
@@ -13712,6 +13761,8 @@ msgid ""
 "The DEP-14 (https://dep-team.pages.debian.net/deps/dep14/, status: "
 "candidate)  states:"
 msgstr ""
+"O DEP-14 (https://dep-team.pages.debian.net/deps/dep14/, status: "
+"candidate)  declara:"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:24
@@ -13721,42 +13772,50 @@ msgid ""
 "  prepared either in the debian/latest branch or respectively in the\n"
 "  debian/unstable and debian/experimental branches.\n"
 msgstr ""
+"  Em Debian sito significa que envios para unstable e experimental devem\n"
+"  ser preparados seja no ramo debian/latest branch ou respetivamente\n"
+"  nos ramos debian/unstable e debian/experimental.\n"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:26
 msgid "and:"
-msgstr ""
+msgstr "e:"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:30
 #, no-wrap
 msgid ""
-"  The helper tools that do create those repositories should use a command like\n"
-"  git symbolic-ref HEAD refs/heads/debian/latest to update HEAD to point to the\n"
+"  The helper tools that do create those repositories should use a command"
+" like\n"
+"  git symbolic-ref HEAD refs/heads/debian/latest to update HEAD to point to"
+" the\n"
 "  desired branch.\n"
 msgstr ""
+"  As ferramentas de ajuda que criam esses repositórios devem usar um\n"
+"  comando como git symbolic-ref HEAD refs/heads/debian/latest para\n"
+"  actualizar HEAD para apontar para o ramo desejado.\n"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:33
 msgid "B<dep-14-convert-git-branch-names> [I<\\,options\\/>]"
-msgstr ""
+msgstr "B<dep-14-convert-git-branch-names> [I<\\,opções\\/>]"
 
 #. type: TP
 #: ../scripts/dep-14-convert-git-branch-names.1:34
 #, no-wrap
 msgid "Options:"
-msgstr ""
+msgstr "Opções:"
 
 #. type: TP
 #: ../scripts/dep-14-convert-git-branch-names.1:36
 #, no-wrap
 msgid "B<--packaging-branch> E<lt>nameE<gt>"
-msgstr ""
+msgstr "B<--packaging-branch> E<lt>nameE<gt>"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:39
 msgid "Branch for main packaging (e.g. 'debian/latest')"
-msgstr ""
+msgstr "Ramo para empacotamento principal  (ex. 'debian/latest')"
 
 #. type: =item
 #: ../scripts/dep-14-convert-git-branch-names.1:39 ../scripts/grep-excuses.1:43
@@ -13767,29 +13826,26 @@ msgstr "B<--debug>"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:42
-#, fuzzy
 #| msgid "Display usage information."
 msgid "Display debug information while running"
-msgstr "Mostra informação de utilização."
+msgstr "Mostra informação de depuração enquanto corre"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:45
-#, fuzzy
 #| msgid "Display a help message."
 msgid "Display this help message"
-msgstr "Mostra uma mensagem de ajuda."
+msgstr "Mostra esta mensagem de ajuda"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:48
-#, fuzzy
 #| msgid "Display version information."
 msgid "Display version information"
-msgstr "Mostra informação da versão."
+msgstr "Mostra informação da versão"
 
 #. type: Plain text
 #: ../scripts/dep-14-convert-git-branch-names.1:49
 msgid "DEP-14: https://dep-team.pages.debian.net/deps/dep14/"
-msgstr ""
+msgstr "DEP-14: https://dep-team.pages.debian.net/deps/dep14/"
 
 #. type: TH
 #: ../doc/devscripts.7:1
@@ -14318,7 +14374,6 @@ msgstr "I<debrsign>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:79
-#, fuzzy
 #| msgid ""
 #| "This transfers a .changes/.dsc pair to a remote machine for signing, and "
 #| "runs debsign on the remote machine over an SSH connection. [gnupg | "
@@ -14329,7 +14384,7 @@ msgid ""
 "keyring, ssh-client]"
 msgstr ""
 "Isto transfere um par .changes/.dsc para uma máquina remota para assinar, e "
-"corre debsign na máquina remota por uma ligação SSH. [gnupg | gnupg2, debian-"
+"corre debsign na máquina remota por uma ligação SSH. [gnupg, debian-"
 "keyring, ssh-client]"
 
 #. type: IP
@@ -14340,7 +14395,6 @@ msgstr "I<debsign>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:81
-#, fuzzy
 #| msgid ""
 #| "Use GNU Privacy Guard to sign the changes (and possibly dsc) files "
 #| "created by running dpkg-buildpackage with no-sign options.  Useful if you "
@@ -14358,9 +14412,8 @@ msgstr ""
 "Usa GNU Privacy Guard para assinar ficheiros changes (e possivelmente dsc) "
 "criados ao correr dpkg-buildpackage sem opções de assinatura. Útil se você "
 "estiver a compilar um pacote numa máquina remota e deseja assina-lo numa "
-"local. Este script é capaz de descarregar automaticamente os "
-"ficheiros .changes e.dsc da máquina remota. [gnupg |gnupg2, debian-keyring, "
-"ssh-client]*"
+"local. Este script é capaz de descarregar automaticamente os ficheiros "
+".changes e.dsc da máquina remota. [gnupg, debian-keyring, ssh-client]*"
 
 #. type: IP
 #: ../doc/devscripts.7:81
@@ -14383,7 +14436,6 @@ msgstr "I<debuild>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:85
-#, fuzzy
 #| msgid ""
 #| "A wrapper for building a package (i.e., dpkg-buildpackage) to avoid "
 #| "problems with insufficient permissions and wrong paths etc. Debuild will "
@@ -14401,14 +14453,14 @@ msgstr ""
 "evitar problemas com permissões insuficientes e caminhos errados etc. O "
 "Debuild irá definir o ambiente apropriado para compilar um pacote. O Debuild "
 "irá também correr o lintian para verificar que o pacote não tem grandes "
-"violações de política. [lintian, gnupg | gnupg2]*"
+"violações de política. [lintian, gnupg]*"
 
 #. type: IP
 #: ../doc/devscripts.7:85
-#, fuzzy, no-wrap
+#, no-wrap
 #| msgid "I<debcheckout>(1)"
 msgid "I<deb-check-file-conflicts>(1)"
-msgstr "I<debcheckout>(1)"
+msgstr "I<deb-check-file-conflicts>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:87
@@ -14418,6 +14470,10 @@ msgid ""
 "defined in debian/control to avoid the package installation failing on file "
 "conflicts."
 msgstr ""
+"Verifica (usando o apt-file) se um pacote Debian instala ficheiros no mesmo "
+"caminho exacto que qualquer outro pacote, e se há Breaks/Replaces (ou "
+"Conflicts) definidos em debian/control para evitar que a instalação do "
+"pacote falhe em conflito de ficheiros."
 
 #. type: IP
 #: ../doc/devscripts.7:87
@@ -14498,12 +14554,12 @@ msgstr ""
 #: ../doc/devscripts.7:99
 #, no-wrap
 msgid "I<dep-14-convert-git-branch-name>(1)"
-msgstr ""
+msgstr "I<dep-14-convert-git-branch-name>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:101
 msgid "Convert git branches to follow DEP-14."
-msgstr ""
+msgstr "Converte ramos git para seguirem DEP-14."
 
 #. type: IP
 #: ../doc/devscripts.7:101
@@ -14577,7 +14633,6 @@ msgstr "I<dscverify>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:111
-#, fuzzy
 #| msgid ""
 #| "check the signature and MD5 sums of a dsc file against the most current "
 #| "Debian keyring on your system. [gnupg | gnupg2, debian-keyring]"
@@ -14586,7 +14641,7 @@ msgid ""
 "Debian keyring on your system. [gnupg, debian-keyring]"
 msgstr ""
 "verifica a assinatura e sumários MD5 de um ficheiro dsc contra o chaveiro "
-"Debian mais actual no seu sistema. [gnupg | gnupg2, debian-keyring]"
+"Debian mais actual no seu sistema. [gnupg, debian-keyring]"
 
 #. type: IP
 #: ../doc/devscripts.7:111
@@ -14596,14 +14651,12 @@ msgstr "I<edit-patch>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:113
-#, fuzzy
 #| msgid ""
 #| "add/edit a patch for a source package and commit the changes. [quilt | "
 #| "dpatch | cdbs]"
 msgid "add/edit a patch for a source package and commit the changes. [quilt]"
 msgstr ""
-"adiciona/edita uma patch para um pacote fonte e envia as alterações. [quilt "
-"| dpatch | cdbs]"
+"adiciona/edita uma patch para um pacote fonte e envia as alterações. [quilt]"
 
 #. type: IP
 #: ../doc/devscripts.7:113
@@ -14643,7 +14696,6 @@ msgstr "I<grep-excuses>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:119
-#, fuzzy
 #| msgid ""
 #| "grep britney's excuses to find out what is happening to your packages. "
 #| "[libdbd-pg-perl, libterm-size-perl, libyaml-syck-perl, wget, w3m]"
@@ -14652,7 +14704,7 @@ msgid ""
 "[libdbd-pg-perl, libterm-size-perl, libyaml-libyaml-perl, wget, w3m]"
 msgstr ""
 "faz grep pelas desculpas da britney para descobrir o que está a acontecer "
-"aos seus pacotes. [libdbd-pg-perl, libterm-size-perl, libyaml-syck-perl, "
+"aos seus pacotes. [libdbd-pg-perl, libterm-size-perl, libyaml-libyaml-perl, "
 "wget, w3m]"
 
 #. type: IP
@@ -14959,7 +15011,6 @@ msgstr "I<transition-check>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:163
-#, fuzzy
 #| msgid ""
 #| "Check a list of source packages for involvement in transitions for which "
 #| "uploads to unstable are currently blocked. [libwww-perl, libyaml-syck-"
@@ -14970,8 +15021,8 @@ msgid ""
 "perl]"
 msgstr ""
 "Verifica uma lista de pacotes fonte por envolvimento em transições para as "
-"os envios para unstable estão presentemente bloqueados. [libwww-perl, "
-"libyaml-syck-perl]"
+"os envios para unstable estão presentemente bloqueados.  [libwww-perl, "
+"libyaml-libyaml-perl]"
 
 #. type: IP
 #: ../doc/devscripts.7:163
@@ -15050,7 +15101,6 @@ msgstr "I<who-permits-upload>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:173
-#, fuzzy
 #| msgid ""
 #| "Retrieve information about Debian Maintainer access control lists. [gnupg "
 #| "| gnupg2, libencode-locale-perl, libwww-perl, debian-keyring]"
@@ -15059,7 +15109,7 @@ msgid ""
 "libencode-locale-perl, libwww-perl, debian-keyring]"
 msgstr ""
 "Obtém informação acerca de listas de controle de acesso de Maintainer "
-"Debian. [gnupg | gnupg2, libencode-locale-perl, libwww-perl, debian-keyring]"
+"Debian. [gnupg, libencode-locale-perl, libwww-perl, debian-keyring]"
 
 #. type: IP
 #: ../doc/devscripts.7:173
@@ -15069,7 +15119,6 @@ msgstr "I<who-uploads>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:175
-#, fuzzy
 #| msgid ""
 #| "determine the most recent uploaders of a package to the Debian archive. "
 #| "[gnupg | gnupg2, debian-keyring, debian-maintainers, wget]"
@@ -15078,7 +15127,7 @@ msgid ""
 "[gnupg, debian-keyring, debian-maintainers, wget]"
 msgstr ""
 "determina os uploaders mais recentes de um pacote para o arquivo Debian. "
-"[gnupg | gnupg2, debian-keyring, debian-maintainers, wget]"
+"[gnupg, debian-keyring, debian-maintainers, wget]"
 
 #. type: IP
 #: ../doc/devscripts.7:175
@@ -15456,13 +15505,15 @@ msgstr ""
 msgid ""
 "  mkdir previous latest\n"
 "  (cd latest && dget --all mypackage=1.2-1)\n"
-"  (cd previous && dget --all mypackage) # download latest 1.2-2 in this example\n"
+"  (cd previous && dget --all mypackage) # download latest 1.2-2 in this"
+" example\n"
 "  diffoscope --html=diffoscope.html previous/ latest/\n"
 "\n"
 msgstr ""
 "  mkdir previous latest\n"
 "  (cd latest && dget --all mypackage=1.2-1)\n"
-"  (cd previous && dget --all mypackage) # descarrega a mais recente 1.2-2 neste exemplo\n"
+"  (cd previous && dget --all mypackage) # descarrega a mais recente 1.2-2"
+" neste exemplo\n"
 "  diffoscope --html=diffoscope.html previous/ latest/\n"
 "\n"
 
@@ -15480,12 +15531,14 @@ msgstr ""
 #: ../scripts/dget.pl:743
 #, no-wrap
 msgid ""
-"  dget https://mentors.debian.net/debian/pool/main/m/mypackage/mypackage_1.2-3.dsc\n"
+"  dget https://mentors.debian.net/debian/pool/main/m/mypackage/mypackage_1.2-3"
+".dsc\n"
 "  apt-get source mypackage=1.2-2\n"
 "  debdiff --from mypackage_1.2-2.dsc --to mypackage_1.2-3.dsc\n"
 "\n"
 msgstr ""
-"  dget https://mentors.debian.net/debian/pool/main/m/mypackage/mypackage_1.2-3.dsc\n"
+"  dget https://mentors.debian.net/debian/pool/main/m/mypackage/mypackage_1.2-3"
+".dsc\n"
 "  apt-get source mypackage=1.2-2\n"
 "  debdiff --from mypackage_1.2-2.dsc --to mypackage_1.2-3.dsc\n"
 "\n"
@@ -16554,10 +16607,9 @@ msgstr "- /usr/share/keyrings/debian-nonupload.gpg"
 
 #. type: Plain text
 #: ../scripts/dscverify.1:81
-#, fuzzy
 #| msgid "B<debuild>(1), B<devscripts.conf>(5)"
 msgid "B<gpg>(1), B<devscripts.conf>(5)"
-msgstr "B<debuild>(1), B<devscripts.conf>(5)"
+msgstr "B<gpg>(1), B<devscripts.conf>(5)"
 
 #. type: Plain text
 #: ../scripts/dscverify.1:85
@@ -17817,6 +17869,9 @@ msgid ""
 "the named file. This contents is also subject to text wrapping as described "
 "below."
 msgstr ""
+"Se B<--include> foi passado, #INCLUDE# é substituído pelo conteúdo do "
+"ficheiro nomeado. Este conteúdo é também sujeito ao embrulhar de texto "
+"como descrito mais abaixo."
 
 #. type: textblock
 #: ../scripts/mass-bug.pl:58
@@ -17993,10 +18048,9 @@ msgstr "Não embrulha o modelo para linhas de 70 caracteres."
 
 #. type: =item
 #: ../scripts/mass-bug.pl:130
-#, fuzzy
 #| msgid "B<--mailreader=>I<READER>"
 msgid "B<--include=FILENAME>"
-msgstr "B<--mailreader=>I<READER>"
+msgstr "B<--include=NOME-FICHEIRO>"
 
 #. type: textblock
 #: ../scripts/mass-bug.pl:132
@@ -18004,6 +18058,9 @@ msgid ""
 "Include the contents of B<FILENAME> in the template, replacing the #INCLUDE$ "
 "placeholder. A %s in B<FILENAME> gets replaced by the current package name."
 msgstr ""
+"Inclui o conteúdo de B<NOME-FICHEIRO> no modelo, substituindo o espaço "
+"reservado #INCLUDE$. Um %s em B<NOME-FICHEIRO> é substituído pelo nome "
+"de pacote actual."
 
 #. type: textblock
 #: ../scripts/mass-bug.pl:147
@@ -18982,10 +19039,10 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/nmudiff.1:44
-#, fuzzy, no-wrap
+#, no-wrap
 #| msgid "B<--sendmail> I<SENDMAILCMD>"
 msgid "B<--mua> I<MUACMD>"
-msgstr "B<--sendmail> I<SENDMAILCMD>"
+msgstr "B<--mua> I<MUACMD>"
 
 #. type: Plain text
 #: ../scripts/nmudiff.1:50
@@ -18995,6 +19052,11 @@ msgid ""
 "given a I<mailto:> URL as first argument. The B<thunderbird> is a known "
 "example of a program that is compatible with this option."
 msgstr ""
+"Usa o comando dado como um agente de utilizador de mail (MUA). O comando "
+"será dividido no espaço em branco e será interpretado pela shell. O "
+"comando irá receber um URL I<mailto:> como primeiro argumento. O "
+"B<thunderbird> é um exemplo conhecido de programa que é compatível com "
+"esta opção."
 
 #. type: TP
 #: ../scripts/nmudiff.1:50
@@ -19139,7 +19201,6 @@ msgstr "B<NMUDIFF_MUTT>"
 
 #. type: Plain text
 #: ../scripts/nmudiff.1:115
-#, fuzzy
 #| msgid ""
 #| "Can be I<yes> (default) or I<no>, and specifies whether to use B<mutt> "
 #| "(or B<neomutt>)to compose and send the message or not, as described above."
@@ -21229,14 +21290,18 @@ msgstr ""
 msgid ""
 "  salsa --user yadd checkout devscripts autodep8\n"
 "  salsa checkout yadd/devscripts js-team/npm\n"
-"  salsa --group js-team checkout --all           # All js-team active repositories\n"
-"  salsa checkout --all-archived                  # All your repositories, including archived\n"
+"  salsa --group js-team checkout --all           # All js-team active"
+" repositories\n"
+"  salsa checkout --all-archived                  # All your repositories,"
+" including archived\n"
 "\n"
 msgstr ""
 "  salsa --user yadd checkout devscripts autodep8\n"
 "  salsa checkout yadd/devscripts js-team/npm\n"
-"  salsa --group js-team checkout --all           # Todos os repositórios js-team activos\n"
-"  salsa checkout --all-archived                  # Todos os seus repositórios, incluindo os arquivados\n"
+"  salsa --group js-team checkout --all           # Todos os repositórios"
+" js-team activos\n"
+"  salsa checkout --all-archived                  # Todos os seus"
+" repositórios, incluindo os arquivados\n"
 "\n"
 
 #. type: =item
@@ -21576,10 +21641,12 @@ msgstr "Outro exemplo:"
 #: ../scripts/salsa.pl:283
 #, no-wrap
 msgid ""
-"  salsa merge_request --mr-dst-project debian/foo --mr-dst-branch debian/latest\n"
+"  salsa merge_request --mr-dst-project debian/foo --mr-dst-branch"
+" debian/latest\n"
 "\n"
 msgstr ""
-"  salsa merge_request --mr-dst-project debian/foo --mr-dst-branch debian/latest\n"
+"  salsa merge_request --mr-dst-project debian/foo --mr-dst-branch"
+" debian/latest\n"
 "\n"
 
 #. type: textblock
@@ -22530,10 +22597,12 @@ msgstr ""
 #: ../scripts/salsa.pl:667
 #, no-wrap
 msgid ""
-"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline"
+" debian/devscripts\n"
 "\n"
 msgstr ""
-"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline"
+" debian/devscripts\n"
 "\n"
 
 #. type: textblock
@@ -23167,11 +23236,13 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \\\n"
-"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification'\n"
+"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification"
+"'\n"
 "\n"
 msgstr ""
 "  $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \\\n"
-"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification'\n"
+"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification"
+"'\n"
 "\n"
 
 #. type: textblock
@@ -23867,10 +23938,12 @@ msgstr ""
 #: ../scripts/svnpath.pl:37
 #, no-wrap
 msgid ""
-"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.example/svn/project/tags/1.0\n"
+"  svn cp svn+ssh://my.server.example/svn/project/trunk"
+" svn+ssh://my.server.example/svn/project/tags/1.0\n"
 "\n"
 msgstr ""
-"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.example/svn/project/tags/1.0\n"
+"  svn cp svn+ssh://my.server.example/svn/project/trunk"
+" svn+ssh://my.server.example/svn/project/tags/1.0\n"
 "\n"
 
 #. type: textblock
@@ -24807,10 +24880,12 @@ msgstr ""
 #: ../scripts/uscan.pl:301
 #, no-wrap
 msgid ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:\\.(?:asc|pgp|gpg|sig|sign))'\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:"
+"\\.(?:asc|pgp|gpg|sig|sign))'\n"
 "\n"
 msgstr ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:\\.(?:asc|pgp|gpg|sig|sign))'\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:"
+"\\.(?:asc|pgp|gpg|sig|sign))'\n"
 "\n"
 
 #. type: =item
@@ -25321,10 +25396,9 @@ msgstr "B<pgpmode=>I<mode>"
 
 #. type: textblock
 #: ../scripts/uscan.pl:500
-#, fuzzy
 #| msgid "Set the PGP/GPG signature verification I<mode>."
 msgid "Set the OpenPGP signature verification I<mode>."
-msgstr "Define o I<mode> de verificação da assinatura PGP/GPG."
+msgstr "Define o I<mode> de verificação da assinatura  OpenPGP."
 
 #. type: =item
 #: ../scripts/uscan.pl:504
@@ -25500,13 +25574,12 @@ msgstr "B<decompress>"
 
 #. type: textblock
 #: ../scripts/uscan.pl:571
-#, fuzzy
 #| msgid ""
 #| "Decompress compressed archive before the pgp/gpg signature verification."
 msgid ""
 "Decompress compressed archive before the OpenPGP signature verification."
 msgstr ""
-"Descomprime o arquivo comprimido antes da verificação de assinatura pgp/gpg."
+"Descomprime o arquivo comprimido antes da verificação de assinatura OpenPGP."
 
 #. type: =item
 #: ../scripts/uscan.pl:573
@@ -26192,7 +26265,6 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:862
-#, fuzzy
 #| msgid ""
 #| "If the B<pgpsigurlmangle> rule doesn't exist, B<uscan> warns user if the "
 #| "matching upstream signature file is available from the same URL with "
@@ -26208,7 +26280,7 @@ msgstr ""
 "Se a regra B<pgpsigurlmangle> não existir, o B<uscan> avisa o utilizador se "
 "o ficheiro de assinatura de autor correspondente estiver disponível a partir "
 "do mesmo URL com o seu nome de ficheiro acrescentado por um dos 5 sufixos "
-"comuns B<asc>, B<gpg>, B<pgp>, B<sig> e B<sign>. (Você pode evitar este "
+"comuns B<asc>, B<sig>, B<sign>, B<pgp> e B<gpg>. (Você pode evitar este "
 "aviso ao definir B<pgpmode=none>.)"
 
 #. type: textblock
@@ -26487,12 +26559,14 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html"
+" \\\n"
 "      files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html"
+" \\\n"
 "      files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
@@ -26710,13 +26784,15 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\""
+" \\\n"
 "      http://tmrc.mit.edu/mirror/twisted/Twisted/@ANY_VERSION@/ \\\n"
 "      Twisted-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\""
+" \\\n"
 "      http://tmrc.mit.edu/mirror/twisted/Twisted/@ANY_VERSION@/ \\\n"
 "      Twisted-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -26790,12 +26866,14 @@ msgstr ""
 msgid ""
 "  version=4\n"
 "  opts=\"pgpsigurlmangle=s%$%.sig%\" \\\n"
-"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARC"
+"HIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"pgpsigurlmangle=s%$%.sig%\" \\\n"
-"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARC"
+"HIVE_EXT@\n"
 "\n"
 
 #. type: textblock
@@ -27002,13 +27080,15 @@ msgid ""
 "  version=4\n"
 "  opts=downloadurlmangle=s/prdownload/download/ \\\n"
 "  http://developer.berlios.de/project/showfiles.php?group_id=2051 \\\n"
-"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE"
+"_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=downloadurlmangle=s/prdownload/download/ \\\n"
 "  http://developer.berlios.de/project/showfiles.php?group_id=2051 \\\n"
-"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE"
+"_EXT@\n"
 "\n"
 
 #. type: =head2
@@ -27105,13 +27185,15 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" \\\n"
+"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\""
+" \\\n"
 "  http://example.com/release/foo.html \\\n"
 "  (?:.*)/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" \\\n"
+"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\""
+" \\\n"
 "  http://example.com/release/foo.html \\\n"
 "  (?:.*)/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -27126,11 +27208,13 @@ msgstr "sítio FTP (básico):"
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EX"
+"T@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EX"
+"T@\n"
 "\n"
 
 #. type: =head2
@@ -27259,7 +27343,8 @@ msgid ""
 "  opts=\"uversionmangle=s/-pre/~pre/, \\\n"
 "    filenamemangle=s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%\\\n"
 "                         audacity-$1.tar.xz%\" \\\n"
-"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ \\\n"
+"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/"
+" \\\n"
 "    (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
 "\n"
 msgstr ""
@@ -27267,7 +27352,8 @@ msgstr ""
 "  opts=\"uversionmangle=s/-pre/~pre/, \\\n"
 "    filenamemangle=s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%\\\n"
 "                         audacity-$1.tar.xz%\" \\\n"
-"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ \\\n"
+"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/"
+" \\\n"
 "    (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
 "\n"
 
@@ -27300,7 +27386,8 @@ msgid ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/"
+"%$1/tarball/refs/%g,\\\n"
 "  searchmode=plain \\\n"
 "   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
@@ -27309,7 +27396,8 @@ msgstr ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/"
+"%$1/tarball/refs/%g,\\\n"
 "  searchmode=plain \\\n"
 "   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
@@ -27331,18 +27419,22 @@ msgid ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/"
+"%$1/tarball/refs/%g,\\\n"
 "  searchmode=plain \\\n"
-"   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1 \\\n"
+"   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1"
+" \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/"
+"%$1/tarball/refs/%g,\\\n"
 "  searchmode=plain \\\n"
-"   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1 \\\n"
+"   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1"
+" \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
 "\n"
 
@@ -27362,7 +27454,8 @@ msgid ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g,\\\n"
+"  downloadurlmangle=s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VE"
+"RSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g,\\\n"
 "  searchmode=plain \\\n"
 "   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
@@ -27371,7 +27464,8 @@ msgstr ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g,\\\n"
+"  downloadurlmangle=s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VE"
+"RSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g,\\\n"
 "  searchmode=plain \\\n"
 "   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
@@ -27387,13 +27481,15 @@ msgstr "No caso de lançamento que não usa etiquetas ou de etiquetas apagadas:"
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain\" \\\n"
+"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz"
+"%,searchmode=plain\" \\\n"
 "      https://api.github.com/repos/<user>/<project>/releases?per_page=100 \\\n"
 "      https://api.github.com/repos/<user>/<project>/tarball/@ANY_VERSION@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain\" \\\n"
+"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz"
+"%,searchmode=plain\" \\\n"
 "      https://api.github.com/repos/<user>/<project>/releases?per_page=100 \\\n"
 "      https://api.github.com/repos/<user>/<project>/tarball/@ANY_VERSION@\n"
 "\n"
@@ -27410,7 +27506,6 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:1289
-#, fuzzy
 #| msgid ""
 #| "If upstream forget to tag a release for instance here the C<1.2.3> "
 #| "version corresponding to commit "
@@ -27435,21 +27530,25 @@ msgstr ""
 msgid ""
 "  version=4\n"
 "  opts=\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarball/0123456789abcdf01234567890abcef012345678%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*"
+"%$1/tarball/0123456789abcdf01234567890abcef012345678%g,\\\n"
 "  oversionmangle=s/.*/1.2.3~git/g,\\\n"
 "  filenamemangle=s%.*%1.2.3~git.tar.gz%,\\\n"
 "  searchmode=plain \\\n"
-"   https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags/ \\\n"
+"   https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags"
+"/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarball/0123456789abcdf01234567890abcef012345678%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*"
+"%$1/tarball/0123456789abcdf01234567890abcef012345678%g,\\\n"
 "  oversionmangle=s/.*/1.2.3~git/g,\\\n"
 "  filenamemangle=s%.*%1.2.3~git.tar.gz%,\\\n"
 "  searchmode=plain \\\n"
-"   https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags/ \\\n"
+"   https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags"
+"/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
 "\n"
 
@@ -27595,31 +27694,37 @@ msgid ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
+" group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
 "    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
+"VE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
+"N@@ARCHIVE_EXT@ group\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
+" group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
 "    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
+"VE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
+"N@@ARCHIVE_EXT@ group\n"
 "\n"
 
 #. type: textblock
@@ -27648,31 +27753,39 @@ msgid ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
+" group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
-"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@"
+" checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
+"VE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
+"N@@ARCHIVE_EXT@ checksum\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@"
+" group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
-"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@"
+" checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
+"VE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
+"N@@ARCHIVE_EXT@ checksum\n"
 "\n"
 
 #. type: textblock
@@ -27963,7 +28076,8 @@ msgid ""
 "  opts=\" \\\n"
 "    searchmode=plain, \\\n"
 "    filenamemangle=s/timeline\\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/, \\\n"
-"    downloadurlmangle=s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar.gz?r=$1#\" \\\n"
+"    downloadurlmangle=s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar"
+".gz?r=$1#\" \\\n"
 "    http://grammalecte.net:8080/taglist \\\n"
 "    /timeline\\?t=@ANY_VERSION@\n"
 "\n"
@@ -27972,7 +28086,8 @@ msgstr ""
 "  opts=\" \\\n"
 "    searchmode=plain, \\\n"
 "    filenamemangle=s/timeline\\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/, \\\n"
-"    downloadurlmangle=s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar.gz?r=$1#\" \\\n"
+"    downloadurlmangle=s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar"
+".gz?r=$1#\" \\\n"
 "    http://grammalecte.net:8080/taglist \\\n"
 "    /timeline\\?t=@ANY_VERSION@\n"
 "\n"
@@ -28141,7 +28256,6 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:1554
-#, fuzzy
 #| msgid ""
 #| "The armored keyring file F<debian/upstream/signing-key.asc> can be "
 #| "created by using the B<gpg> (or B<gpg2>) command as follows."
@@ -28150,7 +28264,7 @@ msgid ""
 "by using the B<gpg> command as follows."
 msgstr ""
 "O ficheiros de chaveiro blindado F<debian/upstream/signing-key.asc> pode ser "
-"criado ao usar o comando B<gpg> (ou B<gpg2>) como se segue:"
+"criado ao usar o comando B<gpg> como se segue:"
 
 #. type: verbatim
 #: ../scripts/uscan.pl:1557
@@ -28229,7 +28343,8 @@ msgid ""
 "  \tsubpkt 16 len 8 (issuer key ID C77E2D6872543FAF)\n"
 "  \tdata: [4091 bits]\n"
 "  gpg: assuming signed data in `foo-2.0.tar.gz'\n"
-"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FAF\n"
+"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID"
+" 72543FAF\n"
 "  ...\n"
 "\n"
 msgstr ""
@@ -28243,7 +28358,8 @@ msgstr ""
 "  \tsubpkt 16 len 8 (issuer key ID C77E2D6872543FAF)\n"
 "  \tdata: [4091 bits]\n"
 "  gpg: assuming signed data in `foo-2.0.tar.gz'\n"
-"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FAF\n"
+"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID"
+" 72543FAF\n"
 "  ...\n"
 "\n"
 
@@ -28745,22 +28861,36 @@ msgstr ""
 #: ../scripts/uscan.pl:1800
 #, no-wrap
 msgid ""
-"  |        --http-header value         |           Good for          | Never used |\n"
-"  +------------------------------------+-----------------------------+------------+\n"
-"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |            |\n"
-"  | https://example.org.com/@Hdr=Value |                             |     X      |\n"
-"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |            |\n"
-"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |            |\n"
-"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X      |\n"
+"  |        --http-header value         |           Good for          | Never"
+" used |\n"
+"  +------------------------------------+-----------------------------+--------"
+"----+\n"
+"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |       "
+"     |\n"
+"  | https://example.org.com/@Hdr=Value |                             |     X "
+"     |\n"
+"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |       "
+"     |\n"
+"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |       "
+"     |\n"
+"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X "
+"     |\n"
 "\n"
 msgstr ""
-"  |        --http-header value         |           Good for          | Never used |\n"
-"  +------------------------------------+-----------------------------+------------+\n"
-"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |            |\n"
-"  | https://example.org.com/@Hdr=Value |                             |     X      |\n"
-"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |            |\n"
-"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |            |\n"
-"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X      |\n"
+"  |        --http-header value         |           Good for          | Never"
+" used |\n"
+"  +------------------------------------+-----------------------------+--------"
+"----+\n"
+"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |       "
+"     |\n"
+"  | https://example.org.com/@Hdr=Value |                             |     X "
+"     |\n"
+"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |       "
+"     |\n"
+"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |       "
+"     |\n"
+"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X "
+"     |\n"
 "\n"
 
 #. type: =item
@@ -30207,7 +30337,6 @@ msgstr "B<who-uploads> [I<options>] I<source_package> ..."
 
 #. type: Plain text
 #: ../scripts/who-uploads.1:12
-#, fuzzy
 #| msgid ""
 #| "B<who-uploads> uses the Package Tracking System (PTS) to identify the "
 #| "uploaders of the three most recent versions of the given source "
@@ -30223,9 +30352,9 @@ msgid ""
 msgstr ""
 "B<who-uploads> usa o Package Tracking System (PTS) para identificar quem "
 "enviou as três versões mais recentes dos pacotes fonte dados. Note que os "
-"\"uploaders\" são identificados usando as suas chaves B<gpg>(1) ou "
-"B<gpg2>(1); instalar uma versão recente do pacote I<debian-keyring> deve "
-"disponibilizar a maioria das chaves necessárias."
+"\"uploaders\" são identificados usando as suas chaves B<gpg>(1); instalar "
+"uma versão recente do pacote I<debian-keyring> deve disponibilizar a "
+"maioria das chaves necessárias."
 
 #. type: Plain text
 #: ../scripts/who-uploads.1:15
@@ -30428,7 +30557,6 @@ msgstr "B<--keyring=>I<keyring>, B<-s> I<keyring>"
 
 #. type: textblock
 #: ../scripts/who-permits-upload.pl:77
-#, fuzzy
 #| msgid ""
 #| "Use the supplied GnuPG keyrings to look-up GPG fingerprints from the DM "
 #| "permission file. When not present, the default Debian Developer and "
@@ -30442,11 +30570,11 @@ msgid ""
 "I</usr/share/keyrings/debian-maintainers.gpg>, installed by the I<debian-"
 "keyring> package)."
 msgstr ""
-"Usa os chaveiros GnuPG fornecidos para procurar impressões digitais GPG do "
-"ficheiro de permissões DM. Quando não presente, são usados o Desenvolvedor "
-"Debian predefinido e os Chaveiros do Maintainer (I</usr/share/keyrings/"
-"debian-keyring.gpg> e I</usr/share/keyrings/debian-maintainers.gpg>, "
-"instalados pelo pacote I<debian-keyring>)."
+"Usa os chaveiros OpenPGP fornecidos para procurar impressões digitais "
+"OpenPGP do ficheiro de permissões DM. Quando não presente, são usados "
+"o Desenvolvedor Debian predefinido e os Chaveiros do Maintainer (I</usr/"
+"share/keyrings/debian-keyring.gpg> e I</usr/share/keyrings/"
+"debian-maintainers.gpg>, instalados pelo pacote I<debian-keyring>)."
 
 #. type: textblock
 #: ../scripts/who-permits-upload.pl:83
@@ -30609,10 +30737,9 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/who-permits-upload.pl:169
-#, fuzzy
 #| msgid "B<gpg>(1), B<gpg2>(1), B<who-uploads>(1)"
 msgid "B<gpg>(1), B<who-uploads>(1)"
-msgstr "B<gpg>(1), B<gpg2>(1), B<who-uploads>(1)"
+msgstr "B<gpg>(1), B<who-uploads>(1)"
 
 #. type: textblock
 #: ../scripts/who-permits-upload.pl:171
