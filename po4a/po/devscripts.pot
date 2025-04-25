@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-04-17 08:39+0000\n"
+"POT-Creation-Date: 2025-04-25 07:58+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6481,8 +6481,8 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debchange.1:403
 msgid ""
-"Use the specified date in the changelog entry being edited.  The date should "
-"be in RFC 5322 format."
+"Use the specified date in the changelog entry being edited.  The date must "
+"be in RFC 5322 format, i.e. as produced by I<date -R>."
 msgstr ""
 
 #. type: Plain text
