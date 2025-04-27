@@ -1267,6 +1267,8 @@ sub download_file_and_sig {
             and -e "$self->{config}->{destdir}/$self->{newfile_base}") {
             uscan_verbose
 "Downloading and overwriting existing file: $self->{newfile_base}";
+            uscan_exec_no_fail("rm", "-f",
+                "$self->{config}->{destdir}/$self->{newfile_base}");
             $download_available = $self->downloader->download(
                 $self->upstream_url,
                 "$self->{config}->{destdir}/$self->{newfile_base}",
