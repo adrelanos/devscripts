@@ -36,9 +36,10 @@ cleanup(){
     rm -rf "$TEMP_PKG_DIR"
 }
 
-spawnGitRepo(){
-    mkdir -p "$TEMP_PKG_DIR/repo"
-    (cd "$TEMP_PKG_DIR/repo" || exit 1
+spawnGitRepo() {
+    local repo=${1:-repo}
+    mkdir -p "$TEMP_PKG_DIR/$repo"
+    (cd "$TEMP_PKG_DIR/$repo" || exit 1
     chronic_sh git init
     git config user.name "Joe Developer"
     git config user.email "none@debian.org"
