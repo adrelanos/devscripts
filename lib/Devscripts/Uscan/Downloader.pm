@@ -253,36 +253,49 @@ sub download ($$$$$$$$) {
                 uscan_exec('git', 'clone', @opts, $base,
                     "$destdir/$gitrepo_dir");
             }
-            if ($self->git_export_all) {
-                # override any export-subst and export-ignore attributes
-                my ($infodir, $attr_file);
-                spawn(
-                    exec => [
-                        'git', "--git-dir=$destdir/$gitrepo_dir",
-                        'rev-parse', '--git-path', 'info/'
-                    ],
-                    to_string => \$infodir,
-                );
-                chomp $infodir;
-                mkdir $infodir unless -e $infodir;
-                spawn(
-                    exec => [
-                        'git',       "--git-dir=$destdir/$gitrepo_dir",
-                        'rev-parse', '--git-path',
-                        'info/attributes'
-                    ],
-                    to_string => \$attr_file,
-                );
-                chomp $attr_file;
-                my $attr_fh;
-                $clean_and_die->("could not open $attr_file for writing")
-                  unless open($attr_fh, '>', $attr_file);
-                print $attr_fh "* -export-subst\n* -export-ignore\n";
-                close $attr_fh;
-            }
+
             chdir "$destdir/$gitrepo_dir"
               or
               $clean_and_die->("Unable to chdir($destdir/$gitrepo_dir): $!");
+
+            if ($self->git_export_all) {
+                my (@info_dirs, @attr_files);
+                my @arr_refs = (\@info_dirs, \@attr_files);
+                my @gitpaths = ("info/", "info/attributes");
+
+                for (my $tmp, my $i = 0 ; $i < @gitpaths ; $i++) {
+                    my @cmd
+                      = ("git", "rev-parse", "--git-path", ${ gitpaths [$i] });
+                    spawn(
+                        exec      => [@cmd],
+                        to_string => \$tmp,
+                    );
+                    chomp $tmp;
+                    push(@{ $arr_refs[$i] }, split(/\n/, $tmp));
+
+                    if ($optref->git->{modules}) {
+                        spawn(
+                            exec =>
+                              ['git', 'submodule', '--quiet', 'foreach', @cmd],
+                            to_string => \$tmp,
+                        );
+                        chomp $tmp;
+                        push(@{ $arr_refs[$i] }, split(/\n/, $tmp));
+                    }
+                }
+
+                foreach my $infodir (@info_dirs) {
+                    mkdir $infodir unless -e $infodir;
+                }
+
+                # override any export-subst and export-ignore attributes
+                foreach my $attr_file (@attr_files) {
+                    my $attr_fh;
+                    open($attr_fh, '>', $attr_file);
+                    print $attr_fh "* -export-subst\n* -export-ignore\n";
+                    close $attr_fh;
+                }
+            }
 
             # archive main repository
             uscan_exec_no_fail('git', 'archive', '--format=tar',
