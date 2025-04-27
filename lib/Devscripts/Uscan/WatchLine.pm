@@ -173,6 +173,7 @@ has git => (
         {
             export  => 'default',
             mode    => 'shallow',
+            modules => 0,
         }
     },
 );
@@ -462,10 +463,13 @@ EOF
                 # Boolean line parameter
                 #
                 # $ regexp-assemble <<EOF
+                # gitmodules
                 # decompress
                 # repack
                 # EOF
-                elsif ($opt =~ /^\s*(decompress|repack)\s*$/) {
+                elsif ($opt =~ /^\s*gitmodules\s*$/) {
+                    $self->git->{modules} = ['.'];
+                } elsif ($opt =~ /^\s*(decompress|repack)\s*$/) {
                     $self->$1(1);
                 }
 
@@ -477,6 +481,7 @@ EOF
                 # date
                 # gitexport
                 # gitmode
+                # gitmodules
                 # hrefdecode
                 # mode
                 # pgpmode
@@ -491,6 +496,8 @@ EOF
                     $self->$1($2);
                 } elsif ($opt =~ /^\s*git(export|mode)\s*=\s*(.+?)\s*$/) {
                     $self->git->{$1} = $2;
+                } elsif ($opt =~ /^\s*gitmodules\s*=\s*(.+?)\s*$/) {
+                    $self->git->{modules} = [split /;/, $1];
                 } elsif ($opt =~ /^\s*versionmangle\s*=\s*(.+?)\s*$/) {
                     $self->uversionmangle([split /;/, $1]);
                     $self->dversionmangle([split /;/, $1]);

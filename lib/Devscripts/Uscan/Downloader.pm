@@ -231,17 +231,27 @@ sub download ($$$$$$$$) {
             }
         } else {
             if ($self->gitrepo_state == 0) {
+                my @opts = ();
+                if ($optref->git->{modules}) {
+                    foreach my $m (@{ $optref->git->{modules} }) {
+                        push(@opts, "--recurse-submodules=$m");
+                    }
+                } else {
+                    push(@opts, '--bare');
+                }
+                $self->gitrepo_state(2);
                 if ($optref->git->{mode} eq 'shallow') {
                     my $tag = $gitref;
                     $tag =~ s#^refs/(?:tags|heads)/##;
-                    uscan_exec('git', 'clone', '--bare', '--depth=1', '-b',
-                        $tag, $base, "$destdir/$gitrepo_dir");
+
+                    if ($optref->git->{modules}) {
+                        push(@opts, '--shallow-submodules');
+                    }
+                    push(@opts, '--depth=1', '-b', $tag);
                     $self->gitrepo_state(1);
-                } else {
-                    uscan_exec('git', 'clone', '--bare', $base,
-                        "$destdir/$gitrepo_dir");
-                    $self->gitrepo_state(2);
                 }
+                uscan_exec('git', 'clone', @opts, $base,
+                    "$destdir/$gitrepo_dir");
             }
             if ($self->git_export_all) {
                 # override any export-subst and export-ignore attributes
@@ -270,14 +280,30 @@ sub download ($$$$$$$$) {
                 print $attr_fh "* -export-subst\n* -export-ignore\n";
                 close $attr_fh;
             }
+            chdir "$destdir/$gitrepo_dir"
+              or
+              $clean_and_die->("Unable to chdir($destdir/$gitrepo_dir): $!");
 
-            uscan_exec_no_fail(
-                'git',                 "--git-dir=$destdir/$gitrepo_dir",
-                'archive',             '--format=tar',
-                "--prefix=$pkg-$ver/", "--output=$abs_dst/$pkg-$ver.tar",
-                $gitref
-              ) == 0
-              or $clean_and_die->("git archive failed");
+            # archive main repository
+            uscan_exec_no_fail('git', 'archive', '--format=tar',
+                "--prefix=$pkg-$ver/",
+                "--output=$abs_dst/$pkg-$ver.tar", $gitref) == 0
+              or $clean_and_die->("$gitrepo_dir", "git archive failed");
+
+            # archive submodules, append to main tarball, clean up
+            if ($optref->git->{modules}) {
+                my $cmd = join ' ',
+                  "git archive --format=tar --prefix=$pkg-$ver/\$sm_path/",
+                  "--output=$abs_dst/\$sha1.tar HEAD",
+                  "&& tar -Af $abs_dst/$pkg-$ver.tar $abs_dst/\$sha1.tar",
+                  "&& rm $abs_dst/\$sha1.tar";
+                uscan_exec_no_fail('git', 'submodule', '--quiet', 'foreach',
+                    $cmd) == 0
+                  or $clean_and_die->("git archive (submodules) failed");
+            }
+
+            chdir "$curdir"
+              or $clean_and_die->("Unable to chdir($curdir): $!");
         }
 
         if (defined($suffix)) {
