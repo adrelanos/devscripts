@@ -144,6 +144,14 @@ testGitHead() {
     cleanup
 }
 
+testGitIgnoreExclusions() {
+    makeDebianDir "gitexport=all"
+    runTest
+    assertTrue 'downloaded tarball is incomplete' \
+        "tar tf '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' '${PKG}-2.0/extra.c'"
+    cleanup
+}
+
 testGitSignedTag() {
     makeDebianDir "pgpmode=gittag"
     runTest
@@ -151,6 +159,28 @@ testGitSignedTag() {
     assertTrue 'downloaded tarfile not present' "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
     assertTrue 'pristine tarball not created' "[ -f '$TEMP_PKG_DIR/$tarball' ]"
     assertTrue 'pristine tarball should be a symlink' "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+    cleanup
+}
+
+testGitSignedTagWithDestDir() {
+    makeDebianDir "pgpmode=gittag"
+    local destdir=$TEMP_PKG_DIR/destdir
+    mkdir -p $destdir
+    runTest "--destdir $TEMP_PKG_DIR/destdir"
+    local tarball=${PKG}_2.0.orig.tar.xz
+    assertTrue 'downloaded tarfile not present' "[ -f '$destdir/${PKG}-2.0.tar.xz' ]"
+    assertTrue 'pristine tarball not created' "[ -f '$destdir/$tarball' ]"
+    assertTrue 'pristine tarball should be a symlink' "[ -L '$destdir/$tarball' ]"
+    cleanup
+}
+
+testGitUncompressed() {
+    makeDebianDir "pgpmode=none"
+    runTest "--vcs-export-uncompressed"
+    local tarball=${PKG}_2.0.orig.tar.xz
+    assertTrue 'downloaded tarfile not present' "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar' ]"
+    assertTrue 'pristine tarball not created' "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'pristine tarball should not be a symlink' "[ ! -L '$TEMP_PKG_DIR/$tarball' ]"
     cleanup
 }
 
@@ -174,41 +204,11 @@ testGitUpstreamSignedTag() {
     cleanup
 }
 
-testGitIgnoreExclusions() {
-    makeDebianDir "gitexport=all"
-    runTest
-    assertTrue 'downloaded tarball is incomplete' \
-        "tar tf '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' '${PKG}-2.0/extra.c'"
-    cleanup
-}
-
 testGitUpstreamIgnoreExclusions() {
     makeDebianDirWithUpstream "gitexport=all"
     runTest
     assertTrue 'downloaded tarball is incomplete' \
         "tar tf '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' '${PKG}-2.0/extra.c'"
-    cleanup
-}
-
-testGitSignedTagWithDestDir() {
-    makeDebianDir "pgpmode=gittag"
-    local destdir=$TEMP_PKG_DIR/destdir
-    mkdir -p $destdir
-    runTest "--destdir $TEMP_PKG_DIR/destdir"
-    local tarball=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$destdir/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$destdir/$tarball' ]"
-    assertTrue 'pristine tarball should be a symlink' "[ -L '$destdir/$tarball' ]"
-    cleanup
-}
-
-testGitUncompressed() {
-    makeDebianDir "pgpmode=none"
-    runTest "--vcs-export-uncompressed"
-    local tarball=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$TEMP_PKG_DIR/$tarball' ]"
-    assertTrue 'pristine tarball should not be a symlink' "[ ! -L '$TEMP_PKG_DIR/$tarball' ]"
     cleanup
 }
 
