@@ -167,13 +167,14 @@ has decompress => (
     is      => 'rw',
     default => sub { 0 },
 );
-has gitexport => (
+has git => (
     is      => 'rw',
-    default => sub { 'default' },
-);
-has gitmode => (
-    is      => 'rw',
-    default => sub { 'shallow' },
+    default => sub {
+        {
+            export  => 'default',
+            mode    => 'shallow',
+        }
+    },
 );
 has mode => (
     is      => 'rw',
@@ -485,9 +486,11 @@ EOF
                 # unzipopt
                 # EOF
                 elsif ($opt
-                    =~ /^\s*((?:(?:(?:(?:search)?m|hrefdec)od|dat)e|c(?:omponent|type)|git(?:export|mode)|p(?:gpmode|retty)|repacksuffix|unzipopt))\s*=\s*(.+?)\s*$/
+                    =~ /^\s*((?:(?:(?:(?:search)?m|hrefdec)od|dat)e|c(?:omponent|type)|p(?:gpmode|retty)|repacksuffix|unzipopt))\s*=\s*(.+?)\s*$/
                 ) {
                     $self->$1($2);
+                } elsif ($opt =~ /^\s*git(export|mode)\s*=\s*(.+?)\s*$/) {
+                    $self->git->{$1} = $2;
                 } elsif ($opt =~ /^\s*versionmangle\s*=\s*(.+?)\s*$/) {
                     $self->uversionmangle([split /;/, $1]);
                     $self->dversionmangle([split /;/, $1]);
@@ -619,7 +622,7 @@ EOF
               . "  $self->{line}";
             return $self->status(1);
         }
-        if ($self->mode ne 'git' and $self->gitexport ne 'default') {
+        if ($self->mode ne 'git' and $self->git->{export} ne 'default') {
             uscan_warn "gitexport option is valid only in git mode,\n"
               . "  ignoring gitexport in $watchfile:\n"
               . "  $self->{line}";
@@ -711,14 +714,13 @@ EOF
         }
 
         # Allow 2 char shorthands for opts="gitmode=..." and check
-        if ($self->gitmode =~ m/^sh/) {
-            $self->gitmode('shallow');
-        } elsif ($self->gitmode =~ m/^fu/) {
-            $self->gitmode('full');
+        if ($self->git->{mode} =~ m/^sh/) {
+            $self->git->{mode} = 'shallow';
+        } elsif ($self->git->{mode} =~ m/^fu/) {
+            $self->git->{mode} = 'full';
         } else {
-            uscan_warn
-              "Override strange manual gitmode '$self->gitmode --> 'shallow'";
-            $self->gitmode('shallow');
+            uscan_warn "Unknown gitmode, defaulting to 'shallow'";
+            $self->git->{mode} = 'shallow';
         }
 
         # Handle sf.net addresses specially
@@ -1238,7 +1240,7 @@ sub download_file_and_sig {
     }
 
     # configure downloader
-    $self->downloader->git_export_all($self->gitexport eq 'all');
+    $self->downloader->git_export_all($self->git->{export} eq 'all');
 
     # 6.1 download tarball
     my $download_available = 0;

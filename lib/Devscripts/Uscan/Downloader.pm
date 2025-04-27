@@ -231,7 +231,7 @@ sub download ($$$$$$$$) {
             }
         } else {
             if ($self->gitrepo_state == 0) {
-                if ($optref->gitmode eq 'shallow') {
+                if ($optref->git->{mode} eq 'shallow') {
                     my $tag = $gitref;
                     $tag =~ s#^refs/(?:tags|heads)/##;
                     uscan_exec('git', 'clone', '--bare', '--depth=1', '-b',
