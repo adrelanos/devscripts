@@ -419,10 +419,13 @@ generated with the date and hash of the B<HEAD> of the git repository.
 If I<matching-pattern> is set to B<heads/>I<branch>, B<uscan> downloads source
 from the named I<branch> of the git repository.
 
-The local repository is temporarily created as a bare git repository directory
-under the destination directory where the downloaded archive is generated.  This
-is normally erased after the B<uscan> execution.  This local repository is kept
-if B<--debug> option is used.
+The local repository is created temporarily as either a bare git repository or
+a cloned git repository if B<gitmodules> is specified. The tarball is then
+generated from the temporary git repository and saved in the destination
+directory.
+
+The temporary repository is normally erased after
+B<uscan> execution but is kept if the B<--debug> option is specified.
 
 If the current directory is a git repository and the searched repository is
 listed among the registered "remotes", then uscan will use it instead of cloning
@@ -481,7 +484,7 @@ B<strftime> manpage.  The default is B<date=%Y%m%d>.
 Set the git archive export operation I<mode>. The default is
 B<gitexport=default>.  Set this to B<gitexport=all> to include all files in the
 .orig.tar archive, ignoring any I<export-ignore> git attributes defined by the
-upstream.
+upstream. This option also applies to submodules, if B<gitmodules> is specified.
 
 This option is valid only in git mode.
 
@@ -494,6 +497,14 @@ clone operation.
 If the current directory is a git repository and the searched repository is
 listed among the registered "remotes", then uscan will use it instead of cloning
 separately.
+
+=item B<gitmodules>[=I<modules>]
+
+Clone one or more submodules after cloning the main git repository. By default,
+uscan will clone all submodules linked to the git repository.
+
+To clone selected submodules, use a semicolon-separated list. For example:
+gitmodules=m4;doc/common.
 
 =item B<pgpmode=>I<mode>
 
@@ -1444,6 +1455,25 @@ behavior.
 
 The generation of the upstream version string may the adjusted to your taste by
 adding B<pretty> and B<date> options to the B<opts> arguments.
+
+=head2 direct access to the git repository (with submodules)
+
+If the upstream only publishes its code via a git repository and the repository
+includes submodules, you can use B<uscan> with the tags or HEAD of the git
+repository to track and package the new upstream release.
+
+Use B<gitmodules> to clone all submodules:
+
+  version=4
+  opts="mode=git, gitmode=shallow, gitmodules" \
+  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]
+
+To clone selected submodules (and exclude others), use B<gitmodules> with
+a semicolon-separated list:
+
+  version=4
+  opts="mode=git, gitmode=shallow, gitmodules=m4;doc/common" \
+  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]
 
 =head2 direct access to the Subversion repository (tags)
 
