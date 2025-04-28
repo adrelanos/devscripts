@@ -153,7 +153,7 @@ helperDownload() {
     next="${11}"
     makeRepo "$@"
 
-    OUTPUT=$( cd "$TEMP_PKG_DIR"/$PKG ; $COMMANDDEHS --dehs )
+    OUTPUT=$( cd "$TEMP_PKG_DIR"/$PKG ; $COMMANDDEHS )
     BASETARBALL=${PKG}_$next.orig
     assertTrue 'pristine tarball foo is not created' "[ -f "$TEMP_PKG_DIR"/$BASETARBALL.tar.gz ]"
     assertTrue "malformed target in dehs output: $OUTPUT" \
@@ -206,7 +206,7 @@ helperNoDownload() {
     next="${10}"
     makeRepo "$@"
 
-    OUTPUT=$( cd "$TEMP_PKG_DIR"/$PKG ; $COMMANDDEHS --dehs 2>&1 )
+    OUTPUT=$( cd "$TEMP_PKG_DIR"/$PKG ; $COMMANDDEHS 2>&1 )
     assertTrue "bad change detected: $OUTPUT" \
                $(containsName "$OUTPUT" "<status>up to date</status>")
     BASETARBALL=${PKG}_$next.orig
