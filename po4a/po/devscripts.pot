@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-04-27 18:36+0200\n"
+"POT-Creation-Date: 2025-04-29 09:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -297,7 +297,7 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:39 ../scripts/debrepro.pod:144
 #: ../scripts/debsnap.1:102 ../scripts/dscextract.1:20
-#: ../scripts/transition-check.pl:54 ../scripts/uscan.pl:1994
+#: ../scripts/transition-check.pl:54 ../scripts/uscan.pl:2024
 #: ../scripts/wnpp-check.1:28
 #, no-wrap
 msgid "EXIT STATUS"
@@ -474,7 +474,7 @@ msgstr ""
 #: ../scripts/plotchangelog.1:124 ../scripts/pts-subscribe.1:51
 #: ../scripts/rc-alert.1:121 ../scripts/rmadison.pl:404 ../scripts/sadt.pod:74
 #: ../scripts/salsa.pl:1094 ../scripts/tagpending.pl:149
-#: ../scripts/uscan.pl:2171 ../scripts/uupdate.1:189 ../doc/what-patch.1:35
+#: ../scripts/uscan.pl:2201 ../scripts/uupdate.1:189 ../doc/what-patch.1:35
 #: ../scripts/who-permits-upload.pl:167 ../scripts/wnpp-alert.1:29
 #: ../scripts/wnpp-check.1:26 ../doc/devscripts.conf.5:54
 #, no-wrap
@@ -522,7 +522,7 @@ msgstr ""
 #: ../scripts/origtargz.pl:166 ../scripts/plotchangelog.1:126
 #: ../scripts/pts-subscribe.1:56 ../scripts/rc-alert.1:125
 #: ../scripts/rmadison.pl:408 ../scripts/salsa.pl:1098 ../scripts/svnpath.pl:96
-#: ../scripts/transition-check.pl:81 ../scripts/uscan.pl:2175
+#: ../scripts/transition-check.pl:81 ../scripts/uscan.pl:2205
 #: ../scripts/uupdate.1:196 ../scripts/whodepends.1:19
 #: ../scripts/who-uploads.1:73 ../scripts/who-permits-upload.pl:162
 #: ../scripts/wnpp-alert.1:31 ../scripts/wnpp-check.1:36
@@ -1191,7 +1191,7 @@ msgstr ""
 #: ../scripts/debrelease.1:95 ../scripts/debsign.1:95 ../scripts/debuild.1:258
 #: ../scripts/dpkg-depcheck.1:92 ../scripts/dscverify.1:24
 #: ../scripts/grep-excuses.1:15 ../scripts/mass-bug.pl:125
-#: ../scripts/nmudiff.1:78 ../scripts/rmadison.pl:346 ../scripts/uscan.pl:1621
+#: ../scripts/nmudiff.1:78 ../scripts/rmadison.pl:346 ../scripts/uscan.pl:1651
 #: ../scripts/uupdate.1:56 ../scripts/who-uploads.1:41
 #, no-wrap
 msgid "B<--no-conf>, B<--noconf>"
@@ -2987,7 +2987,7 @@ msgstr ""
 #: ../scripts/debclean.1:87 ../scripts/diff2patches.1:22
 #: ../scripts/grep-excuses.1:23 ../scripts/mass-bug.pl:135
 #: ../scripts/nmudiff.1:92 ../scripts/plotchangelog.1:92
-#: ../scripts/salsa.pl:545 ../scripts/uscan.pl:1841
+#: ../scripts/salsa.pl:545 ../scripts/uscan.pl:1871
 #, no-wrap
 msgid "B<--help>"
 msgstr ""
@@ -3007,7 +3007,7 @@ msgstr ""
 #: ../scripts/dscverify.1:40 ../scripts/grep-excuses.1:26
 #: ../scripts/mass-bug.pl:139 ../scripts/nmudiff.1:95
 #: ../scripts/plotchangelog.1:95 ../scripts/pts-subscribe.1:31
-#: ../scripts/rmadison.pl:342 ../scripts/uscan.pl:1845 ../scripts/uupdate.1:104
+#: ../scripts/rmadison.pl:342 ../scripts/uscan.pl:1875 ../scripts/uupdate.1:104
 #: ../scripts/who-uploads.1:48
 #, no-wrap
 msgid "B<--version>"
@@ -3131,7 +3131,7 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/chdist.pl:58 ../scripts/deb-reversion.dbk:239
-#: ../scripts/mass-bug.pl:141 ../scripts/uscan.pl:1847
+#: ../scripts/mass-bug.pl:141 ../scripts/uscan.pl:1877
 msgid "Display version information."
 msgstr ""
 
@@ -5433,7 +5433,7 @@ msgstr ""
 #. type: =head2
 #: ../scripts/debc.1:28 ../scripts/debchange.1:109 ../scripts/debclean.1:27
 #: ../scripts/debi.1:28 ../scripts/debrelease.1:20 ../scripts/debuild.1:51
-#: ../scripts/uscan.pl:2056
+#: ../scripts/uscan.pl:2086
 #, no-wrap
 msgid "Directory name checking"
 msgstr ""
@@ -5455,14 +5455,14 @@ msgstr ""
 #. type: textblock
 #: ../scripts/debc.1:41 ../scripts/debchange.1:122 ../scripts/debclean.1:40
 #: ../scripts/debi.1:41 ../scripts/debrelease.1:33 ../scripts/debuild.1:65
-#: ../scripts/uscan.pl:2071
+#: ../scripts/uscan.pl:2101
 msgid "B<DEVSCRIPTS_CHECK_DIRNAME_LEVEL> can take the following values:"
 msgstr ""
 
 #. type: =item
 #: ../scripts/debc.1:41 ../scripts/debchange.1:122 ../scripts/debclean.1:40
 #: ../scripts/debi.1:41 ../scripts/debrelease.1:33 ../scripts/debuild.1:65
-#: ../scripts/uscan.pl:2002 ../scripts/uscan.pl:2075
+#: ../scripts/uscan.pl:2032 ../scripts/uscan.pl:2105
 #, no-wrap
 msgid "B<0>"
 msgstr ""
@@ -5470,14 +5470,14 @@ msgstr ""
 #. type: textblock
 #: ../scripts/debc.1:44 ../scripts/debchange.1:125 ../scripts/debclean.1:43
 #: ../scripts/debi.1:44 ../scripts/debrelease.1:36 ../scripts/debuild.1:68
-#: ../scripts/uscan.pl:2077
+#: ../scripts/uscan.pl:2107
 msgid "Never check the directory name."
 msgstr ""
 
 #. type: =item
 #: ../scripts/debc.1:44 ../scripts/debchange.1:125 ../scripts/debclean.1:43
 #: ../scripts/debi.1:44 ../scripts/debrelease.1:36 ../scripts/debuild.1:68
-#: ../scripts/uscan.pl:2007 ../scripts/uscan.pl:2079
+#: ../scripts/uscan.pl:2037 ../scripts/uscan.pl:2109
 #, no-wrap
 msgid "B<1>"
 msgstr ""
@@ -5493,7 +5493,7 @@ msgstr ""
 #. type: =item
 #: ../scripts/debc.1:48 ../scripts/debchange.1:129 ../scripts/debclean.1:47
 #: ../scripts/debi.1:48 ../scripts/debrelease.1:40 ../scripts/debuild.1:72
-#: ../scripts/uscan.pl:2086
+#: ../scripts/uscan.pl:2116
 #, no-wrap
 msgid "B<2>"
 msgstr ""
@@ -5501,7 +5501,7 @@ msgstr ""
 #. type: textblock
 #: ../scripts/debc.1:51 ../scripts/debchange.1:132 ../scripts/debclean.1:50
 #: ../scripts/debi.1:51 ../scripts/debrelease.1:43 ../scripts/debuild.1:75
-#: ../scripts/uscan.pl:2088
+#: ../scripts/uscan.pl:2118
 msgid "Always check the directory name."
 msgstr ""
 
@@ -5557,7 +5557,7 @@ msgstr ""
 #. type: =item
 #: ../scripts/debc.1:77 ../scripts/debchange.1:382 ../scripts/debclean.1:72
 #: ../scripts/debi.1:86 ../scripts/debrelease.1:87 ../scripts/debuild.1:313
-#: ../scripts/uscan.pl:1715
+#: ../scripts/uscan.pl:1745
 #, no-wrap
 msgid "B<--check-dirname-level> I<N>"
 msgstr ""
@@ -5575,7 +5575,7 @@ msgstr ""
 #. type: =item
 #: ../scripts/debc.1:81 ../scripts/debchange.1:386 ../scripts/debclean.1:76
 #: ../scripts/debi.1:90 ../scripts/debrelease.1:91 ../scripts/debuild.1:317
-#: ../scripts/uscan.pl:1719
+#: ../scripts/uscan.pl:1749
 #, no-wrap
 msgid "B<--check-dirname-regex> I<regex>"
 msgstr ""
@@ -6005,7 +6005,7 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debchange.1:218 ../scripts/mk-origtargz.pl:71
-#: ../scripts/uscan.pl:1746
+#: ../scripts/uscan.pl:1776
 #, no-wrap
 msgid "B<--package> I<package>"
 msgstr ""
@@ -14049,7 +14049,7 @@ msgid "Only report failures."
 msgstr ""
 
 #. type: =item
-#: ../scripts/hardening-check.pl:649 ../scripts/uscan.pl:1630
+#: ../scripts/hardening-check.pl:649 ../scripts/uscan.pl:1660
 msgid "B<--verbose>, B<-v>"
 msgstr ""
 
@@ -15208,7 +15208,7 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/mk-origtargz.pl:139 ../scripts/uscan.pl:1855
+#: ../scripts/mk-origtargz.pl:139 ../scripts/uscan.pl:1885
 msgid "B<--symlink>"
 msgstr ""
 
@@ -15228,7 +15228,7 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/mk-origtargz.pl:148 ../scripts/uscan.pl:1860
+#: ../scripts/mk-origtargz.pl:148 ../scripts/uscan.pl:1890
 msgid "B<--copy>"
 msgstr ""
 
@@ -15240,7 +15240,7 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/mk-origtargz.pl:153 ../scripts/uscan.pl:1864
+#: ../scripts/mk-origtargz.pl:153 ../scripts/uscan.pl:1894
 msgid "B<--rename>"
 msgstr ""
 
@@ -15258,7 +15258,7 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/mk-origtargz.pl:161 ../scripts/uscan.pl:1868
+#: ../scripts/mk-origtargz.pl:161 ../scripts/uscan.pl:1898
 msgid "B<--repack>"
 msgstr ""
 
@@ -17998,7 +17998,7 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/salsa.pl:469 ../scripts/uscan.pl:1609
+#: ../scripts/salsa.pl:469 ../scripts/uscan.pl:1639
 msgid "replace:"
 msgstr ""
 
@@ -18012,7 +18012,7 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/salsa.pl:474 ../scripts/uscan.pl:1613
+#: ../scripts/salsa.pl:474 ../scripts/uscan.pl:1643
 msgid "add:"
 msgstr ""
 
@@ -18026,7 +18026,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/salsa.pl:479 ../scripts/uscan.pl:1617
+#: ../scripts/salsa.pl:479 ../scripts/uscan.pl:1647
 msgid "If one B<--conf-file> has no C<+>, default configuration files are ignored."
 msgstr ""
 
@@ -18036,7 +18036,7 @@ msgid "B<--no-conf> or B<--noconf>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/salsa.pl:485 ../scripts/uscan.pl:1623
+#: ../scripts/salsa.pl:485 ../scripts/uscan.pl:1653
 msgid ""
 "Don't read any configuration files. This can only be used as the first "
 "option given on the command-line."
@@ -20633,14 +20633,21 @@ msgstr ""
 #. type: textblock
 #: ../scripts/uscan.pl:422
 msgid ""
-"The local repository is temporarily created as a bare git repository "
-"directory under the destination directory where the downloaded archive is "
-"generated.  This is normally erased after the B<uscan> execution.  This "
-"local repository is kept if B<--debug> option is used."
+"The local repository is created temporarily as either a bare git repository "
+"or a cloned git repository if B<gitmodules> is specified. The tarball is "
+"then generated from the temporary git repository and saved in the "
+"destination directory."
 msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:427
+msgid ""
+"The temporary repository is normally erased after B<uscan> execution but is "
+"kept if the B<--debug> option is specified."
+msgstr ""
+
+#. type: textblock
+#: ../scripts/uscan.pl:430
 msgid ""
 "If the current directory is a git repository and the searched repository is "
 "listed among the registered \"remotes\", then uscan will use it instead of "
@@ -20649,19 +20656,19 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:432
+#: ../scripts/uscan.pl:435
 msgid "B<svn>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:434
+#: ../scripts/uscan.pl:437
 msgid ""
 "This mode accesses the upstream Subversion archive directly with the B<svn> "
 "command and packs the source tree."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:437
+#: ../scripts/uscan.pl:440
 msgid ""
 "For svn mode, I<matching-pattern> specifies the full string matching pattern "
 "for directories under Subversion repository directory, specified via URL.  "
@@ -20670,7 +20677,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:442
+#: ../scripts/uscan.pl:445
 msgid ""
 "If I<matching-pattern> is set to B<HEAD>, B<uscan> downloads the latest "
 "source tree of the URL.  The upstream version is then constructed by "
@@ -20678,7 +20685,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:446
+#: ../scripts/uscan.pl:449
 msgid ""
 "As commit signing is not possible with Subversion, the default B<pgpmode> is "
 "set to B<none> when B<mode=svn>. Settings of B<pgpmode> other than "
@@ -20686,12 +20693,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:452
+#: ../scripts/uscan.pl:455
 msgid "B<pretty=>I<rule>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:454
+#: ../scripts/uscan.pl:457
 msgid ""
 "Set the upstream version string to an arbitrary format as an optional "
 "B<opts> argument when the I<matching-pattern> is B<HEAD> or "
@@ -20702,7 +20709,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:460
+#: ../scripts/uscan.pl:463
 msgid ""
 "When B<pretty=describe> is used, the upstream version string is the output "
 "of the \"B<git describe --tags | sed s/-/./g>\" command instead. For "
@@ -20715,19 +20722,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:469
+#: ../scripts/uscan.pl:472
 msgid ""
 "The B<pretty=describe> forces to set B<gitmode=full> to make a full local "
 "clone of the repository automatically."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:472
+#: ../scripts/uscan.pl:475
 msgid "B<date=>I<rule>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:474
+#: ../scripts/uscan.pl:477
 msgid ""
 "Set the date string used by the B<pretty> option to an arbitrary format as "
 "an optional B<opts> argument when the I<matching-pattern> is B<HEAD> or "
@@ -20736,31 +20743,32 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:479
+#: ../scripts/uscan.pl:482
 msgid "B<gitexport=>I<mode>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:481
+#: ../scripts/uscan.pl:484
 msgid ""
 "Set the git archive export operation I<mode>. The default is "
 "B<gitexport=default>.  Set this to B<gitexport=all> to include all files in "
 "the .orig.tar archive, ignoring any I<export-ignore> git attributes defined "
-"by the upstream."
+"by the upstream. This option also applies to submodules, if B<gitmodules> is "
+"specified."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:486
+#: ../scripts/uscan.pl:489
 msgid "This option is valid only in git mode."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:488
+#: ../scripts/uscan.pl:491
 msgid "B<gitmode=>I<mode>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:490
+#: ../scripts/uscan.pl:493
 msgid ""
 "Set the git clone operation I<mode>. The default is B<gitmode=shallow>.  For "
 "some dumb git server, you may need to manually set B<gitmode=full> to force "
@@ -20768,7 +20776,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:494
+#: ../scripts/uscan.pl:497
 msgid ""
 "If the current directory is a git repository and the searched repository is "
 "listed among the registered \"remotes\", then uscan will use it instead of "
@@ -20776,65 +20784,84 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:498
-msgid "B<pgpmode=>I<mode>"
+#: ../scripts/uscan.pl:501
+msgid "B<gitmodules>[=I<modules>]"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:500
-msgid "Set the OpenPGP signature verification I<mode>."
-msgstr ""
-
-#. type: =item
-#: ../scripts/uscan.pl:504
-msgid "B<auto>"
+#: ../scripts/uscan.pl:503
+msgid ""
+"Clone one or more submodules after cloning the main git repository. By "
+"default, uscan will clone all submodules linked to the git repository."
 msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:506
+msgid ""
+"To clone selected submodules, use a semicolon-separated list. For example: "
+"gitmodules=m4;doc/common."
+msgstr ""
+
+#. type: =item
+#: ../scripts/uscan.pl:509
+msgid "B<pgpmode=>I<mode>"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/uscan.pl:511
+msgid "Set the OpenPGP signature verification I<mode>."
+msgstr ""
+
+#. type: =item
+#: ../scripts/uscan.pl:515
+msgid "B<auto>"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/uscan.pl:517
 msgid ""
 "B<uscan> checks possible URLs for the signature file and autogenerates a "
 "B<pgpsigurlmangle> rule to use it."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:509
+#: ../scripts/uscan.pl:520
 msgid "B<default>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:511
+#: ../scripts/uscan.pl:522
 msgid ""
 "Use B<pgpsigurlmangle=>I<rules> to generate the candidate upstream signature "
 "file URL string from the upstream tarball URL. (default)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:514
+#: ../scripts/uscan.pl:525
 msgid ""
 "If the specified B<pgpsigurlmangle> is missing, B<uscan> checks possible "
 "URLs for the signature file and suggests adding a B<pgpsigurlmangle> rule."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:517
+#: ../scripts/uscan.pl:528
 msgid "B<mangle>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:519
+#: ../scripts/uscan.pl:530
 msgid ""
 "Use B<pgpsigurlmangle=>I<rules> to generate the candidate upstream signature "
 "file URL string from the upstream tarball URL."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:522
+#: ../scripts/uscan.pl:533
 msgid "B<next>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:524
+#: ../scripts/uscan.pl:535
 msgid ""
 "Verify this downloaded tarball file with the signature file specified in the "
 "next watch line.  The next watch line must be B<pgpmode=previous>.  "
@@ -20842,78 +20869,78 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:528
+#: ../scripts/uscan.pl:539
 msgid "B<previous>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:530
+#: ../scripts/uscan.pl:541
 msgid ""
 "Verify the downloaded tarball file specified in the previous watch line with "
 "this signature file.  The previous watch line must be B<pgpmode=next>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:533
+#: ../scripts/uscan.pl:544
 msgid "B<self>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:535
+#: ../scripts/uscan.pl:546
 msgid ""
 "Verify the downloaded file I<foo.ext> with its self signature and extract "
 "its content tarball file as I<foo>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:538
+#: ../scripts/uscan.pl:549
 msgid "B<gittag>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:540
+#: ../scripts/uscan.pl:551
 msgid "Verify tag signature if B<mode=git>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:542
+#: ../scripts/uscan.pl:553
 msgid "B<none>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:544
+#: ../scripts/uscan.pl:555
 msgid "No signature available. (No warning.)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:548
+#: ../scripts/uscan.pl:559
 msgid "B<searchmode=>I<mode>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:550
+#: ../scripts/uscan.pl:561
 msgid "Set the parsing search mode."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:554
+#: ../scripts/uscan.pl:565
 msgid ""
 "B<html> I<(default)>: search pattern in \"href\" parameter of E<lt>aE<gt> "
 "HTML tags"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:557
+#: ../scripts/uscan.pl:568
 msgid "B<plain>: search pattern in the full page"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:559
+#: ../scripts/uscan.pl:570
 msgid "This is useful if page content is not HTML but JSON. Example with npmjs.com:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:562
+#: ../scripts/uscan.pl:573
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -20924,58 +20951,58 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:569
+#: ../scripts/uscan.pl:580
 msgid "B<decompress>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:571
+#: ../scripts/uscan.pl:582
 msgid "Decompress compressed archive before the OpenPGP signature verification."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:573
+#: ../scripts/uscan.pl:584
 msgid "B<bare>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:575
+#: ../scripts/uscan.pl:586
 msgid ""
 "Disable all site specific special case code such as URL redirector uses and "
 "page content alterations. (persistent)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:578
+#: ../scripts/uscan.pl:589
 msgid "B<user-agent=>I<user-agent-string>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:580
+#: ../scripts/uscan.pl:591
 msgid ""
 "Set the user-agent string used to contact the HTTP(S) server as "
 "I<user-agent-string>. (persistent)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:583
+#: ../scripts/uscan.pl:594
 msgid ""
 "B<user-agent> option should be specified by itself in the watch line without "
 "I<URL>, to allow using semicolons and commas in it."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:586
+#: ../scripts/uscan.pl:597
 msgid "B<pasv>, B<passive>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:588
+#: ../scripts/uscan.pl:599
 msgid "Use PASV mode for the FTP connection."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:590
+#: ../scripts/uscan.pl:601
 msgid ""
 "If PASV mode is required due to the client side network environment, set "
 "B<uscan> to use PASV mode via L<COMMANDLINE OPTIONS> or L<DEVSCRIPT "
@@ -20983,34 +21010,34 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:594
+#: ../scripts/uscan.pl:605
 msgid "B<active>, B<nopasv>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:596
+#: ../scripts/uscan.pl:607
 msgid "Don't use PASV mode for the FTP connection."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:598
+#: ../scripts/uscan.pl:609
 msgid "B<unzipopt=>I<options>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:600
+#: ../scripts/uscan.pl:611
 msgid ""
 "Add the extra options to use with the B<unzip> command, such as B<-a>, "
 "B<-aa>, and B<-b>, when executed by B<mk-origtargz>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:603
+#: ../scripts/uscan.pl:614
 msgid "B<dversionmangle=>I<rules>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:605
+#: ../scripts/uscan.pl:616
 msgid ""
 "Normalize the last upstream version string found in F<debian/changelog> to "
 "compare it to the available upstream tarball version.  Removal of the Debian "
@@ -21018,19 +21045,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:609
+#: ../scripts/uscan.pl:620
 msgid ""
 "You can also use B<dversionmangle=auto>, this is exactly the same than "
 "B<dversionmangle=s/@DEB_EXT@//>"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:612
+#: ../scripts/uscan.pl:623
 msgid "B<dirversionmangle=>I<rules>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:614
+#: ../scripts/uscan.pl:625
 msgid ""
 "Normalize the directory path string matching the regex in a set of "
 "parentheses of B<http://>I<URL> as the sortable version index string.  This "
@@ -21038,36 +21065,36 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:618 ../scripts/uscan.pl:634
+#: ../scripts/uscan.pl:629 ../scripts/uscan.pl:645
 msgid "Substitution such as B<s/PRE/~pre/; s/RC/~rc/> may help."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:620
+#: ../scripts/uscan.pl:631
 msgid "B<pagemangle=>I<rules>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:622
+#: ../scripts/uscan.pl:633
 msgid ""
 "Normalize the downloaded web page string.  (Don't use this unless this is "
 "absolutely needed.  Generally, B<g> flag is required for these I<rules>.)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:625
+#: ../scripts/uscan.pl:636
 msgid ""
 "This is handy if you wish to access Amazon AWS or Subversion repositories in "
 "which <a href=\"...\"> is not used."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:628
+#: ../scripts/uscan.pl:639
 msgid "B<uversionmangle=>I<rules>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:630
+#: ../scripts/uscan.pl:641
 msgid ""
 "Normalize the candidate upstream version strings extracted from hrefs in the "
 "source of the web page.  This is used as the version sorting index when "
@@ -21075,24 +21102,24 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:636
+#: ../scripts/uscan.pl:647
 msgid "B<versionmangle=>I<rules>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:638
+#: ../scripts/uscan.pl:649
 msgid ""
 "Syntactic shorthand for B<uversionmangle=>I<rules>B<, "
 "dversionmangle=>I<rules>"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:640
+#: ../scripts/uscan.pl:651
 msgid "B<hrefdecode=percent-encoding>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:642
+#: ../scripts/uscan.pl:653
 msgid ""
 "Convert the selected upstream tarball href string from the percent-encoded "
 "hexadecimal string to the decoded normal URL string for obfuscated web "
@@ -21101,24 +21128,24 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:647
+#: ../scripts/uscan.pl:658
 msgid "B<downloadurlmangle=>I<rules>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:649
+#: ../scripts/uscan.pl:660
 msgid ""
 "Convert the selected upstream tarball href string into the accessible URL "
 "for obfuscated web sites.  This is run after B<hrefdecode>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:652
+#: ../scripts/uscan.pl:663
 msgid "B<filenamemangle=>I<rules>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:654
+#: ../scripts/uscan.pl:665
 msgid ""
 "Generate the upstream tarball filename from the selected href string if "
 "I<matching-pattern> can extract the latest upstream version I<< <uversion> "
@@ -21128,7 +21155,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:660
+#: ../scripts/uscan.pl:671
 msgid ""
 "Without this option, the default upstream tarball filename is generated by "
 "taking the last component of the URL and removing everything after any '?' "
@@ -21136,24 +21163,24 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:664
+#: ../scripts/uscan.pl:675
 msgid "B<pgpsigurlmangle=>I<rules>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:666
+#: ../scripts/uscan.pl:677
 msgid ""
 "Generate the candidate upstream signature file URL string from the upstream "
 "tarball URL."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:669
+#: ../scripts/uscan.pl:680
 msgid "B<oversionmangle=>I<rules>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:671
+#: ../scripts/uscan.pl:682
 msgid ""
 "Generate the version string I<< <oversion> >> of the source tarball I<< "
 "<spkg>_<oversion>.orig.tar.gz >> from I<< <uversion> >>.  This should be "
@@ -21161,7 +21188,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:677
+#: ../scripts/uscan.pl:688
 msgid ""
 "Here, the mangling rules apply the I<rules> to the pertinent string.  "
 "Multiple rules can be specified in a mangling rule string by making a "
@@ -21169,31 +21196,31 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:681
+#: ../scripts/uscan.pl:692
 msgid ""
 "Each mangling I<rule> cannot contain B<;> (semicolon), B<,> (comma), or "
 "B<\"> (double quote)."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:684
+#: ../scripts/uscan.pl:695
 msgid ""
 "Each mangling I<rule> behaves as if a Perl command \"I<$string> B<=~> "
 "I<rule>\" is executed.  There are some notable details."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:689
+#: ../scripts/uscan.pl:700
 msgid "* I<rule> may only use the B<s>, B<tr>, and B<y> operations."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:693
+#: ../scripts/uscan.pl:704
 msgid "B<s/>I<regex>B</>I<replacement>B</>I<options>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:695
+#: ../scripts/uscan.pl:706
 msgid ""
 "Regex pattern match and replace the target string.  Only the B<g>, B<i> and "
 "B<x> flags are available.  Use the B<$1> syntax for back references (No "
@@ -21202,53 +21229,53 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:700
+#: ../scripts/uscan.pl:711
 msgid "B<y/>I<source>B</>I<dest>B</> or B<tr/>I<source>B</>I<dest>B</>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:702
+#: ../scripts/uscan.pl:713
 msgid "Transliterate the characters in the target string."
 msgstr ""
 
 #. type: =head1
-#: ../scripts/uscan.pl:708
+#: ../scripts/uscan.pl:719
 msgid "EXAMPLE OF EXECUTION"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:710
+#: ../scripts/uscan.pl:721
 msgid ""
 "B<uscan> reads the first entry in F<debian/changelog> to determine the "
 "source package name and the last upstream version."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:713
+#: ../scripts/uscan.pl:724
 msgid "For example, if the first entry of F<debian/changelog> is:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:717
+#: ../scripts/uscan.pl:728
 msgid "* I<< bar >> (B<3:2.03+dfsg-4>) unstable; urgency=low"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:721
+#: ../scripts/uscan.pl:732
 msgid ""
 "then, the source package name is I<< bar >> and the last Debian package "
 "version is B<3:2.03+dfsg-4>."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:724
+#: ../scripts/uscan.pl:735
 msgid ""
 "The last upstream version is normalized to B<2.03+dfsg> by removing the "
 "epoch and the Debian revision."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:727
+#: ../scripts/uscan.pl:738
 msgid ""
 "If the B<dversionmangle> rule exists, the last upstream version is further "
 "normalized by applying this rule to it.  For example, if the last upstream "
@@ -21260,26 +21287,26 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:737
+#: ../scripts/uscan.pl:748
 msgid "* B<opts=\"dversionmangle=s/\\+dfsg\\d*$//\">"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:741
+#: ../scripts/uscan.pl:752
 msgid ""
 "B<uscan> downloads a web page from B<http://>I<URL> specified in "
 "F<debian/watch>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:746
+#: ../scripts/uscan.pl:757
 msgid ""
 "* If the directory name part of I<URL> has no parentheses, B<(> and B<)>, it "
 "is taken as verbatim."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:749
+#: ../scripts/uscan.pl:760
 msgid ""
 "* If the directory name part of I<URL> has parentheses, B<(> and B<)>, then "
 "B<uscan> recursively searches all possible directories to find a page for "
@@ -21290,24 +21317,24 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:758
+#: ../scripts/uscan.pl:769
 msgid "For example, this B<http://>I<URL> may be specified as:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:762
+#: ../scripts/uscan.pl:773
 msgid "* B<http://www.example.org/@ANY_VERSION@/>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:766
+#: ../scripts/uscan.pl:777
 msgid ""
 "Please note the trailing B</> in the above to make B<@ANY_VERSION@> as the "
 "directory."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:769
+#: ../scripts/uscan.pl:780
 msgid ""
 "If the B<pagemangle> rule exists, the whole downloaded web page as a string "
 "is normalized by applying this rule to it.  This is very powerful tool and "
@@ -21316,7 +21343,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:774
+#: ../scripts/uscan.pl:785
 msgid ""
 "The downloaded web page is scanned for hrefs defined in the B<< <a href=\" "
 ">> I<...> B<< \"> >> tag to locate the candidate upstream tarball hrefs.  "
@@ -21327,22 +21354,22 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:783
+#: ../scripts/uscan.pl:794
 msgid "* B<< DL-2.02/foo-2.02.tar.gz >>"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:785
+#: ../scripts/uscan.pl:796
 msgid "* B<< DL-2.03/foo-2.03.tar.gz >>"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:787
+#: ../scripts/uscan.pl:798
 msgid "* B<< DL-2.04/foo-2.04.tar.gz >>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:791
+#: ../scripts/uscan.pl:802
 msgid ""
 "Here the matching string of B<(.+)> in I<matching-pattern> is considered as "
 "the candidate upstream version.  If there are multiple matching strings of "
@@ -21353,34 +21380,34 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:798
+#: ../scripts/uscan.pl:809
 msgid "Then, the candidate upstream versions are:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:802
+#: ../scripts/uscan.pl:813
 msgid "* B<2.02>"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:804
+#: ../scripts/uscan.pl:815
 msgid "* B<2.03>"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:806
+#: ../scripts/uscan.pl:817
 msgid "* B<2.04>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:810
+#: ../scripts/uscan.pl:821
 msgid ""
 "The downloaded tarball filename is basically set to the same as the filename "
 "in the remote URL of the selected href."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:813
+#: ../scripts/uscan.pl:824
 msgid ""
 "If the B<uversionmangle> rule exists, the candidate upstream versions are "
 "normalized by applying this rule to them. (This rule may be useful if the "
@@ -21389,7 +21416,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:817
+#: ../scripts/uscan.pl:828
 msgid ""
 "The upstream tarball href corresponding to the newest (uversionmangled)  "
 "candidate upstream version newer than the (dversionmangled) last upstream "
@@ -21397,7 +21424,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:821
+#: ../scripts/uscan.pl:832
 msgid ""
 "If multiple upstream tarball hrefs corresponding to a single version with "
 "different extensions exist, the highest compression one is "
@@ -21405,7 +21432,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:825
+#: ../scripts/uscan.pl:836
 msgid ""
 "If the selected upstream tarball href is the relative URL, it is converted "
 "to the absolute URL using the base URL of the web page.  If the B<< <base "
@@ -21415,7 +21442,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:831
+#: ../scripts/uscan.pl:842
 msgid ""
 "If the B<downloadurlmangle> rule exists, the selected upstream tarball href "
 "is normalized by applying this rule to it. (This is useful for some sites "
@@ -21423,7 +21450,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:835
+#: ../scripts/uscan.pl:846
 msgid ""
 "If the B<filenamemangle> rule exists, the downloaded tarball filename is "
 "generated by applying this rule to the selected href if I<matching-pattern> "
@@ -21434,7 +21461,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:842
+#: ../scripts/uscan.pl:853
 msgid ""
 "Without the B<filenamemangle> rule, the default upstream tarball filename is "
 "generated by taking the last component of the URL and removing everything "
@@ -21442,26 +21469,26 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:846
+#: ../scripts/uscan.pl:857
 msgid ""
 "B<uscan> downloads the selected upstream tarball to the parent B<../> "
 "directory.  For example, the downloaded file may be:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:851
+#: ../scripts/uscan.pl:862
 msgid "* F<../foo-2.04.tar.gz>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:855
+#: ../scripts/uscan.pl:866
 msgid ""
 "Let's call this downloaded version B<2.04> in the above example generically "
 "as I<< <uversion> >> in the following."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:858
+#: ../scripts/uscan.pl:869
 msgid ""
 "If the B<pgpsigurlmangle> rule exists, the upstream signature file URL is "
 "generated by applying this rule to the (downloadurlmangled) selected "
@@ -21470,7 +21497,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:862
+#: ../scripts/uscan.pl:873
 msgid ""
 "If the B<pgpsigurlmangle> rule doesn't exist, B<uscan> warns user if the "
 "matching upstream signature file is available from the same URL with their "
@@ -21479,7 +21506,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:867
+#: ../scripts/uscan.pl:878
 msgid ""
 "If the signature file is downloaded, the downloaded upstream tarball is "
 "checked for its authenticity against the downloaded signature file using the "
@@ -21489,7 +21516,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:873
+#: ../scripts/uscan.pl:884
 msgid ""
 "If the B<oversionmangle> rule exists, the source tarball version I<oversion> "
 "is generated from the downloaded upstream version I<uversion> by applying "
@@ -21499,7 +21526,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:879
+#: ../scripts/uscan.pl:890
 msgid ""
 "B<uscan> invokes B<mk-origtargz> to create the source tarball properly named "
 "for the source package with B<.orig.> (or B<< .orig-<component>. >> for the "
@@ -21507,12 +21534,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:885
+#: ../scripts/uscan.pl:896
 msgid "case A: packaging of the upstream tarball as is"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:887
+#: ../scripts/uscan.pl:898
 msgid ""
 "B<mk-origtargz> creates a symlink I<< ../bar_<oversion>.orig.tar.gz >> "
 "linked to the downloaded local upstream tarball. Here, I<< bar >> is the "
@@ -21521,24 +21548,24 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:893
+#: ../scripts/uscan.pl:904
 msgid "* F<../bar_2.04.orig.tar.gz> -> F<foo-2.04.tar.gz> (as is)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:897
+#: ../scripts/uscan.pl:908
 msgid ""
 "Usually, there is no need to set up B<opts=\"dversionmangle=> I<...> B<\"> "
 "for this case."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:900
+#: ../scripts/uscan.pl:911
 msgid "case B: packaging of the upstream tarball after removing non-DFSG files"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:902
+#: ../scripts/uscan.pl:913
 msgid ""
 "B<mk-origtargz> checks the filename glob of the B<Files-Excluded> stanza in "
 "the first section of F<debian/copyright>, removes matching files to create a "
@@ -21549,38 +21576,38 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:909
+#: ../scripts/uscan.pl:920
 msgid ""
 "The removal of files is required if files are not DFSG-compliant.  For such "
 "case, B<+dfsg> is used as I<suffix>."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:912
+#: ../scripts/uscan.pl:923
 msgid ""
 "So the combined options are set as B<opts=\"dversionmangle=s/\\+dfsg\\d*$// "
 ",repacksuffix=+dfsg\">, instead."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:915
+#: ../scripts/uscan.pl:926
 msgid "For example, the repacked upstream tarball may be:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:919
+#: ../scripts/uscan.pl:930
 msgid "* F<../bar_2.04+dfsg.orig.tar.gz> (repackaged)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:925
+#: ../scripts/uscan.pl:936
 msgid ""
 "B<uscan> normally invokes \"B<uupdate> B<--find --upstream-version> "
 "I<oversion> \" for the version=4 watch file."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:928
+#: ../scripts/uscan.pl:939
 msgid ""
 "Please note that B<--find> option is used here since B<mk-origtargz> has "
 "been invoked to make B<*.orig.tar.gz> file already.  B<uscan> picks I<< bar "
@@ -21588,19 +21615,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:932
+#: ../scripts/uscan.pl:943
 msgid ""
 "It creates the new upstream source tree under the I<< ../bar-<oversion> >> "
 "directory and Debianize it leveraging the last package contents."
 msgstr ""
 
 #. type: =head1
-#: ../scripts/uscan.pl:935
+#: ../scripts/uscan.pl:946
 msgid "WATCH FILE EXAMPLES"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:937
+#: ../scripts/uscan.pl:948
 msgid ""
 "When writing the watch file, you should rely on the latest upstream source "
 "announcement web page.  You should not try to second guess the upstream "
@@ -21608,21 +21635,21 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:941
+#: ../scripts/uscan.pl:952
 msgid ""
 "Please note that executing B<uscan> with B<-v> or B<-vv> reveals what "
 "exactly happens internally."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:944
+#: ../scripts/uscan.pl:955
 msgid ""
 "The existence and non-existence of a space the before tailing B<\\> (back "
 "slash)  are significant."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:947
+#: ../scripts/uscan.pl:958
 msgid ""
 "Some undocumented shorter configuration strings are used in the below "
 "EXAMPLES to help you with typing.  These are intentional ones.  B<uscan> is "
@@ -21630,17 +21657,17 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:951
+#: ../scripts/uscan.pl:962
 msgid "HTTP site (basic)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:953
+#: ../scripts/uscan.pl:964
 msgid "Here is an example for the basic single upstream tarball."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:955
+#: ../scripts/uscan.pl:966
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21650,7 +21677,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:959
+#: ../scripts/uscan.pl:970
 #, no-wrap
 msgid ""
 "Or without using the substitution strings (not recommended):\n"
@@ -21660,7 +21687,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:963
+#: ../scripts/uscan.pl:974
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21668,26 +21695,26 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:965
+#: ../scripts/uscan.pl:976
 msgid ""
 "For the upstream source package B<foo-2.0.tar.gz>, this watch file downloads "
 "and creates the Debian B<orig.tar> file B<foo_2.0.orig.tar.gz>."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:968
+#: ../scripts/uscan.pl:979
 msgid "HTTP site (pgpsigurlmangle)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:970
+#: ../scripts/uscan.pl:981
 msgid ""
 "Here is an example for the basic single upstream tarball with the matching "
 "signature file in the same file path."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:973
+#: ../scripts/uscan.pl:984
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21698,7 +21725,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:977
+#: ../scripts/uscan.pl:988
 msgid ""
 "For the upstream source package B<foo-2.0.tar.gz> and the upstream signature "
 "file B<foo-2.0.tar.gz.asc>, this watch file downloads these files, verifies "
@@ -21707,14 +21734,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:982
+#: ../scripts/uscan.pl:993
 msgid ""
 "Here is another example for the basic single upstream tarball with the "
 "matching signature file on decompressed tarball in the same file path."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:985
+#: ../scripts/uscan.pl:996
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21725,7 +21752,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:990
+#: ../scripts/uscan.pl:1001
 msgid ""
 "For the upstream source package B<foo-2.0.tar.gz> and the upstream signature "
 "file B<foo-2.0.tar.asc>, this watch file downloads these files, verifies the "
@@ -21734,19 +21761,19 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:995
+#: ../scripts/uscan.pl:1006
 msgid "HTTP site (pgpmode=next/previous)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:997
+#: ../scripts/uscan.pl:1008
 msgid ""
 "Here is an example for the basic single upstream tarball with the matching "
 "signature file in the unrelated file path."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1000
+#: ../scripts/uscan.pl:1011
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21758,14 +21785,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1006
+#: ../scripts/uscan.pl:1017
 msgid ""
 "B<(?:\\d+)> part can be any random value.  The tarball file can have B<53>, "
 "while the signature file can have B<33>."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1009
+#: ../scripts/uscan.pl:1020
 msgid ""
 "B<([\\d\\.]+)> part for the signature file has a strict requirement to match "
 "that for the upstream tarball specified in the previous line by having "
@@ -21773,19 +21800,19 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1013
+#: ../scripts/uscan.pl:1024
 msgid "HTTP site (flexible)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1015
+#: ../scripts/uscan.pl:1026
 msgid ""
 "Here is an example for the maximum flexibility of upstream tarball and "
 "signature file extensions."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1018
+#: ../scripts/uscan.pl:1029
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21798,17 +21825,17 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1025
+#: ../scripts/uscan.pl:1036
 msgid "HTTP site (basic MUT)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1027
+#: ../scripts/uscan.pl:1038
 msgid "Here is an example for the basic multiple upstream tarballs."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1029
+#: ../scripts/uscan.pl:1040
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21825,7 +21852,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1040
+#: ../scripts/uscan.pl:1051
 msgid ""
 "For the main upstream source package B<foo-2.0.tar.gz> and the secondary "
 "upstream source packages B<foobar-2.0.tar.gz> and B<foobaz-2.0.tar.gz> which "
@@ -21836,12 +21863,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1047
+#: ../scripts/uscan.pl:1058
 msgid "HTTP site (recursive directory scanning)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1049
+#: ../scripts/uscan.pl:1060
 msgid ""
 "Here is an example with the recursive directory scanning for the upstream "
 "tarball and its signature files released in a directory named after their "
@@ -21849,7 +21876,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1053
+#: ../scripts/uscan.pl:1064
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21861,12 +21888,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1058
+#: ../scripts/uscan.pl:1069
 msgid "Here, the web site should be accessible at the following URL:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1060
+#: ../scripts/uscan.pl:1071
 #, no-wrap
 msgid ""
 "  http://tmrc.mit.edu/mirror/twisted/Twisted/\n"
@@ -21874,26 +21901,26 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1062
+#: ../scripts/uscan.pl:1073
 msgid ""
 "Here, B<dirversionmangle> option is used to normalize the sorting order of "
 "the directory names."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1065
+#: ../scripts/uscan.pl:1076
 msgid "HTTP site (alternative shorthand)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1067
+#: ../scripts/uscan.pl:1078
 msgid ""
 "For the bare HTTP site where you can directly see archive filenames, the "
 "normal watch file:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1070
+#: ../scripts/uscan.pl:1081
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21904,14 +21931,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1075
+#: ../scripts/uscan.pl:1086
 msgid ""
 "can be rewritten in an alternative shorthand form only with a single string "
 "covering URL and filename:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1078
+#: ../scripts/uscan.pl:1089
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21922,14 +21949,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1082
+#: ../scripts/uscan.pl:1093
 msgid ""
 "In version=4, initial white spaces are dropped.  Thus, this alternative "
 "shorthand form can also be written as:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1085
+#: ../scripts/uscan.pl:1096
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21940,26 +21967,26 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1090
+#: ../scripts/uscan.pl:1101
 msgid ""
 "Please note the subtle difference of a space before the tailing B<\\> "
 "between the first and the last examples."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1093
+#: ../scripts/uscan.pl:1104
 msgid "HTTP site (funny version)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1095
+#: ../scripts/uscan.pl:1106
 msgid ""
 "For a site which has funny version numbers, the parenthesized groups will be "
 "joined with B<.> (period) to make a sanitized version number."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1098
+#: ../scripts/uscan.pl:1109
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21968,19 +21995,19 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1101
+#: ../scripts/uscan.pl:1112
 msgid "HTTP site (DFSG)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1103
+#: ../scripts/uscan.pl:1114
 msgid ""
 "The upstream part of the Debian version number can be mangled to indicate "
 "the source package was repackaged to clean up non-DFSG files:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1106
+#: ../scripts/uscan.pl:1117
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -21990,24 +22017,24 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1110 ../scripts/uscan.pl:1165
+#: ../scripts/uscan.pl:1121 ../scripts/uscan.pl:1176
 msgid "See L<COPYRIGHT FILE EXAMPLES>."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1112
+#: ../scripts/uscan.pl:1123
 msgid "HTTP site (filenamemangle)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1114
+#: ../scripts/uscan.pl:1125
 msgid ""
 "The upstream tarball filename is found by taking the last component of the "
 "URL and removing everything after any '?' or '#'."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1117
+#: ../scripts/uscan.pl:1128
 msgid ""
 "If this does not fit to you, use B<filenamemangle>.  For example, F<< <A "
 "href=\"http://foo.bar.org/dl/?path=&dl=foo-0.1.1.tar.gz\"> >> could be "
@@ -22015,7 +22042,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1121
+#: ../scripts/uscan.pl:1132
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22025,14 +22052,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1125
+#: ../scripts/uscan.pl:1136
 msgid ""
 "F<< <A href=\"http://foo.bar.org/dl/?path=&dl_version=0.1.1\"> >> could be "
 "handled as:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1128
+#: ../scripts/uscan.pl:1139
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22042,14 +22069,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1132
+#: ../scripts/uscan.pl:1143
 msgid ""
 "If the href string has no version using <I>matching-pattern>, the version "
 "can be obtained from the full URL using B<filenamemangle>."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1135
+#: ../scripts/uscan.pl:1146
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22059,12 +22086,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1139
+#: ../scripts/uscan.pl:1150
 msgid "HTTP site (downloadurlmangle)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1141
+#: ../scripts/uscan.pl:1152
 msgid ""
 "The option B<downloadurlmangle> can be used to mangle the URL of the file to "
 "download.  This can only be used with B<http://> URLs.  This may be "
@@ -22073,7 +22100,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1146
+#: ../scripts/uscan.pl:1157
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22085,12 +22112,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1151
+#: ../scripts/uscan.pl:1162
 msgid "HTTP site (oversionmangle, MUT)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1153
+#: ../scripts/uscan.pl:1164
 msgid ""
 "The option B<oversionmangle> can be used to mangle the version of the source "
 "tarball (B<.orig.tar.gz> and B<.orig-bar.tar.gz>).  For example, B<+dfsg> "
@@ -22098,7 +22125,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1157
+#: ../scripts/uscan.pl:1168
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22112,12 +22139,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1167
+#: ../scripts/uscan.pl:1178
 msgid "HTTP site (pagemangle)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1169
+#: ../scripts/uscan.pl:1180
 msgid ""
 "The option B<pagemangle> can be used to mangle the downloaded web page "
 "before applying other rules.  The non-standard web page without proper B<< "
@@ -22127,7 +22154,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1175
+#: ../scripts/uscan.pl:1186
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22138,19 +22165,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1180
+#: ../scripts/uscan.pl:1191
 msgid "Please note the use of B<g> here to replace all occurrences."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1182
+#: ../scripts/uscan.pl:1193
 msgid ""
 "If F<foo.html> uses B<< <Key> >> I<< ... >> B<< </Key> >>, this can be "
 "converted to the standard page format with:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1185
+#: ../scripts/uscan.pl:1196
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22162,12 +22189,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1190
+#: ../scripts/uscan.pl:1201
 msgid "FTP site (basic):"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1192
+#: ../scripts/uscan.pl:1203
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22177,12 +22204,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1195
+#: ../scripts/uscan.pl:1206
 msgid "FTP site (regex special characters):"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1197
+#: ../scripts/uscan.pl:1208
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22192,7 +22219,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1201
+#: ../scripts/uscan.pl:1212
 msgid ""
 "Please note that this URL is connected to be I< ... >B<libs/Atlas-C++/>I< "
 "... > . For B<++>, the first one in the directory path is verbatim while the "
@@ -22200,12 +22227,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1205
+#: ../scripts/uscan.pl:1216
 msgid "FTP site (funny version)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1207
+#: ../scripts/uscan.pl:1218
 msgid ""
 "This is another way of handling site with funny version numbers, this time "
 "using mangling.  (Note that multiple groups will be concatenated before "
@@ -22214,7 +22241,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1213
+#: ../scripts/uscan.pl:1224
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22225,12 +22252,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1218
+#: ../scripts/uscan.pl:1229
 msgid "sf.net"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1220
+#: ../scripts/uscan.pl:1231
 msgid ""
 "For SourceForge based projects, qa.debian.org runs a redirector which allows "
 "a simpler form of URL. The format below will automatically be rewritten to "
@@ -22238,7 +22265,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1224
+#: ../scripts/uscan.pl:1235
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22247,12 +22274,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1227
+#: ../scripts/uscan.pl:1238
 msgid "For B<audacity>, set the watch file as:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1229
+#: ../scripts/uscan.pl:1240
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22261,14 +22288,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1232 ../scripts/uscan.pl:1322
+#: ../scripts/uscan.pl:1243 ../scripts/uscan.pl:1333
 msgid ""
 "Please note, you can still use normal functionalities of B<uscan> to set up "
 "a watch file for this site without using the redirector."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1235
+#: ../scripts/uscan.pl:1246
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22282,17 +22309,17 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1242
+#: ../scripts/uscan.pl:1253
 msgid "Here, B<%> is used as the separator instead of the standard B</>."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1244
+#: ../scripts/uscan.pl:1255
 msgid "github.com"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1246
+#: ../scripts/uscan.pl:1257
 msgid ""
 "For GitHub based projects, you can use the releases or tags API page.  If "
 "upstream releases properly named tarballs on their releases page, you can "
@@ -22300,7 +22327,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1250
+#: ../scripts/uscan.pl:1261
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22316,14 +22343,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1258
+#: ../scripts/uscan.pl:1269
 msgid ""
 "It is also possible to filter tags by prefix. For example to get only tags "
 "starting by C<v1>:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1261
+#: ../scripts/uscan.pl:1272
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22339,14 +22366,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1269
+#: ../scripts/uscan.pl:1280
 msgid ""
 "Alternatives with releases only (if upstream does not delete tag after "
 "release):"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1271
+#: ../scripts/uscan.pl:1282
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22362,12 +22389,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1279
+#: ../scripts/uscan.pl:1290
 msgid "In case of release that does not use tags or deleted tags:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1281
+#: ../scripts/uscan.pl:1292
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22381,7 +22408,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1286
+#: ../scripts/uscan.pl:1297
 msgid ""
 "If upstream releases alpha/beta tarballs, you will need to make use of the "
 "B<uversionmangle> option: "
@@ -22389,7 +22416,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1289
+#: ../scripts/uscan.pl:1300
 msgid ""
 "If upstream forget to tag a release for instance here the C<1.2.3> version "
 "corresponding to commit C<0123456789abcdf01234567890abcef012345678>, you "
@@ -22398,7 +22425,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1294
+#: ../scripts/uscan.pl:1305
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22416,19 +22443,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1303
+#: ../scripts/uscan.pl:1314
 msgid ""
 "Remember, in this case, after B<gbp> B<import-orig> B<--uscan> to revert the "
 "F<debian/watch> file."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1306
+#: ../scripts/uscan.pl:1317
 msgid "PyPI"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1308
+#: ../scripts/uscan.pl:1319
 msgid ""
 "For PyPI based projects, pypi.debian.net runs a redirector which allows a "
 "simpler form of URL. The format below will automatically be rewritten to use "
@@ -22436,7 +22463,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1312
+#: ../scripts/uscan.pl:1323
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22446,12 +22473,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1316
+#: ../scripts/uscan.pl:1327
 msgid "For B<cfn-sphere>, set the watch file as:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1318
+#: ../scripts/uscan.pl:1329
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22461,7 +22488,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1325
+#: ../scripts/uscan.pl:1336
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22473,12 +22500,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1331
+#: ../scripts/uscan.pl:1342
 msgid "code.google.com"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1333
+#: ../scripts/uscan.pl:1344
 msgid ""
 "Sites which used to be hosted on the Google Code service should have "
 "migrated to elsewhere (github?).  Please look for the newer upstream site if "
@@ -22486,17 +22513,17 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1336
+#: ../scripts/uscan.pl:1347
 msgid "npmjs.org (node modules)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1338
+#: ../scripts/uscan.pl:1349
 msgid "npmjs.org modules are published in JSON files. Here is a way to read them:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1340
+#: ../scripts/uscan.pl:1351
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22507,19 +22534,19 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1345
+#: ../scripts/uscan.pl:1356
 msgid "grouped package"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1347
+#: ../scripts/uscan.pl:1358
 msgid ""
 "Some node modules are split into multiple little upstream package. Here is a "
 "way to group them:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1350
+#: ../scripts/uscan.pl:1361
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22545,21 +22572,21 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1364
+#: ../scripts/uscan.pl:1375
 msgid ""
 "Package version is then the concatenation of upstream versions separated by "
 "\"+~\"."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1367
+#: ../scripts/uscan.pl:1378
 msgid ""
 "To avoid having a too long version, the \"checksum\" method can be used.  In "
 "this case, the main source has to be declared as \"group\":"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1370
+#: ../scripts/uscan.pl:1381
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22585,7 +22612,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1384
+#: ../scripts/uscan.pl:1395
 msgid ""
 "The \"checksum\" is made up of the separate sum of each number composing the "
 "component versions and prefixed with ~cs (short for checksum).  Following is "
@@ -22594,7 +22621,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1389
+#: ../scripts/uscan.pl:1400
 #, no-wrap
 msgid ""
 "  Main: 2.0.6\n"
@@ -22610,7 +22637,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1399
+#: ../scripts/uscan.pl:1410
 msgid ""
 "uscan will also display the original version string before being encoded "
 "into the checksum, which can for example be used in a debian/changelog entry "
@@ -22618,7 +22645,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1403
+#: ../scripts/uscan.pl:1414
 #, no-wrap
 msgid ""
 "  2.0.6+~1.2.4+~2.0.1+~10.0\n"
@@ -22626,19 +22653,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1405
+#: ../scripts/uscan.pl:1416
 msgid ""
 "B<Note>: This feature currently accepts only versions composed of digits and "
 "full stops (`.`)."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1408
+#: ../scripts/uscan.pl:1419
 msgid "direct access to the git repository (tags)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1410
+#: ../scripts/uscan.pl:1421
 msgid ""
 "If the upstream only publishes its code via the git repository and its code "
 "has no web interface to obtain the release tarball, you can use B<uscan> "
@@ -22647,7 +22674,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1414
+#: ../scripts/uscan.pl:1425
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22658,12 +22685,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1419
+#: ../scripts/uscan.pl:1430
 msgid "Please note \"B<git ls-remote>\" is used to obtain references for tags."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1421
+#: ../scripts/uscan.pl:1432
 msgid ""
 "If a tag B<v20.5> is the newest tag, the above example downloads "
 "I<spkg>B<-20.5.tar.xz> after making a full clone of the git repository which "
@@ -22671,17 +22698,17 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1425
+#: ../scripts/uscan.pl:1436
 msgid "If tags are signed, set B<pgpmode=gittag> to verify them."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1427
+#: ../scripts/uscan.pl:1438
 msgid "direct access to the git repository (HEAD)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1429
+#: ../scripts/uscan.pl:1440
 msgid ""
 "If the upstream only publishes its code via the git repository and its code "
 "has no web interface nor the tags to obtain the released tarball, you can "
@@ -22690,7 +22717,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1434
+#: ../scripts/uscan.pl:1445
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22701,7 +22728,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1439
+#: ../scripts/uscan.pl:1450
 msgid ""
 "Please note that a local shallow copy of the git repository is made with "
 "\"B<git clone --bare --depth=1> ...\" normally in the target directory.  "
@@ -22711,19 +22738,64 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1445
+#: ../scripts/uscan.pl:1456
 msgid ""
 "The generation of the upstream version string may the adjusted to your taste "
 "by adding B<pretty> and B<date> options to the B<opts> arguments."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1448
+#: ../scripts/uscan.pl:1459
+msgid "direct access to the git repository (with submodules)"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/uscan.pl:1461
+msgid ""
+"If the upstream only publishes its code via a git repository and the "
+"repository includes submodules, you can use B<uscan> with the tags or HEAD "
+"of the git repository to track and package the new upstream release."
+msgstr ""
+
+#. type: textblock
+#: ../scripts/uscan.pl:1465
+msgid "Use B<gitmodules> to clone all submodules:"
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/uscan.pl:1467
+#, no-wrap
+msgid ""
+"  version=4\n"
+"  opts=\"mode=git, gitmode=shallow, gitmodules\" \\\n"
+"  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"\n"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/uscan.pl:1471
+msgid ""
+"To clone selected submodules (and exclude others), use B<gitmodules> with a "
+"semicolon-separated list:"
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/uscan.pl:1474
+#, no-wrap
+msgid ""
+"  version=4\n"
+"  opts=\"mode=git, gitmode=shallow, gitmodules=m4;doc/common\" \\\n"
+"  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"\n"
+msgstr ""
+
+#. type: =head2
+#: ../scripts/uscan.pl:1478
 msgid "direct access to the Subversion repository (tags)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1450
+#: ../scripts/uscan.pl:1480
 msgid ""
 "If the upstream only publishes its code via the Subversion repository and "
 "its code has no web interface to obtain the release tarball, you can use "
@@ -22732,7 +22804,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1455
+#: ../scripts/uscan.pl:1485
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22743,12 +22815,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1460
+#: ../scripts/uscan.pl:1490
 msgid "direct access to the Subversion repository (HEAD)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1462
+#: ../scripts/uscan.pl:1492
 msgid ""
 "If the upstream only publishes its code via the Subversion repository and "
 "its code has no web interface to obtain the release tarball, you can use "
@@ -22757,7 +22829,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1467
+#: ../scripts/uscan.pl:1497
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22768,7 +22840,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1472
+#: ../scripts/uscan.pl:1502
 msgid ""
 "By default, B<uscan> generates the new upstream version by appending the "
 "revision number to \"0.0~svn\". This can later be changed using "
@@ -22776,19 +22848,19 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:1475
+#: ../scripts/uscan.pl:1505
 msgid "Fossil"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1477
+#: ../scripts/uscan.pl:1507
 msgid ""
 "For Fossil based projects, the tarball URL can be deduced from the taglist "
 "page."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1479
+#: ../scripts/uscan.pl:1509
 #, no-wrap
 msgid ""
 "  version=4\n"
@@ -22804,12 +22876,12 @@ msgid ""
 msgstr ""
 
 #. type: =head1
-#: ../scripts/uscan.pl:1487
+#: ../scripts/uscan.pl:1517
 msgid "COPYRIGHT FILE EXAMPLES"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1489
+#: ../scripts/uscan.pl:1519
 msgid ""
 "Here is an example for the F<debian/copyright> file which initiates "
 "automatic repackaging of the upstream tarball into I<< "
@@ -22820,7 +22892,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1496
+#: ../scripts/uscan.pl:1526
 #, no-wrap
 msgid ""
 "  Format: "
@@ -22834,7 +22906,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1503 ../scripts/uscan.pl:1524
+#: ../scripts/uscan.pl:1533 ../scripts/uscan.pl:1554
 #, no-wrap
 msgid ""
 "   Files: *\n"
@@ -22844,7 +22916,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1507
+#: ../scripts/uscan.pl:1537
 msgid ""
 "Here is another example for the F<debian/copyright> file which initiates "
 "automatic repackaging of the multiple upstream tarballs into I<< "
@@ -22853,7 +22925,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1512
+#: ../scripts/uscan.pl:1542
 #, no-wrap
 msgid ""
 "  Format: "
@@ -22872,17 +22944,17 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1528
+#: ../scripts/uscan.pl:1558
 msgid "See mk-origtargz(1)."
 msgstr ""
 
 #. type: =head1
-#: ../scripts/uscan.pl:1530
+#: ../scripts/uscan.pl:1560
 msgid "KEYRING FILE EXAMPLES"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1532
+#: ../scripts/uscan.pl:1562
 msgid ""
 "Let's assume that the upstream \"B<< uscan test key (no secret)  "
 "<none@debian.org> >>\" signs its package with a secret OpenPGP key and "
@@ -22891,28 +22963,28 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1539
+#: ../scripts/uscan.pl:1569
 msgid ""
 "* The fingerprint as the 20 byte data calculated from the public OpenPGP "
 "key. E.  g., 'B<CF21 8F0E 7EAB F584 B7E2 0402 C77E 2D68 7254 3FAF>'"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1542
+#: ../scripts/uscan.pl:1572
 msgid ""
 "* The long keyid as the last 8 byte data of the fingerprint. E. g., "
 "'B<C77E2D6872543FAF>'"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1545
+#: ../scripts/uscan.pl:1575
 msgid ""
 "* The short keyid is the last 4 byte data of the fingerprint. E. g., "
 "'B<72543FAF>'"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1550
+#: ../scripts/uscan.pl:1580
 msgid ""
 "Considering the existence of the collision attack on the short keyid, the "
 "use of the long keyid is recommended for receiving keys from the public key "
@@ -22921,14 +22993,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1555
+#: ../scripts/uscan.pl:1585
 msgid ""
 "The armored keyring file F<debian/upstream/signing-key.asc> can be created "
 "by using the B<gpg> command as follows."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1558
+#: ../scripts/uscan.pl:1588
 #, no-wrap
 msgid ""
 "  $ gpg --recv-keys \"C77E2D6872543FAF\"\n"
@@ -22948,14 +23020,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1571
+#: ../scripts/uscan.pl:1601
 msgid ""
 "The binary keyring files, F<debian/upstream/signing-key.pgp> and "
 "F<debian/upstream-signing-key.pgp>, are still supported but deprecated."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1574
+#: ../scripts/uscan.pl:1604
 msgid ""
 "If a group of developers sign the package, you need to list fingerprints of "
 "all of them in the argument for B<gpg --export ...> to make the keyring to "
@@ -22963,7 +23035,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1578
+#: ../scripts/uscan.pl:1608
 msgid ""
 "Sometimes you may wonder who made a signature file.  You can get the public "
 "keyid used to create the detached signature file F<foo-2.0.tar.gz.asc> by "
@@ -22971,7 +23043,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1582
+#: ../scripts/uscan.pl:1612
 #, no-wrap
 msgid ""
 "  $ gpg -vv foo-2.0.tar.gz.asc\n"
@@ -22991,22 +23063,22 @@ msgid ""
 msgstr ""
 
 #. type: =head1
-#: ../scripts/uscan.pl:1595
+#: ../scripts/uscan.pl:1625
 msgid "COMMANDLINE OPTIONS"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1597
+#: ../scripts/uscan.pl:1627
 msgid "For the basic usage, B<uscan> does not require to set these options."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1601
+#: ../scripts/uscan.pl:1631
 msgid "B<--conffile>, B<--conf-file>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1603
+#: ../scripts/uscan.pl:1633
 msgid ""
 "Add or replace default configuration files (C</etc/devscripts.conf> and "
 "C<~/.devscripts>). This can only be used as the first option given on the "
@@ -23014,7 +23086,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1611
+#: ../scripts/uscan.pl:1641
 #, no-wrap
 msgid ""
 "  uscan --conf-file test.conf --verbose\n"
@@ -23022,7 +23094,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1615
+#: ../scripts/uscan.pl:1645
 #, no-wrap
 msgid ""
 "  uscan --conf-file +test.conf --verbose\n"
@@ -23030,167 +23102,167 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1626
+#: ../scripts/uscan.pl:1656
 msgid "B<--no-verbose>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1628
+#: ../scripts/uscan.pl:1658
 msgid "Don't report verbose information. (default)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1632
+#: ../scripts/uscan.pl:1662
 msgid "Report verbose information."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1634
+#: ../scripts/uscan.pl:1664
 msgid "B<--debug>, B<-vv>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1636
+#: ../scripts/uscan.pl:1666
 msgid "Report verbose information and some internal state values."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1638
+#: ../scripts/uscan.pl:1668
 msgid "B<--extra-debug>, B<-vvv>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1640
+#: ../scripts/uscan.pl:1670
 msgid ""
 "Report verbose information including the downloaded web pages as processed "
 "to STDERR for debugging."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1643
+#: ../scripts/uscan.pl:1673
 msgid "B<--dehs>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1645
+#: ../scripts/uscan.pl:1675
 msgid ""
 "Send DEHS style output (XML-type) to STDOUT, while send all other uscan "
 "output to STDERR."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1648
+#: ../scripts/uscan.pl:1678
 msgid "B<--no-dehs>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1650
+#: ../scripts/uscan.pl:1680
 msgid "Use only traditional uscan output format. (default)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1652
+#: ../scripts/uscan.pl:1682
 msgid "B<--download>, B<-d>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1654
+#: ../scripts/uscan.pl:1684
 msgid "Download the new upstream release. (default)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1656
+#: ../scripts/uscan.pl:1686
 msgid "B<--force-download>, B<-dd>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1658
+#: ../scripts/uscan.pl:1688
 msgid ""
 "Download the new upstream release even if up-to-date. (may not overwrite the "
 "local file)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1660
+#: ../scripts/uscan.pl:1690
 msgid "B<--overwrite-download>, B<-ddd>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1662
+#: ../scripts/uscan.pl:1692
 msgid ""
 "Download the new upstream release even if up-to-date. (may overwrite the "
 "local file)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1664
+#: ../scripts/uscan.pl:1694
 msgid "B<--no-download>, B<--nodownload>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1666
+#: ../scripts/uscan.pl:1696
 msgid "Don't download and report information."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1668
+#: ../scripts/uscan.pl:1698
 msgid "Previously downloaded tarballs may be used."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1670
+#: ../scripts/uscan.pl:1700
 msgid "Change default to B<--skip-signature>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1672
+#: ../scripts/uscan.pl:1702
 msgid "B<--signature>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1674
+#: ../scripts/uscan.pl:1704
 msgid "Download signature. (default)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1676
+#: ../scripts/uscan.pl:1706
 msgid "B<--no-signature>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1678
+#: ../scripts/uscan.pl:1708
 msgid "Don't download signature but verify if already downloaded."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1680
+#: ../scripts/uscan.pl:1710
 msgid "B<--skip-signature>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1682
+#: ../scripts/uscan.pl:1712
 msgid "Don't bother download signature nor verifying signature."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1684
+#: ../scripts/uscan.pl:1714
 msgid "B<--safe>, B<--report>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1686
+#: ../scripts/uscan.pl:1716
 msgid ""
 "Avoid running unsafe scripts by skipping both the repacking of the "
 "downloaded package and the updating of the new source tree."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1689
+#: ../scripts/uscan.pl:1719
 msgid "Change default to B<--no-download> and B<--skip-signature>."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1691
+#: ../scripts/uscan.pl:1721
 msgid ""
 "When the objective of running B<uscan> is to gather the upstream package "
 "status under the security conscious environment, please make sure to use "
@@ -23198,22 +23270,22 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1694
+#: ../scripts/uscan.pl:1724
 msgid "B<--report-status>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1696
+#: ../scripts/uscan.pl:1726
 msgid "This is equivalent of setting \"B<--verbose --safe>\"."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1698
+#: ../scripts/uscan.pl:1728
 msgid "B<--download-version> I<version>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1700
+#: ../scripts/uscan.pl:1730
 msgid ""
 "Specify the I<version> which the upstream release must match in order to be "
 "considered, rather than using the release with the highest version.  (a best "
@@ -23221,12 +23293,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1704
+#: ../scripts/uscan.pl:1734
 msgid "B<--download-debversion> I<version>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1706
+#: ../scripts/uscan.pl:1736
 msgid ""
 "Specify the Debian package version to download the corresponding upstream "
 "release version.  The B<dversionmangle> and B<uversionmangle> rules are "
@@ -23234,24 +23306,24 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1710
+#: ../scripts/uscan.pl:1740
 msgid "B<--download-current-version>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1712
+#: ../scripts/uscan.pl:1742
 msgid "Download the currently packaged version.  (a best effort feature)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1717 ../scripts/uscan.pl:1721
+#: ../scripts/uscan.pl:1747 ../scripts/uscan.pl:1751
 msgid ""
 "See the below section L<Directory name checking> for an explanation of this "
 "option."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1723
+#: ../scripts/uscan.pl:1753
 msgid ""
 "B<--destdir> I<path> Normally, B<uscan> changes its internal current "
 "directory to the package's source directory where the F<debian/> is "
@@ -23261,7 +23333,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1729
+#: ../scripts/uscan.pl:1759
 msgid ""
 "This default destination directory can be overridden by setting B<--destdir> "
 "option to a particular I<path>.  If this I<path> is a relative path, the "
@@ -23272,7 +23344,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1736
+#: ../scripts/uscan.pl:1766
 msgid ""
 "The above is true not only for the simple B<uscan> run in the single source "
 "tree but also for the advanced scanning B<uscan> run with subdirectories "
@@ -23280,7 +23352,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1740
+#: ../scripts/uscan.pl:1770
 msgid ""
 "One exception is when B<--watchfile> and B<--package> are used together.  "
 "For this case, the internal current directory of B<uscan> execution and the "
@@ -23290,7 +23362,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1748
+#: ../scripts/uscan.pl:1778
 msgid ""
 "Specify the name of the package to check for rather than examining "
 "F<debian/changelog>; this requires the B<--upstream-version> (unless a "
@@ -23302,12 +23374,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1755
+#: ../scripts/uscan.pl:1785
 msgid "B<--upstream-version> I<upstream-version>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1757
+#: ../scripts/uscan.pl:1787
 msgid ""
 "Specify the current upstream version rather than examine F<debian/watch> or "
 "F<debian/changelog> to determine it. This is ignored if a directory scan is "
@@ -23315,12 +23387,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1761
+#: ../scripts/uscan.pl:1791
 msgid "B<--vcs-export-uncompressed>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1763
+#: ../scripts/uscan.pl:1793
 msgid ""
 "Disable compression of tarballs exported from a version control system (Git "
 "or Subversion). This takes more space, but saves time if B<mk-origtargz> "
@@ -23329,12 +23401,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1768
+#: ../scripts/uscan.pl:1798
 msgid "B<--watchfile> I<watchfile>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1770
+#: ../scripts/uscan.pl:1800
 msgid ""
 "Specify the I<watchfile> rather than perform a directory scan to determine "
 "it.  If this option is used without B<--package>, then B<uscan> must be "
@@ -23343,7 +23415,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1775
+#: ../scripts/uscan.pl:1805
 msgid ""
 "One exception is when B<--watchfile> and B<--package> are used together.  "
 "B<uscan> can be called from anywhare and the internal current directory of "
@@ -23352,29 +23424,29 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1780
+#: ../scripts/uscan.pl:1810
 msgid "See more in the B<--destdir> explanation."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1782
+#: ../scripts/uscan.pl:1812
 msgid "B<--bare>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1784
+#: ../scripts/uscan.pl:1814
 msgid ""
 "Disable all site specific special case codes to perform URL redirections and "
 "page content alterations."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1787
+#: ../scripts/uscan.pl:1817
 msgid "B<--http-header>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1789
+#: ../scripts/uscan.pl:1819
 msgid ""
 "Add specified header in HTTP requests for matching url. This option can be "
 "used more than one time, values must be in the form "
@@ -23382,7 +23454,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1792
+#: ../scripts/uscan.pl:1822
 #, no-wrap
 msgid ""
 "  uscan --http-header https://example.org@My-Token=qwertyuiop\n"
@@ -23390,17 +23462,17 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1794
+#: ../scripts/uscan.pl:1824
 msgid "Security:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1798
+#: ../scripts/uscan.pl:1828
 msgid "The given I<baseUrl> must exactly match the base url before '/'.  Examples:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/uscan.pl:1801
+#: ../scripts/uscan.pl:1831
 #, no-wrap
 msgid ""
 "  |        --http-header value         |           Good for          | Never "
@@ -23421,111 +23493,111 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1809
+#: ../scripts/uscan.pl:1839
 msgid ""
 "It is strongly recommended to not use this feature to pass a secret token "
 "over unciphered connection I<(http://)>"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1812
+#: ../scripts/uscan.pl:1842
 msgid ""
 "You can use C<USCAN_HTTP_HEADER> variable (in C<~/.devscripts>) to hide "
 "secret token from scripts"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1817
+#: ../scripts/uscan.pl:1847
 msgid "B<--no-exclusion>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1819
+#: ../scripts/uscan.pl:1849
 msgid ""
 "Don't automatically exclude files mentioned in F<debian/copyright> field "
 "B<Files-Excluded>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1821
+#: ../scripts/uscan.pl:1851
 msgid "B<--pasv>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1823
+#: ../scripts/uscan.pl:1853
 msgid "Force PASV mode for FTP connections."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1825
+#: ../scripts/uscan.pl:1855
 msgid "B<--no-pasv>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1827
+#: ../scripts/uscan.pl:1857
 msgid "Don't use PASV mode for FTP connections."
 msgstr ""
 
 #. type: TP
-#: ../scripts/uscan.pl:1829 ../scripts/uupdate.1:83
+#: ../scripts/uscan.pl:1859 ../scripts/uupdate.1:83
 #, no-wrap
 msgid "B<--no-symlink>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1831
+#: ../scripts/uscan.pl:1861
 msgid "Don't rename nor repack upstream tarball."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1833
+#: ../scripts/uscan.pl:1863
 msgid "B<--timeout> I<N>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1835
+#: ../scripts/uscan.pl:1865
 msgid "Set timeout to I<N> seconds (default 20 seconds)."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1837
+#: ../scripts/uscan.pl:1867
 msgid "B<--user-agent>, B<--useragent>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1839
+#: ../scripts/uscan.pl:1869
 msgid "Override the default user agent header."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1843
+#: ../scripts/uscan.pl:1873
 msgid "Give brief usage information."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1851
+#: ../scripts/uscan.pl:1881
 msgid "B<uscan> also accepts following options and passes them to B<mk-origtargz>:"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1857
+#: ../scripts/uscan.pl:1887
 msgid ""
 "Make B<orig.tar.gz> (with the appropriate extension) symlink to the "
 "downloaded files. (This is the default behavior.)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1862
+#: ../scripts/uscan.pl:1892
 msgid "Instead of symlinking as described above, copy the downloaded files."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1866
+#: ../scripts/uscan.pl:1896
 msgid "Instead of symlinking as described above, rename the downloaded files."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1870
+#: ../scripts/uscan.pl:1900
 msgid ""
 "After having downloaded an lzma tar, xz tar, bzip tar, gz tar, lz tar, zip, "
 "jar, xpi, zstd archive, repack it to the specified compression (see "
@@ -23533,7 +23605,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1874
+#: ../scripts/uscan.pl:1904
 msgid ""
 "The unzip package must be installed in order to repack zip, jar, and xpi "
 "archives, the xz-utils package must be installed to repack lzma or xz tar "
@@ -23542,12 +23614,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1879
+#: ../scripts/uscan.pl:1909
 msgid "B<--compression> [ B<gzip> | B<bzip2> | B<lzma> | B<xz> ]"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1881
+#: ../scripts/uscan.pl:1911
 msgid ""
 "In the case where the upstream sources are repacked (either because "
 "B<--repack> option is given or F<debian/copyright> contains the field "
@@ -23557,12 +23629,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1887
+#: ../scripts/uscan.pl:1917
 msgid "B<--copyright-file> I<copyright-file>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1889
+#: ../scripts/uscan.pl:1919
 msgid ""
 "Exclude files mentioned in B<Files-Excluded> in the given "
 "I<copyright-file>.  This is useful when running B<uscan> not within a source "
@@ -23570,19 +23642,19 @@ msgid ""
 msgstr ""
 
 #. type: =head1
-#: ../scripts/uscan.pl:1894
+#: ../scripts/uscan.pl:1924
 msgid "DEVSCRIPT CONFIGURATION VARIABLES"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1896
+#: ../scripts/uscan.pl:1926
 msgid ""
 "For the basic usage, B<uscan> does not require to set these configuration "
 "variables."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1899
+#: ../scripts/uscan.pl:1929
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
 "sourced by a shell in that order to set configuration variables. These may "
@@ -23593,41 +23665,41 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1908
+#: ../scripts/uscan.pl:1938
 msgid "B<USCAN_DOWNLOAD>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1910
+#: ../scripts/uscan.pl:1940
 msgid "Download or report only:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1914
+#: ../scripts/uscan.pl:1944
 msgid ""
 "B<no>: equivalent to B<--no-download>, newer upstream files will not be "
 "downloaded."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1917
+#: ../scripts/uscan.pl:1947
 msgid ""
 "B<yes>: equivalent to B<--download>, newer upstream files will be "
 "downloaded. This is the default behavior."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1920
+#: ../scripts/uscan.pl:1950
 msgid "See also B<--force-download> and B<--overwrite-download>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1924
+#: ../scripts/uscan.pl:1954
 msgid "B<USCAN_SAFE>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1926
+#: ../scripts/uscan.pl:1956
 msgid ""
 "If this is set to B<yes>, then B<uscan> avoids running unsafe scripts by "
 "skipping both the repacking of the downloaded package and the updating of "
@@ -23636,12 +23708,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1931
+#: ../scripts/uscan.pl:1961
 msgid "B<USCAN_PASV>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1933
+#: ../scripts/uscan.pl:1963
 msgid ""
 "If this is set to yes or no, this will force FTP connections to use PASV "
 "mode or not to, respectively. If this is set to default, then B<Net::FTP(3)> "
@@ -23650,24 +23722,24 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1937
+#: ../scripts/uscan.pl:1967
 msgid "B<USCAN_TIMEOUT>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1939
+#: ../scripts/uscan.pl:1969
 msgid ""
 "If set to a number I<N>, then set the timeout to I<N> seconds. This is "
 "equivalent to the B<--timeout> option."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1942
+#: ../scripts/uscan.pl:1972
 msgid "B<USCAN_SYMLINK>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1944
+#: ../scripts/uscan.pl:1974
 msgid ""
 "If this is set to no, then a I<pkg>_I<version>B<.orig.tar.{gz|bz2|lzma|xz}> "
 "symlink will not be made (equivalent to the B<--no-symlink> option). If it "
@@ -23677,60 +23749,60 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1949
+#: ../scripts/uscan.pl:1979
 msgid "B<USCAN_DEHS_OUTPUT>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1951
+#: ../scripts/uscan.pl:1981
 msgid ""
 "If this is set to B<yes>, then DEHS-style output will be used. This is "
 "equivalent to the B<--dehs> option."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1954
+#: ../scripts/uscan.pl:1984
 msgid "B<USCAN_VERBOSE>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1956
+#: ../scripts/uscan.pl:1986
 msgid ""
 "If this is set to B<yes>, then verbose output will be given.  This is "
 "equivalent to the B<--verbose> option."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1959
+#: ../scripts/uscan.pl:1989
 msgid "B<USCAN_USER_AGENT>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1961
+#: ../scripts/uscan.pl:1991
 msgid ""
 "If set, the specified user agent string will be used in place of the "
 "default.  This is equivalent to the B<--user-agent> option."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1964
+#: ../scripts/uscan.pl:1994
 msgid "B<USCAN_DESTDIR>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1966
+#: ../scripts/uscan.pl:1996
 msgid ""
 "If set, the downloaded files will be placed in this directory.  This is "
 "equivalent to the B<--destdir> option."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1969
+#: ../scripts/uscan.pl:1999
 msgid "B<USCAN_REPACK>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1971
+#: ../scripts/uscan.pl:2001
 msgid ""
 "If this is set to yes, then after having downloaded a bzip tar, lzma tar, xz "
 "tar, zip or zstd archive, uscan will repack it to the specified compression "
@@ -23738,12 +23810,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1975
+#: ../scripts/uscan.pl:2005
 msgid "B<USCAN_EXCLUSION>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1977
+#: ../scripts/uscan.pl:2007
 msgid ""
 "If this is set to no, files mentioned in the field B<Files-Excluded> of "
 "F<debian/copyright> will be ignored and no exclusion of files will be "
@@ -23751,24 +23823,24 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1981
+#: ../scripts/uscan.pl:2011
 msgid "B<USCAN_HTTP_HEADER>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1983
+#: ../scripts/uscan.pl:2013
 msgid ""
 "If set, the specified http header will be used if URL match. This is "
 "equivalent to B<--http-header> option."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:1986
+#: ../scripts/uscan.pl:2016
 msgid "B<USCAN_VCS_EXPORT_UNCOMPRESSED>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1988
+#: ../scripts/uscan.pl:2018
 msgid ""
 "If this is set to yes, tarballs exported from a version control system will "
 "not be compressed. This is equivalent to the B<--vcs-export-uncompressed> "
@@ -23776,7 +23848,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:1996
+#: ../scripts/uscan.pl:2026
 msgid ""
 "The exit status gives some indication of whether a newer version was found "
 "or not; one is advised to read the output to determine exactly what happened "
@@ -23784,40 +23856,40 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2004
+#: ../scripts/uscan.pl:2034
 msgid ""
 "Either B<--help> or B<--version> was used, or for some F<watch> file which "
 "was examined, a newer upstream version was located."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2009
+#: ../scripts/uscan.pl:2039
 msgid ""
 "No newer upstream versions were located for any of the F<watch> files "
 "examined."
 msgstr ""
 
 #. type: =head1
-#: ../scripts/uscan.pl:2013
+#: ../scripts/uscan.pl:2043
 msgid "ADVANCED FEATURES"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2015
+#: ../scripts/uscan.pl:2045
 msgid ""
 "B<uscan> has many other enhanced features which are skipped in the above "
 "section for the simplicity.  Let's check their highlights."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2018
+#: ../scripts/uscan.pl:2048
 msgid ""
 "B<uscan> can be executed with I<path> as its argument to change the starting "
 "directory of search from the current directory to I<path> ."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2021
+#: ../scripts/uscan.pl:2051
 msgid ""
 "If you are not sure what exactly is happening behind the scene, please "
 "enable the B<--verbose> option.  If this is not enough, enable the "
@@ -23825,31 +23897,31 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2025
+#: ../scripts/uscan.pl:2055
 msgid ""
 "See L<COMMANDLINE OPTIONS> and L<DEVSCRIPT CONFIGURATION VARIABLES> for "
 "other variations."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:2028
+#: ../scripts/uscan.pl:2058
 msgid "Custom script"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2030
+#: ../scripts/uscan.pl:2060
 msgid ""
 "The optional I<script> parameter in F<debian/watch> means to execute "
 "I<script> with options after processing this line if specified."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2033
+#: ../scripts/uscan.pl:2063
 msgid "See L<HISTORY AND UPGRADING> for how B<uscan> invokes the custom I<script>."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2035
+#: ../scripts/uscan.pl:2065
 msgid ""
 "For compatibility with other tools such as B<git-buildpackage>, it may not "
 "be wise to create custom scripts with random behavior.  In general, "
@@ -23859,12 +23931,12 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/uscan.pl:2041
+#: ../scripts/uscan.pl:2071
 msgid "URL diversion"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2043
+#: ../scripts/uscan.pl:2073
 msgid ""
 "Some popular web sites changed their web page structure causing maintenance "
 "problems to the watch file.  There are some redirection services created to "
@@ -23873,17 +23945,17 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2050
+#: ../scripts/uscan.pl:2080
 msgid "* L<http://sf.net>"
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2052
+#: ../scripts/uscan.pl:2082
 msgid "* L<http://pypi.python.org>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2058
+#: ../scripts/uscan.pl:2088
 msgid ""
 "Similarly to several other scripts in the B<devscripts> package, B<uscan> "
 "explores the requested directory trees looking for F<debian/changelog> and "
@@ -23900,7 +23972,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2081
+#: ../scripts/uscan.pl:2111
 msgid ""
 "Only check the directory name if we have had to change directory in our "
 "search for F<debian/changelog>, that is, the directory containing "
@@ -23909,7 +23981,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2092
+#: ../scripts/uscan.pl:2122
 msgid ""
 "The directory name is checked by testing whether the current directory name "
 "(as determined by pwd(1)) matches the regex given by the configuration file "
@@ -23925,12 +23997,12 @@ msgid ""
 msgstr ""
 
 #. type: =head1
-#: ../scripts/uscan.pl:2103
+#: ../scripts/uscan.pl:2133
 msgid "HISTORY AND UPGRADING"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2105
+#: ../scripts/uscan.pl:2135
 msgid ""
 "This section briefly describes the backwards-incompatible F<watch> file "
 "features which have been added in each F<watch> file version, and the first "
@@ -23938,12 +24010,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2111
+#: ../scripts/uscan.pl:2141
 msgid "Pre-version 2"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2113
+#: ../scripts/uscan.pl:2143
 msgid ""
 "The F<watch> file syntax was significantly different in those days. Don't "
 "use it.  If you are upgrading from a pre-version 2 F<watch> file, you are "
@@ -23951,12 +24023,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2117
+#: ../scripts/uscan.pl:2147
 msgid "Version 2"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2119
+#: ../scripts/uscan.pl:2149
 msgid ""
 "B<devscripts> version 2.6.90: The first incarnation of the current style of "
 "F<watch> files. This version is also deprecated and will be rejected after "
@@ -23964,12 +24036,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2123
+#: ../scripts/uscan.pl:2153
 msgid "Version 3"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2125
+#: ../scripts/uscan.pl:2155
 msgid ""
 "B<devscripts> version 2.8.12: Introduced the following: correct handling of "
 "regex special characters in the path part, directory/path pattern matching, "
@@ -23978,7 +24050,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2130
+#: ../scripts/uscan.pl:2160
 msgid ""
 "If you are upgrading from version 2, the key incompatibility is if you have "
 "multiple groups in the pattern part; whereas only the first one would be "
@@ -23988,73 +24060,73 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2138
+#: ../scripts/uscan.pl:2168
 msgid ""
 "* B<uscan> invokes the custom I<script> as \"I<script> B<--upstream-version> "
 "I<version> B<../>I<spkg>B<_>I<version>B<.orig.tar.gz>\"."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2141
+#: ../scripts/uscan.pl:2171
 msgid ""
 "* B<uscan> invokes the standard B<uupdate> as \"B<uupdate> B<--no-symlink "
 "--upstream-version> I<version> B<../>I<spkg>B<_>I<version>B<.orig.tar.gz>\"."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2146
+#: ../scripts/uscan.pl:2176
 msgid "Version 4"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2148
+#: ../scripts/uscan.pl:2178
 msgid ""
 "B<devscripts> version 2.15.10: The first incarnation of F<watch> files "
 "supporting multiple upstream tarballs."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2151
+#: ../scripts/uscan.pl:2181
 msgid ""
 "The syntax of the watch file is relaxed to allow more spaces for "
 "readability."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2153
+#: ../scripts/uscan.pl:2183
 msgid ""
 "If you have a custom script in place of B<uupdate>, you may also encounter "
 "problems updating from Version 3."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2158
+#: ../scripts/uscan.pl:2188
 msgid ""
 "* B<uscan> invokes the custom I<script> as \"I<script> B<--upstream-version> "
 "I<version>\"."
 msgstr ""
 
 #. type: =item
-#: ../scripts/uscan.pl:2161
+#: ../scripts/uscan.pl:2191
 msgid ""
 "* B<uscan> invokes the standard B<uupdate> as \"B<uupdate> B<--find> "
 "B<--upstream-version> I<version>\"."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2166
+#: ../scripts/uscan.pl:2196
 msgid ""
 "Restriction for B<--dehs> is lifted by redirecting other output to STDERR "
 "when it is activated."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2173
+#: ../scripts/uscan.pl:2203
 msgid "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/uscan.pl:2177
+#: ../scripts/uscan.pl:2207
 msgid ""
 "The original version of uscan was written by Christoph Lameter "
 "<clameter@debian.org>. Significant improvements, changes and bugfixes were "
