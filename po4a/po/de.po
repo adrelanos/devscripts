@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-04-29 09:24+0000\n"
+"POT-Creation-Date: 2025-04-29 15:18+0000\n"
 "PO-Revision-Date: 2025-03-06 18:30+0100\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -218,7 +218,7 @@ msgstr ""
 #: ../scripts/debuild.1:256 ../scripts/dep3changelog.1:15
 #: ../scripts/dget.pl:630 ../scripts/diff2patches.1:16
 #: ../scripts/dpkg-depcheck.1:15 ../scripts/dscextract.1:14
-#: ../scripts/dscverify.1:17 ../scripts/getbuildlog.1:24
+#: ../scripts/dscverify.1:18 ../scripts/getbuildlog.1:24
 #: ../scripts/git-deborig.pl:47 ../scripts/grep-excuses.1:14
 #: ../scripts/hardening-check.pl:613 ../scripts/list-unreleased.1:12
 #: ../scripts/ltnu.pod:27 ../scripts/manpage-alert.1:12
@@ -529,7 +529,7 @@ msgstr ""
 #: ../scripts/debuild.1:447 ../scripts/dep3changelog.1:28
 #: ../scripts/dep-14-convert-git-branch-names.1:48 ../scripts/dget.pl:763
 #: ../scripts/diff2patches.1:45 ../scripts/dpkg-depcheck.1:118
-#: ../scripts/dpkg-genbuilddeps.1:30 ../scripts/dscverify.1:78
+#: ../scripts/dpkg-genbuilddeps.1:30 ../scripts/dscverify.1:81
 #: ../scripts/git-deborig.pl:79 ../scripts/grep-excuses.1:61
 #: ../scripts/hardening-check.pl:704 ../scripts/list-unreleased.1:19
 #: ../scripts/ltnu.pod:105 ../scripts/mk-origtargz.pl:209
@@ -578,7 +578,7 @@ msgstr ""
 #: ../scripts/debsign.1:143 ../scripts/debuild.1:459
 #: ../scripts/dep3changelog.1:26 ../scripts/dget.pl:755
 #: ../scripts/diff2patches.1:48 ../scripts/dpkg-genbuilddeps.1:36
-#: ../scripts/dscextract.1:32 ../scripts/dscverify.1:82
+#: ../scripts/dscextract.1:32 ../scripts/dscverify.1:85
 #: ../scripts/getbuildlog.1:41 ../scripts/git-deborig.pl:83
 #: ../scripts/grep-excuses.1:63 ../scripts/hardening-check.pl:692
 #: ../scripts/list-unreleased.1:21 ../scripts/manpage-alert.1:28
@@ -1438,7 +1438,7 @@ msgstr ""
 #: ../scripts/bts.pl:448 ../scripts/debc.1:95 ../scripts/debchange.1:390
 #: ../scripts/debclean.1:80 ../scripts/debdiff.1:166 ../scripts/debi.1:101
 #: ../scripts/debrelease.1:95 ../scripts/debsign.1:95 ../scripts/debuild.1:258
-#: ../scripts/dpkg-depcheck.1:92 ../scripts/dscverify.1:24
+#: ../scripts/dpkg-depcheck.1:92 ../scripts/dscverify.1:25
 #: ../scripts/grep-excuses.1:15 ../scripts/mass-bug.pl:125
 #: ../scripts/nmudiff.1:78 ../scripts/rmadison.pl:346 ../scripts/uscan.pl:1651
 #: ../scripts/uupdate.1:56 ../scripts/who-uploads.1:41
@@ -1450,7 +1450,7 @@ msgstr "B<--no-conf>, B<--noconf>"
 #: ../scripts/bts.pl:450 ../scripts/debc.1:99 ../scripts/debchange.1:394
 #: ../scripts/debclean.1:84 ../scripts/debdiff.1:170 ../scripts/debi.1:105
 #: ../scripts/debrelease.1:99 ../scripts/debsign.1:99 ../scripts/debuild.1:262
-#: ../scripts/dpkg-depcheck.1:96 ../scripts/dscverify.1:28
+#: ../scripts/dpkg-depcheck.1:96 ../scripts/dscverify.1:29
 #: ../scripts/grep-excuses.1:19 ../scripts/mass-bug.pl:127
 #: ../scripts/nmudiff.1:82 ../scripts/uupdate.1:60 ../scripts/who-uploads.1:45
 msgid ""
@@ -3076,7 +3076,7 @@ msgstr ""
 #: ../scripts/debcommit.pl:108 ../scripts/debdiff.1:188 ../scripts/debi.1:108
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
 #: ../scripts/debsign.1:105 ../scripts/debuild.1:327 ../scripts/dget.pl:700
-#: ../scripts/dpkg-depcheck.1:102 ../scripts/dscverify.1:43
+#: ../scripts/dpkg-depcheck.1:102 ../scripts/dscverify.1:44
 #: ../scripts/grep-excuses.1:46 ../scripts/mass-bug.pl:150
 #: ../scripts/nmudiff.1:98 ../scripts/plotchangelog.1:106
 #: ../scripts/pts-subscribe.1:42 ../scripts/rmadison.pl:355
@@ -3693,7 +3693,7 @@ msgstr "zeigt die Aufrufinformationen."
 #: ../scripts/debsign.1:102 ../scripts/debsnap.1:77
 #: ../scripts/dep3changelog.1:19
 #: ../scripts/dep-14-convert-git-branch-names.1:45 ../scripts/diff2patches.1:25
-#: ../scripts/dscverify.1:40 ../scripts/grep-excuses.1:26
+#: ../scripts/dscverify.1:41 ../scripts/grep-excuses.1:26
 #: ../scripts/mass-bug.pl:139 ../scripts/nmudiff.1:95
 #: ../scripts/plotchangelog.1:95 ../scripts/pts-subscribe.1:31
 #: ../scripts/rmadison.pl:342 ../scripts/uscan.pl:1875 ../scripts/uupdate.1:104
@@ -4121,7 +4121,7 @@ msgstr ""
 #. type: TP
 #: ../scripts/checkbashisms.1:24 ../scripts/debchange.1:403
 #: ../scripts/debdiff.1:176 ../scripts/debrelease.1:99 ../scripts/debsign.1:99
-#: ../scripts/dep3changelog.1:16 ../scripts/dscverify.1:37
+#: ../scripts/dep3changelog.1:16 ../scripts/dscverify.1:38
 #: ../scripts/pts-subscribe.1:28 ../scripts/rc-alert.1:21
 #: ../scripts/uupdate.1:101 ../scripts/whodepends.1:11
 #: ../scripts/who-uploads.1:45 ../scripts/who-permits-upload.pl:71
@@ -7999,7 +7999,7 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debchange.1:406 ../scripts/debclean.1:90
 #: ../scripts/debrelease.1:102 ../scripts/debsign.1:102
-#: ../scripts/dep3changelog.1:19 ../scripts/dscverify.1:40
+#: ../scripts/dep3changelog.1:19 ../scripts/dscverify.1:41
 #: ../scripts/nmudiff.1:95 ../scripts/pts-subscribe.1:31
 #: ../scripts/uupdate.1:104 ../scripts/who-uploads.1:48
 msgid "Display a help message and exit successfully."
@@ -8008,7 +8008,7 @@ msgstr "zeigt eine Hilfenachricht an und endet erfolgreich"
 #. type: Plain text
 #: ../scripts/debchange.1:409 ../scripts/debclean.1:93
 #: ../scripts/debrelease.1:105 ../scripts/debsign.1:105
-#: ../scripts/dep3changelog.1:22 ../scripts/dscverify.1:43
+#: ../scripts/dep3changelog.1:22 ../scripts/dscverify.1:44
 #: ../scripts/nmudiff.1:98 ../scripts/pts-subscribe.1:34
 #: ../scripts/uupdate.1:107 ../scripts/who-uploads.1:51
 msgid "Display version and copyright information and exit successfully."
@@ -14823,7 +14823,8 @@ msgstr "I<dscverify>(1)"
 #| "Debian keyring on your system. [gnupg | gnupg2, debian-keyring]"
 msgid ""
 "check the signature and MD5 sums of a dsc file against the most current "
-"Debian keyring on your system. [gnupg, debian-keyring]"
+"Debian keyring on your system. [gnupg, debian-keyring, debian-tag2upload-"
+"keyring]"
 msgstr ""
 "prüft die Signatur und die MD5-Prüfsummen einer .dsc-Datei gegen den neusten "
 "Debian-Schlüsselbund auf Ihrem System. [gnupg | gnupg2, debian-keyring]"
@@ -16645,16 +16646,27 @@ msgstr ""
 "_oder_dsc-Dateiname> …"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:17
+#: ../scripts/dscverify.1:18
+#, fuzzy
+#| msgid ""
+#| "B<dscverify> checks that the GPG signatures on the given I<.changes>, "
+#| "I<.buildinfo> or I<.dsc> files are good signatures made by keys in the "
+#| "current Debian keyrings, found in the I<debian-keyring> package.  "
+#| "(Additional keyrings can be specified using the B<--keyring> option any "
+#| "number of times.)  It then checks that the other files listed in the "
+#| "I<.changes>, I<.buildinfo> or I<.dsc> files have the correct sizes and "
+#| "checksums (MD5 plus SHA1 and SHA256 if the latter are present).  The exit "
+#| "status is 0 if there are no problems and non-zero otherwise."
 msgid ""
 "B<dscverify> checks that the GPG signatures on the given I<.changes>, "
 "I<.buildinfo> or I<.dsc> files are good signatures made by keys in the "
-"current Debian keyrings, found in the I<debian-keyring> package.  "
-"(Additional keyrings can be specified using the B<--keyring> option any "
-"number of times.)  It then checks that the other files listed in the "
-"I<.changes>, I<.buildinfo> or I<.dsc> files have the correct sizes and "
-"checksums (MD5 plus SHA1 and SHA256 if the latter are present).  The exit "
-"status is 0 if there are no problems and non-zero otherwise."
+"current Debian keyrings, found in the I<debian-keyring> and I<debian-"
+"tag2upload-keyring> packages.  (Additional keyrings can be specified using "
+"the B<--keyring> option any number of times.)  It then checks that the other "
+"files listed in the I<.changes>, I<.buildinfo> or I<.dsc> files have the "
+"correct sizes and checksums (MD5 plus SHA1 and SHA256 if the latter are "
+"present).  The exit status is 0 if there are no problems and non-zero "
+"otherwise."
 msgstr ""
 "B<dscverify> prüft, ob die GPG-Signaturen der angegebenen I<.changes>-, "
 "I<.buildinfo>- oder I<.dsc>-Dateien gute Signaturen sind, die durch "
@@ -16667,36 +16679,36 @@ msgstr ""
 "falls es keine Probleme gibt, andernfalls ungleich 0,"
 
 #. type: TP
-#: ../scripts/dscverify.1:18
+#: ../scripts/dscverify.1:19
 #, no-wrap
 msgid "B<--keyring>I< >I<keyring>"
 msgstr "B<--keyring>I< >I<Schlüsselbund>"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:21
+#: ../scripts/dscverify.1:22
 msgid "Add I<keyring> to the list of keyrings to be used."
 msgstr ""
 "fügt der Liste der zu benutzenden Schlüsselbünde I<Schlüsselbund> hinzu."
 
 #. type: TP
-#: ../scripts/dscverify.1:21 ../scripts/who-uploads.1:25
+#: ../scripts/dscverify.1:22 ../scripts/who-uploads.1:25
 #, no-wrap
 msgid "B<--no-default-keyrings>"
 msgstr "B<--no-default-keyrings>"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:24
+#: ../scripts/dscverify.1:25
 msgid "Do not use the default set of keyrings."
 msgstr "verwendet nicht den vorgegebenen Satz von Schlüsselbünden."
 
 #. type: TP
-#: ../scripts/dscverify.1:28
+#: ../scripts/dscverify.1:29
 #, no-wrap
 msgid "B<--nosigcheck>, B<--no-sig-check>, B<-u>"
 msgstr "B<--nosigcheck>, B<--no-sig-check>, B<-u>"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:33
+#: ../scripts/dscverify.1:34
 msgid ""
 "Skip the signature verification step. That is, only verify the sizes and "
 "checksums of the files listed in the I<.changes>, I<.buildinfo> or I<.dsc> "
@@ -16707,19 +16719,19 @@ msgstr ""
 "aufgeführten Dateien."
 
 #. type: TP
-#: ../scripts/dscverify.1:33 ../scripts/plotchangelog.1:78
+#: ../scripts/dscverify.1:34 ../scripts/plotchangelog.1:78
 #: ../scripts/salsa.pl:583 ../scripts/uupdate.1:98
 #, no-wrap
 msgid "B<--verbose>"
 msgstr "B<--verbose>"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:36
+#: ../scripts/dscverify.1:37
 msgid "Do not suppress GPG output."
 msgstr "unterdrückt nicht die Ausgabe von GPG."
 
 #. type: Plain text
-#: ../scripts/dscverify.1:50
+#: ../scripts/dscverify.1:51
 msgid ""
 "The two configuration files I</etc/devscripts.conf> and I<~/.devscripts> are "
 "sourced by a shell in that order to set configuration variables.  "
@@ -16735,13 +16747,13 @@ msgstr ""
 "ist:"
 
 #. type: TP
-#: ../scripts/dscverify.1:50
+#: ../scripts/dscverify.1:51
 #, no-wrap
 msgid "B<DSCVERIFY_KEYRINGS>"
 msgstr "B<DSCVERIFY_KEYRINGS>"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:54
+#: ../scripts/dscverify.1:55
 msgid ""
 "This is a colon-separated list of extra keyrings to use in addition to any "
 "specified on the command line."
@@ -16751,13 +16763,13 @@ msgstr ""
 "Befehlszeile angegeben wurden."
 
 #. type: SH
-#: ../scripts/dscverify.1:54
+#: ../scripts/dscverify.1:55
 #, no-wrap
 msgid "KEYRING"
 msgstr "SCHLÜSSELBUND"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:61
+#: ../scripts/dscverify.1:62
 msgid ""
 "Please note that the keyring provided by the debian-keyring package can be "
 "slightly out of date. The latest version can be obtained with rsync, as "
@@ -16775,23 +16787,23 @@ msgstr ""
 "Konfigurationsoption oder die Option --keyring verwenden."
 
 #. type: Plain text
-#: ../scripts/dscverify.1:63
+#: ../scripts/dscverify.1:64
 msgid "Below is an example for an alias:"
 msgstr "Nachfolgend ein Beispiel für einen Alias:"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:65
+#: ../scripts/dscverify.1:66
 msgid "alias dscverify='dscverify --keyring ~/.gnupg/pubring.gpg'"
 msgstr "alias dscverify='dscverify --keyring ~/.gnupg/pubring.gpg'"
 
 #. type: SH
-#: ../scripts/dscverify.1:65
+#: ../scripts/dscverify.1:66
 #, no-wrap
 msgid "STANDARD KEYRING LOCATIONS"
 msgstr "SPEICHERORTE DES STANDARDSCHLÜSSELBUNDS"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:68
+#: ../scripts/dscverify.1:69
 msgid ""
 "By default dscverify searches for the debian-keyring in the following "
 "locations:"
@@ -16800,39 +16812,46 @@ msgstr ""
 "Speicherorten:"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:70
+#: ../scripts/dscverify.1:71
 msgid "- ~/.gnupg/trustedkeys.gpg"
 msgstr "- ~/.gnupg/trustedkeys.gpg"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:72
+#: ../scripts/dscverify.1:73
 msgid "- /srv/keyring.debian.org/keyrings/debian-keyring.gpg"
 msgstr "- /srv/keyring.debian.org/keyrings/debian-keyring.gpg"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:74
+#: ../scripts/dscverify.1:75
 msgid "- /usr/share/keyrings/debian-keyring.gpg"
 msgstr "- /usr/share/keyrings/debian-keyring.gpg"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:76
+#: ../scripts/dscverify.1:77
+#, fuzzy
+#| msgid "- /usr/share/keyrings/debian-nonupload.gpg"
+msgid "- /usr/share/keyrings/debian-tag2upload.pgp"
+msgstr "- /usr/share/keyrings/debian-nonupload.gpg"
+
+#. type: Plain text
+#: ../scripts/dscverify.1:79
 msgid "- /usr/share/keyrings/debian-maintainers.gpg"
 msgstr "- /usr/share/keyrings/debian-maintainers.gpg"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:78
+#: ../scripts/dscverify.1:81
 msgid "- /usr/share/keyrings/debian-nonupload.gpg"
 msgstr "- /usr/share/keyrings/debian-nonupload.gpg"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:81
+#: ../scripts/dscverify.1:84
 #, fuzzy
 #| msgid "B<debuild>(1), B<devscripts.conf>(5)"
 msgid "B<gpg>(1), B<devscripts.conf>(5)"
 msgstr "B<debuild>(1) und B<devscripts.conf>(5)"
 
 #. type: Plain text
-#: ../scripts/dscverify.1:85
+#: ../scripts/dscverify.1:88
 msgid ""
 "B<dscverify> was written by Roderick Schertler E<lt>roderick@argon.orgE<gt> "
 "and posted on the debian-devel@lists.debian.org mailing list, with several "
