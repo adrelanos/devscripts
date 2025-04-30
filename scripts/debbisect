@@ -757,7 +757,7 @@ devscripts as /usr/share/doc/devscripts/examples/debbisect_buildsrc.sh and
 either use it unmodified like this:
 
     $ DEBIAN_BISECT_SRCPKG=mysrc {progname} "two years ago" yesterday \
-    > /usr/share/doc/devscripts/examples/debbisect_buildsrc.sh
+    /usr/share/doc/devscripts/examples/debbisect_buildsrc.sh
 
 or use the script as a starting point to do your own custom builds.
 
