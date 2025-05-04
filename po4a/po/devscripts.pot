@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-04-29 15:18+0000\n"
+"POT-Creation-Date: 2025-05-04 18:33+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,7 +89,7 @@ msgstr ""
 #: ../scripts/mk-origtargz.pl:25 ../scripts/namecheck.pl:3
 #: ../scripts/nmudiff.1:2 ../scripts/origtargz.pl:20
 #: ../scripts/plotchangelog.1:2 ../scripts/pts-subscribe.1:2
-#: ../scripts/rc-alert.1:2 ../scripts/rmadison.pl:260 ../scripts/sadt.pod:17
+#: ../scripts/rc-alert.1:2 ../scripts/rmadison.pl:261 ../scripts/sadt.pod:17
 #: ../scripts/salsa.pl:3 ../doc/suspicious-source.1:17 ../scripts/svnpath.pl:3
 #: ../scripts/tagpending.pl:80 ../scripts/transition-check.pl:23
 #: ../scripts/uscan.pl:34 ../scripts/uupdate.1:2 ../doc/what-patch.1:2
@@ -129,7 +129,7 @@ msgstr ""
 #: ../scripts/mk-origtargz.pl:29 ../scripts/nmudiff.1:4
 #: ../scripts/origtargz.pl:24 ../scripts/plotchangelog.1:4
 #: ../scripts/pts-subscribe.1:4 ../scripts/rc-alert.1:4
-#: ../scripts/rmadison.pl:264 ../scripts/sadt.pod:21 ../scripts/salsa.pl:7
+#: ../scripts/rmadison.pl:265 ../scripts/sadt.pod:21 ../scripts/salsa.pl:7
 #: ../doc/suspicious-source.1:21 ../scripts/svnpath.pl:7
 #: ../scripts/tagpending.pl:84 ../scripts/transition-check.pl:27
 #: ../scripts/uscan.pl:38 ../scripts/uupdate.1:4 ../doc/what-patch.1:5
@@ -149,7 +149,7 @@ msgstr ""
 #: ../scripts/annotate-output.1:6 ../scripts/archpath.1:12
 #: ../scripts/bts.pl:196 ../scripts/build-rdeps.pl:30 ../scripts/chdist.pl:33
 #: ../scripts/checkbashisms.1:8 ../scripts/cowpoke.1:24 ../scripts/dcmd.1:6
-#: ../scripts/dd-list.1:26 ../scripts/deb2apptainer.1:12
+#: ../scripts/dd-list.1:26 ../scripts/deb2apptainer.1:18
 #: ../scripts/deb2docker.1:10 ../scripts/debc.1:6 ../scripts/debchange.1:8
 #: ../scripts/debcheckout.pl:40 ../scripts/debclean.1:6
 #: ../scripts/debcommit.pl:11 ../scripts/debdiff.1:15
@@ -169,7 +169,7 @@ msgstr ""
 #: ../scripts/mk-origtargz.pl:39 ../scripts/nmudiff.1:6
 #: ../scripts/origtargz.pl:34 ../scripts/plotchangelog.1:7
 #: ../scripts/pts-subscribe.1:8 ../scripts/rc-alert.1:8
-#: ../scripts/rmadison.pl:272 ../scripts/sadt.pod:25 ../scripts/salsa.pl:28
+#: ../scripts/rmadison.pl:273 ../scripts/sadt.pod:25 ../scripts/salsa.pl:28
 #: ../doc/suspicious-source.1:24 ../scripts/svnpath.pl:17
 #: ../scripts/tagpending.pl:88 ../scripts/transition-check.pl:33
 #: ../scripts/uscan.pl:42 ../scripts/uupdate.1:10 ../doc/what-patch.1:8
@@ -200,7 +200,7 @@ msgstr ""
 #: ../scripts/annotate-output.1:17 ../scripts/bts.pl:248
 #: ../scripts/build-rdeps.pl:48 ../scripts/chdist.pl:40
 #: ../scripts/checkbashisms.1:23 ../scripts/cowpoke.1:29 ../scripts/dcmd.1:15
-#: ../scripts/dd-list.1:58 ../scripts/deb2apptainer.1:24
+#: ../scripts/dd-list.1:58 ../scripts/deb2apptainer.1:30
 #: ../scripts/deb2docker.1:22 ../scripts/debc.1:64 ../scripts/debchange.1:149
 #: ../scripts/debcheckout.pl:68 ../scripts/debclean.1:63
 #: ../scripts/debcommit.pl:19 ../scripts/debdiff.1:52
@@ -219,7 +219,7 @@ msgstr ""
 #: ../scripts/mk-origtargz.pl:63 ../scripts/nmudiff.1:24
 #: ../scripts/origtargz.pl:100 ../scripts/plotchangelog.1:43
 #: ../scripts/pts-subscribe.1:18 ../scripts/rc-alert.1:17
-#: ../scripts/rmadison.pl:281 ../scripts/sadt.pod:42 ../scripts/salsa.pl:437
+#: ../scripts/rmadison.pl:282 ../scripts/sadt.pod:42 ../scripts/salsa.pl:437
 #: ../doc/suspicious-source.1:34 ../scripts/tagpending.pl:94
 #: ../scripts/transition-check.pl:42 ../scripts/uupdate.1:54
 #: ../doc/what-patch.1:15 ../scripts/whodepends.1:10
@@ -282,7 +282,7 @@ msgstr ""
 #: ../scripts/debdiff-apply.1:62 ../scripts/debsnap.1:73
 #: ../scripts/dep-14-convert-git-branch-names.1:42 ../scripts/dget.pl:690
 #: ../scripts/dpkg-depcheck.1:96 ../scripts/getbuildlog.1:25
-#: ../scripts/mk-build-deps.pl:111 ../scripts/rmadison.pl:305
+#: ../scripts/mk-build-deps.pl:111 ../scripts/rmadison.pl:306
 #: ../scripts/sadt.pod:64 ../doc/suspicious-source.1:35 ../doc/what-patch.1:17
 #: ../doc/wrap-and-sort.1:36
 #, no-wrap
@@ -455,7 +455,7 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4331
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:110
-#: ../scripts/deb2apptainer.1:130 ../scripts/deb2docker.1:106
+#: ../scripts/deb2apptainer.1:136 ../scripts/deb2docker.1:106
 #: ../scripts/debc.1:125 ../scripts/debchange.1:486
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
 #: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:251
@@ -472,7 +472,7 @@ msgstr ""
 #: ../scripts/ltnu.pod:105 ../scripts/mk-origtargz.pl:209
 #: ../scripts/nmudiff.1:127 ../scripts/origtargz.pl:162
 #: ../scripts/plotchangelog.1:124 ../scripts/pts-subscribe.1:51
-#: ../scripts/rc-alert.1:121 ../scripts/rmadison.pl:404 ../scripts/sadt.pod:74
+#: ../scripts/rc-alert.1:121 ../scripts/rmadison.pl:406 ../scripts/sadt.pod:74
 #: ../scripts/salsa.pl:1094 ../scripts/tagpending.pl:149
 #: ../scripts/uscan.pl:2201 ../scripts/uupdate.1:189 ../doc/what-patch.1:35
 #: ../scripts/who-permits-upload.pl:167 ../scripts/wnpp-alert.1:29
@@ -521,7 +521,7 @@ msgstr ""
 #: ../scripts/namecheck.pl:24 ../scripts/nmudiff.1:131
 #: ../scripts/origtargz.pl:166 ../scripts/plotchangelog.1:126
 #: ../scripts/pts-subscribe.1:56 ../scripts/rc-alert.1:125
-#: ../scripts/rmadison.pl:408 ../scripts/salsa.pl:1098 ../scripts/svnpath.pl:96
+#: ../scripts/rmadison.pl:410 ../scripts/salsa.pl:1098 ../scripts/svnpath.pl:96
 #: ../scripts/transition-check.pl:81 ../scripts/uscan.pl:2205
 #: ../scripts/uupdate.1:196 ../scripts/whodepends.1:19
 #: ../scripts/who-uploads.1:73 ../scripts/who-permits-upload.pl:162
@@ -1191,7 +1191,7 @@ msgstr ""
 #: ../scripts/debrelease.1:95 ../scripts/debsign.1:95 ../scripts/debuild.1:258
 #: ../scripts/dpkg-depcheck.1:92 ../scripts/dscverify.1:25
 #: ../scripts/grep-excuses.1:15 ../scripts/mass-bug.pl:125
-#: ../scripts/nmudiff.1:78 ../scripts/rmadison.pl:346 ../scripts/uscan.pl:1651
+#: ../scripts/nmudiff.1:78 ../scripts/rmadison.pl:348 ../scripts/uscan.pl:1651
 #: ../scripts/uupdate.1:56 ../scripts/who-uploads.1:41
 #, no-wrap
 msgid "B<--no-conf>, B<--noconf>"
@@ -2516,7 +2516,7 @@ msgstr ""
 #: ../scripts/dpkg-depcheck.1:102 ../scripts/dscverify.1:44
 #: ../scripts/grep-excuses.1:46 ../scripts/mass-bug.pl:150
 #: ../scripts/nmudiff.1:98 ../scripts/plotchangelog.1:106
-#: ../scripts/pts-subscribe.1:42 ../scripts/rmadison.pl:355
+#: ../scripts/pts-subscribe.1:42 ../scripts/rmadison.pl:357
 #: ../scripts/uupdate.1:107 ../scripts/who-uploads.1:51
 #, no-wrap
 msgid "CONFIGURATION VARIABLES"
@@ -3007,7 +3007,7 @@ msgstr ""
 #: ../scripts/dscverify.1:41 ../scripts/grep-excuses.1:26
 #: ../scripts/mass-bug.pl:139 ../scripts/nmudiff.1:95
 #: ../scripts/plotchangelog.1:95 ../scripts/pts-subscribe.1:31
-#: ../scripts/rmadison.pl:342 ../scripts/uscan.pl:1875 ../scripts/uupdate.1:104
+#: ../scripts/rmadison.pl:344 ../scripts/uscan.pl:1875 ../scripts/uupdate.1:104
 #: ../scripts/who-uploads.1:48
 #, no-wrap
 msgid "B<--version>"
@@ -4307,9 +4307,9 @@ msgid ""
 msgstr ""
 
 #. type: =head1
-#: ../scripts/cowpoke.1:369 ../scripts/deb2apptainer.1:68
+#: ../scripts/cowpoke.1:369 ../scripts/deb2apptainer.1:74
 #: ../scripts/deb2docker.1:64 ../scripts/origtargz.pl:85
-#: ../scripts/rmadison.pl:396
+#: ../scripts/rmadison.pl:398
 #, no-wrap
 msgid "NOTES"
 msgstr ""
@@ -4583,7 +4583,7 @@ msgid "Reverse output order."
 msgstr ""
 
 #. type: =head1
-#: ../scripts/dcmd.1:78 ../scripts/deb2apptainer.1:93
+#: ../scripts/dcmd.1:78 ../scripts/deb2apptainer.1:99
 #: ../scripts/deb2docker.1:81 ../scripts/debsnap.1:109 ../scripts/debuild.1:404
 #: ../scripts/dget.pl:729 ../scripts/getbuildlog.1:31 ../scripts/rc-alert.1:96
 #: ../scripts/who-permits-upload.pl:139
@@ -4898,15 +4898,26 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:12
+#: ../scripts/deb2apptainer.1:13
 msgid ""
-"\\f[B]deb2apptainer\\f[R] [-hB][-c CMD][-f FROM][-n NAME][-o DIR][-p "
-"\\f[B]deb2singularity\\f[R] [-hB][-c CMD][-f FROM][-n NAME][-o DIR][-p "
-"PRE_SCRIPT][-s POST_SCRIPT] \\f[I]packages\\fR"
+"\\f[B]deb2apptainer\\f[R] [\\f[B]-hB\\f[R]][\\f[B]-c\\f[R] \\f[I]CMD\\f[R]] "
+"[\\f[B]-f\\f[R] \\f[I]FROM\\f[R]][\\f[B]-n\\f[R] \\f[I]NAME\\f[R]] "
+"[\\f[B]-o\\f[R] \\f[I]DIR\\f[R]][\\f[B]-p\\f[R] \\f[I]PRE_SCRIPT\\f[R]] "
+"[\\f[B]-s\\f[R] \\f[I]POST_SCRIPT\\f[R]] \\f[I]packages\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:21
+#: ../scripts/deb2apptainer.1:18
+msgid ""
+"\\f[B]deb2singularity\\f[R] [\\f[B]-hB\\f[R]][\\f[B]-c\\f[R] "
+"\\f[I]CMD\\f[R]] [\\f[B]-f\\f[R] \\f[I]FROM\\f[R]][\\f[B]-n\\f[R] "
+"\\f[I]NAME\\f[R]] [\\f[B]-o\\f[R] \\f[I]DIR\\f[R]][\\f[B]-p\\f[R] "
+"\\f[I]PRE_SCRIPT\\f[R]] [\\f[B]-s\\f[R] \\f[I]POST_SCRIPT\\f[R]] "
+"\\f[I]packages\\fR"
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/deb2apptainer.1:27
 msgid ""
 "\\f[B]deb2apptainer\\f[R] is a simple script which takes as input a list of "
 "Debian packages and generates automatically a Singularity/Apptainer "
@@ -4917,115 +4928,115 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:24 ../scripts/deb2docker.1:22
+#: ../scripts/deb2apptainer.1:30 ../scripts/deb2docker.1:22
 msgid ""
 "This tool is suited for deploying applications as containers, as well as for "
 "testing Debian packages in a sandbox."
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:25 ../scripts/deb2docker.1:23
+#: ../scripts/deb2apptainer.1:31 ../scripts/deb2docker.1:23
 #, no-wrap
 msgid "\\f[B]-B\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:29 ../scripts/deb2docker.1:27
+#: ../scripts/deb2apptainer.1:35 ../scripts/deb2docker.1:27
 msgid ""
 "do NOT build the image (default is to build).  A \\f[I]build\\f[R] script is "
 "generated in the DIR target directory.\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:29 ../scripts/deb2docker.1:27
+#: ../scripts/deb2apptainer.1:35 ../scripts/deb2docker.1:27
 #, no-wrap
 msgid "\\f[B]-c EXEC\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:32 ../scripts/deb2docker.1:30
+#: ../scripts/deb2apptainer.1:38 ../scripts/deb2docker.1:30
 msgid "Command to run in the container (default to \\f[I]/bin/bash\\f[R]).\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:32 ../scripts/deb2docker.1:30
+#: ../scripts/deb2apptainer.1:38 ../scripts/deb2docker.1:30
 #, no-wrap
 msgid "\\f[B]-f FROM\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:35 ../scripts/deb2docker.1:33
+#: ../scripts/deb2apptainer.1:41 ../scripts/deb2docker.1:33
 msgid "Distribution is to be used (default to \\f[I]debian:stable\\f[R]).\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:35 ../scripts/deb2docker.1:33
+#: ../scripts/deb2apptainer.1:41 ../scripts/deb2docker.1:33
 #, no-wrap
 msgid "\\f[B]-h\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:38 ../scripts/deb2docker.1:36
+#: ../scripts/deb2apptainer.1:44 ../scripts/deb2docker.1:36
 msgid "Show this help"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:38 ../scripts/deb2docker.1:36
+#: ../scripts/deb2apptainer.1:44 ../scripts/deb2docker.1:36
 #, no-wrap
 msgid "\\f[B]-n NAME\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:41 ../scripts/deb2docker.1:39
+#: ../scripts/deb2apptainer.1:47 ../scripts/deb2docker.1:39
 msgid "Name of the image (default is built from the package list)."
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:41 ../scripts/deb2docker.1:39
+#: ../scripts/deb2apptainer.1:47 ../scripts/deb2docker.1:39
 #, no-wrap
 msgid "\\f[B]-o DIR\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:44 ../scripts/deb2docker.1:42
+#: ../scripts/deb2apptainer.1:50 ../scripts/deb2docker.1:42
 msgid "Use given directory DIR for the build (default is in /tmp)."
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:44 ../scripts/deb2docker.1:42
+#: ../scripts/deb2apptainer.1:50 ../scripts/deb2docker.1:42
 #, no-wrap
 msgid "\\f[B]-p PRE_SCRIPT\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:47 ../scripts/deb2docker.1:45
+#: ../scripts/deb2apptainer.1:53 ../scripts/deb2docker.1:45
 msgid "Execute the given script \\f[I]PRE_SCRIPT\\f[R] before packages install.\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:47 ../scripts/deb2docker.1:45
+#: ../scripts/deb2apptainer.1:53 ../scripts/deb2docker.1:45
 #, no-wrap
 msgid "\\f[B]-s POST_SCRIPT\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:50 ../scripts/deb2docker.1:48
+#: ../scripts/deb2apptainer.1:56 ../scripts/deb2docker.1:48
 msgid "Execute the given script \\f[I]POST_SCRIPT\\f[R] after packages install.\\fR"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:50 ../scripts/deb2docker.1:48
+#: ../scripts/deb2apptainer.1:56 ../scripts/deb2docker.1:48
 #, no-wrap
 msgid "\\f[B]packages\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:53 ../scripts/deb2docker.1:51
+#: ../scripts/deb2apptainer.1:59 ../scripts/deb2docker.1:51
 msgid "The package list can be any Debian package, as well as local .deb files."
 msgstr ""
 
 #. type: SH
-#: ../scripts/deb2apptainer.1:53 ../scripts/deb2docker.1:51
+#: ../scripts/deb2apptainer.1:59 ../scripts/deb2docker.1:51
 #: ../scripts/deb-why-removed.pl:235 ../scripts/debsnap.1:130
 #: ../scripts/diff2patches.1:28
 #, no-wrap
@@ -5033,13 +5044,13 @@ msgid "FILES"
 msgstr ""
 
 #. type: IP
-#: ../scripts/deb2apptainer.1:54 ../scripts/deb2apptainer.1:56
-#: ../scripts/deb2apptainer.1:58 ../scripts/deb2apptainer.1:60
-#: ../scripts/deb2apptainer.1:62 ../scripts/deb2apptainer.1:64
-#: ../scripts/deb2apptainer.1:66 ../scripts/deb2apptainer.1:96
-#: ../scripts/deb2apptainer.1:98 ../scripts/deb2apptainer.1:110
-#: ../scripts/deb2apptainer.1:113 ../scripts/deb2apptainer.1:117
-#: ../scripts/deb2apptainer.1:120 ../scripts/deb2apptainer.1:124
+#: ../scripts/deb2apptainer.1:60 ../scripts/deb2apptainer.1:62
+#: ../scripts/deb2apptainer.1:64 ../scripts/deb2apptainer.1:66
+#: ../scripts/deb2apptainer.1:68 ../scripts/deb2apptainer.1:70
+#: ../scripts/deb2apptainer.1:72 ../scripts/deb2apptainer.1:102
+#: ../scripts/deb2apptainer.1:104 ../scripts/deb2apptainer.1:116
+#: ../scripts/deb2apptainer.1:119 ../scripts/deb2apptainer.1:123
+#: ../scripts/deb2apptainer.1:126 ../scripts/deb2apptainer.1:130
 #: ../scripts/deb2docker.1:52 ../scripts/deb2docker.1:54
 #: ../scripts/deb2docker.1:56 ../scripts/deb2docker.1:58
 #: ../scripts/deb2docker.1:60 ../scripts/deb2docker.1:62
@@ -5051,118 +5062,118 @@ msgid "\\[bu]"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:56 ../scripts/deb2docker.1:54
+#: ../scripts/deb2apptainer.1:62 ../scripts/deb2docker.1:54
 msgid "DIR/README"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:58
+#: ../scripts/deb2apptainer.1:64
 msgid "DIR/image.def"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:60
+#: ../scripts/deb2apptainer.1:66
 msgid "DIR/image.sif"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:62 ../scripts/deb2docker.1:58
+#: ../scripts/deb2apptainer.1:68 ../scripts/deb2docker.1:58
 msgid "DIR/launchers/"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:64 ../scripts/deb2docker.1:60
+#: ../scripts/deb2apptainer.1:70 ../scripts/deb2docker.1:60
 msgid "DIR/icons/"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:66 ../scripts/deb2docker.1:62
+#: ../scripts/deb2apptainer.1:72 ../scripts/deb2docker.1:62
 msgid "DIR/build"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:68 ../scripts/deb2docker.1:64
+#: ../scripts/deb2apptainer.1:74 ../scripts/deb2docker.1:64
 msgid "DIR/start"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:71
+#: ../scripts/deb2apptainer.1:77
 msgid "You obviously require to have \\f[I]apptainer\\f[R] installed.\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:74
+#: ../scripts/deb2apptainer.1:80
 msgid ""
 "Get the Debian package at: - "
 "https://apptainer.org/docs/admin/main/installation.html#install-debian-packages"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:77
+#: ../scripts/deb2apptainer.1:83
 msgid ""
 "Usual commands typically used to handle Apptainer/Singularity containers "
 "are:"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:77 ../scripts/deb2docker.1:75
+#: ../scripts/deb2apptainer.1:83 ../scripts/deb2docker.1:75
 #, no-wrap
 msgid "\\f[B]build\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:80
+#: ../scripts/deb2apptainer.1:86
 msgid "apptainer build image.sif"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:80
+#: ../scripts/deb2apptainer.1:86
 #, no-wrap
 msgid "\\f[B]run\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:84
+#: ../scripts/deb2apptainer.1:90
 msgid ""
 "apptainer run image.sif apptainer run \\[en]nv image.sif # with NVIDIA GPU "
 "pass-through"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:84
+#: ../scripts/deb2apptainer.1:90
 #, no-wrap
 msgid "\\f[B]info\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:87
+#: ../scripts/deb2apptainer.1:93
 msgid "apptainer inspect image.sif"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:87
+#: ../scripts/deb2apptainer.1:93
 #, no-wrap
 msgid "\\f[B]header\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:90
+#: ../scripts/deb2apptainer.1:96
 msgid "apptainer sif header image.sif"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:90
+#: ../scripts/deb2apptainer.1:96
 #, no-wrap
 msgid "\\f[B]data\\fR"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:93
+#: ../scripts/deb2apptainer.1:99
 msgid "apptainer sif list image.sif"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:94
+#: ../scripts/deb2apptainer.1:100
 #, no-wrap
 msgid ""
 "Create a Singularity/Apptainer container with package \\f[I]x11-apps\\f[R] "
@@ -5170,24 +5181,24 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:98
+#: ../scripts/deb2apptainer.1:104
 msgid "deb2apptainer -o /tmp/xeyes x11-apps"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:100 ../scripts/deb2docker.1:88
+#: ../scripts/deb2apptainer.1:106 ../scripts/deb2docker.1:88
 msgid "/tmp/xeyes/start xeyes"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:104 ../scripts/deb2docker.1:92
+#: ../scripts/deb2apptainer.1:110 ../scripts/deb2docker.1:92
 msgid ""
 "A Desktop launcher is created as "
 "/tmp/xeyes/launchers/x11-apps-terminal.desktop"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:105
+#: ../scripts/deb2apptainer.1:111
 #, no-wrap
 msgid ""
 "Create a Singularity/Apptainer container with \\f[I]x11-apps\\f[R] and "
@@ -5195,12 +5206,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:108
+#: ../scripts/deb2apptainer.1:114
 msgid "deb2apptainer x11-apps meshlab"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:108
+#: ../scripts/deb2apptainer.1:114
 #, no-wrap
 msgid ""
 "Create a Singularity/Apptainer container making sure software channels are "
@@ -5208,19 +5219,19 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:113 ../scripts/deb2docker.1:101
+#: ../scripts/deb2apptainer.1:119 ../scripts/deb2docker.1:101
 msgid ""
 "echo \\[lq]sed -i `s/main/main contrib non-free/g' "
 "/etc/apt/sources.list\\[rq] E<gt> pre.sh"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:115
+#: ../scripts/deb2apptainer.1:121
 msgid "deb2apptainer -p pre.sh x11-apps"
 msgstr ""
 
 #. type: TP
-#: ../scripts/deb2apptainer.1:115
+#: ../scripts/deb2apptainer.1:121
 #, no-wrap
 msgid ""
 "Create a Singularity/Apptainer container based on specific Debian version, "
@@ -5228,28 +5239,28 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:120
+#: ../scripts/deb2apptainer.1:126
 msgid ""
 "echo \\[lq]echo `deb http://deb.debian.org/debian bullseye main contrib "
 "non-free' E<gt>E<gt> /etc/apt/sources.list\\[rq] E<gt> pre-script.sh"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:124
+#: ../scripts/deb2apptainer.1:130
 msgid ""
 "deb2apptainer -n pyhst2 -f debian:bullseye -p pre-script.sh -o "
 "/tmp/apptainer-pyhst2/ python3-pyhst2-cuda nvidia-smi nvidia-cuda-toolkit"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:127
+#: ../scripts/deb2apptainer.1:133
 msgid ""
 "apptainer run \\[en]nv /tmp/apptainer-pyhst2/pyhst2.sif nvidia-smi "
 "\\[ga]\\[ga]\\[ga]"
 msgstr ""
 
 #. type: SH
-#: ../scripts/deb2apptainer.1:127 ../scripts/deb2apptainer.1:134
+#: ../scripts/deb2apptainer.1:133 ../scripts/deb2apptainer.1:140
 #: ../scripts/deb2docker.1:103 ../scripts/deb2docker.1:110
 #: ../scripts/debdiff-apply.1:105 ../scripts/debsnap.1:143
 #: ../doc/edit-patch.1:37 ../doc/suspicious-source.1:51 ../doc/what-patch.1:27
@@ -5259,19 +5270,19 @@ msgid "AUTHORS"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:130 ../scripts/deb2docker.1:106
+#: ../scripts/deb2apptainer.1:136 ../scripts/deb2docker.1:106
 msgid "Emmanuel Farhi (emmanuel.farhi\\[at]synchrotron-soleil.fr)"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:134
+#: ../scripts/deb2apptainer.1:140
 msgid ""
 "deb2docker(1), distrobox-create(1), distrobox-enter(1), docker(1), "
 "apptainer(1)"
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/deb2apptainer.1:135 ../scripts/deb2docker.1:111
+#: ../scripts/deb2apptainer.1:141 ../scripts/deb2docker.1:111
 msgid "Emmanuel Farhi."
 msgstr ""
 
@@ -7002,7 +7013,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debcheckout.pl:182 ../scripts/rmadison.pl:357
+#: ../scripts/debcheckout.pl:182 ../scripts/rmadison.pl:359
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
 "sourced by a shell in that order to set configuration variables. Command "
@@ -16628,17 +16639,17 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:262
+#: ../scripts/rmadison.pl:263
 msgid "rmadison -- Remotely query the Debian archive database about packages"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:268
+#: ../scripts/rmadison.pl:269
 msgid "B<rmadison> [I<OPTIONS>] I<PACKAGE> ..."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:274
+#: ../scripts/rmadison.pl:275
 msgid ""
 "B<dak ls> queries the Debian archive database (\"projectb\") and displays "
 "which package version is registered per architecture/component/suite.  The "
@@ -16649,114 +16660,114 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:285
+#: ../scripts/rmadison.pl:286
 msgid "B<-a>, B<--architecture=>I<ARCH>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:287
+#: ../scripts/rmadison.pl:288
 msgid "only show info for ARCH(s)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:289
+#: ../scripts/rmadison.pl:290
 msgid "B<-b>, B<--binary-type=>I<TYPE>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:291
+#: ../scripts/rmadison.pl:292
 msgid "only show info for binary TYPE"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:293
+#: ../scripts/rmadison.pl:294
 msgid "B<-c>, B<--component=>I<COMPONENT>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:295
+#: ../scripts/rmadison.pl:296
 msgid "only show info for COMPONENT(s)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:297
+#: ../scripts/rmadison.pl:298
 msgid "B<-g>, B<--greaterorequal>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:299
+#: ../scripts/rmadison.pl:300
 msgid "show buildd 'dep-wait pkg >= {highest version}' info"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:301
+#: ../scripts/rmadison.pl:302
 msgid "B<-G>, B<--greaterthan>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:303
+#: ../scripts/rmadison.pl:304
 msgid "show buildd 'dep-wait pkg >> {highest version}' info"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:307
+#: ../scripts/rmadison.pl:308
 msgid "show this help and exit"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:309
+#: ../scripts/rmadison.pl:310
 msgid "B<-s>, B<--suite=>I<SUITE>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:311
+#: ../scripts/rmadison.pl:312
 msgid "only show info for this suite"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:313
+#: ../scripts/rmadison.pl:314
 msgid "B<-r>, B<--regex>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:315
+#: ../scripts/rmadison.pl:316
 msgid "treat PACKAGE as a regex"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:317
+#: ../scripts/rmadison.pl:318
 msgid ""
 "B<Note:> Since B<-r> can easily DoS the database (\"-r .\"), this option is "
 "not supported by the CGI on qa.debian.org and most other installations."
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:320
+#: ../scripts/rmadison.pl:321
 msgid "B<-S>, B<--source-and-binary>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:322
+#: ../scripts/rmadison.pl:323
 msgid "show info for the binary children of source pkgs"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:324
+#: ../scripts/rmadison.pl:325
 msgid "B<-t>, B<--time>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:326
+#: ../scripts/rmadison.pl:327
 msgid "show projectb snapshot and reload time (not supported by all archives)"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:328
+#: ../scripts/rmadison.pl:329
 msgid "B<-u>, B<--url=>I<URL>[B<,>I<URL> ...]"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/rmadison.pl:330
+#: ../scripts/rmadison.pl:331
 #, no-wrap
 msgid ""
 "use I<URL> for the query. Supported shorthands are\n"
@@ -16765,73 +16776,74 @@ msgid ""
 " B<qa> https://qa.debian.org/madison.php\n"
 " B<ubuntu> https://people.canonical.com/~ubuntu-archive/madison.cgi\n"
 " B<udd> https://qa.debian.org/cgi-bin/madison.cgi\n"
+" B<all> https://qa.debian.org/cgi-bin/madison.cgi?table=all\n"
 " B<archive> https://qa.debian.org/cgi-bin/madison.cgi?table=archived\n"
 " B<ports> https://qa.debian.org/cgi-bin/madison.cgi?table=ports\n"
 "\n"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:339
+#: ../scripts/rmadison.pl:341
 msgid ""
 "See the B<RMADISON_URL_MAP_> variable below for a method to add new "
 "shorthands."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:344
+#: ../scripts/rmadison.pl:346
 msgid "show version and exit"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:348
+#: ../scripts/rmadison.pl:350
 msgid "don't read the devscripts configuration files"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:352
+#: ../scripts/rmadison.pl:354
 msgid ""
 "ARCH, COMPONENT and SUITE can be comma (or space) separated lists, e.g.  "
 "--architecture=amd64,i386"
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:365
+#: ../scripts/rmadison.pl:367
 msgid "B<RMADISON_URL_MAP_>I<SHORTHAND>=I<URL>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:367
+#: ../scripts/rmadison.pl:369
 msgid ""
 "Add an entry to the set of shorthand URLs listed above. I<SHORTHAND> should "
 "be replaced with the shorthand form to be used to refer to I<URL>."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:370
+#: ../scripts/rmadison.pl:372
 msgid ""
 "Multiple shorthand entries may be specified by using multiple "
 "B<RMADISON_URL_MAP_*> variables."
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:373
+#: ../scripts/rmadison.pl:375
 msgid "B<RMADISON_DEFAULT_URL>=I<URL>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:375
+#: ../scripts/rmadison.pl:377
 msgid ""
 "Set the default URL to use unless overridden by a command line option.  For "
 "Debian this defaults to debian. For Ubuntu this defaults to ubuntu."
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:378
+#: ../scripts/rmadison.pl:380
 msgid "B<RMADISON_ARCHITECTURE>=I<ARCH>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:380
+#: ../scripts/rmadison.pl:382
 msgid ""
 "Set the default architecture to use unless overridden by a command line "
 "option.  To run an unrestricted query when B<RMADISON_ARCHITECTURE> is set, "
@@ -16839,36 +16851,36 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:384
+#: ../scripts/rmadison.pl:386
 msgid "B<RMADISON_SSL_CA_FILE>=I<FILE>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:386
+#: ../scripts/rmadison.pl:388
 msgid ""
 "Use the specified CA file instead of the default CA bundle for curl/wget, "
 "passed as --cacert to curl, and as --ca-certificate to wget."
 msgstr ""
 
 #. type: =item
-#: ../scripts/rmadison.pl:389
+#: ../scripts/rmadison.pl:391
 msgid "B<RMADISON_SSL_CA_PATH>=I<PATH>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:391
+#: ../scripts/rmadison.pl:393
 msgid ""
 "Use the specified CA directory instead of the default CA bundle for "
 "curl/wget, passed as --capath to curl, and as --ca-directory to wget."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:398
+#: ../scripts/rmadison.pl:400
 msgid "B<dak ls> was formerly called B<madison>."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:400
+#: ../scripts/rmadison.pl:402
 msgid ""
 "The protocol used by rmadison is fairly simple, the CGI accepts query the "
 "parameters a, b, c, g, G, r, s, S, t, and package. The parameter text is "
@@ -16876,12 +16888,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:406
+#: ../scripts/rmadison.pl:408
 msgid "B<dak>(1), B<madison-lite>(1)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/rmadison.pl:410
+#: ../scripts/rmadison.pl:412
 msgid ""
 "rmadison and https://qa.debian.org/madison.php were written by Christoph "
 "Berg <myon@debian.org>. dak was written by James Troup <james@nocrew.org>, "
