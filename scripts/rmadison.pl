@@ -332,7 +332,7 @@ use I<URL> for the query. Supported shorthands are
  B<debian> https://api.ftp-master.debian.org/madison
  B<new> https://api.ftp-master.debian.org/madison?s=new
  B<qa> https://qa.debian.org/madison.php
- B<ubuntu> https://people.canonical.com/~ubuntu-archive/madison.cgi
+ B<ubuntu> https://ubuntu-archive-team.ubuntu.com/madison.cgi
  B<udd> https://qa.debian.org/cgi-bin/madison.cgi
  B<all> https://qa.debian.org/cgi-bin/madison.cgi?table=all
  B<archive> https://qa.debian.org/cgi-bin/madison.cgi?table=archived
