@@ -63,7 +63,7 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
         path = cachedir / sanitizedpath
 
         # just send back to client
-        if path.exists():
+        if path.exists() and path.stat().st_size > 0:
             self.wfile.write(b"HTTP/1.1 200 OK\r\n")
             self.send_header("Content-Length", path.stat().st_size)
             self.end_headers()
