@@ -129,7 +129,7 @@ first option given on the command-line.
 
 =item B<--include=FILENAME>
 
-Include the contents of B<FILENAME> in the template, replacing the #INCLUDE$
+Include the contents of B<FILENAME> in the template, replacing the #INCLUDE#
 placeholder. A %s in B<FILENAME> gets replaced by the current package name.
 
 =item B<--help>
