@@ -15,7 +15,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
-"POT-Creation-Date: 2025-05-05 16:18+0000\n"
+"POT-Creation-Date: 2025-05-19 07:42+0000\n"
 "PO-Revision-Date: 2025-05-07 14:21+0000\n"
 "Last-Translator: Julien Plissonneau Duquène <sre4ever@free.fr>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -17648,9 +17648,9 @@ msgid ""
 "Searches for packages whose changelogs indicate there are pending changes "
 "(UNRELEASED) and either lists them or displays the relevant changelog entry."
 msgstr ""
-"Rechercher des paquets dont les journaux des modifications indiquent qu’il y a "
-"des changements en cours (UNRELEASED) et lister ces paquets ou afficher les "
-"entrées correspondantes des journaux des modifications."
+"Rechercher des paquets dont les journaux des modifications indiquent qu’il y "
+"a des changements en cours (UNRELEASED) et lister ces paquets ou afficher "
+"les entrées correspondantes des journaux des modifications."
 
 #. type: Plain text
 #: ../scripts/list-unreleased.1:12
@@ -20829,13 +20829,24 @@ msgstr "B<-u>, B<--url=>I<URL>[B<,>I<URL> ...]"
 
 #. type: verbatim
 #: ../scripts/rmadison.pl:331
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "use I<URL> for the query. Supported shorthands are\n"
+#| " B<debian> https://api.ftp-master.debian.org/madison\n"
+#| " B<new> https://api.ftp-master.debian.org/madison?s=new\n"
+#| " B<qa> https://qa.debian.org/madison.php\n"
+#| " B<ubuntu> https://people.canonical.com/~ubuntu-archive/madison.cgi\n"
+#| " B<udd> https://qa.debian.org/cgi-bin/madison.cgi\n"
+#| " B<all> https://qa.debian.org/cgi-bin/madison.cgi?table=all\n"
+#| " B<archive> https://qa.debian.org/cgi-bin/madison.cgi?table=archived\n"
+#| " B<ports> https://qa.debian.org/cgi-bin/madison.cgi?table=ports\n"
+#| "\n"
 msgid ""
 "use I<URL> for the query. Supported shorthands are\n"
 " B<debian> https://api.ftp-master.debian.org/madison\n"
 " B<new> https://api.ftp-master.debian.org/madison?s=new\n"
 " B<qa> https://qa.debian.org/madison.php\n"
-" B<ubuntu> https://people.canonical.com/~ubuntu-archive/madison.cgi\n"
+" B<ubuntu> https://ubuntu-archive-team.ubuntu.com/madison.cgi\n"
 " B<udd> https://qa.debian.org/cgi-bin/madison.cgi\n"
 " B<all> https://qa.debian.org/cgi-bin/madison.cgi?table=all\n"
 " B<archive> https://qa.debian.org/cgi-bin/madison.cgi?table=archived\n"
@@ -26800,8 +26811,8 @@ msgid ""
 "Please note that executing B<uscan> with B<-v> or B<-vv> reveals what "
 "exactly happens internally."
 msgstr ""
-"Veuillez noter que l’exécution de B<uscan> avec B<-v> ou B<-vv> révèle ce qui "
-"se passe précisément en interne."
+"Veuillez noter que l’exécution de B<uscan> avec B<-v> ou B<-vv> révèle ce "
+"qui se passe précisément en interne."
 
 #. type: textblock
 #: ../scripts/uscan.pl:955
