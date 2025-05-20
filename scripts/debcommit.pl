@@ -453,6 +453,10 @@ sub getprog {
             return "darcs";
         }
     }
+    if (-e ".git") {
+# With certain forms of git checkouts, .git can be a file instead of a directory
+        return "git";
+    }
     if (-d ".svn") {
         return "svn";
     }
@@ -471,10 +475,6 @@ sub getprog {
     }
     if (-d ".bzr") {
         return "bzr";
-    }
-    if (-e ".git") {
-# With certain forms of git checkouts, .git can be a file instead of a directory
-        return "git";
     }
     if (-d ".hg") {
         return "hg";
