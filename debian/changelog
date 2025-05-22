@@ -1,9 +1,19 @@
-devscripts (2.25.13) UNRELEASED; urgency=medium
+devscripts (2.25.13) unstable; urgency=medium
 
-  * Start 2.25.13 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Andreas Tille ]
+  * debcommit: Prefer Git over SVN or CVS. Closes: #1106159
 
- -- Holger Levsen <holger@debian.org>  Sun, 11 May 2025 14:39:57 +0200
+  [ Jochen Sprickerhof ]
+  * scripts/devscripts/proxy.py: ignore zero size files in cache.
+
+  [ Holger Levsen ]
+  * mass-bug: fix typo in manpage, thanks to Julien Plissonneau Duquène.
+  * Update French translation, thanks to Julien Plissonneau Duquène/MR503.
+  * Update Portuguese translation, thanks to Américo Monteiro.
+    Closes: #1105959
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Thu, 22 May 2025 16:16:30 +0200
 
 devscripts (2.25.12) unstable; urgency=medium
 
