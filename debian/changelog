@@ -1,3 +1,10 @@
+devscripts (2.25.15) UNRELEASED; urgency=medium
+
+  * Start 2.25.15 development. d/changelog entries will be written on
+    release using the git commit messages.
+
+ -- Holger Levsen <holger@debian.org>  Mon, 26 May 2025 17:43:42 +0200
+
 devscripts (2.25.14) unstable; urgency=medium
 
   * scripts/Makefile: also clean the build directory on clean. (see #1106532)
