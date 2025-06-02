@@ -422,6 +422,13 @@ Launch B<check_projects> and ask before launching B<update_projects> (unless B<-
   salsa --group js-team --rename-head update_safe test1 test2 test3
   salsa update_safe js-team/node-mongodb --kgb --irc debian-js
 
+=item B<path>
+
+Little subcommand to get salsa path from a local git repo:
+
+  salsa path
+  salsa path ./directory
+
 =back
 
 =head2 Other
