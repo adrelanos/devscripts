@@ -1,0 +1,38 @@
+Tests:
+ shunit2,
+Depends:
+ debhelper,
+ build-essential,
+ fakeroot,
+ faketime,
+ git,
+ gnupg,
+ libdistro-info-perl,
+ libgitlab-api-v4-perl,
+ libjson-perl,
+ libtest-output-perl,
+ libwww-perl,
+ lzip,
+ python3-debian,
+ python3-pyftpdlib,
+ shunit2,
+ subversion,
+ unzip,
+ wdiff,
+ zip,
+ zstd,
+ @,
+Restrictions:
+ allow-stderr,
+
+Tests:
+ destructive,
+Depends:
+ apt,
+ libdpkg-perl,
+ perl,
+ @,
+Restrictions:
+ allow-stderr,
+ breaks-testbed,
+ needs-root,
