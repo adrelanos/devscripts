@@ -233,28 +233,32 @@ sub download ($$$$$$$$) {
                 }
             }
         } else {
+            # clone main repository
             if ($self->gitrepo_state == 0) {
                 my @opts = ();
-                if ($optref->git->{modules}) {
-                    foreach my $m (@{ $optref->git->{modules} }) {
-                        push(@opts, "--recurse-submodules=$m");
-                    }
-                } else {
-                    push(@opts, '--bare');
-                }
-                $self->gitrepo_state(2);
+                push(@opts, '--bare') if not $optref->git->{modules};
+
                 if ($optref->git->{mode} eq 'shallow') {
                     my $tag = $gitref;
                     $tag =~ s#^refs/(?:tags|heads)/##;
-
-                    if ($optref->git->{modules}) {
-                        push(@opts, '--shallow-submodules');
-                    }
                     push(@opts, '--depth=1', '-b', $tag);
                     $self->gitrepo_state(1);
+                } else {
+                    $self->gitrepo_state(2);
                 }
                 uscan_exec('git', 'clone', @opts, $base,
                     "$destdir/$gitrepo_dir");
+            }
+            # clone submodules
+            if ($optref->git->{modules}) {
+                my @opts = qw/update --init --recursive/;
+                push(@opts, '--depth=1') if $self->gitrepo_state == 1;
+                push(@opts, '--');
+                foreach my $m (@{ $optref->git->{modules} }) {
+                    push(@opts, "$m");
+                }
+                chdir "$destdir/$gitrepo_dir";
+                uscan_exec('git', 'submodule', @opts);
             }
 
             chdir "$destdir/$gitrepo_dir"
