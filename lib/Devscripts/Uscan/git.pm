@@ -17,45 +17,30 @@ sub git_search {
     my ($newfile, $newversion);
     if ($self->versionless) {
         $newfile = $self->parse_result->{filepattern}; # HEAD or heads/<branch>
+        my @args = ('--bare');
         if ($self->pretty eq 'describe') {
             $self->git->{mode} = 'full';
         }
-        if (    $self->git->{mode} eq 'shallow'
-            and $self->parse_result->{filepattern} eq 'HEAD') {
-            uscan_exec(
-                'git',
-                'clone',
-                '--quiet',
-                '--bare',
-                '--depth=1',
-                $self->parse_result->{base},
-                "$self->{downloader}->{destdir}/" . $self->gitrepo_dir
-            );
-            $self->downloader->gitrepo_state(1);
-        } elsif ($self->git->{mode} eq 'shallow'
-            and $self->parse_result->{filepattern} ne 'HEAD')
-        {    # heads/<branch>
-            $newfile =~ s&^heads/&&;    # Set to <branch>
-            uscan_exec(
-                'git',
-                'clone',
-                '--quiet',
-                '--bare',
-                '--depth=1',
-                '-b',
-                "$newfile",
-                $self->parse_result->{base},
-                "$self->{downloader}->{destdir}/" . $self->gitrepo_dir
-            );
+
+        if ($self->git->{mode} eq 'shallow') {
+            push(@args, '--depth=1');
             $self->downloader->gitrepo_state(1);
         } else {
-            uscan_exec(
-                'git', 'clone', '--quiet', '--bare',
-                $self->parse_result->{base},
-                "$self->{downloader}->{destdir}/" . $self->gitrepo_dir
-            );
             $self->downloader->gitrepo_state(2);
         }
+
+        if ($newfile ne 'HEAD') {
+            $newfile = s&^heads/&&;    # Set to <branch>
+            push(@args, '-b', "$newfile");
+        }
+
+        # clone main repository
+        uscan_exec(
+            'git', 'clone', @args,
+            $self->parse_result->{base},
+            "$self->{downloader}->{destdir}/" . $self->gitrepo_dir
+        );
+
         if ($self->pretty eq 'describe') {
 
             # use unannotated tags to be on safe side
