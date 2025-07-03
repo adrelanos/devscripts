@@ -70,42 +70,25 @@ sub git_search {
         } else {
             my $tmp = $ENV{TZ};
             $ENV{TZ} = 'UTC';
-            $newfile
-              = $self->parse_result->{filepattern};    # HEAD or heads/<branch>
-            if ($self->parse_result->{filepattern} eq 'HEAD') {
-                uscan_debug
-"git --git-dir=<destdir>/$self->{gitrepo_dir} log -1 --date=format-local:$self->{date} --pretty=$self->{pretty}";
-                spawn(
-                    exec => [
-                        'git',
+            @args = ('-1');
+            push(@args, '-b', $newfile) if ($newfile ne 'HEAD');
+
+            uscan_debug "git --git-dir=<destdir>/$self->{gitrepo_dir} log "
+              . join(' ', @args)
+              . "--date=format-local:$self->{date} --pretty=$self->{pretty}";
+
+            spawn(
+                exec => [
+                    'git',
 "--git-dir=$self->{downloader}->{destdir}/$self->{gitrepo_dir}",
-                        'log',
-                        '-1',
-                        "--date=format-local:$self->{date}",
-                        "--pretty=$self->{pretty}"
-                    ],
-                    wait_child => 1,
-                    to_string  => \$newversion
-                );
-            } else {
-                $newfile =~ s&^heads/&&;    # Set to <branch>
-                uscan_debug
-"git --git-dir=<destdir>/$self->{gitrepo_dir} log -1 -b $newfile --date=format-local:$self->{date} --pretty=$self->{pretty}";
-                spawn(
-                    exec => [
-                        'git',
-"--git-dir=$self->{downloader}->{destdir}/$self->{gitrepo_dir}",
-                        'log',
-                        '-1',
-                        '-b',
-                        "$newfile",
-                        "--date=format-local:$self->{date}",
-                        "--pretty=$self->{pretty}"
-                    ],
-                    wait_child => 1,
-                    to_string  => \$newversion
-                );
-            }
+                    'log',
+                    @args,
+                    "--date=format-local:$self->{date}",
+                    "--pretty=$self->{pretty}"
+                ],
+                wait_child => 1,
+                to_string  => \$newversion
+            );
             $ENV{TZ} = $tmp;
             chomp($newversion);
         }
