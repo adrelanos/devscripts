@@ -1,7 +1,7 @@
 package Devscripts::Uscan::git;
 
 use strict;
-use Cwd qw/abs_path/;
+use Cwd qw/abs_path cwd/;
 use Devscripts::Uscan::Output;
 use Devscripts::Uscan::Utils;
 use Devscripts::Uscan::_vcs;
@@ -17,7 +17,11 @@ sub git_search {
     my ($newfile, $newversion);
     if ($self->versionless) {
         $newfile = $self->parse_result->{filepattern}; # HEAD or heads/<branch>
-        my @args = ('--bare');
+        my @args   = ();
+        my $curdir = cwd();
+
+        push(@args, '--bare') if not $self->git->{modules};
+
         if ($self->pretty eq 'describe') {
             $self->git->{mode} = 'full';
         }
@@ -41,18 +45,13 @@ sub git_search {
             "$self->{downloader}->{destdir}/" . $self->gitrepo_dir
         );
 
-        if ($self->pretty eq 'describe') {
+        chdir "$self->{downloader}->{destdir}/$self->{gitrepo_dir}";
 
+        if ($self->pretty eq 'describe') {
             # use unannotated tags to be on safe side
-            uscan_debug
-              "git --git-dir=<destdir>/$self->{gitrepo_dir} describe --tags";
+            uscan_debug "git describe --tags";
             spawn(
-                exec => [
-                    'git',
-"--git-dir=$self->{downloader}->{destdir}/$self->{gitrepo_dir}",
-                    'describe',
-                    '--tags'
-                ],
+                exec       => ['git', 'describe', '--tags'],
                 wait_child => 1,
                 to_string  => \$newversion
             );
@@ -72,26 +71,20 @@ sub git_search {
             $ENV{TZ} = 'UTC';
             @args = ('-1');
             push(@args, '-b', $newfile) if ($newfile ne 'HEAD');
+            push(@args, "--date=format-local:$self->{date}");
+            push(@args, "--pretty=$self->{pretty}");
 
-            uscan_debug "git --git-dir=<destdir>/$self->{gitrepo_dir} log "
-              . join(' ', @args)
-              . "--date=format-local:$self->{date} --pretty=$self->{pretty}";
+            uscan_debug "git log " . join(' ', @args);
 
             spawn(
-                exec => [
-                    'git',
-"--git-dir=$self->{downloader}->{destdir}/$self->{gitrepo_dir}",
-                    'log',
-                    @args,
-                    "--date=format-local:$self->{date}",
-                    "--pretty=$self->{pretty}"
-                ],
+                exec       => ['git', 'log', @args],
                 wait_child => 1,
                 to_string  => \$newversion
             );
             $ENV{TZ} = $tmp;
             chomp($newversion);
         }
+        chdir "$curdir";
     }
     ################################################
     # search $newfile $newversion (git mode w/tag)
