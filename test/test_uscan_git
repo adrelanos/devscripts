@@ -246,7 +246,7 @@ testGitUpstreamIgnoreExclusions() {
     cleanup
 }
 
-testGitSubmodules() {
+testGitTagWithSubmodules() {
     makeDebianDir "gitmodules"
     spawnGitRepo
     local subrepo="subrepo"
@@ -285,7 +285,7 @@ END
     rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 }
 
-testGitSubmodulesIgnoreExclusions() {
+testGitTagWithSubmodulesIgnoreExclusions() {
     writeDebianWatch "gitexport=all, gitmodules"
     runTest
     local version="3.0"
