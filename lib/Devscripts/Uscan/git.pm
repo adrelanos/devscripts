@@ -59,6 +59,8 @@ sub git_search {
         if ($self->pretty eq 'describe') {
 
             # use unannotated tags to be on safe side
+            uscan_debug
+              "git --git-dir=<destdir>/$self->{gitrepo_dir} describe --tags";
             spawn(
                 exec => [
                     'git',
@@ -86,6 +88,8 @@ sub git_search {
             $newfile
               = $self->parse_result->{filepattern};    # HEAD or heads/<branch>
             if ($self->parse_result->{filepattern} eq 'HEAD') {
+                uscan_debug
+"git --git-dir=<destdir>/$self->{gitrepo_dir} log -1 --date=format-local:$self->{date} --pretty=$self->{pretty}";
                 spawn(
                     exec => [
                         'git',
@@ -100,6 +104,8 @@ sub git_search {
                 );
             } else {
                 $newfile =~ s&^heads/&&;    # Set to <branch>
+                uscan_debug
+"git --git-dir=<destdir>/$self->{gitrepo_dir} log -1 -b $newfile --date=format-local:$self->{date} --pretty=$self->{pretty}";
                 spawn(
                     exec => [
                         'git',

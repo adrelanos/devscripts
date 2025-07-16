@@ -188,17 +188,20 @@ sub download ($$$$$$$$) {
             my ($infodir, $attr_file, $attr_bkp);
             if ($self->git_export_all) {
                 # override any export-subst and export-ignore attributes
+                uscan_debug 'git rev-parse --git-path info/';
                 spawn(
                     exec      => [qw|git rev-parse --git-path info/|],
                     to_string => \$infodir,
                 );
                 chomp $infodir;
                 mkdir $infodir unless -e $infodir;
+                uscan_debug 'git rev-parse --git-path info/attributes';
                 spawn(
                     exec => [qw|git rev-parse --git-path info/attributes|],
                     to_string => \$attr_file,
                 );
                 chomp $attr_file;
+                uscan_debug 'git rev-parse --git-path info/attributes-uscan';
                 spawn(
                     exec =>
                       [qw|git rev-parse --git-path info/attributes-uscan|],
@@ -266,6 +269,7 @@ sub download ($$$$$$$$) {
                 for (my $tmp, my $i = 0 ; $i < @gitpaths ; $i++) {
                     my @cmd
                       = ("git", "rev-parse", "--git-path", ${ gitpaths [$i] });
+                    uscan_debug join ' ', @cmd;
                     spawn(
                         exec      => [@cmd],
                         to_string => \$tmp,
@@ -274,6 +278,7 @@ sub download ($$$$$$$$) {
                     push(@{ $arr_refs[$i] }, split(/\n/, $tmp));
 
                     if ($optref->git->{modules}) {
+                        uscan_debug 'git submodule --quiet foreach ' . join(' ', @cmd);
                         spawn(
                             exec =>
                               ['git', 'submodule', '--quiet', 'foreach', @cmd],
