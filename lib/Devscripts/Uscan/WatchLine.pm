@@ -353,314 +353,316 @@ sub parse {
     $dehs_tags->{package} = $self->pkg;
 
     # Start parsing the watch source
-        # version 2/3/4 watch file
-        my $opts = $self->watchSource;
+    # version 2/3/4 watch file
+    my $opts = $self->watchSource;
 
-        if ($opts->{useragent}) {
-            my $user_agent_string = $opts->{useragent};
-                $user_agent_string = $self->config->user_agent
-                  if $self->config->user_agent ne
-                  &Devscripts::Uscan::Config::default_user_agent;
-                $self->downloader->user_agent->agent($user_agent_string);
-                uscan_verbose "User-agent: $user_agent_string";
-                delete $opts->{useragent};
-            }
-            foreach my $optName (sort keys %$opts) {
-                next if $optName =~ /(?:source|version|versionregex|_raw|updatescript)$/;
-                my $optVal = $opts->{$optName};
-                uscan_verbose "Parsing $optName=$optVal";
-                if ($optName =~ /^(?:pasv|passive)/) {
-                    $self->downloader->pasv(_booleanVal($optVal, $optName));
-                } elsif ($optName =~ /^(?:active|nopasv|nopassive)$/) {
-                    $self->downloader->pasv(_booleanVal($optVal, $optName));
-                }
-
-                # Line option "compression" is ignored if "--compression"
-                # was set in command-line
-                elsif ($optName eq 'compression' and not $self->compression) {
-                    $self->compression(get_compression($optVal));
-                } elsif ($optName eq 'bare') {
-
-                    # persistent $bare
-                    ${ $self->shared->{bare} } = _booleanVal($optVal, $optName);
-                }
-
-                # Boolean line parameter
-                #
-                # $ regexp-assemble <<EOF
-                # gitmodules
-                # decompress
-                # repack
-                # EOF
-                elsif ($optName eq 'gitmodules') {
-                    $self->git->{modules} = ['.'];
-                } elsif ($optName =~ /^(?:decompress|repack)$/) {
-                    $self->setBooleanValue($optName, $optVal);
-                }
-
-                # Line parameter with a value
-                #
-                # $ regexp-assemble <<EOF
-                # component
-                # ctype
-                # date
-                # gitexport
-                # gitmode
-                # gitmodules
-                # hrefdecode
-                # mode
-                # pgpmode
-                # pretty
-                # repacksuffix
-                # searchmode
-                # unzipopt
-                # EOF
-                elsif ($optName
-                    =~ /^((?:(?:(?:(?:search)?m|hrefdec)od|dat)e|c(?:omponent|type)|p(?:gpmode|retty)|repacksuffix|unzipopt))$/
-                ) {
-                    $self->$optName($optVal);
-                } elsif ($optName =~ /^git(export|mode)$/) {
-                    $self->git->{$1} = $optVal;
-                } elsif ($optName eq 'gitmodules') {
-                    $self->git->{modules} = [split /;/, $optVal];
-                } elsif ($optName eq 'versionmangle') {
-                    $self->uversionmangle([split /;/, $optVal]);
-                    $self->dversionmangle([split /;/, $optVal]);
-                } elsif ($optName eq 'pgpsigurlmangle') {
-                    $self->pgpsigurlmangle([split /;/, $optVal]);
-                    $self->pgpmode('mangle');
-                } elsif ($optName eq 'dversionmangle') {
-                    # TODO: move this to WatchSource::transform
-                    $self->dversionmangle([
-                            map {
-
-                                # If dversionmangle is "auto", replace it by
-                                # DEB_EXT removal
-                                $_ eq 'auto'
-                                  ? ('s/'
-                                      . &Devscripts::Uscan::WatchFile::DEB_EXT
-                                      . '//')
-                                  : ($_)
-                            } split /;/,
-                            $optVal
-                        ]);
-                }
-
-                # Handle other *mangle:
-                #
-                # $ regexp-assemble <<EOF
-                # pagemangle
-                # dirversionmangle
-                # uversionmangle
-                # downloadurlmangle
-                # filenamemangle
-                # oversionmangle
-                # EOF
-                elsif ($optName
-                    =~ /^((?:d(?:ownloadurl|irversion)|(?:filenam|pag)e|[ou]version)mangle)$/
-                ) {
-                    $self->$optName([split /;/, $optVal]);
-                } elsif ($optName eq 'versionschema') {
-                    $self->versionmode($optVal);
-                } else {
-                    uscan_warn "unrecognized option $optName";
-                }
-            }
-
-        uscan_extra_debug "watchSource: << ==EOF==\n$self->{watchSource}->{_raw}";
-
-        # 4 parameter watch line
-        ($base, $filepattern, $lastversion, $action) = (
-            $opts->{source},             $opts->{versionregex},
-            $opts->{fixedversion} // '', $opts->{updatescript} // ''
-        );
-
-        if ($self->mode eq 'LWP') {
-            if ($base =~ m%^https?://%) {
-                $self->mode('http');
-            } elsif ($base =~ m%^ftp://%) {
-                $self->mode('ftp');
-            } else {
-                uscan_warn "unknown protocol for LWP: $base";
-                return $self->status(1);
-            }
+    if ($opts->{useragent}) {
+        my $user_agent_string = $opts->{useragent};
+        $user_agent_string = $self->config->user_agent
+          if $self->config->user_agent ne
+          &Devscripts::Uscan::Config::default_user_agent;
+        $self->downloader->user_agent->agent($user_agent_string);
+        uscan_verbose "User-agent: $user_agent_string";
+        delete $opts->{useragent};
+    }
+    foreach my $optName (sort keys %$opts) {
+        next
+          if $optName =~ /(?:source|version|versionregex|_raw|updatescript)$/;
+        my $optVal = $opts->{$optName};
+        uscan_verbose "Parsing $optName=$optVal";
+        if ($optName =~ /^(?:pasv|passive)/) {
+            $self->downloader->pasv(_booleanVal($optVal, $optName));
+        } elsif ($optName =~ /^(?:active|nopasv|nopassive)$/) {
+            $self->downloader->pasv(_booleanVal($optVal, $optName));
         }
 
-        # compression is persistent
-        $self->compression('default') unless ($self->compression);
+        # Line option "compression" is ignored if "--compression"
+        # was set in command-line
+        elsif ($optName eq 'compression' and not $self->compression) {
+            $self->compression(get_compression($optVal));
+        } elsif ($optName eq 'bare') {
 
-        # Set $lastversion to the numeric last version
-        # Update $self->versionmode (its default "newer")
-        if (!length($lastversion)
-            or $self->versionmode =~ /^(group|checksum)$/) {
-            if (!defined $self->pkg_version) {
-                uscan_warn "Unable to determine the current version\n"
-                  . "  in $watchfile, skipping:\n  $self->{line}";
-                return $self->status(1);
-            }
-            $lastversion = $self->pkg_version;
-        } elsif ($self->versionmode eq 'ignore') {
-            $lastversion = $minversion;
-        } elsif ($lastversion eq 'same') {
-            $self->versionmode('same');
-            $lastversion = $minversion;
-        } elsif ($self->versionmode eq 'previous') {
-            # set $lastversion = $previous_newversion later
+            # persistent $bare
+            ${ $self->shared->{bare} } = _booleanVal($optVal, $optName);
         }
 
-        # Check $filepattern has ( ...)
-        if ($filepattern !~ /\([^?].*\)/) {
-            if (($self->mode eq 'git' or $self->mode eq 'svn')
-                and $filepattern eq 'HEAD') {
-                $self->versionless(1);
-            } elsif ($self->mode eq 'git'
-                and $filepattern =~ m&^heads/&) {
-                $self->versionless(1);
-            } elsif ($self->mode eq 'http'
-                and @{ $self->filenamemangle }) {
-                $self->versionless(1);
-            } else {
-                uscan_warn
-                  "Tag pattern missing version delimiters () in $watchfile"
-                  . ", skipping:";
-                return $self->status(1);
-            }
+        # Boolean line parameter
+        #
+        # $ regexp-assemble <<EOF
+        # gitmodules
+        # decompress
+        # repack
+        # EOF
+        elsif ($optName eq 'gitmodules') {
+            $self->git->{modules} = ['.'];
+        } elsif ($optName =~ /^(?:decompress|repack)$/) {
+            $self->setBooleanValue($optName, $optVal);
         }
 
-        # Check validity of options
-        if ($self->mode eq 'ftp'
-            and @{ $self->downloadurlmangle }) {
-            uscan_warn "downloadurlmangle option invalid for ftp sites,\n"
-              . "  ignoring downloadurlmangle in $watchfile:\n"
-              . "  $self->{line}";
-            return $self->status(1);
-        }
-        if ($self->mode ne 'git' and $self->git->{export} ne 'default') {
-            uscan_warn "gitexport option is valid only in git mode,\n"
-              . "  ignoring gitexport in $watchfile:\n"
-              . "  $self->{line}";
-            return $self->status(1);
-        }
-
-        # Limit use of opts="repacksuffix" to the single upstream package
-        if ($self->repacksuffix and @{ $self->shared->{components} }) {
-            uscan_warn
-"repacksuffix is not compatible with the multiple upstream tarballs;\n"
-              . "  use oversionmangle";
-            return $self->status(1);
-        }
-
-        # Allow 2 char shorthands for opts="pgpmode=..." and check
-        if ($self->pgpmode =~ m/^au/) {
-            $self->pgpmode('auto');
-            if (@{ $self->pgpsigurlmangle }) {
-                uscan_warn "Ignore pgpsigurlmangle because pgpmode=auto";
-                $self->pgpsigurlmangle([]);
-            }
-        } elsif ($self->pgpmode =~ m/^ma/) {
+        # Line parameter with a value
+        #
+        # $ regexp-assemble <<EOF
+        # component
+        # ctype
+        # date
+        # gitexport
+        # gitmode
+        # gitmodules
+        # hrefdecode
+        # mode
+        # pgpmode
+        # pretty
+        # repacksuffix
+        # searchmode
+        # unzipopt
+        # EOF
+        elsif ($optName
+            =~ /^((?:(?:(?:(?:search)?m|hrefdec)od|dat)e|c(?:omponent|type)|p(?:gpmode|retty)|repacksuffix|unzipopt))$/
+        ) {
+            $self->$optName($optVal);
+        } elsif ($optName =~ /^git(export|mode)$/) {
+            $self->git->{$1} = $optVal;
+        } elsif ($optName eq 'gitmodules') {
+            $self->git->{modules} = [split /;/, $optVal];
+        } elsif ($optName eq 'versionmangle') {
+            $self->uversionmangle([split /;/, $optVal]);
+            $self->dversionmangle([split /;/, $optVal]);
+        } elsif ($optName eq 'pgpsigurlmangle') {
+            $self->pgpsigurlmangle([split /;/, $optVal]);
             $self->pgpmode('mangle');
-            if (not @{ $self->pgpsigurlmangle }) {
-                uscan_warn "Missing pgpsigurlmangle.  Setting pgpmode=default";
-                $self->pgpmode('default');
-            }
-        } elsif ($self->pgpmode =~ m/^no/) {
-            $self->pgpmode('none');
-        } elsif ($self->pgpmode =~ m/^ne/) {
-            $self->pgpmode('next');
-        } elsif ($self->pgpmode =~ m/^pr/) {
-            $self->pgpmode('previous');
-            $self->versionmode('previous');    # no other value allowed
-                # set $lastversion = $previous_newversion later
-        } elsif ($self->pgpmode =~ m/^se/) {
-            $self->pgpmode('self');
-        } elsif ($self->pgpmode =~ m/^git/) {
-            $self->pgpmode('gittag');
+        } elsif ($optName eq 'dversionmangle') {
+            # TODO: move this to WatchSource::transform
+            $self->dversionmangle([
+                    map {
+
+                        # If dversionmangle is "auto", replace it by
+                        # DEB_EXT removal
+                        $_ eq 'auto'
+                          ? ('s/'
+                              . &Devscripts::Uscan::WatchFile::DEB_EXT
+                              . '//')
+                          : ($_)
+                    } split /;/,
+                    $optVal
+                ]);
+        }
+
+        # Handle other *mangle:
+        #
+        # $ regexp-assemble <<EOF
+        # pagemangle
+        # dirversionmangle
+        # uversionmangle
+        # downloadurlmangle
+        # filenamemangle
+        # oversionmangle
+        # EOF
+        elsif ($optName
+            =~ /^((?:d(?:ownloadurl|irversion)|(?:filenam|pag)e|[ou]version)mangle)$/
+        ) {
+            $self->$optName([split /;/, $optVal]);
+        } elsif ($optName eq 'versionschema') {
+            $self->versionmode($optVal);
         } else {
+            uscan_warn "unrecognized option $optName";
+        }
+    }
+
+    uscan_extra_debug "watchSource: << ==EOF==\n$self->{watchSource}->{_raw}";
+
+    # 4 parameter watch line
+    ($base, $filepattern, $lastversion, $action) = (
+        $opts->{source}, $opts->{versionregex},
+        $opts->{fixedversion} // '',
+        $opts->{updatescript} // ''
+    );
+
+    if ($self->mode eq 'LWP') {
+        if ($base =~ m%^https?://%) {
+            $self->mode('http');
+        } elsif ($base =~ m%^ftp://%) {
+            $self->mode('ftp');
+        } else {
+            uscan_warn "unknown protocol for LWP: $base";
+            return $self->status(1);
+        }
+    }
+
+    # compression is persistent
+    $self->compression('default') unless ($self->compression);
+
+    # Set $lastversion to the numeric last version
+    # Update $self->versionmode (its default "newer")
+    if (!length($lastversion)
+        or $self->versionmode =~ /^(group|checksum)$/) {
+        if (!defined $self->pkg_version) {
+            uscan_warn "Unable to determine the current version\n"
+              . "  in $watchfile, skipping:\n  $self->{line}";
+            return $self->status(1);
+        }
+        $lastversion = $self->pkg_version;
+    } elsif ($self->versionmode eq 'ignore') {
+        $lastversion = $minversion;
+    } elsif ($lastversion eq 'same') {
+        $self->versionmode('same');
+        $lastversion = $minversion;
+    } elsif ($self->versionmode eq 'previous') {
+        # set $lastversion = $previous_newversion later
+    }
+
+    # Check $filepattern has ( ...)
+    if ($filepattern !~ /\([^?].*\)/) {
+        if (($self->mode eq 'git' or $self->mode eq 'svn')
+            and $filepattern eq 'HEAD') {
+            $self->versionless(1);
+        } elsif ($self->mode eq 'git'
+            and $filepattern =~ m&^heads/&) {
+            $self->versionless(1);
+        } elsif ($self->mode eq 'http'
+            and @{ $self->filenamemangle }) {
+            $self->versionless(1);
+        } else {
+            uscan_warn
+              "Tag pattern missing version delimiters () in $watchfile"
+              . ", skipping:";
+            return $self->status(1);
+        }
+    }
+
+    # Check validity of options
+    if ($self->mode eq 'ftp'
+        and @{ $self->downloadurlmangle }) {
+        uscan_warn "downloadurlmangle option invalid for ftp sites,\n"
+          . "  ignoring downloadurlmangle in $watchfile:\n"
+          . "  $self->{line}";
+        return $self->status(1);
+    }
+    if ($self->mode ne 'git' and $self->git->{export} ne 'default') {
+        uscan_warn "gitexport option is valid only in git mode,\n"
+          . "  ignoring gitexport in $watchfile:\n"
+          . "  $self->{line}";
+        return $self->status(1);
+    }
+
+    # Limit use of opts="repacksuffix" to the single upstream package
+    if ($self->repacksuffix and @{ $self->shared->{components} }) {
+        uscan_warn
+"repacksuffix is not compatible with the multiple upstream tarballs;\n"
+          . "  use oversionmangle";
+        return $self->status(1);
+    }
+
+    # Allow 2 char shorthands for opts="pgpmode=..." and check
+    if ($self->pgpmode =~ m/^au/) {
+        $self->pgpmode('auto');
+        if (@{ $self->pgpsigurlmangle }) {
+            uscan_warn "Ignore pgpsigurlmangle because pgpmode=auto";
+            $self->pgpsigurlmangle([]);
+        }
+    } elsif ($self->pgpmode =~ m/^ma/) {
+        $self->pgpmode('mangle');
+        if (not @{ $self->pgpsigurlmangle }) {
+            uscan_warn "Missing pgpsigurlmangle.  Setting pgpmode=default";
             $self->pgpmode('default');
         }
+    } elsif ($self->pgpmode =~ m/^no/) {
+        $self->pgpmode('none');
+    } elsif ($self->pgpmode =~ m/^ne/) {
+        $self->pgpmode('next');
+    } elsif ($self->pgpmode =~ m/^pr/) {
+        $self->pgpmode('previous');
+        $self->versionmode('previous');    # no other value allowed
+            # set $lastversion = $previous_newversion later
+    } elsif ($self->pgpmode =~ m/^se/) {
+        $self->pgpmode('self');
+    } elsif ($self->pgpmode =~ m/^git/) {
+        $self->pgpmode('gittag');
+    } else {
+        $self->pgpmode('default');
+    }
 
-        # For mode=svn, make pgpmode=none the default
-        if ($self->mode eq 'svn') {
-            if ($self->pgpmode eq 'default') {
-                $self->pgpmode('none');
-            } elsif ($self->pgpmode ne 'none') {
-                uscan_die "Only pgpmode=none can be used with mode=svn.\n";
+    # For mode=svn, make pgpmode=none the default
+    if ($self->mode eq 'svn') {
+        if ($self->pgpmode eq 'default') {
+            $self->pgpmode('none');
+        } elsif ($self->pgpmode ne 'none') {
+            uscan_die "Only pgpmode=none can be used with mode=svn.\n";
+        }
+    }
+
+    # If PGP used, check required programs and generate files
+    if (@{ $self->pgpsigurlmangle }) {
+        my $pgpsigurlmanglestring = join(";", @{ $self->pgpsigurlmangle });
+        uscan_debug "\$self->{'pgpmode'}=$self->{'pgpmode'}, "
+          . "\$self->{'pgpsigurlmangle'}=$pgpsigurlmanglestring";
+    } else {
+        uscan_debug "\$self->{'pgpmode'}=$self->{'pgpmode'}, "
+          . "\$self->{'pgpsigurlmangle'}=undef";
+    }
+
+    # Check component for duplication and set $orig to the proper
+    # extension string
+    if ($self->pgpmode ne 'previous') {
+        if ($self->component) {
+            if (grep { $_ eq $self->component }
+                @{ $self->shared->{components} }) {
+                uscan_warn "duplicate component name: $self->{component}";
+                return $self->status(1);
+            }
+            push @{ $self->shared->{components} }, $self->component;
+        } else {
+            $self->shared->{origcount}++;
+            if ($self->shared->{origcount} > 1) {
+                uscan_warn "more than one main upstream tarballs listed.";
+
+                # reset variables
+                @{ $self->shared->{components} } = ();
+                $self->{shared}->{common_newversion}           = undef;
+                $self->{shared}->{common_mangled_newversion}   = undef;
+                $self->{shared}->{previous_newversion}         = undef;
+                $self->{shared}->{previous_newfile_base}       = undef;
+                $self->{shared}->{previous_sigfile_base}       = undef;
+                $self->{shared}->{previous_download_available} = undef;
+                $self->{shared}->{uscanlog}                    = undef;
             }
         }
+    }
 
-        # If PGP used, check required programs and generate files
-        if (@{ $self->pgpsigurlmangle }) {
-            my $pgpsigurlmanglestring = join(";", @{ $self->pgpsigurlmangle });
-            uscan_debug "\$self->{'pgpmode'}=$self->{'pgpmode'}, "
-              . "\$self->{'pgpsigurlmangle'}=$pgpsigurlmanglestring";
-        } else {
-            uscan_debug "\$self->{'pgpmode'}=$self->{'pgpmode'}, "
-              . "\$self->{'pgpsigurlmangle'}=undef";
-        }
+    # Allow 2 char shorthands for opts="gitmode=..." and check
+    if ($self->git->{mode} =~ m/^sh/) {
+        $self->git->{mode} = 'shallow';
+    } elsif ($self->git->{mode} =~ m/^fu/) {
+        $self->git->{mode} = 'full';
+    } else {
+        uscan_warn "Unknown gitmode, defaulting to 'shallow'";
+        $self->git->{mode} = 'shallow';
+    }
 
-        # Check component for duplication and set $orig to the proper
-        # extension string
-        if ($self->pgpmode ne 'previous') {
-            if ($self->component) {
-                if (grep { $_ eq $self->component }
-                    @{ $self->shared->{components} }) {
-                    uscan_warn "duplicate component name: $self->{component}";
-                    return $self->status(1);
-                }
-                push @{ $self->shared->{components} }, $self->component;
-            } else {
-                $self->shared->{origcount}++;
-                if ($self->shared->{origcount} > 1) {
-                    uscan_warn "more than one main upstream tarballs listed.";
+    # Handle sf.net addresses specially
+    if (!$self->shared->{bare} and $base =~ m%^https?://sf\.net/%) {
+        uscan_verbose "sf.net redirection to qa.debian.org/watch/sf.php";
+        $base =~ s%^https?://sf\.net/%https://qa.debian.org/watch/sf.php/%;
+        $filepattern .= '(?:\?.*)?';
+    }
 
-                    # reset variables
-                    @{ $self->shared->{components} } = ();
-                    $self->{shared}->{common_newversion}           = undef;
-                    $self->{shared}->{common_mangled_newversion}   = undef;
-                    $self->{shared}->{previous_newversion}         = undef;
-                    $self->{shared}->{previous_newfile_base}       = undef;
-                    $self->{shared}->{previous_sigfile_base}       = undef;
-                    $self->{shared}->{previous_download_available} = undef;
-                    $self->{shared}->{uscanlog}                    = undef;
-                }
-            }
-        }
+    # Handle pypi.python.org addresses specially
+    if (   !$self->shared->{bare}
+        and $base =~ m%^https?://pypi\.python\.org/packages/source/%) {
+        uscan_verbose "pypi.python.org redirection to pypi.debian.net";
+        $base
+          =~ s%^https?://pypi\.python\.org/packages/source/./%https://pypi.debian.net/%;
+    }
 
-        # Allow 2 char shorthands for opts="gitmode=..." and check
-        if ($self->git->{mode} =~ m/^sh/) {
-            $self->git->{mode} = 'shallow';
-        } elsif ($self->git->{mode} =~ m/^fu/) {
-            $self->git->{mode} = 'full';
-        } else {
-            uscan_warn "Unknown gitmode, defaulting to 'shallow'";
-            $self->git->{mode} = 'shallow';
-        }
-
-        # Handle sf.net addresses specially
-        if (!$self->shared->{bare} and $base =~ m%^https?://sf\.net/%) {
-            uscan_verbose "sf.net redirection to qa.debian.org/watch/sf.php";
-            $base =~ s%^https?://sf\.net/%https://qa.debian.org/watch/sf.php/%;
-            $filepattern .= '(?:\?.*)?';
-        }
-
-        # Handle pypi.python.org addresses specially
-        if (   !$self->shared->{bare}
-            and $base =~ m%^https?://pypi\.python\.org/packages/source/%) {
-            uscan_verbose "pypi.python.org redirection to pypi.debian.net";
-            $base
-              =~ s%^https?://pypi\.python\.org/packages/source/./%https://pypi.debian.net/%;
-        }
-
-        # Handle pkg-ruby-extras gemwatch addresses specially
-        if ($base
-            =~ m%^https?://pkg-ruby-extras\.alioth\.debian\.org/cgi-bin/gemwatch%
-        ) {
-            uscan_warn
+    # Handle pkg-ruby-extras gemwatch addresses specially
+    if ($base
+        =~ m%^https?://pkg-ruby-extras\.alioth\.debian\.org/cgi-bin/gemwatch%)
+    {
+        uscan_warn
 "redirecting DEPRECATED pkg-ruby-extras.alioth.debian.org/cgi-bin/gemwatch"
-              . " to gemwatch.debian.net";
-            $base
-              =~ s%^https?://pkg-ruby-extras\.alioth\.debian\.org/cgi-bin/gemwatch%https://gemwatch.debian.net%;
-        }
+          . " to gemwatch.debian.net";
+        $base
+          =~ s%^https?://pkg-ruby-extras\.alioth\.debian\.org/cgi-bin/gemwatch%https://gemwatch.debian.net%;
+    }
 
     if ($self->ctype) {
         my $version;
@@ -721,9 +723,8 @@ sub parse {
         my $mangled_downloadversion = $self->config->download_version;
         if (
             mangle(
-                $watchfile,
-                'uversionmangle:', \@{ $self->uversionmangle },
-                \$mangled_downloadversion
+                $watchfile,                  'uversionmangle:',
+                \@{ $self->uversionmangle }, \$mangled_downloadversion
             )
         ) {
             return $self->status(1);
