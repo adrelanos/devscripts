@@ -26,6 +26,14 @@ sub transformWatchSource {
             $watchSource->{$k} =~ s/\@SIGNATURE_EXT\@/SIGNATURE_EXT/ge;
             $watchSource->{$k} =~ s/\@DEB_EXT\@/DEB_EXT/ge;
         }
+
+        # When global "Version-Schema" is "checksum", the main watch source has
+        # to be "group"
+        if (    $watchSource->{versionschema}
+            and $watchSource->{versionschema} eq 'checksum'
+            and !$watchSource->{component}) {
+            $watchSource->{versionschema} = 'group';
+        }
     }
 }
 

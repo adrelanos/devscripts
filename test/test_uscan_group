@@ -17,7 +17,7 @@
 
 set -u
 
-TESTTYPE=base
+TESTTYPE=group
 test_dir=$(readlink -f "${0%/*}")
 . "$test_dir/lib_test_uscan"
 
@@ -60,6 +60,47 @@ containsName(){
   echo $?
 }
 
+makeWatch4() {
+    cat <<END > "$TEMP_PKG_DIR"/$PKG/debian/watch
+version=4
+http://localhost:$PORT/ .*$PKG-([\d\.]+).tar.gz $lv
+
+opts="dversionmangle=auto,component=bar1$cmpopt1" http://localhost:$PORT/ .*bar1-([\d\.]+).tar.gz $lv1
+opts="dversionmangle=auto,component=bar2$cmpopt2" http://localhost:$PORT/ .*bar2-([\d\.]+).tar.gz $lv2
+opts="dversionmangle=auto,component=bar3$cmpopt3" http://localhost:$PORT/ .*bar3-([\d\.]+).tar.gz $lv3
+opts="dversionmangle=auto,component=bar4$cmpopt4" http://localhost:$PORT/ .*bar4-([\d\.]+).tar.gz $lv4
+END
+}
+
+makeWatch5() {
+    echo "Version: 5" > "$TEMP_PKG_DIR"/$PKG/debian/watch
+    if [ "$1" != "" ]; then
+        echo "Version-Schema: $1" >> "$TEMP_PKG_DIR"/$PKG/debian/watch
+    fi
+    cat <<END >> "$TEMP_PKG_DIR"/$PKG/debian/watch
+
+Source: http://localhost:$PORT/
+Version-Regex: .*$PKG-([\d\.]+).tar.gz
+Dversion-Mangle: auto
+
+Component: bar1$cmpopt1
+Source: http://localhost:$PORT/
+Version-Regex: .*bar1-([\d\.]+).tar.gz
+
+Component: bar2$cmpopt2
+Source: http://localhost:$PORT/
+Version-Regex: .*bar2-([\d\.]+).tar.gz
+
+Component: bar3$cmpopt3
+Source: http://localhost:$PORT/
+Version-Regex: .*bar3-([\d\.]+).tar.gz
+
+Component: bar4$cmpopt4
+Source: http://localhost:$PORT/
+Version-Regex: .*bar4-([\d\.]+).tar.gz
+END
+}
+
 makeRepo() {
     lv="$1"
     cmpopt1="$2"
@@ -71,6 +112,7 @@ makeRepo() {
     cmpopt4="$8"
     lv4="$9"
     prev="${10}"
+    version=${12:-4}
     PKG=foo
     TEMP_PKG_DIR=$(mktemp -d -p "$SHUNIT_TMPDIR")
 
@@ -78,15 +120,11 @@ makeRepo() {
     spawnHttpServer
     PORT=$(cat "$TEMP_PKG_DIR"/repo/port)
 
-    cat <<END > "$TEMP_PKG_DIR"/$PKG/debian/watch
-version=4
-http://localhost:$PORT/ .*$PKG-([\d\.]+).tar.gz $lv
-
-opts="dversionmangle=auto,component=bar1$cmpopt1" http://localhost:$PORT/ .*bar1-([\d\.]+).tar.gz $lv1
-opts="dversionmangle=auto,component=bar2$cmpopt2" http://localhost:$PORT/ .*bar2-([\d\.]+).tar.gz $lv2
-opts="dversionmangle=auto,component=bar3$cmpopt3" http://localhost:$PORT/ .*bar3-([\d\.]+).tar.gz $lv3
-opts="dversionmangle=auto,component=bar4$cmpopt4" http://localhost:$PORT/ .*bar4-([\d\.]+).tar.gz $lv4
-END
+    if [ "$version" == "4" ]; then
+        makeWatch4
+    else
+        makeWatch5 ${13}
+    fi
 
     cat <<END > "$TEMP_PKG_DIR"/$PKG/debian/changelog
 $PKG ($prev) unstable; urgency=medium
@@ -205,6 +243,18 @@ testCmpIgnoreCtype() {
   helperNoDownload "debian" ",ctype=nodejs" "ignore" "" "ignore" "" "ignore" "" "ignore" "1.0.0"
   assertTrue "Component change is not detected: $OUTPUT" \
              $(containsName "$OUTPUT" "Newest version of bar1 on remote site is 2.0.1, local version is 1.0.1")
+}
+
+testCmpVersionSchemaIgnore() {
+  helperDownload "debian" "" "" "" "" "" "" "" "" "0.0.1" "1.0.0" 5 ignore
+}
+
+testCmpVersionSchemaGroup() {
+  helperDownload "" "" "" "" "" "" "" "" "" "0.0.1+~1" "1.0.0+~2.0.1+~2.0.2+~2.0.3+~2.0.4" 5 group
+}
+
+testCmpVersionSchemaChecksum() {
+  helperDownload "" "" "" "" "" "" "" "" "" "0.0.1+~1" "1.0.0+~cs8.0.10" 5 checksum
 }
 
 . shunit2
