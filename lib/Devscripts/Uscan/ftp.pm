@@ -47,9 +47,8 @@ sub ftp_search {
               = join(".", $file =~ m/^$self->{parse_result}->{pattern}$/);
             if (
                 mangle(
-                    $self->watchfile,  \$self->line,
-                    'uversionmangle:', \@{ $self->uversionmangle },
-                    \$mangled_version
+                    $self->watchfile,            'uversionmangle:',
+                    \@{ $self->uversionmangle }, \$mangled_version
                 )
             ) {
                 return undef;
@@ -79,9 +78,8 @@ sub ftp_search {
                     $file =~ m/^$self->{parse_result}->{filepattern}$/);
                 if (
                     mangle(
-                        $self->watchfile,  \$self->line,
-                        'uversionmangle:', \@{ $self->uversionmangle },
-                        \$mangled_version
+                        $self->watchfile,            'uversionmangle:',
+                        \@{ $self->uversionmangle }, \$mangled_version
                     )
                 ) {
                     return undef;
@@ -117,7 +115,7 @@ sub ftp_search {
         } else {
             uscan_warn
 "In $self->{watchfile} no matching files for version $self->{shared}->{download_version}"
-              . " in watch line\n  $self->{line}";
+              . " in watch line";
             return undef;
         }
     } else {
@@ -141,7 +139,7 @@ sub ftp_upstream_url {
 
 sub ftp_newdir {
     my ($line, $site, $dir, $pattern, $dirversionmangle, $watchfile,
-        $lineptr, $download_version)
+        $download_version)
       = @_;
     my $downloader = $line->downloader;
 
@@ -182,9 +180,8 @@ sub ftp_newdir {
             my $mangled_version = join(".", $dir =~ m/^$pattern$/);
             if (
                 mangle(
-                    $watchfile,          $lineptr,
-                    'dirversionmangle:', \@{$dirversionmangle},
-                    \$mangled_version
+                    $watchfile,            'dirversionmangle:',
+                    \@{$dirversionmangle}, \$mangled_version
                 )
             ) {
                 return 1;
@@ -222,9 +219,8 @@ sub ftp_newdir {
                 my $mangled_version = join(".", $dir =~ m/^$pattern$/);
                 if (
                     mangle(
-                        $watchfile,          $lineptr,
-                        'dirversionmangle:', \@{$dirversionmangle},
-                        \$mangled_version
+                        $watchfile,            'dirversionmangle:',
+                        \@{$dirversionmangle}, \$mangled_version
                     )
                 ) {
                     return 1;

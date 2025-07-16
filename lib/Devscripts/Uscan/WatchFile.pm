@@ -1,7 +1,7 @@
 
 =head1 NAME
 
-Devscripts::Uscan::WatchFile - watchfile object for L<uscan>
+Devscripts::Uscan::WatchFile - watchsources object for L<uscan>
 
 =head1 SYNOPSIS
 
@@ -56,7 +56,7 @@ each line.
 
 =over
 
-=item watchlines: ref to the array that contains watchlines objects
+=item watchSources ref to the array that contains watchSources objects
 
 =item watch_version: format version of the watchfile
 
@@ -103,13 +103,8 @@ use File::Copy qw/copy move/;
 use List::Util qw/first/;
 use Moo;
 
-use constant {
-    ANY_VERSION => '(?:[-_]?[Vv]?(\d[\-+\.:\~\da-zA-Z]*))',
-    ARCHIVE_EXT =>
-      '(?i)(?:\.(?:tar\.xz|tar\.bz2|tar\.gz|tar\.zstd?|zip|tgz|tbz|txz))',
-    DEB_EXT => '(?:[\+~](debian|dfsg|ds|deb)(\.)?(\d+)?$)',
-};
-use constant SIGNATURE_EXT => ARCHIVE_EXT . '(?:\.(?:asc|pgp|gpg|sig|sign))';
+with 'Devscripts::Uscan::WatchSource::Parser',
+  'Devscripts::Uscan::WatchSource::Transform';
 
 # Required new() parameters
 has config      => (is => 'rw', required => 1);
@@ -150,7 +145,9 @@ has origcount     => (is => 'rw');
 has origtars      => (is => 'rw', default => sub { [] });
 has status        => (is => 'rw', default => sub { 0 });
 has watch_version => (is => 'rw');
-has watchlines    => (is => 'rw', default => sub { [] });
+has commonOpts    => (is => 'rw', default => sub { {} });
+has watchSources  => (is => 'rw', default => sub { [] });
+has watchOptions  => (is => 'rw', default => sub { [] });
 
 # Values shared between lines
 has shared => (
@@ -186,6 +183,35 @@ sub BUILD {
     my $watch_version = 0;
     my $nextline;
     $dehs_tags = {};
+    my $watchFileHandle;
+
+    if ($self->config->{update_watchfile}) {
+        require Devscripts::Uscan::Version4;
+        eval {
+            $watchFileHandle
+              = Devscripts::Uscan::Version4->new($args->{watchfile});
+        };
+        if ($@) {
+            uscan_die
+              "Unable to load $args->{watchfile} with Version4.pm:\n$@";
+        } else {
+            local $/ = undef;
+            my $content = <$watchFileHandle>;
+            $watchFileHandle->close;
+            $watchFileHandle = undef;
+            if (open $watchFileHandle, '>', $args->{watchfile}) {
+                print $watchFileHandle $content;
+                $watchFileHandle->close;
+                uscan_warn "$args->{watchfile} is now converted to version 5.";
+                uscan_warn
+                  'BE CAREFUL, some default values changed in version 5, '
+                  . "you shouldn't commit this without test.";
+            } else {
+                uscan_warn "Unable to write $args->{watchfile}: $!";
+            }
+        }
+        return;
+    }
 
     uscan_verbose "Process watch file at: $args->{watchfile}\n"
       . "    package = $args->{package}\n"
@@ -193,89 +219,44 @@ sub BUILD {
       . "    pkg_dir = $args->{pkg_dir}";
 
     $self->origcount(0);    # reset to 0 for each watch file
-    unless (open WATCH, $args->{watchfile}) {
+    unless (open $watchFileHandle, $args->{watchfile}) {
         uscan_warn "could not open $args->{watchfile}: $!";
         return 1;
     }
 
+    eval { $self->parseWatchFile($watchFileHandle, $args) };
+    my $error;
+    if ($@) {
+        uscan_debug "Version 5 parser returned: $@";
+        # TODO: later, increase log level to uscan_warn
+        uscan_verbose
+          "$args->{watchfile} isn't formatted in version 5, trying version 4";
+        $error = $@;
+        $watchFileHandle->close;
+        require Devscripts::Uscan::Version4;
+        eval {
+            $watchFileHandle
+              = Devscripts::Uscan::Version4->new($args->{watchfile});
+        };
+        if ($@) {
+            uscan_warn "Unable to read $args->{watchfile}:\n"
+              . " - version  5: $error\n"
+              . " - version <5: $@\n";
+            return;
+        }
+        $self->parseWatchFile($watchFileHandle, $args);
+        uscan_verbose 'Reset watch_version to 4 because '
+          . 'default value may change in version 5';
+        $self->watch_version(4);
+    }
+    close $watchFileHandle
+      or $self->status(1),
+      uscan_warn "problems reading $$args->{watchfile}: $!";
+
+    $self->transformWatchSource($args);
+
     my $lineNumber = 0;
-    while (<WATCH>) {
-        next if /^\s*\#/;
-        next if /^\s*$/;
-        s/^\s*//;
-
-      CHOMP:
-
-        # Reassemble lines split using \
-        chomp;
-        if (s/(?<!\\)\\$//) {
-            if (eof(WATCH)) {
-                uscan_warn
-                  "$args->{watchfile} ended with \\; skipping last line";
-                $self->status(1);
-                last;
-            }
-            if ($watch_version > 3) {
-
-                # drop leading \s only if version 4
-                $nextline = <WATCH>;
-                $nextline =~ s/^\s*//;
-                $_ .= $nextline;
-            } else {
-                $_ .= <WATCH>;
-            }
-            goto CHOMP;
-        }
-
-        # "version" must be the first field
-        if (!$watch_version) {
-
-            # Looking for "version" field.
-            if (/^version\s*=\s*(\d+)(\s|$)/) {    # Found
-                $watch_version = $1;
-
-                # Note that version=1 watchfiles have no "version" field so
-                # authorizated values are >= 2 and <= CURRENT_WATCHFILE_VERSION
-                if (   $watch_version < 2
-                    or $watch_version
-                    > $Devscripts::Uscan::Config::CURRENT_WATCHFILE_VERSION) {
-                    # "version" field found but has no authorizated value
-                    uscan_warn
-"$args->{watchfile} version number is unrecognised; skipping watch file";
-                    last;
-                }
-
-                # Next line
-                next;
-            }
-
-            # version=1 is deprecated
-            else {
-                $watch_version = 1;
-            }
-        }
-        if ($watch_version < 3) {
-            uscan_warn
-"$args->{watchfile} is an obsolete version $watch_version watch file;\n"
-              . "   please upgrade to a higher version\n"
-              . "   (see uscan(1) for details).";
-        }
-
-        # "version" is fixed, parsing lines now
-
-        # Are there any warnings from this part to give if we're using dehs?
-        dehs_output if ($dehs);
-
-        # Handle shell \\ -> \
-        s/\\\\/\\/g if $watch_version == 1;
-
-        # Handle @PACKAGE@ @ANY_VERSION@ @ARCHIVE_EXT@ substitutions
-        s/\@PACKAGE\@/$args->{package}/g;
-        s/\@ANY_VERSION\@/ANY_VERSION/ge;
-        s/\@ARCHIVE_EXT\@/ARCHIVE_EXT/ge;
-        s/\@SIGNATURE_EXT\@/SIGNATURE_EXT/ge;
-        s/\@DEB_EXT\@/DEB_EXT/ge;
-
+    foreach my $watchSource (@{ $self->watchOptions }) {
         my $line = Devscripts::Uscan::WatchLine->new({
                 # Shared between lines
                 config     => $self->config,
@@ -284,29 +265,24 @@ sub BUILD {
                 keyring    => $self->keyring,
 
                 # Other parameters
-                line          => $_,
+                watchSource   => $watchSource,
                 pkg           => $self->package,
                 pkg_dir       => $self->pkg_dir,
                 pkg_version   => $self->pkg_version,
-                watch_version => $watch_version,
+                watch_version => $self->watch_version,
                 watchfile     => $self->watchfile,
         });
         push @{ $self->group }, $lineNumber
           if ($line->type and $line->type =~ /^(?:group|checksum)$/);
-        push @{ $self->watchlines }, $line;
+        push @{ $self->watchSources }, $line;
         $lineNumber++;
     }
-
-    close WATCH
-      or $self->status(1),
-      uscan_warn "problems reading $$args->{watchfile}: $!";
-    $self->watch_version($watch_version);
 }
 
 sub process_lines {
     my ($self) = shift;
     return $self->process_group if (@{ $self->group });
-    foreach (@{ $self->watchlines }) {
+    foreach (@{ $self->watchSources }) {
 
         # search newfile and newversion
         my $res = $_->process;
@@ -336,7 +312,7 @@ sub process_group {
     if (my $v = $self->config->download_version) {
         @dversion = map { s/\+.*$//; /^cs/ ? () : $_ } split /\+~/, $v;
     }
-    foreach my $line (@{ $self->watchlines }) {
+    foreach my $line (@{ $self->watchSources }) {
         if (   $line->type and $line->type eq 'group'
             or $line->type eq 'checksum') {
             $last_shared       = $self->new_shared;
@@ -349,7 +325,7 @@ sub process_group {
         $line->pkg_version($last_comp_version || 0);
     }
     # Check if download is needed
-    foreach my $line (@{ $self->watchlines }) {
+    foreach my $line (@{ $self->watchSources }) {
         next unless ($line->type eq 'group' or $line->type eq 'checksum');
         # Stop on error
         $self->config->download_version($line->{groupDversion})
@@ -368,13 +344,13 @@ sub process_group {
           if $line->shared->{download} > $download
           and ($line->type eq 'group' or $line->ctype);
     }
-    foreach my $line (@{ $self->watchlines }) {
+    foreach my $line (@{ $self->watchSources }) {
         next unless $line->type eq 'checksum';
         $newChecksum
           = $self->sum($newChecksum, $line->search_result->{newversion});
         push @ck_versions, $line->search_result->{newversion};
     }
-    foreach my $line (@{ $self->watchlines }) {
+    foreach my $line (@{ $self->watchSources }) {
         next unless ($line->type eq 'checksum');
         $line->parse_result->{mangled_lastversion} = $checksum;
         my $tmp = $line->search_result->{newversion};
@@ -393,7 +369,7 @@ sub process_group {
             push @{ $dehs_tags->{'component-upstream-version'} }, $tmp;
         }
     }
-    foreach my $line (@{ $self->watchlines }) {
+    foreach my $line (@{ $self->watchSources }) {
         # Set same $download for all
         $line->shared->{download} = $download;
         # Non "group" lines where not initialized
@@ -450,7 +426,7 @@ sub process_group {
     } else {
         $dehs_tags->{'status'} = "newer package available";
     }
-    foreach my $line (@{ $self->watchlines }) {
+    foreach my $line (@{ $self->watchSources }) {
         my $path = $line->destfile or next;
         my $ver  = $line->shared->{common_mangled_newversion};
         $path =~ s/\Q$ver\E/$new_version/;

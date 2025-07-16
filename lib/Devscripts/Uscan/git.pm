@@ -59,9 +59,8 @@ sub git_search {
             chomp($newversion);
             if (
                 mangle(
-                    $self->watchfile,  \$self->line,
-                    'uversionmangle:', \@{ $self->uversionmangle },
-                    \$newversion
+                    $self->watchfile,            'uversionmangle:',
+                    \@{ $self->uversionmangle }, \$newversion
                 )
             ) {
                 return undef;

@@ -3,7 +3,7 @@
 
 =head1 NAME
 
-Devscripts::Uscan::WatchLine - watch line object for L<uscan>
+Devscripts::Uscan::WatchLine - watch source object for L<uscan>
 
 =head1 DESCRIPTION
 
@@ -39,7 +39,7 @@ use Text::ParseWords;
 
 =over
 
-=item B<shared>: ref to hash containing line options shared between lines. See
+=item B<shared>: ref to hash containing watch source options shared between lines. See
 L<Devscripts::Uscan::WatchFile> code to see required keys.
 
 =item B<keyring>: L<Devscripts::Uscan::Keyring> object
@@ -48,7 +48,9 @@ L<Devscripts::Uscan::WatchFile> code to see required keys.
 
 =item B<downloader>: L<Devscripts::Uscan::Downloader> object
 
-=item B<line>: search line (assembled in one line)
+=item B<watchLine>: hash containing whatch sources options (built by
+L<Devscripts::Uscan::WatchFile> using L<Descripts::Uscan::WatchSource::Parser>
+and L<Devscripts::Uscan::WatchSource::Transform>
 
 =item B<pkg>: Debian package name
 
@@ -71,7 +73,7 @@ foreach (
 
     # Other
     'downloader',   # Devscripts::Uscan::Downloader object
-    'line',         # watch line string (concatenated line over the tailing \ )
+    'watchSource',  # watch line string (concatenated line over the tailing \ )
     'pkg',          # source package name found in debian/changelog
     'pkg_dir',      # usually .
     'pkg_version',  # last source package version
@@ -158,7 +160,7 @@ foreach (qw(force_repack type upstream_url newfile_base)) {
     has $_ => (is => 'rw');
 }
 
-# 3.1 - Attributes initialized with default value, modified by line content
+# 3.1 - Attributes initialized with default value, modified by watch source options
 has date => (
     is      => 'rw',
     default => sub { '%Y%m%d' },
@@ -231,7 +233,7 @@ If one method returns a non 0 value, it stops and return this error code.
 sub process {
     my ($self) = @_;
 
-    #  - parse line
+    #  - parse options
     $self->parse
 
       #  - search newfile and newversion
@@ -269,7 +271,7 @@ sub process {
 
 =head3 parse()
 
-Parse the line and return 0 if nothing bad happen. It populates
+Parse the watch source options and return 0 if nothing bad happen. It populates
 C<$self-E<gt>parse_result> accessor with a hash that contains the
 following keys:
 
@@ -333,22 +335,14 @@ following keys:
 sub BUILD {
     my ($self, $args) = @_;
     if ($self->watch_version > 3) {
-        my $line = $self->line;
-        if ($line =~ s/^opt(?:ion)?s\s*=\s*//) {
-            unless ($line =~ s/^".*?"(?:\s+|$)//) {
-                $line =~ s/^[^"\s]\S*(?:\s+|$)//;
-            }
-        }
-        my ($base, $filepattern, $lastversion, $action) = split /\s+/, $line,
-          4;
-        $self->type($lastversion);
+        $self->type($self->watchSource->{versionschema});
     }
     return $self;
 }
 
 sub parse {
     my ($self) = @_;
-    uscan_debug "parse line $self->{line}";
+    uscan_debug "parse options: << ==EOF==\n $self->{watchSource}->{_raw}";
 
     # Need to clear remembered redirection URLs so we don't try to build URLs
     # from previous watch files or watch lines
@@ -358,106 +352,37 @@ sub parse {
     my ($action, $base, $basedir, $filepattern, $lastversion, $pattern, $site);
     $dehs_tags->{package} = $self->pkg;
 
-    # Start parsing the watch line
-    if ($self->watch_version == 1) {
-        my ($dir);
-        ($site, $dir, $filepattern, $lastversion, $action) = split ' ',
-          $self->line, 5;
-        if (  !$lastversion
-            or $site =~ /\(.*\)/
-            or $dir  =~ /\(.*\)/) {
-            uscan_warn <<EOF;
-there appears to be a version 2 format line in
-the version 1 watch file $watchfile;
-Have you forgotten a 'version=2' line at the start, perhaps?
-Skipping the line: $self->{line}
-EOF
-            return $self->status(1);
-        }
-        if ($site !~ m%\w+://%) {
-            $site = "ftp://$site";
-            if ($filepattern !~ /\(.*\)/) {
-
-                # watch_version=1 and old style watch file;
-                # pattern uses ? and * shell wildcards; everything from the
-                # first to last of these metachars is the pattern to match on
-                $filepattern =~ s/(\?|\*)/($1/;
-                $filepattern =~ s/(\?|\*)([^\?\*]*)$/$1)$2/;
-                $filepattern =~ s/\./\\./g;
-                $filepattern =~ s/\?/./g;
-                $filepattern =~ s/\*/.*/g;
-                $self->style('old');
-                uscan_warn
-                  "Using very old style of filename pattern in $watchfile\n"
-                  . "  (this might lead to incorrect results): $3";
-            }
-        }
-
-        # Merge site and dir
-        $base = "$site/$dir/";
-        $base =~ s%(?<!:)//%/%g;
-        $base =~ m%^(\w+://[^/]+)%;
-        $site    = $1;
-        $pattern = $filepattern;
-
-        # Check $filepattern is OK
-        if ($filepattern !~ /\(.*\)/) {
-            uscan_warn "Filename pattern missing version delimiters ()\n"
-              . "  in $watchfile, skipping:\n  $self->{line}";
-            return $self->status(1);
-        }
-    } else {
+    # Start parsing the watch source
         # version 2/3/4 watch file
-        if ($self->{line} =~ s/^opt(?:ion)?s\s*=\s*//) {
-            my $opts;
-            if ($self->{line} =~ s/^"(.*?)"(?:\s+|$)//) {
-                $opts = $1;
-            } elsif ($self->{line} =~ s/^([^"\s]\S*)(?:\s+|$)//) {
-                $opts = $1;
-            } else {
-                uscan_warn
-"malformed opts=... in watch file, skipping line:\n$self->{line}";
-                return $self->status(1);
-            }
+        my $opts = $self->watchSource;
 
-            # $opts	string extracted from the argument of opts=
-            uscan_verbose "opts: $opts";
-
-            # $self->line watch line string without opts=... part
-            uscan_verbose "line: $self->{line}";
-
-            # user-agent strings has ,;: in it so special handling
-            if (   $opts =~ /^\s*user-agent\s*=\s*(.+?)\s*$/
-                or $opts =~ /^\s*useragent\s*=\s*(.+?)\s*$/) {
-                my $user_agent_string = $1;
+        if ($opts->{useragent}) {
+            my $user_agent_string = $opts->{useragent};
                 $user_agent_string = $self->config->user_agent
                   if $self->config->user_agent ne
                   &Devscripts::Uscan::Config::default_user_agent;
                 $self->downloader->user_agent->agent($user_agent_string);
                 uscan_verbose "User-agent: $user_agent_string";
-                $opts = '';
+                delete $opts->{useragent};
             }
-            my @opts = split /,/, $opts;
-            foreach my $opt (@opts) {
-                next unless ($opt =~ /\S/);
-                uscan_verbose "Parsing $opt";
-                if ($opt =~ /^\s*pasv\s*$/ or $opt =~ /^\s*passive\s*$/) {
-                    $self->downloader->pasv(1);
-                } elsif ($opt =~ /^\s*active\s*$/
-                    or $opt =~ /^\s*nopasv\s*$/
-                    or $opt =~ /^\s*nopassive\s*$/) {
-                    $self->downloader->pasv(0);
+            foreach my $optName (sort keys %$opts) {
+                next if $optName =~ /(?:source|version|versionregex|_raw|updatescript)$/;
+                my $optVal = $opts->{$optName};
+                uscan_verbose "Parsing $optName=$optVal";
+                if ($optName =~ /^(?:pasv|passive)/) {
+                    $self->downloader->pasv(_booleanVal($optVal, $optName));
+                } elsif ($optName =~ /^(?:active|nopasv|nopassive)$/) {
+                    $self->downloader->pasv(_booleanVal($optVal, $optName));
                 }
 
                 # Line option "compression" is ignored if "--compression"
                 # was set in command-line
-                elsif ($opt =~ /^\s*compression\s*=\s*(.+?)\s*$/
-                    and not $self->compression) {
-                    $self->compression(get_compression($1));
-                } elsif ($opt =~ /^\s*bare\s*$/) {
+                elsif ($optName eq 'compression' and not $self->compression) {
+                    $self->compression(get_compression($optVal));
+                } elsif ($optName eq 'bare') {
 
                     # persistent $bare
-                    ${ $self->shared->{bare} } = 1;
+                    ${ $self->shared->{bare} } = _booleanVal($optVal, $optName);
                 }
 
                 # Boolean line parameter
@@ -467,10 +392,10 @@ EOF
                 # decompress
                 # repack
                 # EOF
-                elsif ($opt =~ /^\s*gitmodules\s*$/) {
+                elsif ($optName eq 'gitmodules') {
                     $self->git->{modules} = ['.'];
-                } elsif ($opt =~ /^\s*(decompress|repack)\s*$/) {
-                    $self->$1(1);
+                } elsif ($optName =~ /^(?:decompress|repack)$/) {
+                    $self->setBooleanValue($optName, $optVal);
                 }
 
                 # Line parameter with a value
@@ -490,22 +415,22 @@ EOF
                 # searchmode
                 # unzipopt
                 # EOF
-                elsif ($opt
-                    =~ /^\s*((?:(?:(?:(?:search)?m|hrefdec)od|dat)e|c(?:omponent|type)|p(?:gpmode|retty)|repacksuffix|unzipopt))\s*=\s*(.+?)\s*$/
+                elsif ($optName
+                    =~ /^((?:(?:(?:(?:search)?m|hrefdec)od|dat)e|c(?:omponent|type)|p(?:gpmode|retty)|repacksuffix|unzipopt))$/
                 ) {
-                    $self->$1($2);
-                } elsif ($opt =~ /^\s*git(export|mode)\s*=\s*(.+?)\s*$/) {
-                    $self->git->{$1} = $2;
-                } elsif ($opt =~ /^\s*gitmodules\s*=\s*(.+?)\s*$/) {
-                    $self->git->{modules} = [split /;/, $1];
-                } elsif ($opt =~ /^\s*versionmangle\s*=\s*(.+?)\s*$/) {
-                    $self->uversionmangle([split /;/, $1]);
-                    $self->dversionmangle([split /;/, $1]);
-                } elsif ($opt =~ /^\s*pgpsigurlmangle\s*=\s*(.+?)\s*$/) {
-                    $self->pgpsigurlmangle([split /;/, $1]);
+                    $self->$optName($optVal);
+                } elsif ($optName =~ /^git(export|mode)$/) {
+                    $self->git->{$1} = $optVal;
+                } elsif ($optName eq 'gitmodules') {
+                    $self->git->{modules} = [split /;/, $optVal];
+                } elsif ($optName eq 'versionmangle') {
+                    $self->uversionmangle([split /;/, $optVal]);
+                    $self->dversionmangle([split /;/, $optVal]);
+                } elsif ($optName eq 'pgpsigurlmangle') {
+                    $self->pgpsigurlmangle([split /;/, $optVal]);
                     $self->pgpmode('mangle');
-                } elsif ($opt =~ /^\s*dversionmangle\s*=\s*(.+?)\s*$/) {
-
+                } elsif ($optName eq 'dversionmangle') {
+                    # TODO: move this to WatchSource::transform
                     $self->dversionmangle([
                             map {
 
@@ -517,7 +442,7 @@ EOF
                                       . '//')
                                   : ($_)
                             } split /;/,
-                            $1
+                            $optVal
                         ]);
                 }
 
@@ -531,41 +456,25 @@ EOF
                 # filenamemangle
                 # oversionmangle
                 # EOF
-                elsif ($opt
-                    =~ /^\s*((?:d(?:ownloadurl|irversion)|(?:filenam|pag)e|[ou]version)mangle)\s*=\s*(.+?)\s*$/
+                elsif ($optName
+                    =~ /^((?:d(?:ownloadurl|irversion)|(?:filenam|pag)e|[ou]version)mangle)$/
                 ) {
-                    $self->$1([split /;/, $2]);
+                    $self->$optName([split /;/, $optVal]);
+                } elsif ($optName eq 'versionschema') {
+                    $self->versionmode($optVal);
                 } else {
-                    uscan_warn "unrecognized option $opt";
+                    uscan_warn "unrecognized option $optName";
                 }
             }
 
-            # $self->line watch line string when no opts=...
-            uscan_verbose "line: $self->{line}";
-        }
-
-        if ($self->line eq '') {
-            uscan_verbose "watch line only with opts=\"...\" and no URL";
-            return $self->status(1);
-        }
+        uscan_extra_debug "watchSource: << ==EOF==\n$self->{watchSource}->{_raw}";
 
         # 4 parameter watch line
-        ($base, $filepattern, $lastversion, $action) = split /\s+/,
-          $self->line, 4;
+        ($base, $filepattern, $lastversion, $action) = (
+            $opts->{source},             $opts->{versionregex},
+            $opts->{fixedversion} // '', $opts->{updatescript} // ''
+        );
 
-        # 3 parameter watch line (override)
-        if ($base =~ s%/([^/]*\([^/]*\)[^/]*)$%/%) {
-
-            # Last component of $base has a pair of parentheses, so no
-            # separate filepattern field; we remove the filepattern from the
-            # end of $base and rescan the rest of the line
-            $filepattern = $1;
-            (undef, $lastversion, $action) = split /\s+/, $self->line, 3;
-        }
-
-        # Always define "" if not defined
-        $lastversion //= '';
-        $action      //= '';
         if ($self->mode eq 'LWP') {
             if ($base =~ m%^https?://%) {
                 $self->mode('http');
@@ -583,22 +492,19 @@ EOF
         # Set $lastversion to the numeric last version
         # Update $self->versionmode (its default "newer")
         if (!length($lastversion)
-            or $lastversion =~ /^(group|checksum|debian)$/) {
+            or $self->versionmode =~ /^(group|checksum)$/) {
             if (!defined $self->pkg_version) {
                 uscan_warn "Unable to determine the current version\n"
                   . "  in $watchfile, skipping:\n  $self->{line}";
                 return $self->status(1);
             }
             $lastversion = $self->pkg_version;
-        } elsif ($lastversion eq 'ignore') {
-            $self->versionmode('ignore');
+        } elsif ($self->versionmode eq 'ignore') {
             $lastversion = $minversion;
         } elsif ($lastversion eq 'same') {
             $self->versionmode('same');
             $lastversion = $minversion;
-        } elsif ($lastversion =~ m/^prev/) {
-            $self->versionmode('previous');
-
+        } elsif ($self->versionmode eq 'previous') {
             # set $lastversion = $previous_newversion later
         }
 
@@ -616,7 +522,7 @@ EOF
             } else {
                 uscan_warn
                   "Tag pattern missing version delimiters () in $watchfile"
-                  . ", skipping:\n  $self->{line}";
+                  . ", skipping:";
                 return $self->status(1);
             }
         }
@@ -756,8 +662,6 @@ EOF
               =~ s%^https?://pkg-ruby-extras\.alioth\.debian\.org/cgi-bin/gemwatch%https://gemwatch.debian.net%;
         }
 
-    }
-
     if ($self->ctype) {
         my $version;
         my $mod = "Devscripts::Uscan::Ctype::$self->{ctype}";
@@ -803,9 +707,8 @@ EOF
     my $mangled_lastversion = $lastversion;
     if (
         mangle(
-            $watchfile,        \$self->line,
-            'dversionmangle:', \@{ $self->dversionmangle },
-            \$mangled_lastversion
+            $watchfile,                  'dversionmangle:',
+            \@{ $self->dversionmangle }, \$mangled_lastversion
         )
     ) {
         return $self->status(1);
@@ -818,7 +721,7 @@ EOF
         my $mangled_downloadversion = $self->config->download_version;
         if (
             mangle(
-                $watchfile,        \$self->line,
+                $watchfile,
                 'uversionmangle:', \@{ $self->uversionmangle },
                 \$mangled_downloadversion
             )
@@ -870,7 +773,7 @@ EOF
             } else {
                 uscan_verbose
                   "Nothing was downloaded before, skipping pgp check";
-                uscan_verbose "  line " . $self->line;
+                uscan_verbose "  line " . $self->{watchSource}->{source};
             }
             return $self->status(1);
         }
@@ -907,7 +810,7 @@ EOF
             # Find the path with the greatest version number matching the regex
             $base
               = recursive_regex_dir($self, $base,
-                $self->dirversionmangle, $watchfile, \$self->line,
+                $self->dirversionmangle, $watchfile,
                 $self->shared->{download_version});
             if ($base eq '') {
                 return $self->status(1);
@@ -1156,7 +1059,7 @@ sub cmp_versions {
           . "$self->{search_result}->{newversion}, "
           . "specified download version is $self->{shared}->{download_version}";
         $found++ unless ($self->versionmode =~ /(?:same|ignore)/);
-    } elsif ($self->versionmode eq 'newer') {
+    } elsif ($self->versionmode =~ /(?:newer|group|checksum$)/) {
         if ($compver eq 'newer') {
             uscan_msg "Newest version of $name on remote site is "
               . "$self->{search_result}->{newversion}, "
@@ -1437,9 +1340,8 @@ sub download_file_and_sig {
         $pgpsig_url = $self->upstream_url;
         if (
             mangle(
-                $self->watchfile,   \$self->line,
-                'pgpsigurlmangle:', \@{ $self->pgpsigurlmangle },
-                \$pgpsig_url
+                $self->watchfile,             'pgpsigurlmangle:',
+                \@{ $self->pgpsigurlmangle }, \$pgpsig_url
             )
         ) {
             return $self->status(1);
@@ -1575,9 +1477,8 @@ sub download_file_and_sig {
     my $mangled_newversion = $self->search_result->{newversion};
     if (
         mangle(
-            $self->watchfile,  \$self->line,
-            'oversionmangle:', \@{ $self->oversionmangle },
-            \$mangled_newversion
+            $self->watchfile,            'oversionmangle:',
+            \@{ $self->oversionmangle }, \$mangled_newversion
         )
     ) {
         return $self->status(1);
@@ -1846,6 +1747,19 @@ sub _do {
         $self->status(1);
     }
     return $self->$sub;
+}
+
+sub setBooleanValue {
+    my ($self, $key, $value) = @_;
+    $self->$key(_booleanVal($value, $key));
+}
+
+sub _booleanVal {
+    uscan_warn 'Option '
+      . ucfirst($_[1] // 'Unkwown')
+      . " should be yes or no, not '$_[0]'. Set it to 'no'"
+      if $_[0] !~ /^(?:1|0|yes|no)$/i;
+    return $_[0] =~ /^(?:1|yes)$/ ? 1 : 0;
 }
 
 1;

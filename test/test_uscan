@@ -203,6 +203,13 @@ END
 helperCreateRepo () {
     mkdir -p $PKG/debian
 
+    cat <<END > $PKG/debian/rules
+#!/usr/bin/make -f
+%:
+	dh $@
+END
+    chmod +x $PKG/debian/rules
+
     cat <<END > $PKG/debian/watch
 version=3
 ${OPTS:-}http://localhost:$PORT/$PKG-(\d).tar.gz debian ${SCRIPT:-}

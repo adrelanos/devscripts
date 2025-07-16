@@ -44,9 +44,8 @@ sub get_refs {
                     map { $_ if defined($_) } $ref =~ m&^$_pattern$&);
                 if (
                     mangle(
-                        $self->watchfile,  \$self->line,
-                        'uversionmangle:', \@{ $self->uversionmangle },
-                        \$version
+                        $self->watchfile,            'uversionmangle:',
+                        \@{ $self->uversionmangle }, \$version
                     )
                 ) {
                     return undef;

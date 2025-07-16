@@ -30,9 +30,8 @@ sub svn_search {
         $newversion = sprintf '0.0~svn%d', $newversion;
         if (
             mangle(
-                $self->watchfile,  \$self->line,
-                'uversionmangle:', \@{ $self->uversionmangle },
-                \$newversion
+                $self->watchfile,            'uversionmangle:',
+                \@{ $self->uversionmangle }, \$newversion
             )
         ) {
             return undef;
