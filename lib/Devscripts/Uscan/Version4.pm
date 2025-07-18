@@ -12,6 +12,9 @@ my %order = (
     'Version-Regex' => 3,
 );
 
+# Prepare attributs name changes between version 4 and version 5
+our %RENAMED = ();
+
 sub new {
     my ($class, $file, $opt) = @_;
     local $/ = "\n";
@@ -171,14 +174,14 @@ EOF
         }
         # End: Taken form uscan 2.21.6
 
-        if ($lastversion) {
+        if (defined $lastversion) {
             if ($lastversion =~ m/^(?:group|checksum|ignore)$/) {
                 $res->{'Version-Schema'} = $lastversion;
             } elsif ($lastversion eq 'debian') {
             } elsif ($lastversion eq 'prev') {
                 $res->{'Version-Schema'} = 'previous';
             } else {
-                $res->{'Fixed-Version'} = $lastversion;
+                $res->{'Version-Constraint'} = $lastversion;
             }
         }
         $res->{Source}          = $base;
@@ -188,7 +191,7 @@ EOF
         # Line was split, storing it now
         $newContent .= $comments . join(
             "\n",
-            map { "$_: $res->{$_}" } sort {
+            map { ($RENAMED{ lc $_ } || $_) . ": $res->{$_}" } sort {
                 $order{$a} ? ($order{$b} ? ($order{$a} <=> $order{$b}) : -1)
                   : $order{$b} ? 1
                   : $a cmp $b
@@ -199,6 +202,7 @@ EOF
 
     close $WATCH or uscan_warn "problems reading $file: $!";
 
+    $newContent =~ s/\n\n$/\n/s;
     $newContent
       = "Version: "
       . $Devscripts::Uscan::Config::CURRENT_WATCHFILE_VERSION
@@ -227,7 +231,7 @@ Devscripts::Uscan::Version4 - convert on-the-fly old formatted debian/watch to f
 
 Uscan class to convert on the fly a old formatted debian/watch.
 
-+=head2 Functioning
+=head2 Functioning
 
 Devscripts::Uscan::Version4::new() reads the given watchfile, transform it and
 returns a L<IO::String> object.
@@ -238,11 +242,11 @@ L<uscan>, L<Devscripts::Config>
 
 =head1 AUTHOR
 
-Yadd E<lt>yadd@debian.orgE<gt>.
+Xavier Guimard E<lt>yadd@debian.orgE<gt>.
 
 =head1 COPYRIGHT AND LICENSE
 
-2021 by Yadd <yadd@debian.org>
+Xavier Guimard <yadd@debian.org>
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

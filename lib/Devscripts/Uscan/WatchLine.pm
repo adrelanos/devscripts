@@ -367,7 +367,8 @@ sub parse {
     }
     foreach my $optName (sort keys %$opts) {
         next
-          if $optName =~ /(?:source|version|versionregex|_raw|updatescript)$/;
+          if $optName
+          =~ /(?:source|version|versionschema|versionregex|_raw|updatescript)$/;
         my $optVal = $opts->{$optName};
         uscan_verbose "Parsing $optName=$optVal";
         if ($optName =~ /^(?:pasv|passive)/) {
@@ -464,7 +465,7 @@ sub parse {
         } elsif ($optName eq 'versionschema') {
             $self->versionmode($optVal);
         } else {
-            uscan_warn "unrecognized option $optName";
+            uscan_warn "unrecognized option $optName: $optVal";
         }
     }
 
@@ -473,8 +474,8 @@ sub parse {
     # 4 parameter watch line
     ($base, $filepattern, $lastversion, $action) = (
         $opts->{source}, $opts->{versionregex},
-        $opts->{fixedversion} // '',
-        $opts->{updatescript} // ''
+        $opts->{versionconstraint} // '',
+        $opts->{updatescript}      // ''
     );
 
     if ($self->mode eq 'LWP') {
