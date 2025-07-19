@@ -46,7 +46,7 @@ _salsa_completion () {
     opts+=" --disable-kgb --no-disable-kgb --kgb-options --tagpending"
     opts+=" --no-tagpending --disable-tagpending --no-disable-tagpending"
     # Branch
-    opts+=" --rename-head --no-rename-head --source-branch --dest-branch"
+    opts+=" --rename-head --no-rename-head --source-branch --dest-branch --debian-branch"
     opts+=" --enable-remove-source-branch --no-enable-remove-source-branch"
     opts+=" --disable-remove-source-branch --no-disable-remove-source-branch"
     # Merge requests
