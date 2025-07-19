@@ -282,7 +282,8 @@ sub download ($$$$$$$$) {
                     push(@{ $arr_refs[$i] }, split(/\n/, $tmp));
 
                     if ($optref->git->{modules}) {
-                        uscan_debug 'git submodule --quiet foreach ' . join(' ', @cmd);
+                        uscan_debug 'git submodule --quiet foreach '
+                          . join(' ', @cmd);
                         spawn(
                             exec =>
                               ['git', 'submodule', '--quiet', 'foreach', @cmd],
