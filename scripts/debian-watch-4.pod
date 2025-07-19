@@ -234,10 +234,10 @@ only if one of the following conditions is satisfied:
 
 =over
 
-=item * B<USCAN_REPACK> is set in the devscript configuration.  See
-L<uscan(1)/DEVSCRIPT CONFIGURATION VARIABLES>.
+=item * B<USCAN_REPACK> is set in the devscripts configuration.  See
+L<uscan(1)/DEVSCRIPTS CONFIGURATION VARIABLES>.
 
-=item * B<--repack> is set on the commandline.  See <COMMANDLINE OPTIONS>.
+=item * B<--repack> is set on the commandline.  See L<uscan(1)/COMMANDLINE OPTIONS>.
 
 =item * B<repack> is set in the watch line as B<opts="repack,>I<...>B<">.
 

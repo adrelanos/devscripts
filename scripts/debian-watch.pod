@@ -203,8 +203,8 @@ L<uscan(1)/DEVSCRIPTS CONFIGURATION VARIABLES>.
 
 =item * B<Files-Excluded> or B<Files-Excluded->I<component> stanzas are set in
 F<debian/copyright> to make B<mk-origtargz> invoked from B<uscan> remove
-files from the upstream tarball and repack it.
-See L<uscan(1)/COPYRIGHT FILE EXAMPLES> and mk-origtargz(1).
+files from the upstream tarball and repack it.  See
+L<uscan(1)/COPYRIGHT FILE EXAMPLES> and mk-origtargz(1).
 
 =back
 
