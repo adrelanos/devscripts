@@ -113,11 +113,28 @@ positives.  You can still set such file extension patterns manually.
 URL where B<uscan> will look at candidate upstream tarballs
 (required)
 
-=item * B<Version-Regex>
+=item * B<Version-Regex:> I<< <regex> >>
 
 It specifies the full string matching pattern for hrefs
 in the web page. B<uscan> provides also templates that fill this field
 automatically I<(see below)>:
+
+=item * B<Version-Schema> I<< <schema> >>
+
+The following values are accepted:
+
+=over
+
+=item * B<previous>: used when previous source contains B<Pgp-Mode> I<(see L<GPGE<sol>PGP options>)>.
+
+=item * B<group>: Debian version is then built with all sources declared as
+"B<Version-Schema: group>" I<(see L<Grouped package>)>.
+
+=item * B<checksum>: see L<Grouped package>. When "B<Version-Schema: checksum>"
+is declared in global paragraph, it is applied to all source except the first
+one which is declared as "group".
+
+=back
 
 =back
 
@@ -128,7 +145,7 @@ automatically I<(see below)>:
 =item B<Component:> I<< <component> >>
 
 Set the name of the secondary source tarball as
-I<< <spkg>_<oversion>.orig-<component>.tar.gz >> for a B<MUT> package
+"I<< <spkg>_<oversion>.orig-<component>.tar.gz >>" for a B<MUT> package
 I<(multiple upstream tarballs package)>.
 
 =item B<Ctype:> I<< <component-type> >>
@@ -141,6 +158,16 @@ when using B<Ctype: perl>, uscan tries to find a version in C<META.json>.
 If a version is found, it is used as current version for this component,
 regardless version found in Debian version string. This permits a better
 change detection when using I<ignore> or I<checksum> as Debian version.
+
+=item B<Version-Constraint:> I<< <type> >>
+
+Add a constraint when downloading the component. Only one value is accepted for now:
+
+=over
+
+=item * B<same>, version must be identic as main source version
+
+=back
 
 =back
 
@@ -1253,7 +1280,7 @@ npmjs.org modules are published in JSON files. Here is a way to read them:
   Version-Regex: https://registry.npmjs.org/aes-js/-/aes-js-@ANY_VERSION@@ARCHIVE_EXT@
   Searchmode: plain
 
-=head2 grouped package
+=head2 Grouped package
 
 Some node modules are split into multiple little upstream package. Here is
 a way to group them:
