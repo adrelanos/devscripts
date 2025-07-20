@@ -1,3 +1,10 @@
+devscripts (2.25.17) UNRELEASED; urgency=medium
+
+  * Start 2.25.17 development. d/changelog entries will be written on
+    release using the git commit messages.
+
+ -- Yadd <yadd@debian.org>  Sun, 20 Jul 2025 12:15:43 +0200
+
 devscripts (2.25.16) experimental; urgency=medium
 
   [ Mechtilde ]
