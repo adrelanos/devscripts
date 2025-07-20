@@ -24,9 +24,8 @@ sub _xtp_newfile_base {
         uscan_verbose "Matching target for filenamemangle: $newfile_base";
         if (
             mangle(
-                $self->watchfile,  \$self->line,
-                'filenamemangle:', \@{ $self->filenamemangle },
-                \$newfile_base
+                $self->watchfile,            'filenamemangle:',
+                \@{ $self->filenamemangle }, \$newfile_base
             )
         ) {
             $self->status(1);

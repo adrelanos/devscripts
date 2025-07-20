@@ -57,6 +57,8 @@ scripts/debcommit.1
 scripts/debdiff
 scripts/debftbfs.1
 scripts/debi
+scripts/debian-watch-4.5
+scripts/debian-watch.5
 scripts/debootsnap.1
 scripts/debpkg
 scripts/debpkg-wrapper

@@ -25,7 +25,7 @@ use Moo;
 
 extends 'Devscripts::Config';
 
-our $CURRENT_WATCHFILE_VERSION = 4;
+our $CURRENT_WATCHFILE_VERSION = 5;
 
 use constant default_user_agent => "Debian uscan"
   . ($main::uscan_version ? " $main::uscan_version" : '');
@@ -113,6 +113,7 @@ use constant keys => [
     ['uversion|upstream-version=s'],
     ['vcs-export-uncompressed', 'USCAN_VCS_EXPORT_UNCOMPRESSED', 'bool'],
     ['watchfile=s'],
+    ['update-watchfile', undef, 'bool', 0],
     # 2.3 - More complex options
     # http headers (#955268)
     ['http-header=s', 'USCAN_HTTP_HEADER', undef, sub { {} }],
