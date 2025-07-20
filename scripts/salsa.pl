@@ -431,6 +431,13 @@ Update C<debian/watch> file for each given project to L<version 5|debian-watch(5
 
 Options B<--all> and B<--debian-branch> are usable here.
 
+=item B<path>
+
+Little subcommand to get salsa path from a local git repo:
+
+  salsa path
+  salsa path ./directory
+
 =back
 
 =head2 Other
