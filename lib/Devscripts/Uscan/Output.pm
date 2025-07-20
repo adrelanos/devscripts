@@ -19,8 +19,9 @@ reset();
 our $progname = basename($0);
 
 sub reset {
-    ($dehs, $dehs_tags, $dehs_start_output, $dehs_end_output, $found)
-      = (0, {}, 0, 0);
+    ($dehs, $dehs_tags, $dehs_start_output, $dehs_end_output, $found,)
+      = (0, {}, 0, 0,);
+    %Devscripts::Uscan::WatchSource::already_downloaded = ();
 }
 
 sub printwarn_raw {
