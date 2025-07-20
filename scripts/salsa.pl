@@ -955,7 +955,7 @@ C<.devscripts> value: B<SALSA_TAGPENDING> (yes/ignore/no, default: ignore)
 
 =item B<--debian-branch>
 
-Set the branch to ude for B<update_watch5> command. Default to project's
+Set the branch to update for B<update_watch5> command. Default to project's
 default branch.
 
 =back
