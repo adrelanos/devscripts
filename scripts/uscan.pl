@@ -2240,11 +2240,8 @@ Gilbey. Xavier Guimard converted it in object-oriented Perl using L<Moo>.
 use 5.010;    # defined-or (//)
 use strict;
 use warnings;
-use Cwd qw/cwd/;
-use Devscripts::Uscan::Config;
-use Devscripts::Uscan::FindFiles;
+use Devscripts::Uscan;
 use Devscripts::Uscan::Output;
-use Devscripts::Uscan::WatchFile;
 
 our $uscan_version = "###VERSION###";
 
@@ -2252,58 +2249,12 @@ BEGIN {
     pop @INC if $INC[-1] eq '.';
 }
 
-my $config = Devscripts::Uscan::Config->new->parse;
-
 uscan_verbose "$progname (version $uscan_version) See $progname(1) for help";
-if ($dehs) {
-    uscan_verbose "The --dehs option enabled.\n"
-      . "        STDOUT = XML output for use by other programs\n"
-      . "        STDERR = plain text output for human\n"
-      . "        Use the redirection of STDOUT to a file to get the clean XML data";
-}
 
-# Did we find any new upstream versions on our wanderings?
-my $res = 0;
-
-my @wf = find_watch_files($config);
-foreach (@wf) {
-    my $tmp = process_watchfile(@$_);
-    $res ||= $tmp;
-
-    # Are there any warnings to give if we're using dehs?
-    dehs_output if ($dehs);
-}
-
-uscan_verbose "Scan finished";
+my ($res, $found) = uscan();
 
 # Are there any warnings to give if we're using dehs?
 $dehs_end_output = 1;
 dehs_output if ($dehs);
 
 exit($res ? $res : $found ? 0 : 1);
-
-#######################################################################
-# {{{ code 2: process watchfile by looping over watchline
-#######################################################################
-
-sub process_watchfile {
-    my ($pkg_dir, $package, $version, $watchfile) = @_;
-    my $opwd = cwd();
-    chdir $pkg_dir;
-
-    my $wf = Devscripts::Uscan::WatchFile->new({
-        config      => $config,
-        package     => $package,
-        pkg_dir     => $pkg_dir,
-        pkg_version => $version,
-        watchfile   => $watchfile,
-    });
-    return $wf->status if ($wf->status);
-
-    my $res = $wf->process_lines;
-    chdir $opwd;
-    return $res;
-}
-#######################################################################
-# }}} code 2: process watchfile by looping over watchline
-#######################################################################
