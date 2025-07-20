@@ -64,7 +64,7 @@ sub http_search {
             my $baseUrl = $1;
             my $hdr     = $2;
             if ($self->parse_result->{base} =~ m#^\Q$baseUrl\E(?:/.*)?$#) {
-                $request->header($hdr => $self->headers->{$k});
+                $request->header($hdr => $self->downloader->headers->{$k});
                 uscan_verbose "Set per-host custom header $hdr for "
                   . $self->parse_result->{base};
             } else {
