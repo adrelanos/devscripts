@@ -431,35 +431,20 @@ sub parse {
         } elsif ($optName eq 'pgpsigurlmangle') {
             $self->pgpsigurlmangle([split /;/, $optVal]);
             $self->pgpmode('mangle');
-        } elsif ($optName eq 'dversionmangle') {
-            # TODO: move this to WatchSource::transform
-            $self->dversionmangle([
-                    map {
-
-                        # If dversionmangle is "auto", replace it by
-                        # DEB_EXT removal
-                        $_ eq 'auto'
-                          ? ('s/'
-                              . &Devscripts::Uscan::WatchFile::DEB_EXT
-                              . '//')
-                          : ($_)
-                    } split /;/,
-                    $optVal
-                ]);
         }
-
         # Handle other *mangle:
         #
         # $ regexp-assemble <<EOF
-        # pagemangle
         # dirversionmangle
-        # uversionmangle
         # downloadurlmangle
+        # dversionmangle
         # filenamemangle
         # oversionmangle
+        # pagemangle
+        # uversionmangle
         # EOF
         elsif ($optName
-            =~ /^((?:d(?:ownloadurl|irversion)|(?:filenam|pag)e|[ou]version)mangle)$/
+            =~ /^(?:d(?:(?:ir)?version|ownloadurl)|(?:filenam|pag)e|[ou]version)mangle$/
         ) {
             $self->$optName([split /;/, $optVal]);
         } elsif ($optName eq 'versionschema') {
