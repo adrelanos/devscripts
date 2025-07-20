@@ -3,7 +3,7 @@
 
 =head1 NAME
 
-Devscripts::Uscan::WatchLine - watch source object for L<uscan>
+Devscripts::Uscan::WatchSource - watch source object for L<uscan>
 
 =head1 DESCRIPTION
 
@@ -13,7 +13,7 @@ Uscan class to parse watchfiles.
 
 =cut
 
-package Devscripts::Uscan::WatchLine;
+package Devscripts::Uscan::WatchSource;
 
 use strict;
 use Cwd qw/abs_path/;
@@ -48,7 +48,7 @@ L<Devscripts::Uscan::WatchFile> code to see required keys.
 
 =item B<downloader>: L<Devscripts::Uscan::Downloader> object
 
-=item B<watchLine>: hash containing whatch sources options (built by
+=item B<watchSource>: hash containing whatch sources options (built by
 L<Devscripts::Uscan::WatchFile> using L<Descripts::Uscan::WatchSource::Parser>
 and L<Devscripts::Uscan::WatchSource::Transform>
 

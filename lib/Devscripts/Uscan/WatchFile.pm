@@ -35,7 +35,7 @@ Uscan class to parse watchfiles.
 
 =head2 new() I<(Constructor)>
 
-Parse watch file and creates L<Devscripts::Uscan::WatchLine> objects for
+Parse watch file and creates L<Devscripts::Uscan::WatchSource> objects for
 each line.
 
 =head3 Required parameters
@@ -64,11 +64,11 @@ each line.
 
 =head2 process_lines()
 
-Method that launches Devscripts::Uscan::WatchLine::process() on each watchline.
+Method that launches Devscripts::Uscan::WatchSource::process() on each watchSource.
 
 =head1 SEE ALSO
 
-L<uscan>, L<Devscripts::Uscan::WatchLine>, L<Devscripts::Uscan::Config>,
+L<uscan>, L<Devscripts::Uscan::WatchSource>, L<Devscripts::Uscan::Config>,
 L<Devscripts::Uscan::FindFiles>
 
 =head1 AUTHOR
@@ -97,7 +97,7 @@ package Devscripts::Uscan::WatchFile;
 use strict;
 use Devscripts::Uscan::Downloader;
 use Devscripts::Uscan::Output;
-use Devscripts::Uscan::WatchLine;
+use Devscripts::Uscan::WatchSource;
 use Dpkg::Version;
 use File::Copy qw/copy move/;
 use List::Util qw/first/;
@@ -257,7 +257,7 @@ sub BUILD {
 
     my $lineNumber = 0;
     foreach my $watchSource (@{ $self->watchOptions }) {
-        my $line = Devscripts::Uscan::WatchLine->new({
+        my $line = Devscripts::Uscan::WatchSource->new({
                 # Shared between lines
                 config     => $self->config,
                 downloader => $self->downloader,

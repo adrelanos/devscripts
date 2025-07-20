@@ -453,7 +453,7 @@ sub mangle($$$$) {
             uscan_warn "In $watchfile, potentially"
               . " unsafe or malformed $name"
               . " pattern:\n  '$pat'"
-              . " found. Skipping watchline\n";
+              . " found. Skipping watchSource\n";
             return 1;
         }
         uscan_debug "After $name $$verptr";
