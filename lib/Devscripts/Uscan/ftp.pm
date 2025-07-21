@@ -123,7 +123,8 @@ sub ftp_search {
             (undef, $newversion, $newfile, undef) = @{ $files[0] };
         } else {
             uscan_warn
-"In $self->{watchfile} no matching files for watch line\n  $self->{line}";
+              "In $self->{watchfile} no matching files for watch source\n  "
+              . $self->{watchSource}->{source};
             return undef;
         }
     }

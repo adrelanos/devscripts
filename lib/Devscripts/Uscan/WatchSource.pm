@@ -498,7 +498,7 @@ sub parse {
         or $self->versionmode =~ /^(group|checksum)$/) {
         if (!defined $self->pkg_version) {
             uscan_warn "Unable to determine the current version\n"
-              . "  in $watchfile, skipping:\n  $self->{line}";
+              . "  in $watchfile, skipping:\n  $self->{watchSource}->{source}";
             return $self->status(1);
         }
         $lastversion = $self->pkg_version;
@@ -535,13 +535,13 @@ sub parse {
         and @{ $self->downloadurlmangle }) {
         uscan_warn "downloadurlmangle option invalid for ftp sites,\n"
           . "  ignoring downloadurlmangle in $watchfile:\n"
-          . "  $self->{line}";
+          . "  $self->{watchSource}->{source}";
         return $self->status(1);
     }
     if ($self->mode ne 'git' and $self->git->{export} ne 'default') {
         uscan_warn "gitexport option is valid only in git mode,\n"
           . "  ignoring gitexport in $watchfile:\n"
-          . "  $self->{line}";
+          . "  $self->{watchSource}->{source}";
         return $self->status(1);
     }
 
@@ -756,7 +756,7 @@ sub parse {
             uscan_warn
 "Unable to set versionmode=prev for the line without opts=pgpmode=prev\n"
               . "  in $watchfile, skipping:\n"
-              . "  $self->{line}";
+              . "  $self->{watchSource}->{source}";
             return $self->status(1);
         }
         $self->shared->{download_version} = $self->shared->{common_newversion};
@@ -771,7 +771,7 @@ sub parse {
             if ($self->shared->{download}) {
                 uscan_warn
 "Unable to set versionmode=prev for the line without opts=pgpmode=prev\n"
-                  . "  in $watchfile, skipping:\n  $self->{line}";
+                  . "  in $watchfile, skipping:\n  $self->{watchSource}->{source}";
             } else {
                 uscan_verbose
                   "Nothing was downloaded before, skipping pgp check";
@@ -805,7 +805,7 @@ sub parse {
             } else {
                 uscan_warn "Can't determine protocol and site in\n"
                   . "  $watchfile, skipping:\n"
-                  . "  $self->{line}";
+                  . "  $self->{watchSource}->{source}";
                 return $self->status(1);
             }
 
@@ -928,7 +928,7 @@ sub search {
             uscan_warn <<"EOF";
 $progname warning: In $self->{watchfile}, couldn\'t determine a
   pure numeric version number from the file name for watch line
-  $self->{line}
+  $self->{watchSource}->{source}
   and file name $newfile
   Please use a new style watch file instead!
 EOF

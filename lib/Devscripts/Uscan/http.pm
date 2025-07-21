@@ -125,7 +125,7 @@ sub http_search {
         } else {
             uscan_warn
 "In $self->{watchfile} no matching hrefs for version $self->{shared}->{download_version}"
-              . " in watch line\n  $self->{line}";
+              . " in watch source\n  $self->{watchSource}->{source}";
             return undef;
         }
     } else {
@@ -133,7 +133,8 @@ sub http_search {
             (undef, $newversion, $newfile, undef) = @{ $hrefs[0] };
         } else {
             uscan_warn
-"In $self->{watchfile} no matching files for watch line\n  $self->{watchSource}->{source}";
+              "In $self->{watchfile} no matching files for watch source\n  "
+              . $self->{watchSource}->{source};
             return undef;
         }
     }
