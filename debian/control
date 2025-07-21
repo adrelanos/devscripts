@@ -18,7 +18,7 @@ Build-Depends:
  faketime <!nocheck>,
  file <!nocheck>,
  git (>= 1:2.7.0) <!nocheck>,
- gpg <!nocheck>,
+ gnupg <!nocheck>,
  gpg-agent <!nocheck>,
  help2man,
  isort <!nocheck>,
@@ -79,7 +79,7 @@ Multi-Arch: foreign
 Depends:
  dpkg-dev (>= 1.18.19),
  file,
- gpg,
+ gnupg,
  gpg-agent,
  libdpkg-perl,
  libfile-dirlist-perl,
