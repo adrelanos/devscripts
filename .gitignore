@@ -131,6 +131,7 @@ scripts/transition-check
 scripts/transition-check.1
 scripts/uscan
 scripts/uscan.1
+scripts/uscan-templates.5
 scripts/uupdate
 scripts/what-patch
 scripts/who-permits-upload

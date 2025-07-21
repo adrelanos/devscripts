@@ -30,7 +30,7 @@ foreach my $test_dir (readdir $dir) {
     chdir "t/uscan/$test_dir" or fail "Unable to chdir to t/uscan/$test_dir";
     my @remove;
     @remove = prepare_testdir() unless ($test_dir eq 'simple_test');
-    @ARGV   = ('--no-conf', ($ENV{TEST_USCAN_DEBUG} ? ('-v') : ()));
+    @ARGV   = ('--no-conf', ($ENV{TEST_USCAN_DEBUG} ? ('-vvv') : ()));
     if (-e 'options') {
         open my $f, '<', 'options';
         while (<$f>) {
@@ -154,7 +154,7 @@ sub http_server {
     my $req  = Plack::Request->new(@_);
     my $file = $req->path_info;
     $file =~ s#/+#_#g;
-    if ($file =~ $archive_ext) {
+    if ($file =~ $archive_ext or $file =~ /\d$/) {
         if (-e $file) {
             open my $fh, '<', $file;
             binmode $fh;

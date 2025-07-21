@@ -59,6 +59,7 @@ GEN_MAN1S += \
 GEN_MAN5S += \
 	debian-watch.5 \
 	debian-watch-4.5 \
+	uscan-templates.5
 
 all: $(SCRIPTS) $(GEN_MAN1S) $(GEN_MAN5S) $(COMPLETION)
 

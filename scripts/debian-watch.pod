@@ -141,6 +141,10 @@ positives.  You can still set such file extension patterns manually.
 
 =over
 
+=item * B<Template>
+
+Templates simplify the write of B<debian/watch> files. See L<uscan-templates(5)>.
+
 =item * B<Source> I<< <url> >>
 
 URL where B<uscan> will look at candidate upstream tarballs
@@ -1531,7 +1535,8 @@ For Fossil based projects, the tarball URL can be deduced from the taglist page.
 
 =head1 SEE ALSO
 
-uscan(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)
+L<uscan(1)>, L<uscan-templates(5)>, L<mk-origtargz(1)>, L<perlre(1)>,
+L<uupdate(1)>, L<devscripts.conf(5)>
 
 =head1 AUTHOR
 

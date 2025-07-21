@@ -36,7 +36,52 @@ sub transformWatchSource {
             }
         }
 
-        # TODO: insert here templates
+        my $templates;
+        while ($watchSource->{template}) {
+            if ($watchSource->{template} !~ /^\w+$/) {
+                uscan_die qq'Malformed template "$watchSource->{template}"';
+                return;
+            }
+            $watchSource->{template} = ucfirst(lc $watchSource->{template});
+            my $pkg = "Devscripts::Uscan::Templates::$watchSource->{template}";
+            $templates->{current} = $watchSource->{template};
+            eval "require $pkg";
+            if ($@) {
+                uscan_die qq'Unknown template "$watchSource->{template}": $@';
+            }
+            my $transform = eval "$pkg->can('transform')";
+            if (!$transform) {
+                uscan_die
+qq'Template "$watchSource->{template}" has no transform function';
+                return;
+            }
+            my $tmp = eval { $transform->($watchSource) };
+            if ($@) {
+                uscan_die "$pkg failed: $@";
+                return;
+            }
+            unless ($tmp) {
+                uscan_die "$pkg didn't return a watchsource";
+                return;
+            }
+            $watchSource = $tmp;
+            if (    $watchSource->{template}
+                and $templates->{current} eq $watchSource->{template}) {
+                uscan_debug "$pkg missed to delete template field";
+                delete $watchSource->{template};
+                last;
+            }
+            if ($watchSource->{template}) {
+                $watchSource->{template}
+                  = ucfirst(lc $watchSource->{template});
+                if ($templates->{ $watchSource->{template} }) {
+                    uscan_die
+"Template look detected ($watchSource->{template} recalled)";
+                    return;
+                }
+                $templates->{ $watchSource->{template} }++;
+            }
+        }
 
         foreach my $k (keys %$watchSource) {
             # Handle @FOO@ substitutions
