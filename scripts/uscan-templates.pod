@@ -32,6 +32,8 @@ Here is the list of available templates:
 
 =item * L</Github>
 
+=item * L</Metacpan>
+
 =back
 
 =head2 Github
@@ -57,3 +59,22 @@ Example for https://github.com/guimard/llng-docker:
   Template: Github
   Author: guimard
   Project: llng-docker
+
+=head2 Metacpan
+
+This template uses L<MetaCPAN::Client(3pm)> to download package.
+
+=head3 Specific parameters
+
+=over
+
+=item * B<Dist>: distribution name I<(with "-", not "::")>
+
+=back
+
+=head3 Example
+
+  Version: 5
+
+  Template: Metacpan
+  Dist: MetaCPAN-Client

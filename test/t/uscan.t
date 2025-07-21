@@ -18,20 +18,22 @@ $archive_ext = qr/$archive_ext$/;
 our $cwd = `pwd`;
 
 # Register fake HTTP server
-LWP::Protocol::PSGI->register(\&http_server);
+LWP::Protocol::PSGI->register( \&http_server );
 
 # TESTS (see t/uscan/README.md)
 
 opendir my $dir, 't/uscan';
-foreach my $test_dir (readdir $dir) {
+foreach my $test_dir ( readdir $dir ) {
     next unless $test_dir =~ /^\w+$/;
     next unless -d "t/uscan/$test_dir";
+    next if -e "t/uscan/$test_dir/internet" and !$ENV{TEST_INTERNET};
     diag "Test: $test_dir";
     chdir "t/uscan/$test_dir" or fail "Unable to chdir to t/uscan/$test_dir";
     my @remove;
-    @remove = prepare_testdir() unless ($test_dir eq 'simple_test');
-    @ARGV   = ('--no-conf', ($ENV{TEST_USCAN_DEBUG} ? ('-vvv') : ()));
-    if (-e 'options') {
+    @remove = prepare_testdir() unless ( $test_dir eq 'simple_test' );
+    @ARGV   = ( '--no-conf', ( $ENV{TEST_USCAN_DEBUG} ? ('-vvv') : () ) );
+
+    if ( -e 'options' ) {
         open my $f, '<', 'options';
         while (<$f>) {
             chomp;
@@ -40,20 +42,22 @@ foreach my $test_dir (readdir $dir) {
             next if /^$/;
             if (/(-\S+)\s+["']?(.+?)["']?$/) {
                 push @ARGV, $1, $2;
-            } else {
+            }
+            else {
                 push @ARGV, $_;
             }
         }
         close $f;
     }
-    my ($res, $found) = uscan();
+    my ( $res, $found ) = uscan();
 
-    if (-e 'fail') {
-        ok($res, 'uscan failed');
-    } else {
-        ok($res == 0, 'uscan succeeded');
+    if ( -e 'fail' ) {
+        ok( $res, 'uscan failed' );
     }
-    if (-e 'wanted_files') {
+    else {
+        ok( $res == 0, 'uscan succeeded' );
+    }
+    if ( -e 'wanted_files' ) {
         open my $f, '<', 'wanted_files';
         while (<$f>) {
             chomp;
@@ -62,21 +66,22 @@ foreach my $test_dir (readdir $dir) {
             s/\s+$//;
             next if /^$/;
             if (s/\s+link//) {
-                ok(-l "../$_", "Link $_ exists");
-            } else {
-                ok(-f "../$_", "File $_ exists");
+                ok( -l "../$_", "Link $_ exists" );
+            }
+            else {
+                ok( -f "../$_", "File $_ exists" );
             }
             unlink "../$_";
         }
     }
     opendir my $d, '../';
     map {
-        unless ($_ =~ /^\./ or -d "../$_" or /\.md$/) {
+        unless ( $_ =~ /^\./ or -d "../$_" or /\.md$/ ) {
             fail "$_ exists and is not declared in wanted_files";
             unlink "../$_";
         }
     } readdir($d);
-    clean_testdir(@remove) unless ($test_dir eq 'simple_test');
+    clean_testdir(@remove) unless ( $test_dir eq 'simple_test' );
     closedir $dir;
     chdir('../../..') or fail($!);
 }
@@ -87,7 +92,7 @@ done_testing();
 
 sub build_tar {
     my $tar = Archive::Tar->new;
-    if (-e 'tar_content') {
+    if ( -e 'tar_content' ) {
         open my $fh, '<', 'tar_content';
         while (<$fh>) {
             chomp;
@@ -95,10 +100,11 @@ sub build_tar {
             s/^\s*//;
             s/\s*$//;
             next if /^$/;
-            $tar->add_data($_, '$_ content');
+            $tar->add_data( $_, '$_ content' );
         }
-    } else {
-        $tar->add_data('README', 'Readme content');
+    }
+    else {
+        $tar->add_data( 'README', 'Readme content' );
     }
     my $out = IO::String->new;
     binmode $out;
@@ -107,7 +113,7 @@ sub build_tar {
     local $/ = undef;
     my $ret = <$out>;
     close $out;
-    return ('application/gzip', Compress::Zlib::memGzip($ret));
+    return ( 'application/gzip', Compress::Zlib::memGzip($ret) );
 }
 
 sub prepare_testdir {
@@ -124,12 +130,13 @@ sub prepare_testdir {
     foreach my $src (@refs) {
         my $dest = $src;
         $dest =~ s#^../simple_test/##;
-        if (!-e $dest) {
+        if ( !-e $dest ) {
             unshift @remove, $dest;
-            if (-d $src) {
+            if ( -d $src ) {
                 mkdir $dest;
-            } else {
-                copy($src, $dest)
+            }
+            else {
+                copy( $src, $dest )
                   or fail "Unable to copy $dest: $!\n" . `pwd`;
             }
         }
@@ -139,9 +146,10 @@ sub prepare_testdir {
 
 sub clean_testdir {
     foreach (@_) {
-        if (-d $_) {
+        if ( -d $_ ) {
             rmdir $_ or fail "Unable to rmdir $_";
-        } else {
+        }
+        else {
             unlink $_ or fail "Unable to remove $_";
         }
     }
@@ -154,8 +162,8 @@ sub http_server {
     my $req  = Plack::Request->new(@_);
     my $file = $req->path_info;
     $file =~ s#/+#_#g;
-    if ($file =~ $archive_ext or $file =~ /\d$/) {
-        if (-e $file) {
+    if ( $file =~ $archive_ext or $file =~ /\d$/ ) {
+        if ( -e $file ) {
             open my $fh, '<', $file;
             binmode $fh;
             local $/ = undef;
@@ -167,18 +175,21 @@ sub http_server {
                     'Content-Type'   => 'application/data',
                     'Content-Length' => length($content)
                 ],
-                [$content]];
+                [$content]
+            ];
         }
-        my ($contentType, $content) = build_tar($file);
+        my ( $contentType, $content ) = build_tar($file);
         return [
             200,
             [
                 'Content-Type'   => $contentType,
                 'Content-Length' => length($content)
             ],
-            [$content]];
-    } else {
-        $file = "$file.html" if (-e "$file.html");
+            [$content]
+        ];
+    }
+    else {
+        $file = "$file.html" if ( -e "$file.html" );
         return FILE_NOT_FOUND($file) unless -e $file;
         local $/ = undef;
         open my $fh, '<', $file;
@@ -190,16 +201,17 @@ sub http_server {
                 'Content-Length' => length($content),
                 'Content-Type'   => 'text/html'
             ],
-            [$content]];
+            [$content]
+        ];
     }
 }
 
 sub SERVER_ERROR {
-    fail join("\n", @_);
-    return [500, [], []];
+    fail join( "\n", @_ );
+    return [ 500, [], [] ];
 }
 
 sub FILE_NOT_FOUND {
     diag "File not found $_[0]";
-    return [404, [], []];
+    return [ 404, [], [] ];
 }

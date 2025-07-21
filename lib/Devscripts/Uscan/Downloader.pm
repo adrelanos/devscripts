@@ -116,7 +116,7 @@ sub download ($$$$$$$$) {
                   . $response->status_line);
             return 0;
         }
-    } elsif ($mode eq 'ftp') {
+    } elsif ($mode eq 'ftp' or $mode eq 'metacpan') {
         uscan_verbose "Requesting URL:\n   $url";
         $request  = HTTP::Request->new('GET', "$url");
         $response = $self->user_agent->request($request, $fname);
