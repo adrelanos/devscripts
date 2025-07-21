@@ -95,6 +95,16 @@ sub http_search {
     uscan_extra_debug
       "received content:\n$content\n[End of received content] by HTTP";
 
+    # pagenmangle: should not abuse this slow operation
+    if (
+        mangle(
+            $self->watchfile,         'pagemangle:\n',
+            [@{ $self->pagemangle }], \$content
+        )
+    ) {
+        return undef;
+    }
+
     my @hrefs;
     if (!$self->searchmode or $self->searchmode eq 'html') {
         @hrefs = $self->html_search($content, $self->patterns);
@@ -373,16 +383,6 @@ sub url_canonicalize_dots {
 
 sub html_search {
     my ($self, $content, $patterns, $mangle) = @_;
-
-    # pagenmangle: should not abuse this slow operation
-    if (
-        mangle(
-            $self->watchfile,         'pagemangle:\n',
-            [@{ $self->pagemangle }], \$content
-        )
-    ) {
-        return undef;
-    }
     if (   !$self->shared->{bare}
         and $content =~ m%^<[?]xml%i
         and $content =~ m%xmlns="http://s3.amazonaws.com/doc/2006-03-01/"%
