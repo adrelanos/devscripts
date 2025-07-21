@@ -47,6 +47,7 @@ has download_current_version => (is => 'rw');
 has download_debversion      => (is => 'rw');
 has download_version         => (is => 'rw');
 has exclusion                => (is => 'rw');
+has version_separator        => (is => 'rw');
 has log                      => (is => 'rw');
 has orig                     => (is => 'rw');
 has package                  => (is => 'rw');
@@ -217,7 +218,9 @@ use constant keys => [
         sub {
             if ($_[1]) { $_[0]->version; exit 0 }
         }
-    ]];
+    ],
+    ['version-separator', 'USCAN_VERSION_SEPARATOR', undef, '+~'],
+];
 
 use constant rules => [
     sub {

@@ -292,10 +292,13 @@ sub process_lines {
 }
 
 sub process_group {
-    my ($self) = @_;
-    my $saveDconfig = $self->config->download_version;
+    my ($self)           = @_;
+    my $saveDconfig      = $self->config->download_version;
+    my $versionSeparator = $self->commonOpts->{versionseparator}
+      || $self->{config}->{version_separator};
+    my $rsep = qr/\Q$versionSeparator\E/;
     # Build version
-    my @cur_versions = split /\+~/, $self->pkg_version;
+    my @cur_versions = split $rsep, $self->pkg_version;
     my $checksum     = 0;
     my $newChecksum  = 0;
     if (    $cur_versions[$#cur_versions]
@@ -310,7 +313,8 @@ sub process_group {
     my @ck_versions;
     # Isolate component and following lines
     if (my $v = $self->config->download_version) {
-        @dversion = map { s/\+.*$//; /^cs/ ? () : $_ } split /\+~/, $v;
+        @dversion = map { s/\+.*$//; /^cs/ ? () : $_ }
+          split $rsep, $v;
     }
     foreach my $line (@{ $self->watchSources }) {
         if (   $line->type and $line->type eq 'group'
@@ -400,18 +404,18 @@ sub process_group {
               $line->parse_result->{mangled_lastversion};
         }
     }
-    my $new_version = join '+~', @new_versions;
+    my $new_version = join $versionSeparator, @new_versions;
     if ($newChecksum) {
-        $new_version .= "+~cs$newChecksum";
+        $new_version .= "${versionSeparator}cs$newChecksum";
     }
     if ($checksum) {
         push @last_versions,                 "cs$newChecksum";
         push @last_debian_mangled_uversions, "cs$checksum";
     }
     $dehs_tags->{'upstream-version'} = $new_version;
-    $dehs_tags->{'debian-uversion'}  = join('+~', @last_versions)
+    $dehs_tags->{'debian-uversion'}  = join($versionSeparator, @last_versions)
       if (grep { $_ } @last_versions);
-    $dehs_tags->{'debian-mangled-uversion'} = join '+~',
+    $dehs_tags->{'debian-mangled-uversion'} = join $versionSeparator,
       @last_debian_mangled_uversions
       if (grep { $_ } @last_debian_mangled_uversions);
     my $mangled_ver
@@ -456,11 +460,12 @@ sub process_group {
         }
     }
     if (@ck_versions) {
-        my $v = join '+~', @ck_versions;
+        my $v = join $versionSeparator, @ck_versions;
         if ($dehs) {
             $dehs_tags->{'decoded-checksum'} = $v;
         } else {
-            uscan_verbose 'Checksum ref: ' . join('+~', @ck_versions) . "\n";
+            uscan_verbose 'Checksum ref: '
+              . join($versionSeparator, @ck_versions) . "\n";
         }
     }
     return 0;
