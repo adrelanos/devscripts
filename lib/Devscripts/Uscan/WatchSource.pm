@@ -368,7 +368,7 @@ sub parse {
     foreach my $optName (sort keys %$opts) {
         next
           if $optName
-          =~ /(?:source|version|versionschema|versionregex|_raw|updatescript)$/;
+          =~ /(?:source|version|versionschema|matchingpattern|_raw|updatescript)$/;
         my $optVal = $opts->{$optName};
         uscan_verbose "Parsing $optName=$optVal";
         if ($optName =~ /^(?:pasv|passive)/) {
@@ -473,7 +473,8 @@ sub parse {
 
     # 4 parameter watch line
     ($base, $filepattern, $lastversion, $action) = (
-        $opts->{source}, $opts->{versionregex},
+        $opts->{source},
+        $opts->{matchingpattern},
         $opts->{versionconstraint} // '',
         $opts->{updatescript}      // ''
     );

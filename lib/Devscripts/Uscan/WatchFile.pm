@@ -253,7 +253,10 @@ sub BUILD {
       or $self->status(1),
       uscan_warn "problems reading $$args->{watchfile}: $!";
 
-    $self->transformWatchSource($args);
+    unless ($self->transformWatchSource($args)) {
+        uscan_die "Unable to read watchSource";
+        return;
+    }
 
     my $lineNumber = 0;
     foreach my $watchSource (@{ $self->watchOptions }) {

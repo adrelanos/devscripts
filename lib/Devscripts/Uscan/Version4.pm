@@ -7,9 +7,9 @@ use Devscripts::Uscan::Config;
 use IO::String;
 
 my %order = (
-    Component       => 1,
-    Source          => 2,
-    'Version-Regex' => 3,
+    Component          => 1,
+    Source             => 2,
+    'Matching-Pattern' => 3,
 );
 
 # Prepare attributs name changes between version 4 and version 5
@@ -184,8 +184,8 @@ EOF
                 $res->{'Version-Constraint'} = $lastversion;
             }
         }
-        $res->{Source}          = $base;
-        $res->{'Version-Regex'} = $filepattern
+        $res->{Source}             = $base;
+        $res->{'Matching-Pattern'} = $filepattern
           if defined $filepattern and $filepattern ne 'debian';
         $res->{'Update-Script'} = $action if defined $action;
         # Line was split, storing it now

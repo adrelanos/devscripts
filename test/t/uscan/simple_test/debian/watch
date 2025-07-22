@@ -1,7 +1,5 @@
-#Version: 5
-#
-#Source: https://foo
-#Version-Regex: .*?@STABLE_VERSION@@ARCHIVE_EXT@
-#Pgp-Mode: none
-version=4
-opts="pgpmode=none" https://foo .*?@ANY_VERSION@@ARCHIVE_EXT@
+Version: 5
+
+Source: https://foo
+Version-Regex: .*?@ANY_VERSION@@ARCHIVE_EXT@
+Pgp-Mode: none

@@ -80,24 +80,24 @@ makeWatch5() {
     cat <<END >> "$TEMP_PKG_DIR"/$PKG/debian/watch
 
 Source: http://localhost:$PORT/
-Version-Regex: .*$PKG-([\d\.]+).tar.gz
+Matching-Pattern: .*$PKG-([\d\.]+).tar.gz
 Dversion-Mangle: auto
 
 Component: bar1$cmpopt1
 Source: http://localhost:$PORT/
-Version-Regex: .*bar1-([\d\.]+).tar.gz
+Matching-Pattern: .*bar1-([\d\.]+).tar.gz
 
 Component: bar2$cmpopt2
 Source: http://localhost:$PORT/
-Version-Regex: .*bar2-([\d\.]+).tar.gz
+Matching-Pattern: .*bar2-([\d\.]+).tar.gz
 
 Component: bar3$cmpopt3
 Source: http://localhost:$PORT/
-Version-Regex: .*bar3-([\d\.]+).tar.gz
+Matching-Pattern: .*bar3-([\d\.]+).tar.gz
 
 Component: bar4$cmpopt4
 Source: http://localhost:$PORT/
-Version-Regex: .*bar4-([\d\.]+).tar.gz
+Matching-Pattern: .*bar4-([\d\.]+).tar.gz
 END
 }
 
