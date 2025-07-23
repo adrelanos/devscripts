@@ -19,7 +19,7 @@ The version 5 format of F<debian/watch> can be summarized as follows:
 =item * Key names are case-insensitive
 
 =item * Key names hyphens are ignored. Then B<Matching-Pattern> is equivalent
-to B<Versionregex>
+to B<Matchingpattern>
 
 =item * A line started by B<#> (hash) is a comment line and dropped.
 
