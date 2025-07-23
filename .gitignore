@@ -71,6 +71,7 @@ scripts/debrsign
 scripts/debsign
 scripts/debsnap
 scripts/debuild
+scripts/dep-14-convert-git-branch-names
 scripts/dep3changelog
 scripts/devscripts.chdist
 scripts/devscripts.debchange
