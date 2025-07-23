@@ -868,7 +868,7 @@ signature file in the same file path.
 
   Source: http://example.com/release/@PACKAGE@.html
   Matching-Pattern: files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@
-  Pgp-Sig-Url-Mangle=s%$%.asc%
+  Pgp-Sig-Url-Mangle: s%$%.asc%
 
 For the upstream source package B<foo-2.0.tar.gz> and the upstream signature
 file B<foo-2.0.tar.gz.asc>, this watch file downloads these files, verifies the
@@ -882,7 +882,7 @@ signature file on decompressed tarball in the same file path.
 
   Source: http://example.com/release/@PACKAGE@.html
   Matching-Pattern: files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@
-  Pgp-Sig-Url-Mangle=s%@ARCHIVE_EXT@$%.asc%
+  Pgp-Sig-Url-Mangle: s%@ARCHIVE_EXT@$%.asc%
   Decompress: 1
 
 For the upstream source package B<foo-2.0.tar.gz> and the upstream signature
