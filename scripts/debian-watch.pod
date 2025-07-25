@@ -108,7 +108,7 @@ positives.  You can still set such file extension patterns manually.
 
 =over
 
-=item * B<Source>
+=item * B<Source> I<< <url> >>
 
 URL where B<uscan> will look at candidate upstream tarballs
 (required)
@@ -372,8 +372,8 @@ Git-Modules=m4;doc/common.
 
 =item B<Bare>
 
-Disable all site specific special case code such as URL redirector uses and
-page content alterations. (persistent)
+When set to B<yes>, disable all site specific special case code such as URL
+redirector uses and page content alterations. (persistent)
 
 =back
 
@@ -433,7 +433,8 @@ No signature available I<(No warning)>.
 
 =item B<Decompress>
 
-Decompress compressed archive before the OpenPGP signature verification.
+When set to B<yes>, decompress compressed archive before the OpenPGP signature
+verification.
 
 =back
 
@@ -482,7 +483,7 @@ I<user-agent-string>. (persistent)
 
 =item B<Pasv>, B<Passive>
 
-Use PASV mode for the FTP connection.
+When set to B<yes>, use PASV mode for the FTP connection.
 
 If PASV mode is required due to the client side network environment, set
 B<uscan> to use PASV mode via L<uscan(1)/COMMANDLINE OPTIONS> or
@@ -490,7 +491,7 @@ L<uscan(1)/DEVSCRIPT CONFIGURATION VARIABLES> instead.
 
 =item B<Active>, B<No-Pasv>
 
-Don't use PASV mode for the FTP connection.
+When set to B<yes>, don't use PASV mode for the FTP connection.
 
 =back
 
@@ -540,10 +541,10 @@ Syntactic shorthand for:
 
 =item B<hrefdecode=percent-encoding>
 
-Convert the selected upstream tarball href string from the percent-encoded
-hexadecimal string to the decoded normal URL string for obfuscated web sites.
-Only B<percent-encoding> is available and it is decoded with
-B<s/%([A-Fa-f\d]{2})/chr hex $1/eg>.
+When set to B<yes>, convert the selected upstream tarball href string from the
+percent-encoded hexadecimal string to the decoded normal URL string for
+obfuscated web sites. Only B<percent-encoding> is available and it is decoded
+with B<s/%([A-Fa-f\d]{2})/chr hex $1/eg>.
 
 =item B<Download-Url-Mangle:> I<< <rules> >>
 
