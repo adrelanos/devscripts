@@ -484,14 +484,6 @@ secret token from scripts
 
 Don't automatically exclude files mentioned in F<debian/copyright> field B<Files-Excluded>.
 
-=item B<--pasv>
-
-Force PASV mode for FTP connections.
-
-=item B<--no-pasv>
-
-Don't use PASV mode for FTP connections.
-
 =item B<--no-symlink>
 
 Don't rename nor repack upstream tarball.
@@ -593,12 +585,6 @@ If this is set to B<yes>, then B<uscan> avoids running unsafe scripts by
 skipping both the repacking of the downloaded package and the updating of the
 new source tree; this is equivalent to the B<--safe> options; this also sets
 the default to B<--no-download> and B<--skip-signature>.
-
-=item B<USCAN_PASV>
-
-If this is set to yes or no, this will force FTP connections to use PASV mode
-or not to, respectively. If this is set to default, then B<Net::FTP(3)> makes
-the choice (primarily based on the B<FTP_PASSIVE> environment variable).
 
 =item B<USCAN_TIMEOUT>
 

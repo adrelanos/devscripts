@@ -126,7 +126,6 @@ has downloader => (
         Devscripts::Uscan::Downloader->new({
             timeout => $_[0]->config->timeout,
             agent   => $_[0]->config->user_agent,
-            pasv    => $_[0]->config->pasv,
             destdir => $_[0]->config->destdir,
             headers => $_[0]->config->http_header,
         });

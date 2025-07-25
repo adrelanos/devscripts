@@ -150,7 +150,9 @@ EOF
                 }
                 my @opts = sort split /,/, $opts;
                 foreach my $opt (@opts) {
-                    next unless ($opt =~ /\S/);
+                    next unless $opt =~ /\S/;
+                    next
+                      if $opt =~ /^(?:nopas(?:sive|v)|pas(?:sive|v)|active)$/;
                     uscan_debug "Parsing $opt";
                     unless ($opt =~ /^\s*([\w\-]+)(?:\s*=\s*(.*?))?\s*$/) {
                         uscan_warn "Unable to parse '$opt', skipping";

@@ -479,24 +479,6 @@ I<user-agent-string>. (persistent)
 
 =back
 
-=head3 FTP options
-
-=over
-
-=item B<Pasv>, B<Passive>
-
-When set to B<yes>, use PASV mode for the FTP connection.
-
-If PASV mode is required due to the client side network environment, set
-B<uscan> to use PASV mode via L<uscan(1)/COMMANDLINE OPTIONS> or
-L<uscan(1)/DEVSCRIPT CONFIGURATION VARIABLES> instead.
-
-=item B<Active>, B<No-Pasv>
-
-When set to B<yes>, don't use PASV mode for the FTP connection.
-
-=back
-
 =head2 Filename and version manipulations
 
 =over

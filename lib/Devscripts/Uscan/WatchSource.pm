@@ -371,10 +371,9 @@ sub parse {
           =~ /(?:source|version|versionschema|matchingpattern|_raw|updatescript)$/;
         my $optVal = $opts->{$optName};
         uscan_verbose "Parsing $optName=$optVal";
-        if ($optName =~ /^(?:pasv|passive)/) {
-            $self->downloader->pasv(_booleanVal($optVal, $optName));
-        } elsif ($optName =~ /^(?:active|nopasv|nopassive)$/) {
-            $self->downloader->pasv(_booleanVal($optVal, $optName));
+        if ($optName =~ /^(?:nopas(?:sive|v)|pas(?:sive|v)|active)$/) {
+            uscan_warn
+              "Option $optName is deprecated, only passive mode is available";
         }
 
         # Line option "compression" is ignored if "--compression"

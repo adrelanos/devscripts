@@ -472,18 +472,6 @@ I<user-agent-string>. (persistent)
 B<user-agent> option should be specified by itself in the watch line without
 I<URL>, to allow using semicolons and commas in it.
 
-=item B<pasv>, B<passive>
-
-Use PASV mode for the FTP connection.
-
-If PASV mode is required due to the client side network environment, set
-B<uscan> to use PASV mode via L<uscan(1)/COMMANDLINE OPTIONS> or
-L<uscan(1)/DEVSCRIPT CONFIGURATION VARIABLES> instead.
-
-=item B<active>, B<nopasv>
-
-Don't use PASV mode for the FTP connection.
-
 =item B<unzipopt=>I<options>
 
 Add the extra options to use with the B<unzip> command, such as B<-a>, B<-aa>,

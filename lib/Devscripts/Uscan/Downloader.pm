@@ -36,19 +36,6 @@ BEGIN {
 has agent =>
   (is => 'rw', default => sub { "Debian uscan $main::uscan_version" });
 has timeout => (is => 'rw');
-has pasv => (
-    is      => 'rw',
-    default => 'default',
-    trigger => sub {
-        my ($self, $nv) = @_;
-        if ($nv) {
-            uscan_verbose "Set passive mode: $self->{pasv}";
-            $ENV{'FTP_PASSIVE'} = $self->pasv;
-        } elsif ($ENV{'FTP_PASSIVE'}) {
-            uscan_verbose "Unset passive mode";
-            delete $ENV{'FTP_PASSIVE'};
-        }
-    });
 has destdir => (is => 'rw');
 
 # 0: no repo, 1: shallow clone, 2: full clone
