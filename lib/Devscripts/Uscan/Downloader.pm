@@ -253,9 +253,14 @@ sub download ($$$$$$$$) {
             if ($optref->git->{modules}) {
                 my @opts = qw/update --init --recursive/;
                 push(@opts, '--depth=1') if $self->gitrepo_state == 1;
+                my @modules = ('--');
                 push(@opts, '--');
                 foreach my $m (@{ $optref->git->{modules} }) {
-                    push(@opts, "$m");
+                    if ($m eq 'all') {
+                        @modules = ();
+                        last;
+                    }
+                    push(@modules, "$m");
                 }
                 chdir "$destdir/$gitrepo_dir";
                 uscan_exec('git', 'submodule', @opts);

@@ -247,7 +247,7 @@ testGitUpstreamIgnoreExclusions() {
 }
 
 testGitHeadWithSubmodules() {
-    makeDebianDir "gitmodules, pgpmode=none, pretty=0.0+git%cd.%h" "HEAD"
+    makeDebianDir "gitmodules=all, pgpmode=none, pretty=0.0+git%cd.%h" "HEAD"
     spawnGitRepo
     local subrepo="subrepo"
     spawnGitRepo "srv/${subrepo}.git"
@@ -285,7 +285,7 @@ END
 }
 
 testGitHeadWithSubmodulesIgnoreExclusions() {
-    writeDebianWatch "gitexport=all, gitmodules, pgpmode=none, pretty=0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "gitexport=all, gitmodules=all, pgpmode=none, pretty=0.0+git%cd.%h" "HEAD"
     runTest
     local orig_xz=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
     local upstream_xz=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
@@ -308,7 +308,7 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
 }
 
 testGitTagWithSubmodules() {
-    writeDebianWatch "gitmodules"
+    writeDebianWatch "gitmodules=all"
     local version="3.0"
     local tarball="${PKG}_${version}.orig.tar.xz"
     local subrepo="subrepo"

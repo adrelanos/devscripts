@@ -370,6 +370,8 @@ uscan will clone all submodules linked to the git repository.
 To clone selected submodules, use a semicolon-separated list. For example:
 Git-Modules=m4;doc/common.
 
+To clone all submodules, set B<Git-Modules: all>.
+
 =item B<Bare>
 
 When set to B<yes>, disable all site specific special case code such as URL
@@ -458,7 +460,7 @@ npmjs.com:
 
   Version: 5
 
-  Search-Mode: plan
+  Search-Mode: plain
   Source: https://registry.npmjs.org/aes-js
   Matching-Pattern: https://registry.npmjs.org/aes-js/-/aes-js-(\d[\d\.]*)@ARCHIVE_EXT@
 
@@ -1446,7 +1448,7 @@ Use B<Git-Modules> to clone all submodules:
   Source: https://github.com/namespace/project
   Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]
   Git-Mode: shallow
-  Git-Modules: yes
+  Git-Modules: all
   Mode: git
 
 To clone selected submodules (and exclude others), use B<Git-Modules> with
