@@ -136,6 +136,11 @@ one which is declared as "group".
 
 =back
 
+=item * B<Version-Separator> I<< <separator> >>: string used to assemble
+component versions when B<Version-Schema> is set to "group" or "checksum".
+The default value is "B<+~>". This parameter must be in the first paragraph
+I<(just after "Version")>, else it will be ignored.
+
 =back
 
 =head2 Component options
