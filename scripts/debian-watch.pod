@@ -328,8 +328,8 @@ The temporary repository is normally erased after
 B<uscan> execution but is kept if the B<--debug> option is specified.
 
 If the current directory is a git repository and the searched repository is
-listed among the registered "remotes", then uscan will use it instead of cloning
-separately.  The only local change is that uscan will run a "fetch" command to
+listed among the registered "remotes", then B<uscan> will use it instead of cloning
+separately.  The only local change is that B<uscan> will run a "fetch" command to
 refresh the repository.
 
 =item B<svn>
@@ -388,7 +388,7 @@ B<strftime> manpage.  The default is B<date=%Y%m%d>.
 =item B<Git-Export:> I<< <mode> >>
 
 Set the git archive export operation I<mode>. The default is
-B<gitexport=default>.  Set this to B<gitexport=all> to include all files in the
+B<Git-Export: default>.  Set this to B<Git-Export: all> to include all files in the
 .orig.tar archive, ignoring any I<export-ignore> git attributes defined by the
 upstream. This option also applies to submodules, if B<Git-Modules> is specified.
 
@@ -401,7 +401,7 @@ some dumb git server, you may need to manually set B<Git-Mode=full> to force ful
 clone operation.
 
 If the current directory is a git repository and the searched repository is
-listed among the registered "remotes", then uscan will use it instead of cloning
+listed among the registered "remotes", then B<uscan> will use it instead of cloning
 separately.
 
 =item B<Git-Modules:> I<< <modules> >>
