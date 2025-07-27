@@ -1123,7 +1123,7 @@ Download file and, if available and needed, signature files.
 
 =cut
 
-my %already_downloaded;
+our %already_downloaded;
 
 sub download_file_and_sig {
     my ($self) = @_;
