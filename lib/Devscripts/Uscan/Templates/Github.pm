@@ -12,7 +12,7 @@ sub transform {
 
     $watchSource->{source}
       ||= "https://api.github.com/repos/$author/$project/git/matching-refs/tags/";
-    $watchSource->{versionregex}
+    $watchSource->{matchingpattern}
       ||= 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\-)?@ANY_VERSION@';
     $watchSource->{downloadurlmangle}
       ||= 's%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g';

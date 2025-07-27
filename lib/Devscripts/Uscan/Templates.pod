@@ -60,7 +60,7 @@ Object returned by B<Devscripts::Uscan::Templates::Github>:
 
   {
     source            => 'https://api.github.com/repos/linagora/simple-oidc-client/git/matching-refs/tags/',
-    versionregex      => 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\\-)?@ANY_VERSION@',
+    matchingpattern   => 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\\-)?@ANY_VERSION@',
     searchmode        => 'plain',
     downloadurlmangle => 's%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g',
     filenamemangle    => 's%.*/(?:[^/]+\\-)?@ANY_VERSION@%@PACKAGE@-$1.tar.gz%',
