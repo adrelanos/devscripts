@@ -275,7 +275,7 @@ END
     assertTrue "pristine tarball should be a symlink" "[ -L '$TEMP_PKG_DIR/$orig_xz' ]"
     assertTrue "downloaded tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$orig_xz' '${version_dir}/file.c'"
-    assertTrue "downloaded tarball is incomplete; ${MODULE1} missing" \
+    assertTrue "downloaded tarball is incomplete; module '${MODULE1}' is missing" \
         "tar -tf '$TEMP_PKG_DIR/$orig_xz' '${version_dir}/${MODULE1}/file.c'"
     assertFalse "${version_dir}/extra.c should not be present" \
         "tar -tf '$TEMP_PKG_DIR/$orig_xz' '${version_dir}/extra.c'"
@@ -300,7 +300,7 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
     assertTrue "downloaded tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$orig_xz' '${version_dir}/file.c' \
         '${version_dir}/extra.c'"
-    assertTrue "downloaded tarball is incomplete; ${MODULE1} missing" \
+    assertTrue "downloaded tarball is incomplete; module '${MODULE1}' is missing" \
         "tar -tf '$TEMP_PKG_DIR/$orig_xz' '${version_dir}/${MODULE1}/file.c' \
         '${version_dir}/${MODULE1}/extra.c'"
     # killGitDaemon() and cleanup() omitted intentionally
@@ -320,7 +320,7 @@ testGitTagWithSubmodules() {
         "[ -L '$TEMP_PKG_DIR/$tarball' ]"
     assertTrue "downloaded tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$tarball' '${PKG}-${version}/file.c'"
-    assertTrue "downloaded tarball is incomplete; ${MODULE1} missing" \
+    assertTrue "downloaded tarball is incomplete; module '${MODULE1}' is missing" \
         "tar -tf '$TEMP_PKG_DIR/$tarball' '${PKG}-${version}/${MODULE1}/file.c'"
     assertFalse "${PKG}-${version}/extra.c should not be present" \
         "tar -tf '$TEMP_PKG_DIR/$tarball' '${PKG}-${version}/extra.c'"
@@ -344,7 +344,7 @@ testGitTagWithSubmodulesIgnoreExclusions() {
     assertTrue "downloaded tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$tarball' '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c'"
-    assertTrue "downloaded tarball is incomplete; ${MODULE1} missing" \
+    assertTrue "downloaded tarball is incomplete; module '${MODULE1}' is missing" \
         "tar -tf '$TEMP_PKG_DIR/$tarball' '${PKG}-${version}/${MODULE1}/file.c' \
          '${PKG}-${version}/${MODULE1}/extra.c'"
     killGitDaemon
