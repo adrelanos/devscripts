@@ -365,12 +365,12 @@ separately.
 =item B<Git-Modules:> I<< <modules> >>
 
 Clone one or more submodules after cloning the main git repository. By default,
-uscan will clone all submodules linked to the git repository.
-
-To clone selected submodules, use a semicolon-separated list. For example:
-Git-Modules=m4;doc/common.
+B<uscan> will clone none of the linked submodules to the git repository.
 
 To clone all submodules, set B<Git-Modules: all>.
+
+To clone selected submodules, use a semicolon-separated list. For example:
+B<Git-Modules: m4;doc/common>.
 
 =item B<Bare>
 
