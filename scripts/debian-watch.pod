@@ -109,9 +109,10 @@ For example:
 
 Stable versions according to the rules of semantic versioning
 I<(see L<https://semver.org>)>:
-this is substituted by pure digit upstream version regex I<(capturing)>.
+this is substituted by pure digit upstream version regex with exactly 3
+numbers: "MAJOR.MINOR.PATCH" I<(capturing)>.
 
-  [-_]?[Vv]?((?:0|[1-9]\d*)(?:\.\d+)*))
+  [-_]?[Vv]?((?:[1-9]\d*)(?:\.\d+){2}))
 
 =item B<@ARCHIVE_EXT@>
 
