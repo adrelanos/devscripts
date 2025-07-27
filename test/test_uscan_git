@@ -332,7 +332,7 @@ testGitTagWithSubmodules() {
 }
 
 testGitTagWithSubmodulesIgnoreExclusions() {
-    writeDebianWatch "gitexport=all, gitmodules"
+    writeDebianWatch "gitexport=all, gitmodules=all"
     runTest
     local version="3.0"
     local tarball="${PKG}_${version}.orig.tar.xz"
