@@ -35,12 +35,38 @@ sub transformWatchSource {
         # TODO: insert here templates
 
         foreach my $k (keys %$watchSource) {
-            # Handle @PACKAGE@ @ANY_VERSION@ @ARCHIVE_EXT@ substitutions
+            # Handle @FOO@ substitutions
             $watchSource->{$k} =~ s/\@PACKAGE\@/$args->{package}/g;
             $watchSource->{$k} =~ s/\@ANY_VERSION\@/ANY_VERSION/ge;
             $watchSource->{$k} =~ s/\@ARCHIVE_EXT\@/ARCHIVE_EXT/ge;
             $watchSource->{$k} =~ s/\@SIGNATURE_EXT\@/SIGNATURE_EXT/ge;
             $watchSource->{$k} =~ s/\@DEB_EXT\@/DEB_EXT/ge;
+
+            if ($watchSource->{$k} eq 'auto') {
+                # dversionmangle=auto is replaced by s/@DEB_EXT@//
+                if ($k eq 'dversionmangle') {
+                    $watchSource->{$k} = 's/' . DEB_EXT . '//';
+                }
+                # filenamemangle=auto is replaced by
+                # s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-$1/
+                # But @PACKAGE@ is replaced by @PACKAGE@-@COMPONENT@ when
+                # watch source is a component
+                elsif ($k eq 'filenamemangle') {
+                    $watchSource->{$k}
+                      = 's/.*?[-_]*('
+                      . ANY_VERSION
+                      . ARCHIVE_EXT . ')/'
+                      . $args->{package}
+                      . (
+                        $watchSource->{component}
+                        ? '-' . $watchSource->{component}
+                        : ''
+                      ) . '-$1/';
+                } elsif ($k eq 'uversionmangle') {
+                    $watchSource->{$k}
+                      = 's/(\d)[_\.\-\+]?((?:RC|rc|pre|dev|beta|alpha)\d*)$/$1~$2/';
+                }
+            }
         }
 
         # When global "Version-Schema" is "checksum", the main watch source has
