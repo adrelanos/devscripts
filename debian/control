@@ -79,7 +79,7 @@ Multi-Arch: foreign
 Depends:
  dpkg-dev (>= 1.18.19),
  file,
- gnupg,
+ gpg,
  gpg-agent,
  libdpkg-perl,
  libfile-dirlist-perl,
