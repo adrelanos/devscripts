@@ -19,7 +19,7 @@ sub transform {
     $watchSource->{filenamemangle}
       ||= 's%.*/(?:[^/]+\-)?@ANY_VERSION@%@PACKAGE@-$1.tar.gz%';
     $watchSource->{searchmode} ||= 'plain';
-    $watchSource->{pgpmode} ||= 'none';
+    $watchSource->{pgpmode}    ||= 'none';
     return $watchSource;
 }
 

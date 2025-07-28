@@ -319,8 +319,11 @@ sub process_group {
           split $rsep, $v;
     }
     foreach my $line (@{ $self->watchSources }) {
-        if (   $line->type and ($line->type eq 'group'
-            or $line->type eq 'checksum')) {
+        if (
+            $line->type
+            and (  $line->type eq 'group'
+                or $line->type eq 'checksum')
+        ) {
             $last_shared       = $self->new_shared;
             $last_comp_version = shift @cur_versions if $line->type eq 'group';
         }
@@ -332,7 +335,9 @@ sub process_group {
     }
     # Check if download is needed
     foreach my $line (@{ $self->watchSources }) {
-        next unless ($line->type and ($line->type eq 'group' or $line->type eq 'checksum'));
+        next
+          unless ($line->type
+            and ($line->type eq 'group' or $line->type eq 'checksum'));
         # Stop on error
         $self->config->download_version($line->{groupDversion})
           if $line->{groupDversion};
@@ -379,7 +384,8 @@ sub process_group {
         # Set same $download for all
         $line->shared->{download} = $download;
         # Non "group" lines where not initialized
-        unless ($line->type and ($line->type eq 'group' or $line->type eq 'checksum')) {
+        unless ($line->type
+            and ($line->type eq 'group' or $line->type eq 'checksum')) {
             if (   $line->parse
                 or $line->search
                 or $line->get_upstream_url
