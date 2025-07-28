@@ -18,7 +18,7 @@ sub transform {
       ||= 's%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g';
     $watchSource->{filenamemangle}
       ||= 's%.*/(?:[^/]+\-)?@ANY_VERSION@%@PACKAGE@-$1.tar.gz%';
-    $watchSource->{searchmode} = 'plain';
+    $watchSource->{searchmode} ||= 'plain';
     $watchSource->{pgpmode} ||= 'none';
     return $watchSource;
 }
