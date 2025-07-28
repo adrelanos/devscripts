@@ -35,7 +35,7 @@ Example: C<Devscripts::Uscan::Templates::Github>
 
 =item * It should clean its specific keys
 
-=item * It shouldn't override parameters explicitely defined in B<debian/watch>
+=item * It should not override parameters explicitly defined in B<debian/watch>
 
 =back
 
@@ -52,7 +52,7 @@ Object received by B<transform>:
     _raw     => 'Template: GitHub
   Author: linagora
   Project: simple-oidc-client
-  Pgp-Mode: none
+  Version-Mangle: auto
   ',
   }
 
@@ -64,12 +64,14 @@ Object returned by B<Devscripts::Uscan::Templates::Github>:
     searchmode        => 'plain',
     downloadurlmangle => 's%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g',
     filenamemangle    => 's%.*/(?:[^/]+\\-)?@ANY_VERSION@%@PACKAGE@-$1.tar.gz%',
+    gpgmode           => 'none',
+    versionmangle     => 'auto',
 
     version => 5,
     _raw    => 'Template: GitHub
   Author: linagora
   Project: simple-oidc-client
-  Pgp-Mode: none
+  Version-Mangle: auto
   '
   }
 

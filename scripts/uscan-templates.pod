@@ -22,7 +22,7 @@ Other parameters can be added as usual. Example:
   Template: Github
   Author: guimard
   Project: llng-docker
-  Pgp-Mode: none
+  Version-Mangle: auto
 
 =head1 AVAILABLE TEMPLATES
 
