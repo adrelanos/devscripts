@@ -6,7 +6,7 @@ sub transform {
     my $watchSource = shift;
     delete $watchSource->{template};
     $watchSource->{mode} = 'metacpan';
-    my $dist = delete $watchSource->{dist};
+    my $dist = delete $watchSource->{dist} // '';
     $dist =~ s/::/-/g;
     $watchSource->{source} = $dist;
     die 'Missing Dist' unless $watchSource->{source};
