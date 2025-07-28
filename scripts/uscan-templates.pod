@@ -68,7 +68,7 @@ This template uses L<MetaCPAN::Client(3pm)> to download package.
 
 =over
 
-=item * B<Dist>: distribution name I<(with "-", not "::")>
+=item * B<Dist>: distribution name I<(with "::" or "-")>
 
 =back
 
