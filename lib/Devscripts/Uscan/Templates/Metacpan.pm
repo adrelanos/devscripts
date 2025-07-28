@@ -8,7 +8,7 @@ sub transform {
     $watchSource->{mode} = 'metacpan';
     my $dist = delete $watchSource->{dist} // '';
     $dist =~ s/::/-/g;
-    $watchSource->{source} = $dist;
+    $watchSource->{source} ||= $dist;
     die 'Missing Dist' unless $watchSource->{source};
     $watchSource->{matchingpattern}
       ||= "https://cpan.metacpan.org/.*$watchSource->{source}-\@ANY_VERSION@";
