@@ -403,7 +403,7 @@ sub process_group {
             $self->{status} += $line->status;
             return $self->{status};
         }
-        if ($line->type eq 'group') {
+        if ($line->type and $line->type eq 'group') {
             push @new_versions, $line->shared->{common_mangled_newversion}
               || $line->shared->{common_newversion}
               || ();
