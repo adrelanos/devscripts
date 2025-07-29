@@ -144,6 +144,7 @@ Suggests:
  how-can-i-help,
  libauthen-sasl-perl,
  libdbd-pg-perl,
+ libmetacpan-client-perl,
  libterm-size-perl,
  libtimedate-perl,
  libyaml-libyaml-perl,
