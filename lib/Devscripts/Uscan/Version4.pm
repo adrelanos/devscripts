@@ -7,16 +7,44 @@ use Devscripts::Uscan::Config;
 use IO::String;
 
 my %order = (
-    Component          => 1,
-    Source             => 2,
-    'Matching-Pattern' => 3,
+    Template           => 1,
+    Component          => 2,
+    Source             => 3,
+    'Matching-Pattern' => 4,
 );
 
 # Prepare attributs name changes between version 4 and version 5
 our %RENAMED = ();
 
+# Template transformers
+my @templates = (
+    # Metacpan
+    [
+        qr#https://metacpan.org/release/(\S+)# => sub {
+            my ($res) = @_;
+            $res->{Dist}     = $1;
+            $res->{Template} = 'metacpan';
+            delete $res->{$_} foreach (qw(Source Matching-Pattern));
+            return $res;
+        }
+    ],
+    # Github
+    [
+        qr#https://github.com/([^/]+)/([^/]+)/(releases|tags)# => sub {
+            my ($res) = @_;
+            $res->{Template} = 'github';
+            $res->{Author}   = $1;
+            $res->{Project}  = $2;
+            delete $res->{$_}
+              foreach (
+                qw(Source Matching-Pattern Downloadurlmangle Filenamemangle));
+            return $res;
+        }
+    ],
+);
+
 sub new {
-    my ($class, $file, $opt) = @_;
+    my ($class, $file, $config) = @_;
     local $/ = "\n";
     my ($WATCH);
     unless (open $WATCH, '<', $file) {
@@ -176,7 +204,7 @@ EOF
         }
         # End: Taken form uscan 2.21.6
 
-        if (defined $lastversion) {
+        if ($lastversion) {
             if ($lastversion =~ m/^(?:group|checksum|ignore)$/) {
                 $res->{'Version-Schema'} = $lastversion;
             } elsif ($lastversion eq 'debian') {
@@ -190,6 +218,14 @@ EOF
         $res->{'Matching-Pattern'} = $filepattern
           if defined $filepattern and $filepattern ne 'debian';
         $res->{'Update-Script'} = $action if defined $action;
+
+        # Use template if --update-watchfile and if possible
+        if ($config and $config->{update_watchfile}) {
+            foreach my $tmpl (@templates) {
+                $res = $tmpl->[1]->($res) if $res->{Source} =~ $tmpl->[0];
+            }
+        }
+
         # Line was split, storing it now
         $newContent .= $comments . join(
             "\n",

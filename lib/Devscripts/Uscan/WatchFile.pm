@@ -188,7 +188,8 @@ sub BUILD {
         require Devscripts::Uscan::Version4;
         eval {
             $watchFileHandle
-              = Devscripts::Uscan::Version4->new($args->{watchfile});
+              = Devscripts::Uscan::Version4->new($args->{watchfile},
+                $self->config);
         };
         if ($@) {
             uscan_die
