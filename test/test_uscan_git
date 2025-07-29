@@ -32,9 +32,11 @@ export XDG_CONFIG_HOME=""
 #COMMAND="$COMMAND --verbose"
 #COMMAND="$COMMAND --debug"
 
-cleanup(){
+cleanup() {
     rm -rf "$TEMP_PKG_DIR"
 }
+
+trap cleanup EXIT
 
 spawnGitDaemon() {
     [ -n "$TEMP_PKG_DIR" ] || fail "unexpected testsuite error"
@@ -85,13 +87,6 @@ END
         chronic_sh git tag -s -u 72543FAF -m "Version $version" "v$version"
     done)
 }
-
-cleanup () {
-    killGitDaemon
-    rm -rf "$TEMP_PKG_DIR"
-}
-
-trap cleanup EXIT
 
 containsName(){
   echo "$1" | grep -F -q "$2"
