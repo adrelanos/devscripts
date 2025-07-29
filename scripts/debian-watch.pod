@@ -594,7 +594,7 @@ taking the last component of the URL and removing everything after any '?' or
 
 You can use here "B<Filename-Mangle: auto>", this is exactly the same than
 "B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-$1/ >>" for main source or
-"B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-<componentname>-$1/ >>"
+"B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-@COMPONENT@-$1/ >>"
 for components.
 
 =item B<Pgp-Sig-Url-Mangle:> I<< <rules> >>
