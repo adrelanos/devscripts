@@ -7,8 +7,8 @@ use Devscripts::Uscan::Config;
 use IO::String;
 
 my %order = (
-    Template           => 1,
-    Component          => 2,
+    Component          => 1,
+    Template           => 2,
     Source             => 3,
     'Matching-Pattern' => 4,
 );
@@ -23,7 +23,7 @@ my @templates = (
         qr#https://metacpan.org/release/(\S+)# => sub {
             my ($res) = @_;
             $res->{Dist}     = $1;
-            $res->{Template} = 'metacpan';
+            $res->{Template} = 'Metacpan';
             delete $res->{$_} foreach (qw(Source Matching-Pattern));
             return $res;
         }
@@ -32,7 +32,7 @@ my @templates = (
     [
         qr#https://github.com/([^/]+)/([^/]+)/(releases|tags)# => sub {
             my ($res) = @_;
-            $res->{Template} = 'github';
+            $res->{Template} = 'Github';
             $res->{Author}   = $1;
             $res->{Project}  = $2;
             delete $res->{$_}
