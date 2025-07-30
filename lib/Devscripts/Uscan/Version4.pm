@@ -19,8 +19,14 @@ our %RENAMED = ();
 # Template transformers
 my @templates = (
     # Metacpan
+    #
+    # The following URLs are grouped here with regexp-asseble(1):
+    # https://metacpan.org/release/(\w[\w\-\:]*\w)
+    # https://metacpan.org/dist/(\w[\w\-\:]*\w)
+    # https://fastapi.metacpan.org/v1/release/(\w[\w\-\:]*\w)
     [
-        qr#https://metacpan.org/release/(\S+)# => sub {
+qr#https:\/\/(?:fastapi.metacpan.org\/v1\/release|metacpan.org\/(?:release|dist))\/(\w[\w\-\:]*\w)#
+          => sub {
             my ($res) = @_;
             $res->{Dist}     = $1;
             $res->{Template} = 'Metacpan';
