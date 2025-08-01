@@ -389,13 +389,10 @@ sub parse {
         # Boolean line parameter
         #
         # $ regexp-assemble <<EOF
-        # gitmodules
         # decompress
         # repack
         # EOF
-        elsif ($optName eq 'gitmodules') {
-            $self->git->{modules} = ['.'];
-        } elsif ($optName =~ /^(?:decompress|repack)$/) {
+        elsif ($optName =~ /^(?:decompress|repack)$/) {
             $self->setBooleanValue($optName, $optVal);
         }
 
