@@ -420,7 +420,11 @@ sub parse {
         } elsif ($optName =~ /^git(export|mode)$/) {
             $self->git->{$1} = $optVal;
         } elsif ($optName eq 'gitmodules') {
-            $self->git->{modules} = [split /;/, $optVal];
+            if ($optVal eq 'all' or 'yes') {
+                $self->git->{modules} = ['.'];
+            } else {
+                $self->git->{modules} = [split /;/, $optVal];
+            }
         } elsif ($optName eq 'versionmangle') {
             $self->uversionmangle([split /;/, $optVal]);
             $self->dversionmangle([split /;/, $optVal]);
