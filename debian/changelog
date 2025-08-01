@@ -1,3 +1,12 @@
+devscripts (2.25.18) UNRELEASED; urgency=medium
+
+  [ Yadd ]
+  * uscan:
+    - When --update-watchfile, try to use templates
+    - Add libmetacpan-client-perl into suggested packages
+
+ -- Yadd <yadd@debian.org>  Fri, 01 Aug 2025 06:29:10 +0200
+
 devscripts (2.25.17) experimental; urgency=medium
 
   [ наб ]
