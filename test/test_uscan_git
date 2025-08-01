@@ -123,13 +123,19 @@ containsName(){
 PKG=foo
 
 writeDebianWatch() {
-    local watchargs="$1"
+    local watchargs=$(echo "$1" | sed -r 's/, ?/\n/g')
     local gitref=${2:-"refs/tags/v([\\d\\.]+)"}
-    cat <<END > "$TEMP_PKG_DIR/$PKG/debian/watch"
-version=4
-opts="mode=git, $watchargs" \
-file:///$TEMP_PKG_DIR/repo $gitref debian
+    local options=$(cat <<END
+Git-Mode: shallow
+Matching-Pattern: ${gitref}
+Mode: git
+Source: file:///${TEMP_PKG_DIR}/repo
+${watchargs}
 END
+)
+
+options=$(echo "${options}" | sort)
+echo -e "Version: 5\n\n${options}" > "$TEMP_PKG_DIR/$PKG/debian/watch"
 }
 
 makeDebianDir() {
@@ -161,7 +167,7 @@ runTest() {
 }
 
 testGit() {
-    makeDebianDir "gitmode=shallow, pgpmode=none"
+    makeDebianDir "Pgp-Mode: none"
     spawnGitRepo
     runTest
     local tarball=${PKG}_2.0.orig.tar.xz
@@ -172,7 +178,7 @@ testGit() {
 }
 
 testGitHead() {
-    makeDebianDir "pgpmode=none, pretty=0.0+git%cd.%h" "HEAD"
+    makeDebianDir "Pgp-Mode: none, Pretty: 0.0+git%cd.%h" "HEAD"
     spawnGitRepo
     runTest
     local orig=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*\.orig\.tar\.xz$/')
@@ -184,7 +190,7 @@ testGitHead() {
 }
 
 testGitIgnoreExclusions() {
-    makeDebianDir "gitmode=shallow, gitexport=all"
+    makeDebianDir "Git-Export: all"
     spawnGitRepo
     runTest
     assertTrue 'downloaded tarball is incomplete' \
@@ -193,7 +199,7 @@ testGitIgnoreExclusions() {
 }
 
 testGitSignedTag() {
-    makeDebianDir "gitmode=shallow, pgpmode=gittag"
+    makeDebianDir "Pgp-Mode: gittag"
     spawnGitRepo
     runTest
     local tarball=${PKG}_2.0.orig.tar.xz
@@ -204,7 +210,7 @@ testGitSignedTag() {
 }
 
 testGitSignedTagWithDestDir() {
-    makeDebianDir "gitmode=shallow, pgpmode=gittag"
+    makeDebianDir "Pgp-Mode: gittag"
     spawnGitRepo
     local destdir=$TEMP_PKG_DIR/destdir
     mkdir -p $destdir
@@ -217,7 +223,7 @@ testGitSignedTagWithDestDir() {
 }
 
 testGitUncompressed() {
-    makeDebianDir "gitmode=shallow, pgpmode=none"
+    makeDebianDir "Pgp-Mode: none"
     spawnGitRepo
     runTest "--vcs-export-uncompressed"
     local tarball=${PKG}_2.0.orig.tar.xz
@@ -228,7 +234,7 @@ testGitUncompressed() {
 }
 
 testGitUpstream() {
-    makeDebianDir "gitmode=shallow, pgpmode=none"
+    makeDebianDir "Pgp-Mode: none"
     spawnGitRepo
     spawnGitUpstreamRemote
     runTest
@@ -240,7 +246,7 @@ testGitUpstream() {
 }
 
 testGitUpstreamSignedTag() {
-    makeDebianDir "gitmode=shallow, pgpmode=gittag"
+    makeDebianDir "Pgp-Mode: gittag"
     spawnGitRepo
     spawnGitUpstreamRemote
     runTest
@@ -252,7 +258,7 @@ testGitUpstreamSignedTag() {
 }
 
 testGitUpstreamIgnoreExclusions() {
-    makeDebianDir "gitmode=shallow, gitexport=all"
+    makeDebianDir "Git-Export: all"
     spawnGitRepo
     spawnGitUpstreamRemote
     runTest
@@ -264,7 +270,7 @@ testGitUpstreamIgnoreExclusions() {
 MODULE1=subrepo
 
 testGitWithSubmodulesInit() {
-    makeDebianDir "gitmodules=all, pgpmode=none, pretty=0.0+git%cd.%h" "HEAD"
+    makeDebianDir "Git-Modules: all, Pgp-Mode: none, Pretty: 0.0+git%cd.%h" "HEAD"
     spawnGitRepo
     spawnGitDaemon
     spawnGitSubmodule ${MODULE1}
@@ -291,7 +297,7 @@ testGitHeadWithSubmodules() {
 }
 
 testGitHeadWithSubmodulesIgnoreExclusions() {
-    writeDebianWatch "gitexport=all, gitmodules=all, pgpmode=none, pretty=0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "Git-Export: all, Git-Modules: all, Pgp-Mode: none, Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     local orig_xz=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
     local upstream_xz=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
@@ -313,7 +319,7 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
 }
 
 testGitTagWithSubmodules() {
-    writeDebianWatch "gitmodules=all"
+    writeDebianWatch "Git-Modules: all"
     local version="3.0"
     local tarball="${PKG}_${version}.orig.tar.xz"
     runTest
@@ -336,7 +342,7 @@ testGitTagWithSubmodules() {
 }
 
 testGitTagWithSubmodulesIgnoreExclusions() {
-    writeDebianWatch "gitexport=all, gitmodules=all"
+    writeDebianWatch "Git-Export: all, Git-Modules: all"
     runTest
     local version="3.0"
     local tarball="${PKG}_${version}.orig.tar.xz"
