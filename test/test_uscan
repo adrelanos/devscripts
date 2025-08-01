@@ -55,11 +55,6 @@ tearDown(){
 
 trap tearDown EXIT
 
-containsName(){
-  echo "$1" | grep -qF "$2"
-  echo $?
-}
-
 validXML(){
   echo "$1" | perl -ne 's/<[^\/].*?>.*?<\/.*>//g;$open++ if/<[^\/].*?>/;$open-- if/<\/.*>/;if(!$open and /^\s+\w/){$false++}}{exit ($false || $open) ? 1 : 0'
   echo $?

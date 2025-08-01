@@ -55,11 +55,6 @@ tearDown(){
 
 trap tearDown EXIT
 
-containsName(){
-  echo "$1" | grep -qF "$2"
-  echo $?
-}
-
 makeWatch4() {
     cat <<END > "$TEMP_PKG_DIR"/$PKG/debian/watch
 version=4

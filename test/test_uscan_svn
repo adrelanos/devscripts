@@ -73,11 +73,6 @@ END
 
 trap cleanup EXIT
 
-containsName(){
-  echo "$1" | grep -F -q "$2"
-  echo $?
-}
-
 # shellcheck source=shunit2-helper-functions.sh
 . "${0%/*}/shunit2-helper-functions.sh"
 
