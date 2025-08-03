@@ -223,7 +223,8 @@ sub download ($$$$$$$$) {
             # clone main repository
             if ($self->gitrepo_state == 0) {
                 my @opts = ();
-                push(@opts, '--bare') if not $optref->git->{modules};
+                push(@opts, '--quiet') if not $verbose;
+                push(@opts, '--bare')  if not $optref->git->{modules};
 
                 if ($optref->git->{mode} eq 'shallow') {
                     my $tag = $gitref;
@@ -238,7 +239,9 @@ sub download ($$$$$$$$) {
             }
             # clone submodules
             if ($optref->git->{modules}) {
-                my @opts = qw/update --init --recursive/;
+                my @opts = ();
+                push(@opts, '--quiet') if not $verbose;
+                push(@opts, qw/update --init --recursive/);
                 push(@opts, '--depth=1') if $self->gitrepo_state == 1;
                 push(@opts, '--');
                 foreach my $m (@{ $optref->git->{modules} }) {
@@ -307,8 +310,7 @@ sub download ($$$$$$$$) {
                   "--output=$abs_dst/\$sha1.tar HEAD",
                   "&& tar -Af $abs_dst/$pkg-$ver.tar $abs_dst/\$sha1.tar",
                   "&& rm $abs_dst/\$sha1.tar";
-                uscan_exec_no_fail('git', 'submodule', '--quiet', 'foreach',
-                    $cmd) == 0
+                uscan_exec_no_fail('git', 'submodule', 'foreach', $cmd) == 0
                   or $clean_and_die->("git archive (submodules) failed");
             }
 
