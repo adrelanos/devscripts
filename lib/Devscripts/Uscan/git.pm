@@ -20,7 +20,8 @@ sub git_search {
         my @args   = ();
         my $curdir = cwd();
 
-        push(@args, '--bare') if not $self->git->{modules};
+        push(@args, '--quiet') if not $verbose;
+        push(@args, '--bare')  if not $self->git->{modules};
 
         if ($self->pretty eq 'describe') {
             $self->git->{mode} = 'full';
