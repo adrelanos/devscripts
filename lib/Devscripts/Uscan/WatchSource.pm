@@ -342,7 +342,9 @@ sub BUILD {
 
 sub parse {
     my ($self) = @_;
-    uscan_debug "parse options: << ==EOF==\n $self->{watchSource}->{_raw}";
+    uscan_debug "parse options: << ==EOF==\n"
+      . $self->{watchSource}->{_raw}
+      . "==EOF==\n";
 
     # Need to clear remembered redirection URLs so we don't try to build URLs
     # from previous watch files or watch lines
@@ -454,7 +456,9 @@ sub parse {
         }
     }
 
-    uscan_extra_debug "watchSource: << ==EOF==\n$self->{watchSource}->{_raw}";
+    uscan_extra_debug "watchSource: << ==EOF==\n"
+      . $self->{watchSource}->{_raw}
+      . "==EOF==\n";
 
     # 4 parameter watch line
     ($base, $filepattern, $lastversion, $action) = (
