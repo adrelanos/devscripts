@@ -1306,6 +1306,10 @@ if ((
                 and $vendor eq 'Ubuntu'
                 and not $start =~ /build/
                 and not $start =~ /ubuntu/) {
+                if ($end =~ /ubuntu$/) {
+                    # Separate ubuntu-native rebuild to ubuntu.build1
+                    $end .= ".";
+                }
                 $end .= "build1";
             } elsif ($opt_R
                 and $vendor eq 'Tanglu'
@@ -1337,12 +1341,29 @@ if ((
                     and $start !~ /(ubuntu|~ppa)(\d+\.)*$/
                     and not $opt_U) {
 
-                    if ($start =~ /build/) {
-                        # Drop buildX suffix in favor of ubuntu1
-                        $start =~ s/build//;
-                        $end = "";
+                    if ($start =~ /(.*?)(ubuntu)?(\.?build)/) {
+                       # Drop 'buildX' suffix in favor of 'ubuntu' or 'ubuntu1'
+                        $start = $1;
+                        $end   = $2 || '';
                     }
-                    $end .= "ubuntu1";
+
+                    # ubuntu-native package with form "${version}ubuntu"
+                    if (    $end =~ '^ubuntu'
+                        and $start =~ /(.*?)(\d+)$/i) {
+                        if ($VERSION =~ /-/) {
+                           # version contains -, so not a not a native package.
+                            fatal
+"Version $(VERSION) suffix indicates native Ubuntu package, "
+                              . "but the included '-' suggests the contrary. "
+                              . "Perhaps you're missing a digit behind 'ubuntu'?";
+                        }
+                        my $versionhead = $1;
+                        my $versiontail = $2;
+                        $versiontail++;
+                        $start = "$versionhead$versiontail";
+                    } else {
+                        $end .= "ubuntu1";
+                    }
                 } elsif (($opt_i or $opt_s)
                     and $vendor eq 'Tanglu'
                     and $start !~ /(tanglu)(\d+\.)*$/
