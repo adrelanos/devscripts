@@ -89,8 +89,6 @@ scripts/dscextract
 scripts/dscverify
 scripts/edit-patch
 scripts/getbuildlog
-scripts/git-deborig
-scripts/git-deborig.1
 scripts/grep-excuses
 scripts/hardening-check
 scripts/hardening-check.1

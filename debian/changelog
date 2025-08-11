@@ -5,6 +5,14 @@ devscripts (2.25.18) UNRELEASED; urgency=medium
     - When --update-watchfile, try to use templates
     - Add libmetacpan-client-perl into suggested packages
 
+  [ Sean Whitton ]
+  * Delete git-deborig.
+    Script is moving to the git-debpush package.  See #1105759.
+    - Drop deps and recs on libgit-wrapper-perl, liblist-compare-perl,
+      libtry-tiny-perl.
+  * Add Recommends on git-debpush.
+  * README.md: debrebuild requires libstring-shellquote-perl.
+
  -- Yadd <yadd@debian.org>  Fri, 01 Aug 2025 06:29:10 +0200
 
 devscripts (2.25.17) experimental; urgency=medium
