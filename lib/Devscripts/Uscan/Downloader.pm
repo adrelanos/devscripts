@@ -130,7 +130,7 @@ sub download ($$$$$$$$) {
     } else {    # $mode eq 'svn' or $mode eq 'git'
         my $destdir = $self->destdir;
         my $curdir  = cwd();
-        $fname =~ m%(.*)/$pkg-([^_/]*)\.tar(?:\.(gz|xz|bz2|lzma|zstd?))?%;
+        $fname =~ m%(.*)/\Q$pkg\E-([^_/]*)\.tar(?:\.(gz|xz|bz2|lzma|zstd?))?%;
         my $dst     = $1;
         my $abs_dst = abs_path($dst);
         my $ver     = $2;
