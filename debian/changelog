@@ -13,7 +13,10 @@ devscripts (2.25.18) UNRELEASED; urgency=medium
   * Add Recommends on git-debpush.
   * README.md: debrebuild requires libstring-shellquote-perl.
 
- -- Yadd <yadd@debian.org>  Fri, 01 Aug 2025 06:29:10 +0200
+  [ Bas Couwenberg ]
+  * debchange: trixie is now stable, forky is testing.
+
+ -- Bas Couwenberg <sebastic@debian.org>  Tue, 12 Aug 2025 08:29:49 +0200
 
 devscripts (2.25.17) experimental; urgency=medium
 
