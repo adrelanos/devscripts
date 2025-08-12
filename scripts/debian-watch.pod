@@ -362,21 +362,21 @@ B<none> are reported as errors.
 
 Set the upstream version string to an arbitrary format as an optional B<opts>
 argument when the I<matching-pattern> is B<HEAD> or B<heads/>I<branch> for
-B<git> mode.  For the exact syntax, see the B<git-log> manpage under B<tformat>.
-The default is B<pretty=0.0~git%cd.%h>.  No B<Uversion-Mangle> rules is
-applicable for this case.
+B<git> mode. For the exact syntax, see the B<git-log> manpage under B<tformat>.
+The default is B<Pretty: 0.0~git%cd.%h>. No version mangling rule is necessary
+for this case.
 
-When B<pretty=describe> is used, the upstream version string is the output of
+When B<Pretty: describe> is used, the upstream version string is the output of
 the "B<git describe --tags | sed s/-/./g>" command instead. For example, if the
 commit is the B<5>-th after the last tag B<v2.17.12> and its short hash is
-B<ged992511>, then the string is B<v2.17.12.5.ged992511> .  For this case, it is
-good idea to add B<Uversion-Mangle=s/^/0.0~/> or B<Uversion-Mangle=s/^v//> to make
-the upstream version string compatible with Debian.  Please note that in order
-for B<pretty=describe> to function well, upstream need to avoid tagging with
-random alphabetic tags.
+B<ged992511>, then the string is B<v2.17.12.5.ged992511>. For this case, it is
+recommended to add B<Filename-Mangle: s/^(@PACKAGE@)-/$1-0.0~/> or
+B<Filename-Mangle: s/^(@PACKAGE@-)v/$1/> to make the upstream version string
+suitable for Debian. Please note that in order for B<Pretty: describe> to
+function well, upstream need to avoid tagging with random alphabetic tags.
 
-The B<pretty=describe> forces to set B<Git-Mode=full> to make a full local clone
-of the repository automatically.
+Using B<Pretty: describe> also sets B<Git-Mode: full> to make a full local
+clone of the repository automatically.
 
 =item B<Date:> I<< <rule> >>
 
@@ -1519,7 +1519,8 @@ automatically generated version string.
   Mode: svn
 
 By default, B<uscan> generates the new upstream version by appending the
-revision number to "0.0~svn". This can later be changed using B<Uversion-Mangle>.
+revision number to "0.0~svn". This can later be changed using
+B<Filename-Mangle>.
 
 =head2 Fossil
 

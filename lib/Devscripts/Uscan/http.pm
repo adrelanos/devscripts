@@ -124,14 +124,15 @@ sub http_search {
         }
         uscan_verbose $msg;
     }
-    my ($newversion, $newfile);
+    my ($mangled_newversion, $newversion, $newfile);
     if (defined $self->shared->{download_version}
         and not $self->versionmode eq 'ignore') {
 
         # extract ones which has $match in the above loop defined
         my @vhrefs = grep { $$_[3] } @hrefs;
         if (@vhrefs) {
-            (undef, $newversion, $newfile, undef) = @{ $vhrefs[0] };
+            (undef, $mangled_newversion, $newfile, undef, $newversion)
+              = @{ $vhrefs[0] };
         } else {
             uscan_warn
 "In $self->{watchfile} no matching hrefs for version $self->{shared}->{download_version}"
@@ -140,7 +141,8 @@ sub http_search {
         }
     } else {
         if (@hrefs) {
-            (undef, $newversion, $newfile, undef) = @{ $hrefs[0] };
+            (undef, $mangled_newversion, $newfile, undef, $newversion)
+              = @{ $hrefs[0] };
         } else {
             uscan_warn
               "In $self->{watchfile} no matching files for watch source\n  "
@@ -148,7 +150,7 @@ sub http_search {
             return undef;
         }
     }
-    return ($newversion, $newfile);
+    return ($mangled_newversion, $newversion, $newfile);
 }
 
 #######################################################################
@@ -463,13 +465,13 @@ sub parse_href {
     my ($self, $href, $_pattern, $match, $mangle) = @_;
     $mangle //= 'uversionmangle';
 
-    my $mangled_version;
+    my ($mangled_version, $version);
     if ($self->watch_version == 2) {
 
         # watch_version 2 only recognised one group; the code
         # below will break version 2 watch files with a construction
         # such as file-([\d\.]+(-\d+)?) (bug #327258)
-        $mangled_version
+        $version = $mangled_version
           = ref $match eq 'ARRAY'
           ? $match->[0]
           : $match;
@@ -485,6 +487,7 @@ sub parse_href {
                 map { $_ if defined($_) }
                   ref $match eq 'ARRAY' ? @$match : $href =~ m&^$_pattern$&);
         }
+        $version = $mangled_version;
 
         if (
             mangle(
@@ -497,12 +500,12 @@ sub parse_href {
     }
     $match = '';
     if (defined $self->shared->{download_version}) {
-        if ($mangled_version eq $self->shared->{download_version}) {
+        if ($version eq $self->shared->{download_version}) {
             $match = "matched with the download version";
         }
     }
     my $priority = $mangled_version . '-' . get_priority($href);
-    return [$priority, $mangled_version, $href, $match];
+    return [$priority, $mangled_version, $href, $match, $version];
 }
 
 1;

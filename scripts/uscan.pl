@@ -132,8 +132,8 @@ This also changes the default to B<--no-download> and B<--skip-signature>.
 
 =head1 FORMAT OF THE WATCH FILE
 
-The current debian/watch format is describe in L<debian-watch(5)> manpage. Old
-formats I<(version 1 to 4)> are described in L<debian-watch-4(5)> manpage.
+The current debian/watch format is described in L<debian-watch(5)> manpage.
+Old formats I<(version 1 to 4)> are described in L<debian-watch-4(5)> manpage.
 
 =head1 COPYRIGHT FILE EXAMPLES
 

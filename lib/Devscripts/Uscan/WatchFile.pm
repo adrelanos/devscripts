@@ -359,14 +359,15 @@ sub process_group {
     foreach my $line (@{ $self->watchSources }) {
         next unless $line->type and $line->type eq 'checksum';
         $newChecksum
-          = $self->sum($newChecksum, $line->search_result->{newversion});
-        push @ck_versions, $line->search_result->{newversion};
+          = $self->sum($newChecksum,
+            $line->search_result->{mangled_newversion});
+        push @ck_versions, $line->search_result->{mangled_newversion};
     }
     foreach my $line (@{ $self->watchSources }) {
         next unless ($line->type and $line->type eq 'checksum');
         $line->parse_result->{mangled_lastversion} = $checksum;
-        my $tmp = $line->search_result->{newversion};
-        $line->search_result->{newversion} = $newChecksum;
+        my $tmp = $line->search_result->{mangled_newversion};
+        $line->search_result->{mangled_newversion} = $newChecksum;
         unless ($line->ctype) {
             if ($line->cmp_versions) {
                 $self->{status} += $line->status;
@@ -375,7 +376,7 @@ sub process_group {
             $download = $line->shared->{download}
               if $line->shared->{download} > $download;
         }
-        $line->search_result->{newversion} = $tmp;
+        $line->search_result->{mangled_newversion} = $tmp;
         if ($line->component) {
             pop @{ $dehs_tags->{'component-upstream-version'} };
             push @{ $dehs_tags->{'component-upstream-version'} }, $tmp;

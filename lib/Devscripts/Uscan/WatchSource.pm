@@ -711,21 +711,12 @@ sub parse {
     if ($self->versionmode eq 'ignore' and $self->config->download_version) {
         uscan_verbose 'Ignore --download_version for component with "ignore"';
     } elsif ($self->config->download_version) {
-        my $mangled_downloadversion = $self->config->download_version;
-        if (
-            mangle(
-                $watchfile,                  'uversionmangle:',
-                \@{ $self->uversionmangle }, \$mangled_downloadversion
-            )
-        ) {
-            return $self->status(1);
-        }
-        $self->shared->{download_version} = $mangled_downloadversion;
+        $self->shared->{download_version} = $self->config->download_version;
         $self->shared->{download}         = 2
           if $self->shared->{download} == 1;    # Change default 1 -> 2
         $self->badversion(1);
         uscan_verbose "Download the --download-version specified version: "
-          . "(uversionmangled): $self->{shared}->{download_version}";
+          . "$self->{shared}->{download_version}";
     } elsif ($self->config->download_debversion) {
         $self->shared->{download_version} = $mangled_lastversion;
         $self->shared->{download}         = 2
@@ -879,8 +870,9 @@ It populates B<$self-E<gt>search_result> hash ref with the following keys:
 
 =over
 
-=item B<newversion>: URL/tag pointing to the file to be downloaded
-=item B<newfile>: version number to be used for the downloaded file
+=item B<mangled_newversion>: mangled version number for comparisons
+=item B<newversion>: version number to be used for the downloaded file
+=item B<newfile>: URL/tag pointing to the file to be downloaded
 
 =back
 
@@ -889,19 +881,22 @@ It populates B<$self-E<gt>search_result> hash ref with the following keys:
 sub search {
     my ($self) = @_;
     uscan_debug "line: search()";
-    my ($newversion, $newfile) = $self->_do('search');
-    unless ($newversion and $newfile) {
+    my ($mangled_newversion, $newversion, $newfile) = $self->_do('search');
+    unless ($mangled_newversion and $newversion and $newfile) {
         return $self->status(1);
     }
     $self->status and return $self->status;
-    uscan_verbose "Looking at \$base = $self->{parse_result}->{base} with\n"
-      . "    \$filepattern = $self->{parse_result}->{filepattern} found\n"
-      . "    \$newfile     = $newfile\n"
-      . "    \$newversion  = $newversion\n"
-      . "    \$lastversion = $self->{parse_result}->{mangled_lastversion}";
+    uscan_verbose
+      "Looking at \$base        = $self->{parse_result}->{base} with\n"
+      . "    \$filepattern        = $self->{parse_result}->{filepattern} found\n"
+      . "    \$newfile            = $newfile\n"
+      . "    \$mangled_newversion = $mangled_newversion\n"
+      . "    \$newversion         = $newversion\n"
+      . "    \$lastversion        = $self->{parse_result}->{mangled_lastversion}";
     $self->search_result({
-        newversion => $newversion,
-        newfile    => $newfile,
+        mangled_newversion => $mangled_newversion,
+        newversion         => $newversion,
+        newfile            => $newfile,
     });
 
     # The original version of the code didn't use (...) in the watch
@@ -912,8 +907,8 @@ sub search {
     if ($self->style eq 'old') {
 
         # Old-style heuristics
-        if ($newversion =~ /^\D*(\d+\.(?:\d+\.)*\d+)\D*$/) {
-            $self->search_result->{newversion} = $1;
+        if ($mangled_newversion =~ /^\D*(\d+\.(?:\d+\.)*\d+)\D*$/) {
+            $self->search_result->{mangled_newversion} = $1;
         } else {
             uscan_warn <<"EOF";
 $progname warning: In $self->{watchfile}, couldn\'t determine a
@@ -1031,7 +1026,7 @@ sub cmp_versions {
     my $mangled_ver
       = Dpkg::Version->new("1:${mangled_lastversion}-0", check => 0);
     my $upstream_ver
-      = Dpkg::Version->new("1:$self->{search_result}->{newversion}-0",
+      = Dpkg::Version->new("1:$self->{search_result}->{mangled_newversion}-0",
         check => 0);
     my $compver;
     if ($mangled_ver == $upstream_ver) {
@@ -1055,7 +1050,7 @@ sub cmp_versions {
         if ($compver eq 'newer') {
             uscan_msg "Newest version of $name on remote site is "
               . "$self->{search_result}->{newversion}, "
-              . "local version is $self->{parse_result}->{mangled_lastversion}\n"
+              . "local version is $self->{parse_result}->{lastversion}\n"
               . (
                 $mangled_lastversion eq $self->parse_result->{lastversion}
                 ? ""
@@ -1071,7 +1066,7 @@ sub cmp_versions {
         } elsif ($compver eq 'same') {
             uscan_verbose "Newest version of $name on remote site is "
               . $self->search_result->{newversion}
-              . ", local version is $self->{parse_result}->{mangled_lastversion}\n"
+              . ", local version is $self->{parse_result}->{lastversion}\n"
               . (
                 $mangled_lastversion eq $self->parse_result->{lastversion}
                 ? ""
@@ -1092,7 +1087,7 @@ sub cmp_versions {
         } else {    # $compver eq 'old'
             uscan_verbose "Newest version of $name on remote site is "
               . $self->search_result->{newversion}
-              . ", local version is $self->{parse_result}->{mangled_lastversion}\n"
+              . ", local version is $self->{parse_result}->{lastversion}\n"
               . (
                 $mangled_lastversion eq $self->parse_result->{lastversion}
                 ? ""
@@ -1466,7 +1461,7 @@ sub download_file_and_sig {
         uscan_warn "strange ... unknown pgpmode = $self->{pgpmode}";
         return $self->status(1);
     }
-    my $mangled_newversion = $self->search_result->{newversion};
+    my $mangled_newversion = $self->search_result->{mangled_newversion};
     if (
         mangle(
             $self->watchfile,            'oversionmangle:',

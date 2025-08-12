@@ -14,7 +14,7 @@ use Moo::Role;
 ######################################################
 sub git_search {
     my ($self) = @_;
-    my ($newfile, $newversion);
+    my ($newfile, $newversion, $mangled_newversion);
     if ($self->versionless) {
         $newfile = $self->parse_result->{filepattern}; # HEAD or heads/<branch>
         my @args   = ();
@@ -58,10 +58,11 @@ sub git_search {
             );
             $newversion =~ s/-/./g;
             chomp($newversion);
+            $mangled_newversion = $newversion;
             if (
                 mangle(
                     $self->watchfile,            'uversionmangle:',
-                    \@{ $self->uversionmangle }, \$newversion
+                    \@{ $self->uversionmangle }, \$mangled_newversion
                 )
             ) {
                 return undef;
@@ -83,6 +84,7 @@ sub git_search {
             );
             $ENV{TZ} = $tmp;
             chomp($newversion);
+            $mangled_newversion = $newversion;
         }
         chdir "$curdir";
     }
@@ -116,11 +118,11 @@ sub git_search {
                 @args = ('show-ref');
             }
         }
-        ($newversion, $newfile)
+        ($mangled_newversion, $newversion, $newfile)
           = get_refs($self, ['git', @args], qr/^\S+\s+([^\^\{\}]+)$/, 'git');
         return undef if !defined $newversion;
     }
-    return ($newversion, $newfile);
+    return ($mangled_newversion, $newversion, $newfile);
 }
 
 sub git_upstream_url {
