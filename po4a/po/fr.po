@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
 "POT-Creation-Date: 2025-08-13 17:38+0200\n"
-"PO-Revision-Date: 2025-08-13 18:20+0200\n"
+"PO-Revision-Date: 2025-08-13 18:58+0200\n"
 "Last-Translator: Julien Plissonneau Duquène <sre4ever@free.fr>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "Language: fr\n"
@@ -8284,17 +8284,17 @@ msgstr "Le format de la version 4 actuelle de F<debian/watch> peut être résum
 #. type: =item
 #: ../scripts/debian-watch.pod:17
 msgid "* File is written using rfc822-style, like other debian files."
-msgstr ""
+msgstr "* Le fichier est écrit en suivant la RFC-822, comme les autres fichiers Debian."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:19
 msgid "* Key names are case-insensitive"
-msgstr ""
+msgstr "* Les noms de clefs son insensibles à la casse"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:21
 msgid "* Key names hyphens are ignored. Then B<Matching-Pattern> is equivalent to B<Matchingpattern>"
-msgstr ""
+msgstr "* Les tirest des soms de clefs sont ignorés. Ainsi B<Matching-Pattern> est équivalent à B<Matchingpattern>"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:24 ../scripts/debian-watch-4.pod:21
@@ -8605,12 +8605,12 @@ msgstr "Les options suivantes sont disponibles :"
 #. type: =item
 #: ../scripts/debian-watch.pod:165
 msgid "* B<previous>: used when previous source contains B<Pgp-Mode> I<(see L<GPGE<sol>PGP options>)>."
-msgstr ""
+msgstr "* B<previous>: utilisé lorsque la source précédente contient B<Pgp-Mode> I<(voir L<Options GPGE<sol>PGP>)>."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:167
 msgid "* B<group>: Debian version is then built with all sources declared as \"B<Version-Schema: group>\" I<(see L<Grouped package>)>."
-msgstr ""
+msgstr "* B<group>: la version de Debian est alors construite avec toutes les sources déclarées comme \"B<Version-Schema: group>\" I<(voir L<Paquet groupé>)>."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:170
@@ -8618,6 +8618,8 @@ msgid ""
 "* B<checksum>: see L<Grouped package>. When \"B<Version-Schema: checksum>\" is declared in global paragraph, it is applied to all source except the first one "
 "which is declared as \"group\"."
 msgstr ""
+"* B<checksum>: voir L<Paquet groupé>. Lorsque \"B<Version-Schema: checksum>\" est déclaré dans le premier paragraphe, il est appliqué à toutes les sources "
+"excepté la première qui est déclarée comme \"group\"."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:176
@@ -8625,6 +8627,9 @@ msgid ""
 "* B<Version-Separator> I<< <separator> >>: string used to assemble component versions when B<Version-Schema> is set to \"group\" or \"checksum\".  The default "
 "value is \"B<+~>\". This parameter must be in the first paragraph I<(just after \"Version\")>, else it will be ignored."
 msgstr ""
+"* B<Version-Separator> I<< <separateur> >>: chaîne de caractères utilisée pour assembler les versions des composants lorsque B<Version-Schema> est mis à "
+"\"group\" ou \"checksum\". La valeur par défaut est \"B<+~>\". Ce paramètre doit être indiqué dans le premier paragraphe I<(juste après \"Version\")>, sinon "
+"il est ignoré."
 
 #. type: =head2
 #: ../scripts/debian-watch.pod:183
@@ -8685,12 +8690,12 @@ msgstr "B<Version-Constraint:> I<< <type> >>"
 #. type: textblock
 #: ../scripts/debian-watch.pod:206
 msgid "Add a constraint when downloading the component. Only one value is accepted for now:"
-msgstr ""
+msgstr "Ajoute une contrainte lorsque le composant est téléchargé. Une seule valeur est acceptée pour l'instant :"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:210
 msgid "* B<same>, version must be identic as main source version"
-msgstr ""
+msgstr "* B<same>, la version doit être identique à celle de la source principale"
 
 #. type: =head2
 #: ../scripts/debian-watch.pod:216
@@ -9346,7 +9351,7 @@ msgstr "Configurer la chaîne user-agent utilisée pour contacter le serveur HTT
 #. type: =head2
 #: ../scripts/debian-watch.pod:524
 msgid "Filename and version manipulations"
-msgstr ""
+msgstr "Manipulations des noms de fichiers et versions"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:528
@@ -9442,7 +9447,7 @@ msgstr "B<Version-Mangle:> I<< <règles> >>"
 #. type: textblock
 #: ../scripts/debian-watch.pod:566
 msgid "Syntactic shorthand for:"
-msgstr ""
+msgstr "Raccourci syntaxique équivalent à :"
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:568
@@ -9516,6 +9521,8 @@ msgid ""
 "You can use here \"B<Filename-Mangle: auto>\", this is exactly the same than \"B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-$1/ >>\" for "
 "main source or \"B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-@COMPONENT@-$1/ >>\" for components."
 msgstr ""
+"Il est possible d'utiliser  \"B<Filename-Mangle: auto>\" ici, ce qui est équivalent à \"B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-$1/ "
+">>\" pour la source principale et \"B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-@COMPONENT@-$1/ >>\" pour les composants."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:600
@@ -11141,6 +11148,9 @@ msgid ""
 "  Version-Schema: group\n"
 "\n"
 msgstr ""
+"  Version: 5\n"
+"  Version-Schema: group\n"
+"\n"
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:1356 ../scripts/debian-watch.pod:1384
@@ -11198,6 +11208,11 @@ msgid ""
 "  Searchmode: plain\n"
 "\n"
 msgstr ""
+"  Component: requireoptional\n"
+"  Source: https://registry.npmjs.org/require_optional\n"
+"  Matching-Pattern: https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  Searchmode: plain\n"
+"\n"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:1375 ../scripts/debian-watch-4.pod:1266
@@ -11221,6 +11236,9 @@ msgid ""
 "  Version-Schema: checksum\n"
 "\n"
 msgstr ""
+"  Version: 5\n"
+"  Version-Schema: checksum\n"
+"\n"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:1403 ../scripts/debian-watch-4.pod:1286
@@ -11356,6 +11374,10 @@ msgid ""
 "  Mode: git\n"
 "\n"
 msgstr ""
+"  Source: https://github.com/Debian/dh-make-golang\n"
+"  Matching-Pattern: HEAD\n"
+"  Mode: git\n"
+"\n"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:1461 ../scripts/debian-watch-4.pod:1341
@@ -11404,6 +11426,12 @@ msgid ""
 "  Mode: git\n"
 "\n"
 msgstr ""
+"  Source: https://github.com/namespace/project\n"
+"  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  Git-Mode: shallow\n"
+"  Git-Modules: all\n"
+"  Mode: git\n"
+"\n"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:1486
@@ -11424,6 +11452,12 @@ msgid ""
 "  Mode: git\n"
 "\n"
 msgstr ""
+"  Source: https://github.com/namespace/project\n"
+"  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  Git-Mode: shallow\n"
+"  Git-Modules: m4;doc/common\n"
+"  Mode: git\n"
+"\n"
 
 #. type: =head2
 #: ../scripts/debian-watch.pod:1497 ../scripts/debian-watch-4.pod:1369
