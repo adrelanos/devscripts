@@ -15,8 +15,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
-"POT-Creation-Date: 2025-08-13 19:29+0200\n"
-"PO-Revision-Date: 2025-08-13 19:32+0200\n"
+"POT-Creation-Date: 2025-08-13 20:39+0200\n"
+"PO-Revision-Date: 2025-08-13 20:48+0200\n"
 "Last-Translator: Julien Plissonneau Duquène <sre4ever@free.fr>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "Language: fr\n"
@@ -380,7 +380,7 @@ msgstr ""
 #: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4331 ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:110
 #: ../scripts/deb2apptainer.1:136 ../scripts/deb2docker.1:106 ../scripts/debc.1:125 ../scripts/debchange.1:486 ../scripts/debcheckout.pl:231
 #: ../scripts/debclean.1:110 ../scripts/debcommit.pl:972 ../scripts/debdiff.1:251 ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
-#: ../scripts/debian-watch.pod:1539 ../scripts/debian-watch-4.pod:1409 ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132 ../scripts/deb-reversion.dbk:247
+#: ../scripts/debian-watch.pod:1538 ../scripts/debian-watch-4.pod:1409 ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132 ../scripts/deb-reversion.dbk:247
 #: ../scripts/deb-why-removed.pl:247 ../scripts/debrsign.1:66 ../scripts/debsign.1:132 ../scripts/debsnap.1:138 ../scripts/debuild.1:447
 #: ../scripts/dep3changelog.1:28 ../scripts/dep-14-convert-git-branch-names.1:48 ../scripts/dget.pl:763 ../scripts/diff2patches.1:45
 #: ../scripts/dpkg-depcheck.1:118 ../scripts/dpkg-genbuilddeps.1:30 ../scripts/dscverify.1:81 ../scripts/grep-excuses.1:61 ../scripts/hardening-check.pl:704
@@ -415,7 +415,7 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:115 ../scripts/archpath.1:54 ../scripts/build-rdeps.pl:743 ../scripts/checkbashisms.1:74 ../scripts/cowpoke.1:385
 #: ../scripts/dcmd.1:113 ../scripts/dd-list.1:107 ../scripts/debc.1:129 ../scripts/debchange.1:493 ../scripts/debcheckout.pl:236 ../scripts/debclean.1:113
-#: ../scripts/debcommit.pl:968 ../scripts/debdiff.1:259 ../scripts/debi.1:133 ../scripts/debian-watch.pod:1544 ../scripts/debian-watch-4.pod:1413
+#: ../scripts/debcommit.pl:968 ../scripts/debdiff.1:259 ../scripts/debi.1:133 ../scripts/debian-watch.pod:1543 ../scripts/debian-watch-4.pod:1413
 #: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136 ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70 ../scripts/debsign.1:143
 #: ../scripts/debuild.1:459 ../scripts/dep3changelog.1:26 ../scripts/dget.pl:755 ../scripts/diff2patches.1:48 ../scripts/dpkg-genbuilddeps.1:36
 #: ../scripts/dscextract.1:32 ../scripts/dscverify.1:85 ../scripts/getbuildlog.1:41 ../scripts/grep-excuses.1:63 ../scripts/hardening-check.pl:692
@@ -8264,10 +8264,8 @@ msgstr "debian/watch version 5 - Spécifications du format de debian/watch."
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:9
-#, fuzzy
-#| msgid "The current version 4 format of F<debian/watch> can be summarized as follows:"
 msgid "This document describe current version format of F<debian/watch> I<(version 5)>."
-msgstr "Le format de la version 4 actuelle de F<debian/watch> peut être résumé comme suit :"
+msgstr "Ce document décrit la version actuelle du format de F<debian/watch> I<(version 5)>."
 
 #. type: =head1
 #: ../scripts/debian-watch.pod:11
@@ -8276,10 +8274,8 @@ msgstr "FORMAT DU FICHIER DE VEILLE, VERSION 5"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:13
-#, fuzzy
-#| msgid "The current version 4 format of F<debian/watch> can be summarized as follows:"
 msgid "The version 5 format of F<debian/watch> can be summarized as follows:"
-msgstr "Le format de la version 4 actuelle de F<debian/watch> peut être résumé comme suit :"
+msgstr "Le format de la version 5 de F<debian/watch> peut être résumé comme suit :"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:17
@@ -8392,10 +8388,8 @@ msgstr "B<@ANY_VERSION@>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:85
-#, fuzzy
-#| msgid "This is substituted by the legal upstream version regex (capturing)."
-msgid "This is substituted by the legal upstream version regex I<(capturing)>."
-msgstr "Cette chaîne est remplacée par l’expression rationnelle de la version amont légale (capture)."
+msgid "This is substituted by the generic upstream version regex I<(capturing)>."
+msgstr "Cette chaîne est remplacée par l’expression rationnelle de la version amont légale I<(capture)>."
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:87 ../scripts/debian-watch-4.pod:167
@@ -8414,10 +8408,8 @@ msgstr "B<@SEMANTIC_VERSION@>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:91
-#, fuzzy
-#| msgid "This is substituted by the legal upstream version regex (capturing)."
 msgid "This is substituted by the regex given by L<https://semver.org> I<(capturing)>."
-msgstr "Cette chaîne est remplacée par l’expression rationnelle de la version amont légale (capture)."
+msgstr "Cette chaîne est remplacée par l’expression rationnelle donnée par L<https://semver.org> (capture)."
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:93
@@ -8480,10 +8472,8 @@ msgstr "B<@ARCHIVE_EXT@>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:119
-#, fuzzy
-#| msgid "This is substituted by the typical archive file extension regex (non-capturing)."
 msgid "This is substituted by the typical archive file extension regex I<(non-capturing)>."
-msgstr "Cette chaîne est remplacée par l’expression rationnelle de l’extension habituelle de fichier d’archive (sans capture)."
+msgstr "Cette chaîne est remplacée par l’expression rationnelle de l’extension habituelle de fichier d’archive I<(sans capture)>."
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:121 ../scripts/debian-watch-4.pod:173
@@ -8502,10 +8492,8 @@ msgstr "B<@SIGNATURE_EXT@>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:125
-#, fuzzy
-#| msgid "This is substituted by the typical signature file extension regex (non-capturing)."
 msgid "This is substituted by the typical signature file extension regex I<(non-capturing)>."
-msgstr "Cette chaîne est remplacée par l’expression rationnelle de l’extension habituelle de fichier de signature (sans capture)."
+msgstr "Cette chaîne est remplacée par l’expression rationnelle de l’extension habituelle de fichier I<(sans capture)>."
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:127
@@ -8524,10 +8512,8 @@ msgstr "B<@DEB_EXT@>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:131
-#, fuzzy
-#| msgid "This is substituted by the typical Debian extension regexp (capturing)."
 msgid "This is substituted by the typical Debian extension regexp I<(capturing)>."
-msgstr "Cette chaîne est remplacée par l’expression rationnelle de habituelle de Debian (sans capture)."
+msgstr "Cette chaîne est remplacée par l’expression rationnelle de habituelle de Debian I<(capture)>."
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:133 ../scripts/debian-watch-4.pod:185
@@ -8548,10 +8534,8 @@ msgstr ""
 
 #. type: =head2
 #: ../scripts/debian-watch.pod:140
-#, fuzzy
-#| msgid "Action options"
 msgid "Common options"
-msgstr "Options d’action"
+msgstr "Options communes"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:144
@@ -8593,10 +8577,8 @@ msgstr "* B<Version-Schema> I<< <schema> >>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:161
-#, fuzzy
-#| msgid "The following options are available:"
 msgid "The following values are accepted:"
-msgstr "Les options suivantes sont disponibles :"
+msgstr "Les valeurs suivantes sont acceptées :"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:165
@@ -8629,10 +8611,8 @@ msgstr ""
 
 #. type: =head2
 #: ../scripts/debian-watch.pod:183
-#, fuzzy
-#| msgid "Action options"
 msgid "Component options"
-msgstr "Options d’action"
+msgstr "Options des composants"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:187
@@ -8641,12 +8621,12 @@ msgstr "B<Component:> I<< <component> >>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:189
-#, fuzzy
-#| msgid "Set the name of the secondary source tarball as I<< <spkg>_<oversion>.orig-<component>.tar.gz >> for a MUT package."
 msgid ""
 "Set the name of the secondary source tarball as \"I<< <spkg>_<oversion>.orig-<component>.tar.gz >>\" for a B<MUT> package I<(multiple upstream tarballs "
 "package)>."
-msgstr "Configurer le nom de l’archive source secondaire comme I<< <spkg>_<oversion>.orig-<composante>.tar.gz >> pour un paquet MUT."
+msgstr ""
+"Configurer le nom de l’archive source secondaire comme I<< <spkg>_<oversion>.orig-<composant>.tar.gz >> pour un paquet B<MUT> I<(paquet avec plusiurs archives "
+"amont)>."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:193
@@ -8664,17 +8644,12 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:198
-#, fuzzy
-#| msgid ""
-#| "When using B<ctype=nodejs>, uscan tries to find a version in C<package.json>, when using B<ctype=perl>, uscan tries to find a version in C<META.json>.  If "
-#| "a version is found, it is used as current version for this component, regardless version found in Debian version string. This permits a better change "
-#| "detection when using I<ignore> or I<checksum> as Debian version."
 msgid ""
 "When using B<Ctype: nodejs>, uscan tries to find a version in C<package.json>, when using B<Ctype: perl>, uscan tries to find a version in C<META.json>.  If a "
 "version is found, it is used as current version for this component, regardless version found in Debian version string. This permits a better change detection "
 "when using I<ignore> or I<checksum> as Debian version."
 msgstr ""
-"Lorsque B<ctype=nodejs> est utilisé, uscan recherche une version dans C<package.json>, lorsque B<ctype=perl> est utilisé, uscan recherche une version dans "
+"Lorsque B<Ctype: nodejs> est utilisé, uscan recherche une version dans C<package.json>, lorsque B<Ctype: perl> est utilisé, uscan recherche une version dans "
 "C<META.json>. Si une version est trouvée, elle est utilisée comme version courante du composant, en ignorant la version trouvée dans la chaîne de version de "
 "Debian. Ceci permet une meilleure détection des changements lorsque I<ignore> ou I<checksum> sont utilisés dans la version Debian."
 
@@ -8695,10 +8670,8 @@ msgstr "* B<same>, la version doit être identique à celle de la source princip
 
 #. type: =head2
 #: ../scripts/debian-watch.pod:216
-#, fuzzy
-#| msgid "General options"
 msgid "Repack options"
-msgstr "Options générales"
+msgstr "Options de ré-empaquetage"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:220
@@ -8735,9 +8708,9 @@ msgid "* B<--repack> is set on the commandline.  See L<uscan(1)/COMMANDLINE OPTI
 msgstr "* B<--repack> est configuré en ligne de commande. Voir <uscan(1)/OPTIONS DE LIGNE DE COMMANDE>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:240 ../scripts/debian-watch-4.pod:242
-msgid "* B<repack> is set in the watch line as B<opts=\"repack,>I<...>B<\">."
-msgstr "* B<repack> est configuré sur la ligne de veille de cette manière : B<opts=\"repack,>I<...>B<\">."
+#: ../scripts/debian-watch.pod:240
+msgid "* B<repack> is set in the watch line as B<Repack: yes>."
+msgstr "* B<repack> est configuré sur la ligne de veille comme B<Repack: yes>."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:242 ../scripts/debian-watch-4.pod:244
@@ -8765,10 +8738,8 @@ msgstr "B<Repack>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:255
-#, fuzzy
-#| msgid "Force repacking of the upstream tarball using the compression I<method>."
 msgid "When set to B<yes>, force repacking of the upstream tarball using the compression I<method>."
-msgstr "Forcer le rempaquetage de l’archive amont avec la I<méthode> de compression."
+msgstr "When set to B<yes>, force le réempaquetage de l’archive amont avec la I<méthode> de compression."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:258
@@ -8880,16 +8851,12 @@ msgstr "Si I<motif_correspondant> est réglé à B<heads/>I<branche>, B<uscan> t
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:322
-#, fuzzy
-#| msgid ""
-#| "The local repository is created temporarily as either a bare git repository or a cloned git repository if B<gitmodules> is specified. The tarball is then "
-#| "generated from the temporary git repository and saved in the destination directory."
 msgid ""
 "The local repository is created temporarily as either a bare git repository or a cloned git repository if B<Git-Modules> is specified. The tarball is then "
 "generated from the temporary git repository and saved in the destination directory."
 msgstr ""
-"Le dépôt local est créé temporairement soit comme un dépôt git brut soit comme un dépôt git cloné si B<gitmodules> est spécifié. L’archive est ensuite générée "
-"depuis le dépôt temporaire et enregistrée dans le répertoire de destination."
+"Le dépôt local est créé temporairement soit comme un dépôt git brut soit comme un dépôt git cloné si B<Git-Modules> est spécifié. L’archive est ensuite "
+"générée depuis le dépôt temporaire et enregistrée dans le répertoire de destination."
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:327 ../scripts/debian-watch-4.pod:305
@@ -8898,15 +8865,11 @@ msgstr "Le dépôt temporaire est normalement effacé après l’exécution de B
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:330
-#, fuzzy
-#| msgid ""
-#| "If the current directory is a git repository and the searched repository is listed among the registered \"remotes\", then uscan will use it instead of "
-#| "cloning separately.  The only local change is that uscan will run a \"fetch\" command to refresh the repository."
 msgid ""
 "If the current directory is a git repository and the searched repository is listed among the registered \"remotes\", then B<uscan> will use it instead of "
 "cloning separately.  The only local change is that B<uscan> will run a \"fetch\" command to refresh the repository."
 msgstr ""
-"Si le répertoire courant est un dépôt git et si le dépôt recherché est listé dans les sources amont I<(\"remote\")>, alors uscan l’utilisera au lieu de "
+"Si le répertoire courant est un dépôt git et si le dépôt recherché est listé dans les sources amont I<(\"remotes\")>, alors B<uscan> l’utilisera au lieu de "
 "dupliquer le dépôt dans un répertoire temporaire. Le seul changement dans le répertoire local est une mise à jour I<(\"fetch\")>."
 
 #. type: =item
@@ -8948,10 +8911,8 @@ msgstr ""
 
 #. type: =head3
 #: ../scripts/debian-watch.pod:357
-#, fuzzy
-#| msgid "Action options"
 msgid "Git options"
-msgstr "Options d’action"
+msgstr "Options git"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:361
@@ -8960,38 +8921,26 @@ msgstr "B<Pretty:> I<< <règle> >>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:363
-#, fuzzy
-#| msgid ""
-#| "Set the upstream version string to an arbitrary format as an optional B<opts> argument when the I<matching-pattern> is B<HEAD> or B<heads/>I<branch> for "
-#| "B<git> mode.  For the exact syntax, see the B<git-log> manpage under B<tformat>.  The default is B<pretty=0.0~git%cd.%h>.  No B<uversionmangle> rules is "
-#| "applicable for this case."
 msgid ""
-"Set the upstream version string to an arbitrary format as an optional B<opts> argument when the I<matching-pattern> is B<HEAD> or B<heads/>I<branch> for "
-"B<git> mode. For the exact syntax, see the B<git-log> manpage under B<tformat>.  The default is B<Pretty: 0.0~git%cd.%h>. No version mangling rule is "
-"necessary for this case."
+"Set the upstream version string to an arbitrary format when the I<matching-pattern> is B<HEAD> or B<heads/>I<branch> for B<git> mode.  For the exact syntax, "
+"see the B<git-log> manpage under B<tformat>.  The default is B<Pretty: 0.0~git%cd.%h>. No version mangling rule is necessary for this case."
 msgstr ""
-"Configurer la chaîne de version amont à un format arbitraire comme un argument optionnel de B<opts> quand le I<motif_correspondant> est B<HEAD> ou B<heads/"
-">I<branch> pour le mode B<git>. Pour connaître la syntaxe exacte, voir la page de manuel de B<git-log> avec B<tformat>. Le format par défaut est "
-"B<pretty=0.0~git%cd.%h>. Aucune règle B<uversionmangle> n’est applicable dans ce cas."
+"Configurer la chaîne de version amont à un format arbitraire quand le I<motif_correspondant> est B<HEAD> ou B<heads/>I<branch> pour le mode B<git>. Pour "
+"connaître la syntaxe exacte, voir la page de manuel de B<git-log> avec B<tformat>. Le format par défaut est B<pretty=0.0~git%cd.%h>. Aucune règle de "
+"manipulation n'est nécessaire dans ce cas."
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:369
-#, fuzzy
-#| msgid ""
-#| "When B<pretty=describe> is used, the upstream version string is the output of the \"B<git describe --tags | sed s/-/./g>\" command instead. For example, if "
-#| "the commit is the B<5>-th after the last tag B<v2.17.12> and its short hash is B<ged992511>, then the string is B<v2.17.12.5.ged992511> .  For this case, "
-#| "it is good idea to add B<uversionmangle=s/^/0.0~/> or B<uversionmangle=s/^v//> to make the upstream version string compatible with Debian.  Please note "
-#| "that in order for B<pretty=describe> to function well, upstream need to avoid tagging with random alphabetic tags."
 msgid ""
 "When B<Pretty: describe> is used, the upstream version string is the output of the \"B<git describe --tags | sed s/-/./g>\" command instead. For example, if "
 "the commit is the B<5>-th after the last tag B<v2.17.12> and its short hash is B<ged992511>, then the string is B<v2.17.12.5.ged992511>. For this case, it is "
 "recommended to add B<Filename-Mangle: s/^(@PACKAGE@)-/$1-0.0~/> or B<Filename-Mangle: s/^(@PACKAGE@-)v/$1/> to make the upstream version string suitable for "
 "Debian. Please note that in order for B<Pretty: describe> to function well, upstream need to avoid tagging with random alphabetic tags."
 msgstr ""
-"Lorsque B<pretty=describe> est utilisé, la chaîne de version amont est la sortie de la commande \"B<git describe --tags | sed s/-/./g>\". Par exemple, si "
+"Lorsque B<Pretty: describe> est utilisé, la chaîne de version amont est la sortie de la commande \"B<git describe --tags | sed s/-/./g>\". Par exemple, si "
 "l’envoi (commit) est le B<cinq>uième après la dernière étiquette B<v2.17.12> et son empreinte courte est B<ged992511>, alors, la chaîne est "
 "B<v2.17.12.5.ged992511>. Dans ce cas, c’est une bonne idée d’ajouter B<uversionmangle=s/^/0.0~/> ou B<uversionmangle=s/^v//> pour rendre la chaîne de la "
-"version amont compatible avec Debian. Veuillez noter qu’afin que B<pretty=describe> fonctionne bien, l’amont doit éviter d’étiqueter avec des étiquettes "
+"version amont compatible avec Debian. Veuillez noter qu’afin que B<Pretty: Describe> fonctionne bien, l’amont doit éviter d’étiqueter avec des étiquettes "
 "alphabétiques aléatoires."
 
 #. type: textblock
@@ -9005,294 +8954,253 @@ msgid "B<Date:> I<< <rule> >>"
 msgstr "B<Date:> I<< <règle> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:383 ../scripts/debian-watch-4.pod:355
+#: ../scripts/debian-watch.pod:383
 msgid ""
-"Set the date string used by the B<pretty> option to an arbitrary format as an optional B<opts> argument when the I<matching-pattern> is B<HEAD> or B<heads/"
-">I<branch> for B<git> mode.  For the exact syntax, see the B<strftime> manpage.  The default is B<date=%Y%m%d>."
+"Set the date string used by the B<pretty> option to an arbitrary format when the I<Matching-Pattern> is B<HEAD> or B<heads/>I<branch> for B<git> mode.  For "
+"the exact syntax, see the B<strftime> manpage.  The default is B<date=%Y%m%d>."
 msgstr ""
-"Configurer la chaîne de date utilisée par l’option B<pretty> à un format arbitraire comme un paramètre optionnel de B<opts> quand le I<motif_correspondant> "
-"est B<HEAD> ou B<heads/>I<branch> pour le mode B<git>. Pour connaître la syntaxe exacte, voir la page de manuel B<strftime>. Le format par défaut est "
-"B<date=%Y%m%d>."
+"Configurer la chaîne de date utilisée par l’option B<Pretty> à un format arbitraire quand le I<Matching-Pattern> est B<HEAD> ou B<heads/>I<branch> pour le "
+"mode B<git>. Pour connaître la syntaxe exacte, voir la page de manuel B<strftime>. Le format par défaut est B<date=%Y%m%d>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:388
+#: ../scripts/debian-watch.pod:387
 msgid "B<Git-Export:> I<< <mode> >>"
 msgstr "B<Git-Export:> I<< <mode> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:390
-#, fuzzy
-#| msgid ""
-#| "Set the git archive export operation I<mode>. The default is B<gitexport=default>.  Set this to B<gitexport=all> to include all files in the .orig.tar "
-#| "archive, ignoring any I<export-ignore> git attributes defined by the upstream. This option also applies to submodules, if B<gitmodules> is specified."
+#: ../scripts/debian-watch.pod:389
 msgid ""
 "Set the git archive export operation I<mode>. The default is B<Git-Export: default>.  Set this to B<Git-Export: all> to include all files in the .orig.tar "
 "archive, ignoring any I<export-ignore> git attributes defined by the upstream. This option also applies to submodules, if B<Git-Modules> is specified."
 msgstr ""
-"Indiquer le I<mode> d’opération d’un export d’archive git. La valeur par défaut est B<gitexport=default>. Positionner à B<gitexport=all> pour inclure tous les "
-"fichiers dans l’archive .orig.tar, en ignorant tous les attributs git I<export-ignore> définis par le projet amont. Cette option s’applique également aux sous-"
-"modules si B<gitmodules> est spécifié."
+"Indiquer le I<mode> d’opération d’un export d’archive git. La valeur par défaut est B<Git-Export: default>. Positionner à B<Git-Export: all> pour inclure tous "
+"les fichiers dans l’archive .orig.tar, en ignorant tous les attributs git I<export-ignore> définis par le projet amont. Cette option s’applique également aux "
+"sous-modules si B<Git-Modules> est spécifié."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:395 ../scripts/debian-watch-4.pod:367
+#: ../scripts/debian-watch.pod:394 ../scripts/debian-watch-4.pod:367
 msgid "This option is valid only in git mode."
 msgstr "Cette option n’est valable qu’en mode \"git\"."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:397
+#: ../scripts/debian-watch.pod:396
 msgid "B<Git-Mode:> I<< <mode> >>"
 msgstr "B<Git-Mode:> I<< <mode> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:399
-#, fuzzy
-#| msgid ""
-#| "Set the git clone operation I<mode>. The default is B<gitmode=shallow>.  For some dumb git server, you may need to manually set B<gitmode=full> to force "
-#| "full clone operation."
+#: ../scripts/debian-watch.pod:398
 msgid ""
 "Set the git clone operation I<mode>. The default is B<Git-Mode=shallow>.  For some dumb git server, you may need to manually set B<Git-Mode=full> to force "
 "full clone operation."
 msgstr ""
-"Configurer le I<mode> de l’opération git clone. La valeur par défaut est B<gitmode=shallow>. Pour certains serveurs git simples (\"dumb\"), il peut être "
-"nécessaire de configurer soi-même la valeur B<gitmode=full> pour imposer une opération de clonage complète."
+"Configurer le I<mode> de l’opération git clone. La valeur par défaut est B<gitmode=shallow>. Pour certains serveurs git, il peut être nécessaire de configurer "
+"B<gitmode=full> pour imposer une opération de clonage complète."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:403
-#, fuzzy
-#| msgid ""
-#| "If the current directory is a git repository and the searched repository is listed among the registered \"remotes\", then uscan will use it instead of "
-#| "cloning separately."
+#: ../scripts/debian-watch.pod:402
 msgid ""
 "If the current directory is a git repository and the searched repository is listed among the registered \"remotes\", then B<uscan> will use it instead of "
 "cloning separately."
 msgstr ""
-"Si le répertoire courant est un dépôt git et si le dépôt recherché est listé dans les sources amont I<(\"remote\")>, alors uscan l’utilisera au lieu de "
+"Si le répertoire courant est un dépôt git et si le dépôt recherché est listé dans les sources amont I<(\"remotes\")>, alors B<uscan> l’utilisera au lieu de "
 "dupliquer le dépôt dans un répertoire temporaire."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:407
+#: ../scripts/debian-watch.pod:406
 msgid "B<Git-Modules:> I<< <modules> >>"
 msgstr "B<Git-Modules:> I<< <modules> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:409
-#, fuzzy
-#| msgid "Clone one or more submodules after cloning the main git repository. By default, uscan will clone all submodules linked to the git repository."
+#: ../scripts/debian-watch.pod:408
 msgid "Clone one or more submodules after cloning the main git repository. By default, B<uscan> will clone none of the linked submodules to the git repository."
-msgstr "Cloner un ou plusieurs sous-modules après avoir cloné le dépôt principal. Par défaut, uscan clone tous les sous-modules liés au dépôt git."
+msgstr "Clone un ou plusieurs sous-modules après avoir cloné le dépôt principal. Par défaut, B<uscan> ne clone aucun des sous-modules liés au dépôt git."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:412
+#: ../scripts/debian-watch.pod:411
 msgid "To clone all submodules, set B<Git-Modules: all>."
 msgstr "Pour cloner tous les sous-modules, mettre B<Git-Modules: all>."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:414
-#, fuzzy
-#| msgid "To clone selected submodules, use a semicolon-separated list. For example: gitmodules=m4;doc/common."
+#: ../scripts/debian-watch.pod:413
 msgid "To clone selected submodules, use a semicolon-separated list. For example: B<Git-Modules: m4;doc/common>."
 msgstr ""
-"Pour cloner une sélection de sous-modules, utiliser une liste dont les éléments sont séparés par des points-virgules. Par exemple : gitmodules=m4;doc/common."
+"Pour cloner une sélection de sous-modules, utiliser une liste dont les éléments sont séparés par des points-virgules. Par exemple : B<Git-Modules: m4;do>c/"
+"common."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:417
+#: ../scripts/debian-watch.pod:416
 msgid "B<Bare>"
 msgstr "B<Bare>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:419
-#, fuzzy
-#| msgid "Disable all site specific special case code such as URL redirector uses and page content alterations. (persistent)"
+#: ../scripts/debian-watch.pod:418
 msgid "When set to B<yes>, disable all site specific special case code such as URL redirector uses and page content alterations. (persistent)"
 msgstr ""
-"Désactiver tout le code spécifique au site de cas particuliers tels que les utilisations de redirecteur d’URL et les altérations de contenu de page. "
-"(Persistant)"
+"When set to B<yes>, désactive tout le code spécifique au site de cas particuliers tels que les utilisations de redirecteur d’URL et les altérations de contenu "
+"de page. (Persistant)"
 
 #. type: =head3
-#: ../scripts/debian-watch.pod:424
-#, fuzzy
-#| msgid "General options"
+#: ../scripts/debian-watch.pod:423
 msgid "GPG/PGP options"
-msgstr "Options générales"
+msgstr "Options GPG/PGP"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:428
+#: ../scripts/debian-watch.pod:427
 msgid "B<Pgp-Mode:> I<< <mode> >>"
 msgstr "B<Pgp-Mode:> I<< <mode> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:430
-#, fuzzy
-#| msgid "Set the OpenPGP signature verification I<mode>."
+#: ../scripts/debian-watch.pod:429
 msgid "Set the OpenPGP signature verification B<mode>."
-msgstr "Configurer le I<mode> de vérification de signature OpenPGP."
+msgstr "Configure le B<mode> de vérification de signature OpenPGP."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:434 ../scripts/debian-watch-4.pod:393
+#: ../scripts/debian-watch.pod:433 ../scripts/debian-watch-4.pod:393
 msgid "B<auto>"
 msgstr "B<auto>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:436
+#: ../scripts/debian-watch.pod:435
 msgid "B<uscan> checks possible URLs for the signature file and autogenerates a B<Pgp-Sig-Url-Mangle> rule to use it."
 msgstr "B<uscan> vérifie les URL possibles pour le fichier de signature et génère automatiquement une règle B<Pgp-Sig-Url-Mangle> pour l’utiliser."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:439 ../scripts/debian-watch-4.pod:398
+#: ../scripts/debian-watch.pod:438 ../scripts/debian-watch-4.pod:398
 msgid "B<default>"
 msgstr "B<default>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:441
-#, fuzzy
-#| msgid "Use B<pgpsigurlmangle=>I<rules> to generate the candidate upstream signature file URL string from the upstream tarball URL. (default)"
+#: ../scripts/debian-watch.pod:440
 msgid "Use B<Pgp-Sig-Url-Mangle:> I<< <rules> >> to generate the candidate upstream signature file URL string from the upstream tarball URL. (default)"
 msgstr ""
-"Utiliser B<pgpsigurlmangle=>I<règles> pour créer la chaîne d’URL du fichier de signature amont candidat à partir de l’URL de l’archive amont. (Par défaut)"
+"Utiliser B<Pgp-Sig-Url-Mangle:>I<<règles >> pour créer la chaîne d’URL du fichier de signature amont candidat à partir de l’URL de l’archive amont. (Par "
+"défaut)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:444
-#, fuzzy
-#| msgid "If the specified B<pgpsigurlmangle> is missing, B<uscan> checks possible URLs for the signature file and suggests adding a B<pgpsigurlmangle> rule."
+#: ../scripts/debian-watch.pod:443
 msgid "If the specified B<Pgp-Sig-Url-Mangle> is missing, B<uscan> checks possible URLs for the signature file and suggests adding a B<Pgp-Sig-Url-Mangle> rule."
 msgstr ""
-"Si le B<pgpsigurlmangle> spécifié est manquant, B<uscan> vérifie les URL possible pour le fichier de signature et suggère l’ajout d’une règle "
-"B<pgpsigurlmangle>."
+"Si le B<Pgp-Sig-Url-Mangle> spécifié est manquant, B<uscan> vérifie les URL possible pour le fichier de signature et suggère l’ajout d’une règle B<Pgp-Sig-Url-"
+"Mangle>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:447 ../scripts/debian-watch-4.pod:406
+#: ../scripts/debian-watch.pod:446 ../scripts/debian-watch-4.pod:406
 msgid "B<mangle>"
 msgstr "B<mangle>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:449
-#, fuzzy
-#| msgid "Use B<pgpsigurlmangle=>I<rules> to generate the candidate upstream signature file URL string from the upstream tarball URL."
+#: ../scripts/debian-watch.pod:448
 msgid "Use B<Pgp-Sig-Url-Mangle:> I<< <rules> >> to generate the candidate upstream signature file URL string from the upstream tarball URL."
-msgstr "Utiliser B<pgpsigurlmangle=>I<règles> pour créer la chaîne d’URL du fichier de signature amont candidat à partir de l’URL de l’archive amont."
+msgstr "Utiliser B<pgp-Sig-Url-Mangle:>I<< règles >> pour créer la chaîne d’URL du fichier de signature amont candidat à partir de l’URL de l’archive amont."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:452 ../scripts/debian-watch-4.pod:411
+#: ../scripts/debian-watch.pod:451 ../scripts/debian-watch-4.pod:411
 msgid "B<next>"
 msgstr "B<next>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:454
-#, fuzzy
-#| msgid ""
-#| "Verify this downloaded tarball file with the signature file specified in the next watch line.  The next watch line must be B<pgpmode=previous>.  Otherwise, "
-#| "no verification occurs."
+#: ../scripts/debian-watch.pod:453
 msgid ""
 "Verify this downloaded tarball file with the signature file specified in the next watch line.  The next watch line must be B<Pgp-Mode: previous>.  Otherwise, "
 "no verification occurs."
 msgstr ""
-"Vérifier ce fichier d’archive téléchargé avec le fichier de signature spécifié dans la ligne de veille suivante. La ligne de veille suivante doit être "
-"B<pgpmode=previous>. Autrement, aucune vérification n’est effectuée."
+"Vérifier ce fichier d’archive téléchargé avec le fichier de signature spécifié dans la ligne de veille suivante. La ligne de veille suivante doit être B<Pgp-"
+"Mode: previous>. Autrement, aucune vérification n’est effectuée."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:458 ../scripts/debian-watch-4.pod:417
+#: ../scripts/debian-watch.pod:457 ../scripts/debian-watch-4.pod:417
 msgid "B<previous>"
 msgstr "B<previous>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:460
-#, fuzzy
-#| msgid "Verify the downloaded tarball file specified in the previous watch line with this signature file.  The previous watch line must be B<pgpmode=next>."
+#: ../scripts/debian-watch.pod:459
 msgid "Verify the downloaded tarball file specified in the previous watch line with this signature file.  The previous watch line must be B<Pgp-Mode: next>."
 msgstr ""
 "Vérifier le fichier d’archive téléchargé spécifié dans la ligne de veille précédente avec ce fichier de signature. La ligne de veille précédente doit être "
-"B<pgpmode=next>."
+"B<Pgp-Mode: next>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:463 ../scripts/debian-watch-4.pod:422
+#: ../scripts/debian-watch.pod:462 ../scripts/debian-watch-4.pod:422
 msgid "B<self>"
 msgstr "B<self>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:465 ../scripts/debian-watch-4.pod:424
+#: ../scripts/debian-watch.pod:464 ../scripts/debian-watch-4.pod:424
 msgid "Verify the downloaded file I<foo.ext> with its self signature and extract its content tarball file as I<foo>."
 msgstr "Vérifier le fichier I<toto.ext> téléchargé avec sa propre signature et extraire son fichier archive de contenu en I<toto>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:468 ../scripts/debian-watch-4.pod:427
+#: ../scripts/debian-watch.pod:467 ../scripts/debian-watch-4.pod:427
 msgid "B<gittag>"
 msgstr "B<gittag>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:470 ../scripts/debian-watch-4.pod:429
+#: ../scripts/debian-watch.pod:469 ../scripts/debian-watch-4.pod:429
 msgid "Verify tag signature if B<mode=git>."
 msgstr "Vérifie la signature du tag si B<mode=git>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:472 ../scripts/debian-watch-4.pod:431
+#: ../scripts/debian-watch.pod:471 ../scripts/debian-watch-4.pod:431
 msgid "B<none>"
 msgstr "B<none>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:474
-#, fuzzy
-#| msgid "No signature available. (No warning.)"
+#: ../scripts/debian-watch.pod:473
 msgid "No signature available I<(No warning)>."
-msgstr "Pas de signature disponible. (Pas d’alerte.)"
+msgstr "Pas de signature disponible I<(Pas d’alerte)>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:478
+#: ../scripts/debian-watch.pod:477
 msgid "B<Decompress>"
 msgstr "B<Decompress>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:480
-#, fuzzy
-#| msgid "Decompress compressed archive before the OpenPGP signature verification."
+#: ../scripts/debian-watch.pod:479
 msgid "When set to B<yes>, decompress compressed archive before the OpenPGP signature verification."
-msgstr "Décompresser l’archive compressée avant la vérification de la signature OpenPGP."
+msgstr "Lorsque mis à B<yes>, décompresse l’archive compressée avant la vérification de la signature OpenPGP."
 
 #. type: =head3
-#: ../scripts/debian-watch.pod:485
-#, fuzzy
-#| msgid "Action options"
+#: ../scripts/debian-watch.pod:484
 msgid "Parsing options"
-msgstr "Options d’action"
+msgstr "Options d'examen"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:489
+#: ../scripts/debian-watch.pod:488
 msgid "B<Search-Mode:> I<< <mode> >>"
 msgstr "B<Search-Mode:> I<< <mode> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:491
-#, fuzzy
-#| msgid "Set the parsing search mode."
+#: ../scripts/debian-watch.pod:490
 msgid "Set the parsing search mode:"
-msgstr "Configurer le mode de recherche."
+msgstr "Configurer le mode de recherche :"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:495 ../scripts/debian-watch-4.pod:443
+#: ../scripts/debian-watch.pod:494 ../scripts/debian-watch-4.pod:443
 msgid "B<html> I<(default)>: search pattern in \"href\" parameter of E<lt>aE<gt> HTML tags"
 msgstr "B<html> I<(défaut))>: recherche l’expression dans les paramètres \"href\" des tags HTML E<lt>aE<gt>"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:498 ../scripts/debian-watch-4.pod:446
+#: ../scripts/debian-watch.pod:497 ../scripts/debian-watch-4.pod:446
 msgid "B<plain>: search pattern in the full page"
 msgstr "B<plain>: recherche l’expression dans la page entière"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:500 ../scripts/debian-watch-4.pod:448
+#: ../scripts/debian-watch.pod:499 ../scripts/debian-watch-4.pod:448
 msgid "This is useful if page content is not HTML but JSON. Example with npmjs.com:"
 msgstr "C’est utile si le contenu de la page n’est pas au format HTML mais au format JSON. Exemple avec npmjs.com :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:503 ../scripts/debian-watch.pod:884 ../scripts/debian-watch.pod:891 ../scripts/debian-watch.pod:904
-#: ../scripts/debian-watch.pod:918 ../scripts/debian-watch.pod:935 ../scripts/debian-watch.pod:958 ../scripts/debian-watch.pod:973
-#: ../scripts/debian-watch.pod:1004 ../scripts/debian-watch.pod:1023 ../scripts/debian-watch.pod:1032 ../scripts/debian-watch.pod:1043
-#: ../scripts/debian-watch.pod:1053 ../scripts/debian-watch.pod:1071 ../scripts/debian-watch.pod:1080 ../scripts/debian-watch.pod:1089
-#: ../scripts/debian-watch.pod:1102 ../scripts/debian-watch.pod:1114 ../scripts/debian-watch.pod:1135 ../scripts/debian-watch.pod:1147
-#: ../scripts/debian-watch.pod:1155 ../scripts/debian-watch.pod:1162 ../scripts/debian-watch.pod:1179 ../scripts/debian-watch.pod:1191
-#: ../scripts/debian-watch.pod:1198 ../scripts/debian-watch.pod:1206 ../scripts/debian-watch.pod:1221 ../scripts/debian-watch.pod:1232
-#: ../scripts/debian-watch.pod:1242 ../scripts/debian-watch.pod:1252 ../scripts/debian-watch.pod:1267 ../scripts/debian-watch.pod:1283
-#: ../scripts/debian-watch.pod:1291 ../scripts/debian-watch.pod:1300 ../scripts/debian-watch.pod:1315 ../scripts/debian-watch.pod:1322
-#: ../scripts/debian-watch.pod:1330 ../scripts/debian-watch.pod:1344 ../scripts/debian-watch.pod:1435 ../scripts/debian-watch.pod:1457
-#: ../scripts/debian-watch.pod:1480 ../scripts/debian-watch.pod:1491 ../scripts/debian-watch.pod:1506 ../scripts/debian-watch.pod:1531
+#: ../scripts/debian-watch.pod:502 ../scripts/debian-watch.pod:883 ../scripts/debian-watch.pod:890 ../scripts/debian-watch.pod:903
+#: ../scripts/debian-watch.pod:917 ../scripts/debian-watch.pod:934 ../scripts/debian-watch.pod:957 ../scripts/debian-watch.pod:972
+#: ../scripts/debian-watch.pod:1003 ../scripts/debian-watch.pod:1022 ../scripts/debian-watch.pod:1031 ../scripts/debian-watch.pod:1042
+#: ../scripts/debian-watch.pod:1052 ../scripts/debian-watch.pod:1070 ../scripts/debian-watch.pod:1079 ../scripts/debian-watch.pod:1088
+#: ../scripts/debian-watch.pod:1101 ../scripts/debian-watch.pod:1113 ../scripts/debian-watch.pod:1134 ../scripts/debian-watch.pod:1146
+#: ../scripts/debian-watch.pod:1154 ../scripts/debian-watch.pod:1161 ../scripts/debian-watch.pod:1178 ../scripts/debian-watch.pod:1190
+#: ../scripts/debian-watch.pod:1197 ../scripts/debian-watch.pod:1205 ../scripts/debian-watch.pod:1220 ../scripts/debian-watch.pod:1231
+#: ../scripts/debian-watch.pod:1241 ../scripts/debian-watch.pod:1251 ../scripts/debian-watch.pod:1266 ../scripts/debian-watch.pod:1282
+#: ../scripts/debian-watch.pod:1290 ../scripts/debian-watch.pod:1299 ../scripts/debian-watch.pod:1314 ../scripts/debian-watch.pod:1321
+#: ../scripts/debian-watch.pod:1329 ../scripts/debian-watch.pod:1343 ../scripts/debian-watch.pod:1434 ../scripts/debian-watch.pod:1456
+#: ../scripts/debian-watch.pod:1479 ../scripts/debian-watch.pod:1490 ../scripts/debian-watch.pod:1505 ../scripts/debian-watch.pod:1530
 #, no-wrap
 msgid ""
 "  Version: 5\n"
@@ -9302,7 +9210,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:505
+#: ../scripts/debian-watch.pod:504
 #, no-wrap
 msgid ""
 "  Search-Mode: plain\n"
@@ -9316,34 +9224,32 @@ msgstr ""
 "\n"
 
 #. type: =head3
-#: ../scripts/debian-watch.pod:513
-#, fuzzy
-#| msgid "Action options"
+#: ../scripts/debian-watch.pod:512
 msgid "HTTP options"
-msgstr "Options d’action"
+msgstr "Options http"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:517
+#: ../scripts/debian-watch.pod:516
 msgid "B<User-Agent:> I<< <user-agent-string> >>"
 msgstr "B<User-Agent:> I<< <chaîne-user-agent> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:519 ../scripts/debian-watch-4.pod:469
+#: ../scripts/debian-watch.pod:518 ../scripts/debian-watch-4.pod:469
 msgid "Set the user-agent string used to contact the HTTP(S) server as I<user-agent-string>. (persistent)"
 msgstr "Configurer la chaîne user-agent utilisée pour contacter le serveur HTTP(S) comme I<chaîne_user-agent>. (Persistant)"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:524
+#: ../scripts/debian-watch.pod:523
 msgid "Filename and version manipulations"
 msgstr "Manipulations des noms de fichiers et versions"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:528
+#: ../scripts/debian-watch.pod:527
 msgid "B<Dversion-Mangle:> I<< <rules> >>"
 msgstr "B<Dversion-Mangle:> I<< <règles> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:530 ../scripts/debian-watch-4.pod:482
+#: ../scripts/debian-watch.pod:529 ../scripts/debian-watch-4.pod:482
 msgid ""
 "Normalize the last upstream version string found in F<debian/changelog> to compare it to the available upstream tarball version.  Removal of the Debian "
 "specific suffix such as B<s/@DEB_EXT@//> is usually done here."
@@ -9352,19 +9258,17 @@ msgstr ""
 "suffixes spécifiques à Debian tels que B<s/\\+dfsg\\d*$//> est habituellement réalisé à ce moment là."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:534
-#, fuzzy
-#| msgid "You can also use B<dversionmangle=auto>, this is exactly the same than B<dversionmangle=s/@DEB_EXT@//>"
+#: ../scripts/debian-watch.pod:533
 msgid "You can also use \"B<Dversion-Mangle: auto>\", this is exactly the same than \"B<< Dversion-Mangle: s/@DEB_EXT@// >>\""
-msgstr "Il est également possible d’utiliser B<dversionmangle=auto>, ce qui est exactement la même chose que B<dversionmangle=s/@DEB_EXT@//>"
+msgstr "Il est également possible d’utiliser B<Dversion-Mangle: auto>, ce qui est exactement la même chose que B<Dversion-Mangle: s/@DEB_EXT@//>"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:537
+#: ../scripts/debian-watch.pod:536
 msgid "B<Dirversion-Mangle:> I<< <rules> >>"
 msgstr "B<Dirversion-Mangle:> I<< <règles> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:539 ../scripts/debian-watch-4.pod:491
+#: ../scripts/debian-watch.pod:538 ../scripts/debian-watch-4.pod:491
 msgid ""
 "Normalize the directory path string matching the regex in a set of parentheses of B<http://>I<URL> as the sortable version index string.  This is used as the "
 "directory path sorting index only."
@@ -9373,35 +9277,33 @@ msgstr ""
 "d’index pour trier par version. Ce n’est utilisé que pour trier les chemins de répertoire."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:543
-#, fuzzy
-#| msgid "Substitution such as B<s/PRE/~pre/; s/RC/~rc/> may help."
+#: ../scripts/debian-watch.pod:542
 msgid "Substitution such as B<< s/PRE/~pre/; s/RC/~rc/ >> may help."
-msgstr "Une substitution telle que B<s/PRE/~pre/; s/RC/~rc/> peut aider."
+msgstr "Une substitution telle que B<< s/PRE/~pre/; s/RC/~rc/ >> peut aider."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:545
+#: ../scripts/debian-watch.pod:544
 msgid "B<Page-Mangle:> I<< <rules> >>"
 msgstr "B<Page-Mangle:> I<< <rules> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:547 ../scripts/debian-watch-4.pod:499
+#: ../scripts/debian-watch.pod:546 ../scripts/debian-watch-4.pod:499
 msgid "Normalize the downloaded web page string.  (Don't use this unless this is absolutely needed.  Generally, B<g> flag is required for these I<rules>.)"
 msgstr ""
 "Normaliser la chaîne de page web téléchargée. (À n’utiliser qu’en cas de nécessité absolue. En général, l’étiquette B<g> est requise pour ces I<règles>.)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:550 ../scripts/debian-watch-4.pod:502
+#: ../scripts/debian-watch.pod:549 ../scripts/debian-watch-4.pod:502
 msgid "This is handy if you wish to access Amazon AWS or Subversion repositories in which <a href=\"...\"> is not used."
 msgstr "Cela est pratique si vous souhaitez accéder à Amazon AWS ou à des dépôts Subversion dans lesquels <a href=\"...\"> n’est pas utilisé."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:553
+#: ../scripts/debian-watch.pod:552
 msgid "B<Uversion-Mangle:> I<< <rules> >>"
 msgstr "B<Uversion-Mangle:> I<< <règles> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:555 ../scripts/debian-watch-4.pod:507
+#: ../scripts/debian-watch.pod:554 ../scripts/debian-watch-4.pod:507
 msgid ""
 "Normalize the candidate upstream version strings extracted from hrefs in the source of the web page.  This is used as the version sorting index when selecting "
 "the latest upstream version."
@@ -9410,31 +9312,31 @@ msgstr ""
 "version lors de la sélection de la dernière version amont."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:559 ../scripts/debian-watch-4.pod:495 ../scripts/debian-watch-4.pod:511
+#: ../scripts/debian-watch.pod:558 ../scripts/debian-watch-4.pod:495 ../scripts/debian-watch-4.pod:511
 msgid "Substitution such as B<s/PRE/~pre/; s/RC/~rc/> may help."
 msgstr "Une substitution telle que B<s/PRE/~pre/; s/RC/~rc/> peut aider."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:561
-#, fuzzy
-#| msgid "You can also use B<dversionmangle=auto>, this is exactly the same than B<dversionmangle=s/@DEB_EXT@//>"
+#: ../scripts/debian-watch.pod:560
 msgid ""
 "You can also use \"B<Uversion-Mangle: auto>\", this is exactly the same than \"B<< Uversion-Mangle: s/(\\d)[_\\.\\-\\+]?((?:RC|rc|pre|dev|beta|alpha)\\d*)$/"
 "$1~$2/ >>\""
-msgstr "Il est également possible d’utiliser B<dversionmangle=auto>, ce qui est exactement la même chose que B<dversionmangle=s/@DEB_EXT@//>"
+msgstr ""
+"Il est également possible d’utiliser B<Uversion-Mangle: auto>, ce qui est exactement la même chose que \"B<< Uversion-Mangle: s/(\\d)[_\\.\\-\\+]?((?:RC|rc|"
+"pre|dev|beta|alpha)\\d*)$/$1~$2/ >>\""
 
 #. type: =item
-#: ../scripts/debian-watch.pod:564
+#: ../scripts/debian-watch.pod:563
 msgid "B<Version-Mangle:> I<< <rules> >>"
 msgstr "B<Version-Mangle:> I<< <règles> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:566
+#: ../scripts/debian-watch.pod:565
 msgid "Syntactic shorthand for:"
 msgstr "Raccourci syntaxique équivalent à :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:568
+#: ../scripts/debian-watch.pod:567
 #, no-wrap
 msgid ""
 "  Uversion-Mangle: <rules>\n"
@@ -9446,42 +9348,38 @@ msgstr ""
 "\n"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:571 ../scripts/debian-watch-4.pod:517
+#: ../scripts/debian-watch.pod:570 ../scripts/debian-watch-4.pod:517
 msgid "B<hrefdecode=percent-encoding>"
 msgstr "B<hrefdecode=percent-encoding>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:573
-#, fuzzy
-#| msgid ""
-#| "Convert the selected upstream tarball href string from the percent-encoded hexadecimal string to the decoded normal URL string for obfuscated web sites.  "
-#| "Only B<percent-encoding> is available and it is decoded with B<s/%([A-Fa-f\\d]{2})/chr hex $1/eg>."
+#: ../scripts/debian-watch.pod:572
 msgid ""
 "When set to B<yes>, convert the selected upstream tarball href string from the percent-encoded hexadecimal string to the decoded normal URL string for "
 "obfuscated web sites. Only B<percent-encoding> is available and it is decoded with B<s/%([A-Fa-f\\d]{2})/chr hex $1/eg>."
 msgstr ""
-"Convertir la chaîne des références href de l’archive amont sélectionnée de la chaîne hexadécimale encodée en pourcent vers la chaîne décodée de l’URL normale "
-"pour les sites web embrouillés. Seul B<percent-encoding> est disponible et est décodé avec l’instruction B<s/%([A-Fa-f\\d]{2})/chr hex $1/eg>."
+"Lorque mis à B<yes>, Convertit la valeur href de l’archive amont sélectionnée de la forme hexadécimale encodée vers une URL décodée normale pour des sites web "
+"particuliers. Seul B<percent-encoding> est disponible et est décodé avec l’instruction B<s/%([A-Fa-f\\d]{2})/chr hex $1/eg>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:578
+#: ../scripts/debian-watch.pod:577
 msgid "B<Download-Url-Mangle:> I<< <rules> >>"
 msgstr "B<Download-Url-Mangle:> I<< <règles> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:580 ../scripts/debian-watch-4.pod:526
+#: ../scripts/debian-watch.pod:579 ../scripts/debian-watch-4.pod:526
 msgid "Convert the selected upstream tarball href string into the accessible URL for obfuscated web sites.  This is run after B<hrefdecode>."
 msgstr ""
 "Convertir la chaîne des références href de l’archive amont sélectionnée dans l’URL accessible des sites web embrouillés. L’exécution intervient après "
 "B<hrefdecode>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:583
+#: ../scripts/debian-watch.pod:582
 msgid "B<Filename-Mangle:> I<< <rules> >>"
 msgstr "B<Filename-Mangle:> I<< <règles> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:585 ../scripts/debian-watch-4.pod:531
+#: ../scripts/debian-watch.pod:584 ../scripts/debian-watch-4.pod:531
 msgid ""
 "Generate the upstream tarball filename from the selected href string if I<matching-pattern> can extract the latest upstream version I<< <uversion> >> from the "
 "selected href string.  Otherwise, generate the upstream tarball filename from its full URL string and set the missing I<< <uversion> >> from the generated "
@@ -9492,7 +9390,7 @@ msgstr ""
 "chaîne de l’URL complète et configurer l’I<< <uversion> >> manquant à partir du nom de fichier de l’archive amont généré."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:591 ../scripts/debian-watch-4.pod:537
+#: ../scripts/debian-watch.pod:590 ../scripts/debian-watch-4.pod:537
 msgid ""
 "Without this option, the default upstream tarball filename is generated by taking the last component of the URL and removing everything after any '?' or '#'."
 msgstr ""
@@ -9500,7 +9398,7 @@ msgstr ""
 "un \"?\" ou un \"#\"."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:595
+#: ../scripts/debian-watch.pod:594
 msgid ""
 "You can use here \"B<Filename-Mangle: auto>\", this is exactly the same than \"B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-$1/ >>\" for "
 "main source or \"B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-@COMPONENT@-$1/ >>\" for components."
@@ -9509,22 +9407,22 @@ msgstr ""
 ">>\" pour la source principale et \"B<< Filename-Mangle: s/.*?(@ANY_VERSION@@ARCHIVE_EXT@)/@PACKAGE@-@COMPONENT@-$1/ >>\" pour les composants."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:600
+#: ../scripts/debian-watch.pod:599
 msgid "B<Pgp-Sig-Url-Mangle:> I<< <rules> >>"
 msgstr "B<Pgp-Sig-Url-Mangle:> I<< <règles> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:602 ../scripts/debian-watch-4.pod:543
+#: ../scripts/debian-watch.pod:601 ../scripts/debian-watch-4.pod:543
 msgid "Generate the candidate upstream signature file URL string from the upstream tarball URL."
 msgstr "Générer la chaîne d’URL du fichier de signature amont candidat à partir de l’URL de l’archive amont."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:605
+#: ../scripts/debian-watch.pod:604
 msgid "B<Oversion-Mangle:> I<< <rules> >>"
 msgstr "B<Oversion-Mangle:> I<< <règles> >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:607 ../scripts/debian-watch-4.pod:548
+#: ../scripts/debian-watch.pod:606 ../scripts/debian-watch-4.pod:548
 msgid ""
 "Generate the version string I<< <oversion> >> of the source tarball I<< <spkg>_<oversion>.orig.tar.gz >> from I<< <uversion> >>.  This should be used to add a "
 "suffix such as B<+dfsg> to a MUT package."
@@ -9533,7 +9431,7 @@ msgstr ""
 "utilisé pour ajouter un suffixe tel que B<+dfsg> à un paquet MUT."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:613 ../scripts/debian-watch-4.pod:554
+#: ../scripts/debian-watch.pod:612 ../scripts/debian-watch-4.pod:554
 msgid ""
 "Here, the mangling rules apply the I<rules> to the pertinent string.  Multiple rules can be specified in a mangling rule string by making a concatenated "
 "string of each mangling I<rule> separated by B<;> (semicolon)."
@@ -9542,28 +9440,28 @@ msgstr ""
 "manipulation en créant une chaîne concaténée de chaque I<règle> de manipulation séparée par des B<;> (point-virgule)."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:617 ../scripts/debian-watch-4.pod:558
+#: ../scripts/debian-watch.pod:616 ../scripts/debian-watch-4.pod:558
 msgid "Each mangling I<rule> cannot contain B<;> (semicolon), B<,> (comma), or B<\"> (double quote)."
 msgstr "Les I<règles> de manipulation ne peuvent pas comporter de B<;> (point-virgule), B<,> (virgule) ni de B<\"> (guillemet double)."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:620 ../scripts/debian-watch-4.pod:561
+#: ../scripts/debian-watch.pod:619 ../scripts/debian-watch-4.pod:561
 msgid "Each mangling I<rule> behaves as if a Perl command \"I<$string> B<=~> I<rule>\" is executed.  There are some notable details."
 msgstr ""
 "Chaque I<règle> de manipulation se comporte comme si une commande Perl \"I<$string> B<=~> I<règle>\" était exécutée. Il y a quelques particularités notables."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:625 ../scripts/debian-watch-4.pod:566
+#: ../scripts/debian-watch.pod:624 ../scripts/debian-watch-4.pod:566
 msgid "* I<rule> may only use the B<s>, B<tr>, and B<y> operations."
 msgstr "* Une I<règle> peut seulement utiliser les opérations B<s>, B<tr> et B<y>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:629 ../scripts/debian-watch-4.pod:570
+#: ../scripts/debian-watch.pod:628 ../scripts/debian-watch-4.pod:570
 msgid "B<s/>I<regex>B</>I<replacement>B</>I<options>"
 msgstr "B<s/>I<expression_rationnelle>B</>I<remplacement>B</>I<options>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:631 ../scripts/debian-watch-4.pod:572
+#: ../scripts/debian-watch.pod:630 ../scripts/debian-watch-4.pod:572
 msgid ""
 "Regex pattern match and replace the target string.  Only the B<g>, B<i> and B<x> flags are available.  Use the B<$1> syntax for back references (No B<\\1> "
 "syntax).  Code execution is not allowed (i.e. no B<(?{})> or B<(??{})> constructs)."
@@ -9573,66 +9471,60 @@ msgstr ""
 "{})> ou B<(??{})>)."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:636 ../scripts/debian-watch-4.pod:577
+#: ../scripts/debian-watch.pod:635 ../scripts/debian-watch-4.pod:577
 msgid "B<y/>I<source>B</>I<dest>B</> or B<tr/>I<source>B</>I<dest>B</>"
 msgstr "B<y/>I<source>B</>I<dest>B</> ou B<tr/>I<source>B</>I<dest>B</>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:638 ../scripts/debian-watch-4.pod:579
+#: ../scripts/debian-watch.pod:637 ../scripts/debian-watch-4.pod:579
 msgid "Transliterate the characters in the target string."
 msgstr "Translittérer les caractères de la chaîne cible."
 
 #. type: =head1
-#: ../scripts/debian-watch.pod:644 ../scripts/debian-watch-4.pod:585
+#: ../scripts/debian-watch.pod:643 ../scripts/debian-watch-4.pod:585
 msgid "EXAMPLE OF EXECUTION"
 msgstr "EXEMPLE D’EXÉCUTION"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:646 ../scripts/debian-watch-4.pod:587
+#: ../scripts/debian-watch.pod:645 ../scripts/debian-watch-4.pod:587
 msgid "B<uscan> reads the first entry in F<debian/changelog> to determine the source package name and the last upstream version."
 msgstr "B<uscan> lit la première entrée dans F<debian/changelog> pour déterminer le nom du paquet source et la dernière version amont."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:649 ../scripts/debian-watch-4.pod:590
+#: ../scripts/debian-watch.pod:648 ../scripts/debian-watch-4.pod:590
 msgid "For example, if the first entry of F<debian/changelog> is:"
 msgstr "Par exemple, si la première entrée de F<debian/changelog> est :"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:653 ../scripts/debian-watch-4.pod:594
+#: ../scripts/debian-watch.pod:652 ../scripts/debian-watch-4.pod:594
 msgid "* I<< bar >> (B<3:2.03+dfsg-4>) unstable; urgency=low"
 msgstr "* I<< titi >> (B<3:2.03+dfsg-4>) unstable; urgency=low"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:657 ../scripts/debian-watch-4.pod:598
+#: ../scripts/debian-watch.pod:656 ../scripts/debian-watch-4.pod:598
 msgid "then, the source package name is I<< bar >> and the last Debian package version is B<3:2.03+dfsg-4>."
 msgstr "alors, le nom du paquet source est I<< titi >> et la version la plus récente du paquet Debian est B<3:2.03+dfsg-4>."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:660 ../scripts/debian-watch-4.pod:601
+#: ../scripts/debian-watch.pod:659 ../scripts/debian-watch-4.pod:601
 msgid "The last upstream version is normalized to B<2.03+dfsg> by removing the epoch and the Debian revision."
 msgstr "La dernière version amont est normalisée à B<2.03+dfsg> en retirant l’epoch et la révision Debian."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:663
-#, fuzzy
-#| msgid ""
-#| "If the B<dversionmangle> rule exists, the last upstream version is further normalized by applying this rule to it.  For example, if the last upstream "
-#| "version is B<2.03+dfsg> indicating the source tarball is repackaged, the suffix B<+dfsg> is removed by the string substitution B<s/\\+dfsg\\d*$//> to make "
-#| "the (dversionmangled) last upstream version B<2.03> and it is compared to the candidate upstream tarball versions such as B<2.03>, B<2.04>, ... found in "
-#| "the remote site.  Thus, set this rule as:"
+#: ../scripts/debian-watch.pod:662
 msgid ""
 "If the B<Dversion-Mangle> rule exists, the last upstream version is further normalized by applying this rule to it.  For example, if the last upstream version "
 "is B<2.03+dfsg> indicating the source tarball is repackaged, the suffix B<+dfsg> is removed by the string substitution B<s/\\+dfsg\\d*$//> to make the "
 "(Dversion-Mangled) last upstream version B<2.03> and it is compared to the candidate upstream tarball versions such as B<2.03>, B<2.04>, ... found in the "
 "remote site.  Thus, set this rule as:"
 msgstr ""
-"Si la règle B<dversionmangle> existe, la dernière version amont est normalisée plus profondément en lui appliquant cette règle. Par exemple, si la dernière "
+"Si la règle B<Dversion-Mangle> existe, la dernière version amont est normalisée plus profondément en lui appliquant cette règle. Par exemple, si la dernière "
 "version amont est B<2.03+dfsg> indiquant que l’archive source a été rempaquetée, le suffixe B<+dfsg> est retiré par la substitution de chaîne B<s/\\"
-"+dfsg\\d*$//> pour produire la dernière version amont B<2.03> (traitée avec dversionmangle) et est comparée aux versions d’archive amont candidates comme "
+"+dfsg\\d*$//> pour produire la dernière version amont B<2.03> (traitée avec Dversion-mangle) et est comparée aux versions d’archive amont candidates comme "
 "B<2.03>, B<2.04>, ..., qui se trouvent sur le site distant. Donc, configurer la règle ainsi :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:671
+#: ../scripts/debian-watch.pod:670
 #, no-wrap
 msgid ""
 "  Dversion-Mangle: s/\\+dfsg\\d*$//\n"
@@ -9642,17 +9534,17 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:673
+#: ../scripts/debian-watch.pod:672
 msgid "B<uscan> downloads a web page from B<http://>I<URL> specified in B<Source:> field."
 msgstr "B<uscan> télécharge une page web à partir de l’adresse B<http://>I<URL> spécifiée dans le champ <Source:>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:678
+#: ../scripts/debian-watch.pod:677
 msgid "* If the directory name part of B<Source:> has no parentheses, B<(> and B<)>, it is taken as verbatim."
 msgstr "* Si la partie nom du répertoire de la B<Source:> n’a pas de parenthèse, B<(> et B<)>, il est pris tel quel."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:681
+#: ../scripts/debian-watch.pod:680
 msgid ""
 "* If the directory name part of B<Source:> has parentheses, B<(> and B<)>, then B<uscan> recursively searches all possible directories to find a page for the "
 "newest version.  If a B<Dirversion-Mangle> rule exists, the generated sorting index is used to find the newest version.  If a specific version is specified "
@@ -9663,14 +9555,12 @@ msgstr ""
 "récente. Si une version particulière est spécifiée pour le téléchargement, la chaîne de version correspondante a la priorité sur la version la plus récente."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:690
-#, fuzzy
-#| msgid "For example, this B<http://>I<URL> may be specified as:"
+#: ../scripts/debian-watch.pod:689
 msgid "For example, this B<Source: http://>I<URL> may be specified as:"
-msgstr "Par exemple, cette adresse B<http://>I<URL> peut être spécifiée ainsi :"
+msgstr "Par exemple, cette adresse B<Source: http://>I<URL> peut être spécifiée ainsi :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:692
+#: ../scripts/debian-watch.pod:691
 #, no-wrap
 msgid ""
 "  Source: http://www.example.org/@ANY_VERSION@/\n"
@@ -9680,26 +9570,22 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:694 ../scripts/debian-watch-4.pod:643
+#: ../scripts/debian-watch.pod:693 ../scripts/debian-watch-4.pod:643
 msgid "Please note the trailing B</> in the above to make B<@ANY_VERSION@> as the directory."
 msgstr "Veuillez noter le B</> final dans l’adresse ci-dessus pour faire de B<@ANY_VERSION@> le répertoire."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:697
-#, fuzzy
-#| msgid ""
-#| "If the B<pagemangle> rule exists, the whole downloaded web page as a string is normalized by applying this rule to it.  This is very powerful tool and "
-#| "needs to be used with caution.  If other mangling rules can be used to address your objective, do not use this rule."
+#: ../scripts/debian-watch.pod:696
 msgid ""
 "If the B<Page-Mangle> rule exists, the whole downloaded web page as a string is normalized by applying this rule to it.  This is very powerful tool and needs "
 "to be used with caution.  If other mangling rules can be used to address your objective, do not use this rule."
 msgstr ""
-"Si la règle B<pagemangle> existe, la totalité de la page web téléchargée, considérée comme une chaîne, est normalisée en y appliquant la règle. C’est un outil "
-"très puissant qui doit être utilisé avec prudence. Si d’autres règles de manipulation peuvent être utilisées pour répondre à vos objectifs, n’utilisez pas "
-"cette règle."
+"Si la règle B<Page-Mangle> existe, la totalité de la page web téléchargée, considérée comme une chaîne, est normalisée en y appliquant la règle. C’est un "
+"outil très puissant qui doit être utilisé avec prudence. Si d’autres règles de manipulation peuvent être utilisées pour répondre à vos objectifs, n’utilisez "
+"pas cette règle."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:702 ../scripts/debian-watch-4.pod:651
+#: ../scripts/debian-watch.pod:701 ../scripts/debian-watch-4.pod:651
 msgid ""
 "The downloaded web page is scanned for hrefs defined in the B<< <a href=\" >> I<...> B<< \"> >> tag to locate the candidate upstream tarball hrefs.  These "
 "candidate upstream tarball hrefs are matched by the Perl regex pattern I<matching-pattern> such as B<< DL-(?:[\\d\\.]+?)/foo-(.+)\\.tar\\.gz >> to narrow down "
@@ -9711,22 +9597,22 @@ msgstr ""
 "à la fin. Par exemple, les références candidates peuvent être :"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:711 ../scripts/debian-watch-4.pod:660
+#: ../scripts/debian-watch.pod:710 ../scripts/debian-watch-4.pod:660
 msgid "* B<< DL-2.02/foo-2.02.tar.gz >>"
 msgstr "* B<< DL-2.02/toto-2.02.tar.gz >>"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:713 ../scripts/debian-watch-4.pod:662
+#: ../scripts/debian-watch.pod:712 ../scripts/debian-watch-4.pod:662
 msgid "* B<< DL-2.03/foo-2.03.tar.gz >>"
 msgstr "* B<< DL-2.03/toto-2.03.tar.gz >>"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:715 ../scripts/debian-watch-4.pod:664
+#: ../scripts/debian-watch.pod:714 ../scripts/debian-watch-4.pod:664
 msgid "* B<< DL-2.04/foo-2.04.tar.gz >>"
 msgstr "* B<< DL-2.04/toto-2.04.tar.gz >>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:719 ../scripts/debian-watch-4.pod:668
+#: ../scripts/debian-watch.pod:718 ../scripts/debian-watch-4.pod:668
 msgid ""
 "Here the matching string of B<(.+)> in I<matching-pattern> is considered as the candidate upstream version.  If there are multiple matching strings of "
 "capturing patterns in I<matching-pattern>, they are all concatenated with B<.> (period) to form the candidate upstream version.  Make sure to use the non-"
@@ -9738,58 +9624,50 @@ msgstr ""
 "sans rapport avec la version."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:726 ../scripts/debian-watch-4.pod:675
+#: ../scripts/debian-watch.pod:725 ../scripts/debian-watch-4.pod:675
 msgid "Then, the candidate upstream versions are:"
 msgstr "Les versions amont candidates sont alors :"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:730 ../scripts/debian-watch-4.pod:679
+#: ../scripts/debian-watch.pod:729 ../scripts/debian-watch-4.pod:679
 msgid "* B<2.02>"
 msgstr "* B<2.02>"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:732 ../scripts/debian-watch-4.pod:681
+#: ../scripts/debian-watch.pod:731 ../scripts/debian-watch-4.pod:681
 msgid "* B<2.03>"
 msgstr "* B<2.03>"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:734 ../scripts/debian-watch-4.pod:683
+#: ../scripts/debian-watch.pod:733 ../scripts/debian-watch-4.pod:683
 msgid "* B<2.04>"
 msgstr "* B<2.04>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:738 ../scripts/debian-watch-4.pod:687
+#: ../scripts/debian-watch.pod:737 ../scripts/debian-watch-4.pod:687
 msgid "The downloaded tarball filename is basically set to the same as the filename in the remote URL of the selected href."
 msgstr "Le nom de fichier de l’archive téléchargée est simplement fixé comme le nom de fichier dans l’URL distante de la référence href sélectionnée."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:741
-#, fuzzy
-#| msgid ""
-#| "If the B<uversionmangle> rule exists, the candidate upstream versions are normalized by applying this rule to them. (This rule may be useful if the "
-#| "upstream version scheme doesn't sort correctly to identify the newest version.)"
+#: ../scripts/debian-watch.pod:740
 msgid ""
 "If the B<Uversion-Mangle> rule exists, the candidate upstream versions are normalized by applying this rule to them. (This rule may be useful if the upstream "
 "version scheme doesn't sort correctly to identify the newest version.)"
 msgstr ""
-"Si la règle <uversionmangle> existe, les versions amont candidates sont normalisées en leur appliquant cette règle. (Cette règle peut être utilisée si le "
+"Si la règle <Uversion-Mangle> existe, les versions amont candidates sont normalisées en leur appliquant cette règle. (Cette règle peut être utilisée si le "
 "schéma de la version amont ne permet pas un tri qui identifie correctement la version la plus récente.)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:745
-#, fuzzy
-#| msgid ""
-#| "The upstream tarball href corresponding to the newest (uversionmangled)  candidate upstream version newer than the (dversionmangled) last upstream version "
-#| "is selected."
+#: ../scripts/debian-watch.pod:744
 msgid ""
 "The upstream tarball href corresponding to the newest (Uversion-Mangled)  candidate upstream version newer than the (Dversion-Mangled) last upstream version "
 "is selected."
 msgstr ""
-"La référence href de l’archive amont correspondant à la version amont candidate la plus récente (traitée par uversionmangle), plus récente que la dernière "
-"version amont (traitée par dversionmangle) est sélectionnée."
+"La référence href de l’archive amont correspondant à la version amont candidate la plus récente (traitée par Uversion-Mangle), plus récente que la dernière "
+"version amont (traitée par Dversion-Mangle) est sélectionnée."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:749 ../scripts/debian-watch-4.pod:698
+#: ../scripts/debian-watch.pod:748 ../scripts/debian-watch-4.pod:698
 msgid ""
 "If multiple upstream tarball hrefs corresponding to a single version with different extensions exist, the highest compression one is chosen. (Priority: B<< "
 "tar.xz > tar.lzma > tar.bz2 > tar.gz >>.)"
@@ -9798,7 +9676,7 @@ msgstr ""
 "choisie. (Ordre de priorité : B<< tar.xz > tar.lzma > tar.bz2 > tar.gz >>.)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:753 ../scripts/debian-watch-4.pod:702
+#: ../scripts/debian-watch.pod:752 ../scripts/debian-watch-4.pod:702
 msgid ""
 "If the selected upstream tarball href is the relative URL, it is converted to the absolute URL using the base URL of the web page.  If the B<< <base href=\" "
 ">> I< ... > B<< \"> >> tag exists in the web page, the selected upstream tarball href is converted to the absolute URL using the specified base URL in the "
@@ -9809,124 +9687,93 @@ msgstr ""
 "de base spécifiée dans l’étiquette de base."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:759
-#, fuzzy
-#| msgid ""
-#| "If the B<downloadurlmangle> rule exists, the selected upstream tarball href is normalized by applying this rule to it. (This is useful for some sites with "
-#| "the obfuscated download URL.)"
+#: ../scripts/debian-watch.pod:758
 msgid ""
 "If the B<Download-Url-Mangle> rule exists, the selected upstream tarball href is normalized by applying this rule to it. (This is useful for some sites with "
 "the obfuscated download URL.)"
 msgstr ""
-"Si la règle B<downloadurlmangle> existe, la référence href de l’archive amont sélectionnée est normalisée en lui appliquant cette règle. (Cela est utile sur "
+"Si la règle B<Download-Url-Mangle> existe, la référence href de l’archive amont sélectionnée est normalisée en lui appliquant cette règle. (Cela est utile sur "
 "certains sites avec des URL de téléchargement embrouillées.)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:763
-#, fuzzy
-#| msgid ""
-#| "If the B<filenamemangle> rule exists, the downloaded tarball filename is generated by applying this rule to the selected href if I<matching-pattern> can "
-#| "extract the latest upstream version I<< <uversion> >> from the selected href string. Otherwise, generate the upstream tarball filename from its full URL "
-#| "string and set the missing I<< <uversion> >> from the generated upstream tarball filename."
+#: ../scripts/debian-watch.pod:762
 msgid ""
 "If the B<Filename-Mangle> rule exists, the downloaded tarball filename is generated by applying this rule to the selected href if I<matching-pattern> can "
 "extract the latest upstream version I<< <uversion> >> from the selected href string. Otherwise, generate the upstream tarball filename from its full URL "
 "string and set the missing I<< <uversion> >> from the generated upstream tarball filename."
 msgstr ""
-"Si la règle B<filenamemangle> existe, le nom de fichier d’archive téléchargé est généré en appliquant cette règle à la référence href sélectionnée si le "
+"Si la règle B<Filename-Mangle> existe, le nom de fichier d’archive téléchargé est généré en appliquant cette règle à la référence href sélectionnée si le "
 "I<motif-correspondant> peut extraire la dernière version amont I<< <uversion> >> à partir de la chaîne de la référence href sélectionnée. Autrement, le nom de "
 "fichier d’archive amont est généré à partir de sa chaîne d’URL complète et règle le I<< <uversion> >> manquant à partir du nom de fichier d’archive amont "
 "généré."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:770
-#, fuzzy
-#| msgid ""
-#| "Without the B<filenamemangle> rule, the default upstream tarball filename is generated by taking the last component of the URL and removing everything "
-#| "after any '?' or '#'."
+#: ../scripts/debian-watch.pod:769
 msgid ""
 "Without the B<Filename-Mangle> rule, the default upstream tarball filename is generated by taking the last component of the URL and removing everything after "
 "any '?' or '#'."
 msgstr ""
-"En absence de règle B<filenamemangle>, le nom de fichier d’archive amont par défaut est généré en prenant la dernière composante de l’URL et en retirant tout "
+"En absence de règle B<Filename-Mangle>, le nom de fichier d’archive amont par défaut est généré en prenant la dernière composante de l’URL et en retirant tout "
 "ce qu’il y a après un \"?\" ou un \"#\"."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:774 ../scripts/debian-watch-4.pod:723
+#: ../scripts/debian-watch.pod:773 ../scripts/debian-watch-4.pod:723
 msgid "B<uscan> downloads the selected upstream tarball to the parent B<../> directory.  For example, the downloaded file may be:"
 msgstr "B<uscan> télécharge l’archive amont sélectionnée dans le répertoire parent B<../>. Par exemple, le fichier téléchargé peut être :"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:779 ../scripts/debian-watch-4.pod:728
+#: ../scripts/debian-watch.pod:778 ../scripts/debian-watch-4.pod:728
 msgid "* F<../foo-2.04.tar.gz>"
 msgstr "* F<../toto-2.04.tar.gz>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:783 ../scripts/debian-watch-4.pod:732
+#: ../scripts/debian-watch.pod:782 ../scripts/debian-watch-4.pod:732
 msgid "Let's call this downloaded version B<2.04> in the above example generically as I<< <uversion> >> in the following."
 msgstr "De façon générique, nous appellerons par la suite cette version B<2.04> téléchargée dans l’exemple ci-dessus sous le nom de I<< <uversion> >>."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:786
-#, fuzzy
-#| msgid ""
-#| "If the B<pgpsigurlmangle> rule exists, the upstream signature file URL is generated by applying this rule to the (downloadurlmangled) selected upstream "
-#| "tarball href and the signature file is tried to be downloaded from it."
+#: ../scripts/debian-watch.pod:785
 msgid ""
 "If the B<Pgp-Sig-Url-Mangle> rule exists, the upstream signature file URL is generated by applying this rule to the (Download-Url-Mangled) selected upstream "
 "tarball href and the signature file is tried to be downloaded from it."
 msgstr ""
-"Si la règle B<pgpsigurlmangle> existe, l’URL du fichier de signature amont est générée en appliquant cette règle à la référence href de l’archive amont "
-"sélectionnée (traitée par downloadurlmangle) et on tente de télécharger le fichier de signature à partir de cette URL."
+"Si la règle B<Pgp-Sig-Url-Mangle> existe, l’URL du fichier de signature amont est générée en appliquant cette règle à la référence href de l’archive amont "
+"sélectionnée (traitée par Download-Url-Mangle) et on tente de télécharger le fichier de signature à partir de cette URL."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:790
-#, fuzzy
-#| msgid ""
-#| "If the B<pgpsigurlmangle> rule doesn't exist, B<uscan> warns user if the matching upstream signature file is available from the same URL with their "
-#| "filename being suffixed by the 5 common suffix B<asc>, B<sig>, B<sign>, B<pgp> and B<gpg>. (You can avoid this warning by setting B<pgpmode=none>.)"
+#: ../scripts/debian-watch.pod:789
 msgid ""
 "If the B<Pgp-Sig-Url-Mangle> rule doesn't exist, B<uscan> warns user if the matching upstream signature file is available from the same URL with their "
 "filename being suffixed by the 5 common suffix B<asc>, B<sig>, B<sign>, B<pgp> and B<gpg>. (You can avoid this warning by setting B<Pgp-Mode: none>.)"
 msgstr ""
-"Si la règle B<pgpsigurlmangle> n’existe pas, B<uscan> prévient l’utilisateur si le fichier de signature amont correspondant est disponible à partir de la même "
-"URL, en ajoutant à son nom de fichier les cinq suffixes courants B<asc>, B<sig>, B<sign>, B<pgp> et B<gpg>. (On peut éviter cet avertissement avec le réglage "
-"B<pgpmode=none>.)"
+"Si la règle B<Pgp-Sig-Url-Mangle> n’existe pas, B<uscan> prévient l’utilisateur si le fichier de signature amont correspondant est disponible à partir de la "
+"même URL, en ajoutant à son nom de fichier les cinq suffixes courants B<asc>, B<sig>, B<sign>, B<pgp> et B<gpg>. (On peut éviter cet avertissement avec le "
+"réglage B<Pgp-Mode: none>.)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:795 ../scripts/debian-watch-4.pod:744
-#, fuzzy
-#| msgid ""
-#| "If the signature file is downloaded, the downloaded upstream tarball is checked for its authenticity against the downloaded signature file using the "
-#| "armored keyring F<debian/upstream/signing-key.asc> (see L<KEYRING FILE EXAMPLES>).  If its signature is not valid, or not made by one of the listed keys, "
-#| "B<uscan> will report an error."
+#: ../scripts/debian-watch.pod:794 ../scripts/debian-watch-4.pod:744
 msgid ""
 "If the signature file is downloaded, the downloaded upstream tarball is checked for its authenticity against the downloaded signature file using the armored "
 "keyring F<debian/upstream/signing-key.asc> (see L<uscan(1)/KEYRING FILE EXAMPLES>).  If its signature is not valid, or not made by one of the listed keys, "
 "B<uscan> will report an error."
 msgstr ""
 "Si le fichier de signature est téléchargé, l’authenticité de l’archive amont téléchargée est vérifiée par rapport au fichier de signature téléchargé en "
-"utilisant le trousseau blindé F<debian/upstream/signing-key.asc>. (Voir L<EXEMPLES DE FICHIER DE TROUSSEAU>). Si la signature n’est pas valable, ou si la clef "
-"ne fait pas partie du trousseau, B<uscan> signalera une erreur."
+"utilisant le trousseau blindé F<debian/upstream/signing-key.asc>. (Voir L<uscan(1)/EXEMPLES DE FICHIER DE TROUSSEAU>). Si la signature n’est pas valable, ou "
+"si la clef ne fait pas partie du trousseau, B<uscan> signalera une erreur."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:801
-#, fuzzy
-#| msgid ""
-#| "If the B<oversionmangle> rule exists, the source tarball version I<oversion> is generated from the downloaded upstream version I<uversion> by applying this "
-#| "rule. This rule is useful to add suffix such as B<+dfsg> to the version of all the source packages of the MUT package for which the repacksuffix mechanism "
-#| "doesn't work."
+#: ../scripts/debian-watch.pod:800
 msgid ""
 "If the B<Oversion-Mangle> rule exists, the source tarball version I<oversion> is generated from the downloaded upstream version I<uversion> by applying this "
 "rule. This rule is useful to add suffix such as B<+dfsg> to the version of all the source packages of the MUT package for which the B<Repack-Suffix> mechanism "
 "doesn't work."
 msgstr ""
-"Si la règle B<oversionmangle> existe, la version d’archive source I<oversion> est générée à partir de la version amont téléchargée I<uversion> en appliquant "
+"Si la règle B<Oversion-Mangle> existe, la version d’archive source I<oversion> est générée à partir de la version amont téléchargée I<uversion> en appliquant "
 "cette règle. Elle est utile pour ajouter un suffixe tel que B<+dfsg> à la version de tous les paquets source du paquet MUT pour lequel le mécanisme de suffixe "
-"de rempaquetage ne fonctionne pas."
+"de réempaquetage ne fonctionne pas."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:807 ../scripts/debian-watch-4.pod:756
+#: ../scripts/debian-watch.pod:806 ../scripts/debian-watch-4.pod:756
 msgid ""
 "B<uscan> invokes B<mk-origtargz> to create the source tarball properly named for the source package with B<.orig.> (or B<< .orig-<component>. >> for the "
 "secondary tarballs) in its filename."
@@ -9935,12 +9782,12 @@ msgstr ""
 "archives secondaires) dans son nom de fichier."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:813 ../scripts/debian-watch-4.pod:762
+#: ../scripts/debian-watch.pod:812 ../scripts/debian-watch-4.pod:762
 msgid "case A: packaging of the upstream tarball as is"
 msgstr "cas A : empaquetage de l’archive amont telle quelle"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:815 ../scripts/debian-watch-4.pod:764
+#: ../scripts/debian-watch.pod:814 ../scripts/debian-watch-4.pod:764
 msgid ""
 "B<mk-origtargz> creates a symlink I<< ../bar_<oversion>.orig.tar.gz >> linked to the downloaded local upstream tarball. Here, I<< bar >> is the source package "
 "name found in F<debian/changelog>. The generated symlink may be:"
@@ -9949,24 +9796,22 @@ msgstr ""
 "source trouvé dans F<debian/changelog>. Le lien symbolique généré peut être :"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:821 ../scripts/debian-watch-4.pod:770
+#: ../scripts/debian-watch.pod:820 ../scripts/debian-watch-4.pod:770
 msgid "* F<../bar_2.04.orig.tar.gz> -> F<foo-2.04.tar.gz> (as is)"
 msgstr "* F<../titi_2.04.orig.tar.gz> -> F<toto-2.04.tar.gz> (tel quel)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:825
-#, fuzzy
-#| msgid "Usually, there is no need to set up B<opts=\"dversionmangle=> I<...> B<\"> for this case."
-msgid "Usually, there is no need to set up B<opts=\"Dversion-Mangle:> I<...> B<\"> for this case."
-msgstr "Habituellement, il n’y a pas besoin de paramétrer B<opts=\"dversionmangle=> I<...> B<\"> dans ce cas."
+#: ../scripts/debian-watch.pod:824
+msgid "Usually, there is no need to set up B<Dversion-Mangle: I<...>> for this case."
+msgstr "Habituellement, il n’y a pas besoin de paramétrer B<Dversion-Mangle: I<...>> dans ce cas."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:828 ../scripts/debian-watch-4.pod:777
+#: ../scripts/debian-watch.pod:827 ../scripts/debian-watch-4.pod:777
 msgid "case B: packaging of the upstream tarball after removing non-DFSG files"
 msgstr "cas B : empaquetage de l’archive amont après le retrait des fichiers non-DFSG"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:830
+#: ../scripts/debian-watch.pod:829
 msgid ""
 "B<mk-origtargz> checks the filename glob of the B<Files-Excluded> stanza in the first section of F<debian/copyright>, removes matching files to create a "
 "repacked upstream tarball.  Normally, the repacked upstream tarball is renamed with I<suffix> to I<< ../bar_<oversion><suffix>.orig.tar.gz >> using the "
@@ -9978,17 +9823,17 @@ msgstr ""
 "<oversion><suffixe> >>."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:837 ../scripts/debian-watch-4.pod:786
+#: ../scripts/debian-watch.pod:836 ../scripts/debian-watch-4.pod:786
 msgid "The removal of files is required if files are not DFSG-compliant.  For such case, B<+dfsg> is used as I<suffix>."
 msgstr "Le retrait des fichiers est requis si les fichiers ne sont pas compatibles avec DFSG. Dans ce cas, B<+dfsg> est utilisé comme I<suffixe>."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:840
+#: ../scripts/debian-watch.pod:839
 msgid "So the combined options are set as"
 msgstr "Ainsi les options combinées deviennent"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:842
+#: ../scripts/debian-watch.pod:841
 #, no-wrap
 msgid ""
 "  Dversion-Mangle: s/\\+dfsg\\d*$//\n"
@@ -10000,22 +9845,22 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:845 ../scripts/debian-watch-4.pod:792
+#: ../scripts/debian-watch.pod:844 ../scripts/debian-watch-4.pod:792
 msgid "For example, the repacked upstream tarball may be:"
 msgstr "Par exemple, l’archive amont rempaquetée peut être :"
 
 #. type: =item
-#: ../scripts/debian-watch.pod:849 ../scripts/debian-watch-4.pod:796
+#: ../scripts/debian-watch.pod:848 ../scripts/debian-watch-4.pod:796
 msgid "* F<../bar_2.04+dfsg.orig.tar.gz> (repackaged)"
 msgstr "* F<../titi_2.04+dfsg.orig.tar.gz> (rempaqueté)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:855
+#: ../scripts/debian-watch.pod:854
 msgid "B<uscan> normally invokes \"B<uupdate> B<--find --upstream-version> I<oversion>\"."
 msgstr "B<uscan> invoque normalement \"B<uupdate> B<--find --upstream-version> I<oversion>\" ."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:857 ../scripts/debian-watch-4.pod:805
+#: ../scripts/debian-watch.pod:856 ../scripts/debian-watch-4.pod:805
 msgid ""
 "Please note that B<--find> option is used here since B<mk-origtargz> has been invoked to make B<*.orig.tar.gz> file already.  B<uscan> picks I<< bar >> from "
 "F<debian/changelog>."
@@ -10024,18 +9869,18 @@ msgstr ""
 "B<uscan> choisit I<< bar >> à partir de F<debian/changelog>."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:861 ../scripts/debian-watch-4.pod:809
+#: ../scripts/debian-watch.pod:860 ../scripts/debian-watch-4.pod:809
 msgid "It creates the new upstream source tree under the I<< ../bar-<oversion> >> directory and Debianize it leveraging the last package contents."
 msgstr ""
 "Il crée la nouvelle arborescence source amont sous le répertoire I<< ../bar-<oversion> >> et l’adapte à Debian en exploitant le contenu du dernier paquet."
 
 #. type: =head1
-#: ../scripts/debian-watch.pod:864 ../scripts/debian-watch-4.pod:812
+#: ../scripts/debian-watch.pod:863 ../scripts/debian-watch-4.pod:812
 msgid "WATCH FILE EXAMPLES"
 msgstr "EXEMPLES DE FICHIER DE VEILLE"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:866 ../scripts/debian-watch-4.pod:814
+#: ../scripts/debian-watch.pod:865 ../scripts/debian-watch-4.pod:814
 msgid ""
 "When writing the watch file, you should rely on the latest upstream source announcement web page.  You should not try to second guess the upstream archive "
 "structure if possible.  Here are the typical F<debian/watch> files."
@@ -10044,17 +9889,17 @@ msgstr ""
 "essayer de deviner la structure de l’archive amont. Voici des fichiers F<debian/watch> typiques."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:870 ../scripts/debian-watch-4.pod:818
+#: ../scripts/debian-watch.pod:869 ../scripts/debian-watch-4.pod:818
 msgid "Please note that executing B<uscan> with B<-v> or B<-vv> reveals what exactly happens internally."
 msgstr "Veuillez noter que l’exécution de B<uscan> avec B<-v> ou B<-vv> révèle ce qui se passe précisément en interne."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:873 ../scripts/debian-watch-4.pod:821
+#: ../scripts/debian-watch.pod:872 ../scripts/debian-watch-4.pod:821
 msgid "The existence and non-existence of a space the before tailing B<\\> (back slash)  are significant."
 msgstr "L’existence ou l’absence d’une espace avant le B<\\> (\"back slash\") final est significatif."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:876 ../scripts/debian-watch-4.pod:824
+#: ../scripts/debian-watch.pod:875 ../scripts/debian-watch-4.pod:824
 msgid ""
 "Some undocumented shorter configuration strings are used in the below EXAMPLES to help you with typing.  These are intentional ones.  B<uscan> is written to "
 "accept such common sense abbreviations but don't push the limit."
@@ -10063,17 +9908,17 @@ msgstr ""
 "intentionnelles. B<uscan> est écrit pour accepter de telles abréviations de bon sens, mais il ne faut pas exagérer."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:880 ../scripts/debian-watch-4.pod:828
+#: ../scripts/debian-watch.pod:879 ../scripts/debian-watch-4.pod:828
 msgid "HTTP site (basic)"
 msgstr "Site HTTP (de base)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:882 ../scripts/debian-watch-4.pod:830
+#: ../scripts/debian-watch.pod:881 ../scripts/debian-watch-4.pod:830
 msgid "Here is an example for the basic single upstream tarball."
 msgstr "Voici un exemple d’archive amont simple basique."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:886
+#: ../scripts/debian-watch.pod:885
 #, no-wrap
 msgid ""
 "  Source: http://example.com/~user/release/@PACKAGE@.html\n"
@@ -10085,12 +9930,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:889
+#: ../scripts/debian-watch.pod:888
 msgid "Or without using the substitution strings (not recommended):"
 msgstr "Ou sans utiliser de chaînes de substitution (pas recommandé) :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:893
+#: ../scripts/debian-watch.pod:892
 #, no-wrap
 msgid ""
 "  Source: http://example.com/~user/release/foo.html\n"
@@ -10102,22 +9947,22 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:896 ../scripts/debian-watch-4.pod:842
+#: ../scripts/debian-watch.pod:895 ../scripts/debian-watch-4.pod:842
 msgid "For the upstream source package B<foo-2.0.tar.gz>, this watch file downloads and creates the Debian B<orig.tar> file B<foo_2.0.orig.tar.gz>."
 msgstr "Pour le paquet source amont B<toto-2.0.tar.gz>, ce fichier de veille télécharge et crée le fichier B<orig.tar> Debian B<toto_2.0.orig.tar.gz>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:899
+#: ../scripts/debian-watch.pod:898
 msgid "HTTP site (Pgp-Sig-Url-Mangle)"
 msgstr "Site HTTP (Pgp-Sig-Url-Mangle)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:901 ../scripts/debian-watch-4.pod:847
+#: ../scripts/debian-watch.pod:900 ../scripts/debian-watch-4.pod:847
 msgid "Here is an example for the basic single upstream tarball with the matching signature file in the same file path."
 msgstr "Voici un exemple d’archive amont simple de base avec le fichier de signature correspondant dans le même chemin de fichier."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:906
+#: ../scripts/debian-watch.pod:905
 #, no-wrap
 msgid ""
 "  Source: http://example.com/release/@PACKAGE@.html\n"
@@ -10131,7 +9976,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:910 ../scripts/debian-watch-4.pod:854
+#: ../scripts/debian-watch.pod:909 ../scripts/debian-watch-4.pod:854
 msgid ""
 "For the upstream source package B<foo-2.0.tar.gz> and the upstream signature file B<foo-2.0.tar.gz.asc>, this watch file downloads these files, verifies the "
 "authenticity using the keyring F<debian/upstream/signing-key.asc> and creates the Debian B<orig.tar> file B<foo_2.0.orig.tar.gz>."
@@ -10140,13 +9985,13 @@ msgstr ""
 "l’authenticité avec le trousseau F<debian/upstream/signing-key.asc> et crée le fichier B<orig.tar> Debian B<toto_2.0.orig.tar.gz>."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:915 ../scripts/debian-watch-4.pod:859
+#: ../scripts/debian-watch.pod:914 ../scripts/debian-watch-4.pod:859
 msgid "Here is another example for the basic single upstream tarball with the matching signature file on decompressed tarball in the same file path."
 msgstr ""
 "Voici un autre exemple d’archive amont simple de base avec le fichier de signature correspondant sur l’archive décompressée dans le même chemin de fichier."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:920
+#: ../scripts/debian-watch.pod:919
 #, no-wrap
 msgid ""
 "  Source: http://example.com/release/@PACKAGE@.html\n"
@@ -10162,7 +10007,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:925 ../scripts/debian-watch-4.pod:867
+#: ../scripts/debian-watch.pod:924 ../scripts/debian-watch-4.pod:867
 msgid ""
 "For the upstream source package B<foo-2.0.tar.gz> and the upstream signature file B<foo-2.0.tar.asc>, this watch file downloads these files, verifies the "
 "authenticity using the keyring F<debian/upstream/signing-key.asc> and creates the Debian B<orig.tar> file B<foo_2.0.orig.tar.gz>."
@@ -10171,17 +10016,17 @@ msgstr ""
 "l’authenticité avec le trousseau F<debian/upstream/signing-key.asc> et crée le fichier B<orig.tar> Debian B<toto_2.0.orig.tar.gz>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:930
+#: ../scripts/debian-watch.pod:929
 msgid "HTTP site (Pgp-Mode: next/previous)"
 msgstr "Site HTTP (Pgp-Mode: next/previous)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:932 ../scripts/debian-watch-4.pod:874
+#: ../scripts/debian-watch.pod:931 ../scripts/debian-watch-4.pod:874
 msgid "Here is an example for the basic single upstream tarball with the matching signature file in the unrelated file path."
 msgstr "Voici un exemple d’archive amont simple basique avec le fichier de signature correspondant dans un chemin de fichier indépendant."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:937
+#: ../scripts/debian-watch.pod:936
 #, no-wrap
 msgid ""
 "  Source: http://example.com/release/@PACKAGE@.html\n"
@@ -10195,7 +10040,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:941
+#: ../scripts/debian-watch.pod:940
 #, no-wrap
 msgid ""
 "  Source: http://example.com/release/@PACKAGE@.html\n"
@@ -10211,14 +10056,14 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:946 ../scripts/debian-watch-4.pod:883
+#: ../scripts/debian-watch.pod:945 ../scripts/debian-watch-4.pod:883
 msgid "B<(?:\\d+)> part can be any random value.  The tarball file can have B<53>, while the signature file can have B<33>."
 msgstr ""
 "La partie B<(?:\\d+)> peut être une valeur aléatoire. Le fichier d’archive peut avoir la valeur B<53>, alors que le fichier de signature peut avoir la valeur "
 "B<33>."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:949 ../scripts/debian-watch-4.pod:886
+#: ../scripts/debian-watch.pod:948 ../scripts/debian-watch-4.pod:886
 msgid ""
 "B<([\\d\\.]+)> part for the signature file has a strict requirement to match that for the upstream tarball specified in the previous line by having "
 "B<previous> as I<version> in the watch line."
@@ -10227,17 +10072,17 @@ msgstr ""
 "précédente en ayant B<previous> comme I<version> dans la ligne de veille."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:953 ../scripts/debian-watch-4.pod:890
+#: ../scripts/debian-watch.pod:952 ../scripts/debian-watch-4.pod:890
 msgid "HTTP site (flexible)"
 msgstr "Site HTTP (flexible)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:955 ../scripts/debian-watch-4.pod:892
+#: ../scripts/debian-watch.pod:954 ../scripts/debian-watch-4.pod:892
 msgid "Here is an example for the maximum flexibility of upstream tarball and signature file extensions."
 msgstr "Voici un exemple pour une extrême flexibilité des extensions de l’archive amont et du fichier de signature."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:960
+#: ../scripts/debian-watch.pod:959
 #, no-wrap
 msgid ""
 "  Source: http://example.com/DL/\n"
@@ -10251,7 +10096,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:964
+#: ../scripts/debian-watch.pod:963
 #, no-wrap
 msgid ""
 "  Source: http://example.com/DL/\n"
@@ -10267,17 +10112,17 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:969 ../scripts/debian-watch-4.pod:902
+#: ../scripts/debian-watch.pod:968 ../scripts/debian-watch-4.pod:902
 msgid "HTTP site (basic MUT)"
 msgstr "Site HTTP (MUT de base)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:971 ../scripts/debian-watch-4.pod:904
+#: ../scripts/debian-watch.pod:970 ../scripts/debian-watch-4.pod:904
 msgid "Here is an example for the basic multiple upstream tarballs."
 msgstr "Voici un exemple pour les archives amont multiples de base."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:975
+#: ../scripts/debian-watch.pod:974
 #, no-wrap
 msgid ""
 "  Source: http://example.com/release/foo.html\n"
@@ -10291,7 +10136,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:979
+#: ../scripts/debian-watch.pod:978
 #, no-wrap
 msgid ""
 "  Component: bar\n"
@@ -10309,7 +10154,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:985
+#: ../scripts/debian-watch.pod:984
 #, no-wrap
 msgid ""
 "  Component: baz\n"
@@ -10327,7 +10172,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:991 ../scripts/debian-watch-4.pod:917
+#: ../scripts/debian-watch.pod:990 ../scripts/debian-watch-4.pod:917
 msgid ""
 "For the main upstream source package B<foo-2.0.tar.gz> and the secondary upstream source packages B<foobar-2.0.tar.gz> and B<foobaz-2.0.tar.gz> which install "
 "under F<bar/> and F<baz/>, this watch file downloads and creates the Debian B<orig.tar> file B<foo_2.0.orig.tar.gz>, B<foo_2.0.orig-bar.tar.gz> and "
@@ -10338,12 +10183,12 @@ msgstr ""
 "B<toto_2.0.orig-titi.tar.gz> et B<toto_2.0.orig-titiz.tar.gz>. Les fichiers de signature de ces archives amont sont aussi vérifiées."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:998 ../scripts/debian-watch-4.pod:924
+#: ../scripts/debian-watch.pod:997 ../scripts/debian-watch-4.pod:924
 msgid "HTTP site (recursive directory scanning)"
 msgstr "Site HTTP (recherche récursive de répertoire)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1000 ../scripts/debian-watch-4.pod:926
+#: ../scripts/debian-watch.pod:999 ../scripts/debian-watch-4.pod:926
 msgid ""
 "Here is an example with the recursive directory scanning for the upstream tarball and its signature files released in a directory named after their version."
 msgstr ""
@@ -10351,7 +10196,7 @@ msgstr ""
 "version."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1006
+#: ../scripts/debian-watch.pod:1005
 #, no-wrap
 msgid ""
 "  Source: http://tmrc.mit.edu/mirror/twisted/Twisted/@ANY_VERSION@/\n"
@@ -10367,12 +10212,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1011 ../scripts/debian-watch-4.pod:935
+#: ../scripts/debian-watch.pod:1010 ../scripts/debian-watch-4.pod:935
 msgid "Here, the web site should be accessible at the following URL:"
 msgstr "Ici, le site web devrait être accessible à l’URL suivante :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1013 ../scripts/debian-watch-4.pod:937
+#: ../scripts/debian-watch.pod:1012 ../scripts/debian-watch-4.pod:937
 #, no-wrap
 msgid ""
 "  http://tmrc.mit.edu/mirror/twisted/Twisted/\n"
@@ -10382,24 +10227,22 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1015
-#, fuzzy
-#| msgid "Here, B<dirversionmangle> option is used to normalize the sorting order of the directory names."
+#: ../scripts/debian-watch.pod:1014
 msgid "Here, B<Dirversion-Mangle> option is used to normalize the sorting order of the directory names."
-msgstr "Ici, l’option B<dirversionmangle> est utilisée pour normaliser l’ordre de tri des noms de répertoire."
+msgstr "Ici, l’option B<Dirversion-Mangle> est utilisée pour normaliser l’ordre de tri des noms de répertoire."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1018 ../scripts/debian-watch-4.pod:942
+#: ../scripts/debian-watch.pod:1017 ../scripts/debian-watch-4.pod:942
 msgid "HTTP site (alternative shorthand)"
 msgstr "Site HTTP (raccourci alternatif)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1020 ../scripts/debian-watch-4.pod:944
+#: ../scripts/debian-watch.pod:1019 ../scripts/debian-watch-4.pod:944
 msgid "For the bare HTTP site where you can directly see archive filenames, the normal watch file:"
 msgstr "Pour le site HTTP simple où il est possible de voir directement les noms de fichiers de l’archive, le fichier de veille normal :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1025 ../scripts/debian-watch.pod:1034
+#: ../scripts/debian-watch.pod:1024 ../scripts/debian-watch.pod:1033
 #, no-wrap
 msgid ""
 "  Source: http://www.cpan.org/modules/by-module/Text/\n"
@@ -10413,24 +10256,24 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1029 ../scripts/debian-watch-4.pod:952
+#: ../scripts/debian-watch.pod:1028 ../scripts/debian-watch-4.pod:952
 msgid "can be rewritten in an alternative shorthand form only with a single string covering URL and filename:"
 msgstr "peut être réécrit dans une forme raccourcie alternative avec une seule chaîne englobant l’URL et le nom de fichier :"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1038 ../scripts/debian-watch-4.pod:970
+#: ../scripts/debian-watch.pod:1037 ../scripts/debian-watch-4.pod:970
 msgid "HTTP site (funny version)"
 msgstr "Site HTTP (version exotique)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1040 ../scripts/debian-watch-4.pod:972
+#: ../scripts/debian-watch.pod:1039 ../scripts/debian-watch-4.pod:972
 msgid "For a site which has funny version numbers, the parenthesized groups will be joined with B<.> (period) to make a sanitized version number."
 msgstr ""
 "Pour un site qui possède des numéros de version exotiques, les groupes entre parenthèses devront être joints par des points (B<.>) pour créer un numéro de "
 "version sain."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1045
+#: ../scripts/debian-watch.pod:1044
 #, no-wrap
 msgid ""
 "  Source: http://www.site.com/pub/foobar/\n"
@@ -10442,17 +10285,17 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1048 ../scripts/debian-watch-4.pod:978
+#: ../scripts/debian-watch.pod:1047 ../scripts/debian-watch-4.pod:978
 msgid "HTTP site (DFSG)"
 msgstr "Site HTTP (DFSG)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1050 ../scripts/debian-watch-4.pod:980
+#: ../scripts/debian-watch.pod:1049 ../scripts/debian-watch-4.pod:980
 msgid "The upstream part of the Debian version number can be mangled to indicate the source package was repackaged to clean up non-DFSG files:"
 msgstr "La partie amont du numéro de version Debian peut être modifiée pour indiquer que le paquet source a été rempaqueté pour retirer les fichiers non-DFSG :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1055
+#: ../scripts/debian-watch.pod:1054
 #, no-wrap
 msgid ""
 "  Source: http://some.site.org/some/path/\n"
@@ -10468,36 +10311,31 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1060 ../scripts/debian-watch.pod:1125 ../scripts/debian-watch-4.pod:987 ../scripts/debian-watch-4.pod:1042
-#, fuzzy
-#| msgid "See L<COPYRIGHT FILE EXAMPLES>."
+#: ../scripts/debian-watch.pod:1059 ../scripts/debian-watch.pod:1124 ../scripts/debian-watch-4.pod:987 ../scripts/debian-watch-4.pod:1042
 msgid "See L<uscan(1)/COPYRIGHT FILE EXAMPLES>."
-msgstr "Voir L<EXEMPLES DE FICHIER DE COPYRIGHT>."
+msgstr "Voir L<uscan(1)/EXEMPLES DE FICHIER DE COPYRIGHT>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1062
+#: ../scripts/debian-watch.pod:1061
 msgid "HTTP site (Filename-Mangle)"
 msgstr "Site HTTP (Filename-Mangle)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1064 ../scripts/debian-watch-4.pod:991
+#: ../scripts/debian-watch.pod:1063 ../scripts/debian-watch-4.pod:991
 msgid "The upstream tarball filename is found by taking the last component of the URL and removing everything after any '?' or '#'."
 msgstr ""
 "Le nom de fichier de l’archive amont est découvert en prenant le dernier composant de l’URL et en retirant tout ce qui se trouve après un \"?\" ou un \"#\"."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1067
-#, fuzzy
-#| msgid ""
-#| "If this does not fit to you, use B<filenamemangle>.  For example, F<< <A href=\"http://foo.bar.org/dl/?path=&dl=foo-0.1.1.tar.gz\"> >> could be handled as:"
+#: ../scripts/debian-watch.pod:1066
 msgid ""
 "If this does not fit to you, use B<Filename-Mangle>.  For example, F<< <A href=\"http://foo.bar.org/dl/?path=&dl=foo-0.1.1.tar.gz\"> >> could be handled as:"
 msgstr ""
-"Si cela ne vous convient pas, utiliser B<filenamemangle>. Par exemple, F<< <A href=\"http://toto.titi.org/dl/?path=&dl=foo-0.1.1.tar.gz\"> >> peut être traité "
-"ainsi :"
+"Si cela ne vous convient pas, utiliser B<Filename-Mangle>. Par exemple, F<< <A href=\"http://toto.titi.org/dl/?path=&dl=foo-0.1.1.tar.gz\"> >> peut être "
+"traité ainsi :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1073
+#: ../scripts/debian-watch.pod:1072
 #, no-wrap
 msgid ""
 "  Source: http://foo.bar.org/dl/\n"
@@ -10511,12 +10349,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1077 ../scripts/debian-watch-4.pod:1002
+#: ../scripts/debian-watch.pod:1076 ../scripts/debian-watch-4.pod:1002
 msgid "F<< <A href=\"http://foo.bar.org/dl/?path=&dl_version=0.1.1\"> >> could be handled as:"
 msgstr "F<< <A href=\"http://toto.titi.org/dl/?path=&dl_version=0.1.1\"> >> peut être géré comme ceci :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1082
+#: ../scripts/debian-watch.pod:1081
 #, no-wrap
 msgid ""
 "  Source: http://foo.bar.org/dl/\n"
@@ -10530,16 +10368,14 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1086
-#, fuzzy
-#| msgid "If the href string has no version using <I>matching-pattern>, the version can be obtained from the full URL using B<filenamemangle>."
-msgid "If the href string has no version using <I>matching-pattern>, the version can be obtained from the full URL using B<Filename-Mangle>."
+#: ../scripts/debian-watch.pod:1085
+msgid "If the href string has no version using I<matching-pattern>, the version can be obtained from the full URL using B<Filename-Mangle>."
 msgstr ""
-"Si la chaîne de référence href n’a pas de version utilisant <I>motif-correspondant>, la version peut être obtenue à partir de l’URL complète avec "
-"B<filenamemangle>."
+"Si la chaîne de référence href n’a pas de version utilisant I<motif-correspondant>, la version peut être obtenue à partir de l’URL complète avec B<Filename-"
+"Mangle>."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1091
+#: ../scripts/debian-watch.pod:1090
 #, no-wrap
 msgid ""
 "  Source: http://foo.bar.org/dl/@ANY_VERSION@/\n"
@@ -10553,25 +10389,21 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1095
+#: ../scripts/debian-watch.pod:1094
 msgid "HTTP site (Download-Url-Mangle)"
 msgstr "Site HTTP (Download-Url-Mangle)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1097
-#, fuzzy
-#| msgid ""
-#| "The option B<downloadurlmangle> can be used to mangle the URL of the file to download.  This can only be used with B<http://> URLs.  This may be necessary "
-#| "if the link given on the web page needs to be transformed in some way into one which will work automatically, for example:"
+#: ../scripts/debian-watch.pod:1096
 msgid ""
 "The option B<Download-Url-Mangle> can be used to mangle the URL of the file to download.  This can only be used with B<http://> URLs.  This may be necessary "
 "if the link given on the web page needs to be transformed in some way into one which will work automatically, for example:"
 msgstr ""
-"L’option B<downloadurlmangle> peut être utilisée pour modifier l’URL du fichier à télécharger. Cela ne peut être utilisé qu’avec des URL B<http://> et peut "
+"L’option B<Download-Url-Mangle> peut être utilisée pour modifier l’URL du fichier à télécharger. Cela ne peut être utilisé qu’avec des URL B<http://> et peut "
 "être nécessaire si le lien donné sur la page web doit être transformé de manière à ce que cela fonctionne automatiquement, par exemple :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1104
+#: ../scripts/debian-watch.pod:1103
 #, no-wrap
 msgid ""
 "  Source: http://developer.berlios.de/project/showfiles.php?group_id=2051\n"
@@ -10585,25 +10417,21 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1108
+#: ../scripts/debian-watch.pod:1107
 msgid "HTTP site (Oversion-Mangle, MUT)"
 msgstr "Site HTTP (Oversion-Mangle, MUT)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1110
-#, fuzzy
-#| msgid ""
-#| "The option B<oversionmangle> can be used to mangle the version of the source tarball (B<.orig.tar.gz> and B<.orig-bar.tar.gz>).  For example, B<+dfsg> can "
-#| "be added to the upstream version as:"
+#: ../scripts/debian-watch.pod:1109
 msgid ""
 "The option B<Oversion-Mangle> can be used to mangle the version of the source tarball (B<.orig.tar.gz> and B<.orig-bar.tar.gz>).  For example, B<+dfsg> can be "
 "added to the upstream version as:"
 msgstr ""
-"L’option B<oversionmangle> peut être utilisée pour manipuler la version de l’archive source (B<.orig.tar.gz> et B<.orig-bar.tar.gz>). Par exemple, B<+dfsg> "
+"L’option B<Oversion-Mangle> peut être utilisée pour manipuler la version de l’archive source (B<.orig.tar.gz> et B<.orig-bar.tar.gz>). Par exemple, B<+dfsg> "
 "peut être ajouté à la version amont comme ceci :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1116
+#: ../scripts/debian-watch.pod:1115
 #, no-wrap
 msgid ""
 "  Source: http://example.com/~user/release/foo.html\n"
@@ -10617,7 +10445,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1120
+#: ../scripts/debian-watch.pod:1119
 #, no-wrap
 msgid ""
 "  Component: bar\n"
@@ -10633,28 +10461,23 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1127
+#: ../scripts/debian-watch.pod:1126
 msgid "HTTP site (Page-Mangle)"
 msgstr "Site HTTP (Page-Mangle)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1129
-#, fuzzy
-#| msgid ""
-#| "The option B<pagemangle> can be used to mangle the downloaded web page before applying other rules.  The non-standard web page without proper B<< <a "
-#| "href=\" >> << ... >> B<< \"> >> entries can be converted.  For example, if F<foo.html> uses B<< <a bogus=\" >> I<< ... >> B<< \"> >>, this can be converted "
-#| "to the standard page format with:"
+#: ../scripts/debian-watch.pod:1128
 msgid ""
 "The option B<Page-Mangle> can be used to mangle the downloaded web page before applying other rules.  The non-standard web page without proper B<< <a href=\" "
 ">> << ... >> B<< \"> >> entries can be converted.  For example, if F<foo.html> uses B<< <a bogus=\" >> I<< ... >> B<< \"> >>, this can be converted to the "
 "standard page format with:"
 msgstr ""
-"L’option B<pagemangle> peut être utilisée pour modifier la page web téléchargée avant d’appliquer d’autres règles. Une page web non standard sans entrées B<< "
-"<a href=\" >> << ... >> B<< \"> >> correctes peut être convertie. Par exemple, si F<toto.html> utilise B<< <un faux site=\" >> I<< ... >> B<< \"> >>, la "
-"conversion vers un format de page standard peut être réalisée avec :"
+"L’option B<Page-Mangle> peut être utilisée pour modifier la page web téléchargée avant d’appliquer d’autres règles. Une page web non standard sans entrées B<< "
+"<a href=\" >> << ... >> B<< \"> >> correctes peut être convertie. Par exemple, si F<toto.html> utilise B<< <a bogus=\" >> I<< ... >> B<< \"> >>, la conversion "
+"vers un format de page standard peut être réalisée avec :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1137
+#: ../scripts/debian-watch.pod:1136
 #, no-wrap
 msgid ""
 "  Source: href=/g\"\n"
@@ -10670,17 +10493,17 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1142 ../scripts/debian-watch-4.pod:1057
+#: ../scripts/debian-watch.pod:1141 ../scripts/debian-watch-4.pod:1057
 msgid "Please note the use of B<g> here to replace all occurrences."
 msgstr "Veuillez notez ici l’utilisation de B<g> pour remplacer toutes les occurrences."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1144 ../scripts/debian-watch-4.pod:1059
+#: ../scripts/debian-watch.pod:1143 ../scripts/debian-watch-4.pod:1059
 msgid "If F<foo.html> uses B<< <Key> >> I<< ... >> B<< </Key> >>, this can be converted to the standard page format with:"
 msgstr "Si F<toto.html> utilise B<< <Key> >> I<< ... >> B<< </Key> >>, la conversion vers un format de page standard peut être réalisée avec :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1149
+#: ../scripts/debian-watch.pod:1148
 #, no-wrap
 msgid ""
 "  Source: http://example.com/release/foo.html\n"
@@ -10694,12 +10517,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1153 ../scripts/debian-watch-4.pod:1067
+#: ../scripts/debian-watch.pod:1152 ../scripts/debian-watch-4.pod:1067
 msgid "FTP site (basic):"
 msgstr "Site FTP (de base) :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1157
+#: ../scripts/debian-watch.pod:1156
 #, no-wrap
 msgid ""
 "  Source: ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/\n"
@@ -10711,12 +10534,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1160 ../scripts/debian-watch-4.pod:1072
+#: ../scripts/debian-watch.pod:1159 ../scripts/debian-watch-4.pod:1072
 msgid "FTP site (regex special characters):"
 msgstr "Site FTP (expressions rationnelles) :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1164
+#: ../scripts/debian-watch.pod:1163
 #, no-wrap
 msgid ""
 "  Source: ftp://ftp.worldforge.org/pub/worldforge/libs/Atlas-C++/transitional/\n"
@@ -10728,7 +10551,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1167 ../scripts/debian-watch-4.pod:1078
+#: ../scripts/debian-watch.pod:1166 ../scripts/debian-watch-4.pod:1078
 msgid ""
 "Please note that this URL is connected to be I< ... >B<libs/Atlas-C++/>I< ... > . For B<++>, the first one in the directory path is verbatim while the one in "
 "the filename is escaped by B<\\>."
@@ -10737,13 +10560,13 @@ msgstr ""
 "tandis que celui qui est dans le nom de fichier est protégé par B<\\>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1171 ../scripts/debian-watch-4.pod:1082
+#: ../scripts/debian-watch.pod:1170 ../scripts/debian-watch-4.pod:1082
 msgid "FTP site (funny version)"
 msgstr "Site FTP (version exotique)"
 
 # NOTE: Ca reste encore cryptique
 #. type: textblock
-#: ../scripts/debian-watch.pod:1173 ../scripts/debian-watch-4.pod:1084
+#: ../scripts/debian-watch.pod:1172 ../scripts/debian-watch-4.pod:1084
 msgid ""
 "This is another way of handling site with funny version numbers, this time using mangling.  (Note that multiple groups will be concatenated before mangling is "
 "performed, and that mangling will only be performed on the basename version number, not any path version numbers.)"
@@ -10753,7 +10576,7 @@ msgstr ""
 "numéros de versions contenus dans les chemins.)"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1181
+#: ../scripts/debian-watch.pod:1180
 #, no-wrap
 msgid ""
 "  Source: ftp://ftp.ibiblio.org/pub/Linux/ALPHA/wine/development/\n"
@@ -10767,12 +10590,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1185 ../scripts/debian-watch-4.pod:1095
+#: ../scripts/debian-watch.pod:1184 ../scripts/debian-watch-4.pod:1095
 msgid "sf.net"
 msgstr "sf.net"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1187 ../scripts/debian-watch-4.pod:1097
+#: ../scripts/debian-watch.pod:1186 ../scripts/debian-watch-4.pod:1097
 msgid ""
 "For SourceForge based projects, qa.debian.org runs a redirector which allows a simpler form of URL. The format below will automatically be rewritten to use "
 "the redirector with the watch file:"
@@ -10781,7 +10604,7 @@ msgstr ""
 "automatiquement réécrit pour utiliser le redirecteur avec le fichier de veille :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1193
+#: ../scripts/debian-watch.pod:1192
 #, no-wrap
 msgid ""
 "  Source: https://sf.net/<project>/\n"
@@ -10793,12 +10616,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1196 ../scripts/debian-watch-4.pod:1104
+#: ../scripts/debian-watch.pod:1195 ../scripts/debian-watch-4.pod:1104
 msgid "For B<audacity>, set the watch file as:"
 msgstr "Pour B<audacity>, configurer le fichier de veille ainsi :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1200
+#: ../scripts/debian-watch.pod:1199
 #, no-wrap
 msgid ""
 "  Source: https://sf.net/audacity/\n"
@@ -10810,14 +10633,14 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1203 ../scripts/debian-watch.pod:1327 ../scripts/debian-watch-4.pod:1109 ../scripts/debian-watch-4.pod:1224
+#: ../scripts/debian-watch.pod:1202 ../scripts/debian-watch.pod:1326 ../scripts/debian-watch-4.pod:1109 ../scripts/debian-watch-4.pod:1224
 msgid "Please note, you can still use normal functionalities of B<uscan> to set up a watch file for this site without using the redirector."
 msgstr ""
 "Veuillez noter, qu’il est encore possible d’utiliser les fonctionnalités normales de B<uscan> pour configurer un fichier de veille pour ce site sans utiliser "
 "le redirecteur."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1208
+#: ../scripts/debian-watch.pod:1207
 #, no-wrap
 msgid ""
 "  Source: http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/\n"
@@ -10833,17 +10656,17 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1213 ../scripts/debian-watch-4.pod:1119
+#: ../scripts/debian-watch.pod:1212 ../scripts/debian-watch-4.pod:1119
 msgid "Here, B<%> is used as the separator instead of the standard B</>."
 msgstr "Ici, B<%> est utilisé comme séparateur à la place du B</> standard."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1215 ../scripts/debian-watch-4.pod:1121
+#: ../scripts/debian-watch.pod:1214 ../scripts/debian-watch-4.pod:1121
 msgid "github.com"
 msgstr "github.com"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1217 ../scripts/debian-watch-4.pod:1123
+#: ../scripts/debian-watch.pod:1216 ../scripts/debian-watch-4.pod:1123
 msgid ""
 "For GitHub based projects, you can use the releases or tags API page.  If upstream releases properly named tarballs on their releases page, you can search for "
 "the browser download URL (API key F<browser_download_url>):"
@@ -10852,7 +10675,7 @@ msgstr ""
 "sa page de publications, il est possible de chercher l’URL de téléchargement (clef API F<browser_download_url>) :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1223
+#: ../scripts/debian-watch.pod:1222
 #, no-wrap
 msgid ""
 "  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/\n"
@@ -10870,12 +10693,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1229 ../scripts/debian-watch-4.pod:1135
+#: ../scripts/debian-watch.pod:1228 ../scripts/debian-watch-4.pod:1135
 msgid "It is also possible to filter tags by prefix. For example to get only tags starting by C<v1>:"
 msgstr "Il est aussi possible de filtrer les tags par préfixe. Par exemple pour obtenir seulement les tags commençant par C<v1> :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1234
+#: ../scripts/debian-watch.pod:1233
 #, no-wrap
 msgid ""
 "  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1\n"
@@ -10893,12 +10716,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1240 ../scripts/debian-watch-4.pod:1146
+#: ../scripts/debian-watch.pod:1239 ../scripts/debian-watch-4.pod:1146
 msgid "Alternatives with releases only (if upstream does not delete tag after release):"
 msgstr "Alternatives pour publications uniquement (si le projet amont ne supprime pas les tags après la publication) :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1244
+#: ../scripts/debian-watch.pod:1243
 #, no-wrap
 msgid ""
 "  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/\n"
@@ -10916,12 +10739,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1250 ../scripts/debian-watch-4.pod:1156
+#: ../scripts/debian-watch.pod:1249 ../scripts/debian-watch-4.pod:1156
 msgid "In case of release that does not use tags or deleted tags:"
 msgstr "Dans le cas d’une version qui n’utilise pas de tag ou un tag supprimé :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1254
+#: ../scripts/debian-watch.pod:1253
 #, no-wrap
 msgid ""
 "  Source: https://api.github.com/repos/<user>/<project>/releases?per_page=100\n"
@@ -10937,30 +10760,23 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1259
-#, fuzzy
-#| msgid ""
-#| "If upstream releases alpha/beta tarballs, you will need to make use of the B<uversionmangle> option: F<uversionmangle=s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>"
+#: ../scripts/debian-watch.pod:1258
 msgid ""
-"If upstream releases alpha/beta tarballs, you will need to make use of the B<Uversion-Mangle> option: F<Uversion-Mangle=s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>"
-msgstr "S’il y a des archives alpha/beta, il est conseillé utiliser l’option B<uversionmangle> : F<uversionmangle=s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>"
+"If upstream releases alpha/beta tarballs, you will need to make use of the B<Uversion-Mangle> option: F<Uversion-Mangle: s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>"
+msgstr "S’il y a des archives alpha/beta, il est conseillé utiliser l’option B<Uversion-Mangle> : F<Uversion-Mangle: s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1262
-#, fuzzy
-#| msgid ""
-#| "If upstream forget to tag a release for instance here the C<1.2.3> version corresponding to commit C<0123456789abcdf01234567890abcef012345678>, you could "
-#| "download it, using the following combination of B<oversionmangle>, B<filenamemangle>, B<downloadurlmangle> options:"
+#: ../scripts/debian-watch.pod:1261
 msgid ""
 "If upstream forget to tag a release for instance here the C<1.2.3> version corresponding to commit C<0123456789abcdf01234567890abcef012345678>, you could "
 "download it, using the following combination of B<Oversion-Mangle>, B<Filename-Mangle>, B<Download-Url-Mangle> options:"
 msgstr ""
-"Si le projet amont oublie d’étiqueter une version publiée, par exemple ici la version C<1.2.3> correspondant à la commission "
-"C<0123456789abcdf01234567890abcef012345678>, vous pouvez la télécharger en utilisant la combinaison suivante d’options B<oversionmangle>, B<filenamemangle> et "
-"B<downloadurlmangle> :"
+"Si le projet amont oublie d’étiqueter une version publiée, par exemple ici la version C<1.2.3> correspondant au commit "
+"C<0123456789abcdf01234567890abcef012345678>, vous pouvez la télécharger en utilisant la combinaison suivante d’options B<Oversion-Mangle>, B<Filename-Mangle> "
+"et B<Download-Url-Mangle> :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1269
+#: ../scripts/debian-watch.pod:1268
 #, no-wrap
 msgid ""
 "  Source: https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags/\n"
@@ -10980,22 +10796,22 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1276 ../scripts/debian-watch-4.pod:1180
+#: ../scripts/debian-watch.pod:1275 ../scripts/debian-watch-4.pod:1180
 msgid "Remember, in this case, after B<gbp> B<import-orig> B<--uscan> to revert the F<debian/watch> file."
 msgstr "Dans ce cas ne pas oublier, après avoir exécuté B<gbp> B<import-orig> B<--uscan>, de retirer ces changements du fichier F<debian/watch>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1279 ../scripts/debian-watch-4.pod:1183
+#: ../scripts/debian-watch.pod:1278 ../scripts/debian-watch-4.pod:1183
 msgid "Forgejo (Codeberg)"
 msgstr "Forgejo (Codeberg)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1281 ../scripts/debian-watch-4.pod:1185
+#: ../scripts/debian-watch.pod:1280 ../scripts/debian-watch-4.pod:1185
 msgid "Releases with manually-attached tarballs (F<assets[...].browser_download_url>):"
 msgstr "Publications avec archives attachées manuellement (F<assets[...].browser_download_url>) :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1285
+#: ../scripts/debian-watch.pod:1284
 #, no-wrap
 msgid ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/releases\n"
@@ -11009,12 +10825,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1289 ../scripts/debian-watch-4.pod:1192
+#: ../scripts/debian-watch.pod:1288 ../scripts/debian-watch-4.pod:1192
 msgid "Releases with automatically-generated tarballs (F<tarball_url>):"
 msgstr "Publications avec génération automatique des archives (F<tarball_url>) :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1293
+#: ../scripts/debian-watch.pod:1292
 #, no-wrap
 msgid ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/releases\n"
@@ -11030,12 +10846,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1298 ../scripts/debian-watch-4.pod:1199
+#: ../scripts/debian-watch.pod:1297 ../scripts/debian-watch-4.pod:1199
 msgid "Tags with automatically-generated tarballs (F<tarball_url>):"
 msgstr "Tags avec archives générées automatiquement (F<tarball_url>) :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1302
+#: ../scripts/debian-watch.pod:1301
 #, no-wrap
 msgid ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/tags\n"
@@ -11051,17 +10867,17 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1307 ../scripts/debian-watch-4.pod:1206
+#: ../scripts/debian-watch.pod:1306 ../scripts/debian-watch-4.pod:1206
 msgid "Replace I<codeberg.org> with the Forgejo instance in question."
 msgstr "Remplace I<codeberg.org> avec l'instance Forgejo en question."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1309 ../scripts/debian-watch-4.pod:1208
+#: ../scripts/debian-watch.pod:1308 ../scripts/debian-watch-4.pod:1208
 msgid "PyPI"
 msgstr "PyPI"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1311 ../scripts/debian-watch-4.pod:1210
+#: ../scripts/debian-watch.pod:1310 ../scripts/debian-watch-4.pod:1210
 msgid ""
 "For PyPI based projects, pypi.debian.net runs a redirector which allows a simpler form of URL. The format below will automatically be rewritten to use the "
 "redirector with the watch file:"
@@ -11070,7 +10886,7 @@ msgstr ""
 "réécrit pour utiliser le redirecteur avec le fichier de veille :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1317
+#: ../scripts/debian-watch.pod:1316
 #, no-wrap
 msgid ""
 "  Source: https://pypi.python.org/packages/source/<initial>/<project>/\n"
@@ -11082,12 +10898,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1320 ../scripts/debian-watch-4.pod:1218
+#: ../scripts/debian-watch.pod:1319 ../scripts/debian-watch-4.pod:1218
 msgid "For B<cfn-sphere>, set the watch file as:"
 msgstr "Pour B<cfn-sphere>, configurer le fichier ainsi :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1324
+#: ../scripts/debian-watch.pod:1323
 #, no-wrap
 msgid ""
 "  Source: https://pypi.python.org/packages/source/c/cfn-sphere/\n"
@@ -11099,7 +10915,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1332
+#: ../scripts/debian-watch.pod:1331
 #, no-wrap
 msgid ""
 "  Source: https://pypi.python.org/pypi/cfn-sphere/\n"
@@ -11111,12 +10927,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1335 ../scripts/debian-watch-4.pod:1233
+#: ../scripts/debian-watch.pod:1334 ../scripts/debian-watch-4.pod:1233
 msgid "code.google.com"
 msgstr "code.google.com"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1337 ../scripts/debian-watch-4.pod:1235
+#: ../scripts/debian-watch.pod:1336 ../scripts/debian-watch-4.pod:1235
 msgid ""
 "Sites which used to be hosted on the Google Code service should have migrated to elsewhere (github?).  Please look for the newer upstream site if available."
 msgstr ""
@@ -11124,17 +10940,17 @@ msgstr ""
 "s’ils sont disponibles."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1340 ../scripts/debian-watch-4.pod:1238
+#: ../scripts/debian-watch.pod:1339 ../scripts/debian-watch-4.pod:1238
 msgid "npmjs.org (node modules)"
 msgstr "npmjs.org (modules Node)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1342 ../scripts/debian-watch-4.pod:1240
+#: ../scripts/debian-watch.pod:1341 ../scripts/debian-watch-4.pod:1240
 msgid "npmjs.org modules are published in JSON files. Here is a way to read them:"
 msgstr "Les modules npmjs.org sont publiés au format JSON. Voici un moyen de les lire :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1346
+#: ../scripts/debian-watch.pod:1345
 #, no-wrap
 msgid ""
 "  Source: https://registry.npmjs.org/aes-js\n"
@@ -11148,17 +10964,17 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1350
+#: ../scripts/debian-watch.pod:1349
 msgid "Grouped package"
 msgstr "Paquet groupé"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1352 ../scripts/debian-watch-4.pod:1249
+#: ../scripts/debian-watch.pod:1351 ../scripts/debian-watch-4.pod:1249
 msgid "Some node modules are split into multiple little upstream package. Here is a way to group them:"
 msgstr "Certains modules Node sont découpés en de multiples petits paquets. Voici un moyen de les grouper :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1355
+#: ../scripts/debian-watch.pod:1354
 #, no-wrap
 msgid ""
 "  Version: 5\n"
@@ -11170,7 +10986,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1358 ../scripts/debian-watch.pod:1386
+#: ../scripts/debian-watch.pod:1357 ../scripts/debian-watch.pod:1385
 #, no-wrap
 msgid ""
 "  Source: https://registry.npmjs.org/mongodb\n"
@@ -11184,7 +11000,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1362 ../scripts/debian-watch.pod:1390
+#: ../scripts/debian-watch.pod:1361 ../scripts/debian-watch.pod:1389
 #, no-wrap
 msgid ""
 "  Component: bson\n"
@@ -11200,7 +11016,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1367 ../scripts/debian-watch.pod:1395
+#: ../scripts/debian-watch.pod:1366 ../scripts/debian-watch.pod:1394
 #, no-wrap
 msgid ""
 "  Component: mongodb-core\n"
@@ -11216,7 +11032,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1372 ../scripts/debian-watch.pod:1400
+#: ../scripts/debian-watch.pod:1371 ../scripts/debian-watch.pod:1399
 #, no-wrap
 msgid ""
 "  Component: requireoptional\n"
@@ -11232,21 +11048,19 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1377 ../scripts/debian-watch-4.pod:1266
+#: ../scripts/debian-watch.pod:1376 ../scripts/debian-watch-4.pod:1266
 msgid "Package version is then the concatenation of upstream versions separated by \"+~\"."
 msgstr "La version du paquet est alors la concaténation des versions amont séparées par \"+~\"."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1380
-#, fuzzy
-#| msgid "To avoid having a too long version, the \"checksum\" method can be used.  In this case, the main source has to be declared as \"group\":"
+#: ../scripts/debian-watch.pod:1379
 msgid "To avoid having a too long version, the \"checksum\" method can be used.  In this case, the main source is automatically declared as \"group\":"
 msgstr ""
-"Pour éviter d’avoir un trop long numéro de version, la méthode \"checksum\" (somme de contrôle) peut être utilisée. Dans ce cas la principale source doit être "
-"déclarée comme \"group\" :"
+"Pour éviter d’avoir un trop long numéro de version, la méthode \"checksum\" (somme de contrôle) peut être utilisée. Dans ce cas la principale source est "
+"automatiquement déclarée comme \"group\" :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1383
+#: ../scripts/debian-watch.pod:1382
 #, no-wrap
 msgid ""
 "  Version: 5\n"
@@ -11258,7 +11072,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1405 ../scripts/debian-watch-4.pod:1286
+#: ../scripts/debian-watch.pod:1404 ../scripts/debian-watch-4.pod:1286
 msgid ""
 "The \"checksum\" is made up of the separate sum of each number composing the component versions and prefixed with ~cs (short for checksum).  Following is an "
 "example with 3 components whose versions are \"1.2.4\", \"2.0.1\" and \"10.0\", with the main tarball having version \"2.0.6\":"
@@ -11267,7 +11081,7 @@ msgstr ""
 "Voici un exemple avec 3 composants dont les versions respectives sont : \"1.2.4\", \"2.0.1\" et \"10.0\", et la version de l’archive principale est \"2.0.6\" :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1410 ../scripts/debian-watch-4.pod:1291
+#: ../scripts/debian-watch.pod:1409 ../scripts/debian-watch-4.pod:1291
 #, no-wrap
 msgid ""
 "  Main: 2.0.6\n"
@@ -11293,7 +11107,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1420 ../scripts/debian-watch-4.pod:1301
+#: ../scripts/debian-watch.pod:1419 ../scripts/debian-watch-4.pod:1301
 msgid ""
 "uscan will also display the original version string before being encoded into the checksum, which can for example be used in a debian/changelog entry to "
 "easily follow the changes:"
@@ -11302,7 +11116,7 @@ msgstr ""
 "changelog pour suivre facilement les changements :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1424 ../scripts/debian-watch-4.pod:1305
+#: ../scripts/debian-watch.pod:1423 ../scripts/debian-watch-4.pod:1305
 #, no-wrap
 msgid ""
 "  2.0.6+~1.2.4+~2.0.1+~10.0\n"
@@ -11312,17 +11126,17 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1426 ../scripts/debian-watch-4.pod:1307
+#: ../scripts/debian-watch.pod:1425 ../scripts/debian-watch-4.pod:1307
 msgid "B<Note>: This feature currently accepts only versions composed of digits and full stops (`.`)."
 msgstr "B<Note> : cette fonctionnalité n’accepte actuellement que les versions composées exclusivement de chiffres et de points (\".\")."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1429 ../scripts/debian-watch-4.pod:1310
+#: ../scripts/debian-watch.pod:1428 ../scripts/debian-watch-4.pod:1310
 msgid "direct access to the git repository (tags)"
 msgstr "accès direct au dépôt git (étiquettes)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1431 ../scripts/debian-watch-4.pod:1312
+#: ../scripts/debian-watch.pod:1430 ../scripts/debian-watch-4.pod:1312
 msgid ""
 "If the upstream only publishes its code via the git repository and its code has no web interface to obtain the release tarball, you can use B<uscan> with the "
 "tags of the git repository to track and package the new upstream release."
@@ -11331,7 +11145,7 @@ msgstr ""
 "B<uscan> avec les étiquettes du dépôt git pour suivre et empaqueter la nouvelle publication amont."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1437
+#: ../scripts/debian-watch.pod:1436
 #, no-wrap
 msgid ""
 "  Source: http://git.ao2.it/tweeper.git\n"
@@ -11347,12 +11161,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1442 ../scripts/debian-watch-4.pod:1321
+#: ../scripts/debian-watch.pod:1441 ../scripts/debian-watch-4.pod:1321
 msgid "Please note \"B<git ls-remote>\" is used to obtain references for tags."
 msgstr "Veuillez noter que \"B<git ls-remote>\" est utilisé pour obtenir les références des étiquettes."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1444 ../scripts/debian-watch-4.pod:1323
+#: ../scripts/debian-watch.pod:1443 ../scripts/debian-watch-4.pod:1323
 msgid ""
 "If a tag B<v20.5> is the newest tag, the above example downloads I<spkg>B<-20.5.tar.xz> after making a full clone of the git repository which is needed for "
 "dumb git server."
@@ -11361,19 +11175,17 @@ msgstr ""
 "nécessaire au serveur git simple."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1448
-#, fuzzy
-#| msgid "If tags are signed, set B<pgpmode=gittag> to verify them."
+#: ../scripts/debian-watch.pod:1447
 msgid "If tags are signed, set B<Pgp-Mode: gittag> to verify them."
-msgstr "Si les tags sont signés, utiliser B<pgpmode=gittag> pour les vérifier."
+msgstr "Si les tags sont signés, utiliser B<Pgp-Mode: gittag> pour les vérifier."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1450 ../scripts/debian-watch-4.pod:1329
+#: ../scripts/debian-watch.pod:1449 ../scripts/debian-watch-4.pod:1329
 msgid "direct access to the git repository (HEAD)"
 msgstr "accès direct au dépôt git (HEAD)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1452 ../scripts/debian-watch-4.pod:1331
+#: ../scripts/debian-watch.pod:1451 ../scripts/debian-watch-4.pod:1331
 msgid ""
 "If the upstream only publishes its code via the git repository and its code has no web interface nor the tags to obtain the released tarball, you can use "
 "B<uscan> with the HEAD of the git repository to track and package the new upstream release with an automatically generated version string."
@@ -11383,7 +11195,7 @@ msgstr ""
 "automatiquement."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1459
+#: ../scripts/debian-watch.pod:1458
 #, no-wrap
 msgid ""
 "  Source: https://github.com/Debian/dh-make-golang\n"
@@ -11397,7 +11209,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1463 ../scripts/debian-watch-4.pod:1341
+#: ../scripts/debian-watch.pod:1462 ../scripts/debian-watch-4.pod:1341
 msgid ""
 "Please note that a local shallow copy of the git repository is made with \"B<git clone --bare --depth=1> ...\" normally in the target directory.  B<uscan> "
 "generates the new upstream version with \"B<git log --date=format:%Y%m%d --pretty=0.0~git%cd.%h>\" on this local copy of repository as its default behavior."
@@ -11407,17 +11219,17 @@ msgstr ""
 "comportement par défaut."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1469 ../scripts/debian-watch-4.pod:1347
-msgid "The generation of the upstream version string may the adjusted to your taste by adding B<pretty> and B<date> options to the B<opts> arguments."
-msgstr "La création de la chaîne de version amont peut être ajustée à votre goût en ajoutant les options B<pretty> et B<date> aux arguments de B<opts>."
+#: ../scripts/debian-watch.pod:1468
+msgid "The generation of the upstream version string may the adjusted to your taste by adding B<Pretty> and B<Date> options."
+msgstr "La création de la chaîne de version amont peut être ajustée à votre goût en ajoutant les options B<Pretty> et B<Date>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1472 ../scripts/debian-watch-4.pod:1350
+#: ../scripts/debian-watch.pod:1471 ../scripts/debian-watch-4.pod:1350
 msgid "direct access to the git repository (with submodules)"
 msgstr "accès direct au dépôt git (avec sous-modules)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1474 ../scripts/debian-watch-4.pod:1352
+#: ../scripts/debian-watch.pod:1473 ../scripts/debian-watch-4.pod:1352
 msgid ""
 "If the upstream only publishes its code via a git repository and the repository includes submodules, you can use B<uscan> with the tags or HEAD of the git "
 "repository to track and package the new upstream release."
@@ -11426,14 +11238,12 @@ msgstr ""
 "dépôt git pour suivre et empaqueter la nouvelle publication amont."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1478
-#, fuzzy
-#| msgid "Use B<gitmodules> to clone all submodules:"
+#: ../scripts/debian-watch.pod:1477
 msgid "Use B<Git-Modules> to clone all submodules:"
-msgstr "Utiliser B<gitmodules> pour cloner tous les sous-modules :"
+msgstr "Utiliser B<Git-Modules> pour cloner tous les sous-modules :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1482
+#: ../scripts/debian-watch.pod:1481
 #, no-wrap
 msgid ""
 "  Source: https://github.com/namespace/project\n"
@@ -11451,15 +11261,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1488
-#, fuzzy
-#| msgid "To clone selected submodules (and exclude others), use B<gitmodules> with a semicolon-separated list:"
+#: ../scripts/debian-watch.pod:1487
 msgid "To clone selected submodules (and exclude others), use B<Git-Modules> with a semicolon-separated list:"
-msgstr ""
-"Pour cloner des sous-modules sélectionnés (et en exclure d’autres), utiliser B<gitmodules> avec une liste en séparant les éléments par des points-virgules :"
+msgstr "Pour cloner des sous-modules sélectionnés (et en exclure d’autres), utiliser B<Git-Modules> avec une liste séparée par des points-virgules :"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1493
+#: ../scripts/debian-watch.pod:1492
 #, no-wrap
 msgid ""
 "  Source: https://github.com/namespace/project\n"
@@ -11477,12 +11284,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1499 ../scripts/debian-watch-4.pod:1369
+#: ../scripts/debian-watch.pod:1498 ../scripts/debian-watch-4.pod:1369
 msgid "direct access to the Subversion repository (tags)"
 msgstr "accès direct au dépôt Subversion (étiquettes)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1501 ../scripts/debian-watch-4.pod:1371
+#: ../scripts/debian-watch.pod:1500 ../scripts/debian-watch-4.pod:1371
 msgid ""
 "If the upstream only publishes its code via the Subversion repository and its code has no web interface to obtain the release tarball, you can use B<uscan> "
 "with the tags of the Subversion repository to track and package the new upstream release."
@@ -11491,7 +11298,7 @@ msgstr ""
 "d’utiliser B<uscan> avec les étiquettes du dépôt Subversion pour suivre et empaqueter la nouvelle publication amont."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1508
+#: ../scripts/debian-watch.pod:1507
 #, no-wrap
 msgid ""
 "  Source: svn://svn.code.sf.net/p/jmol/code/tags/\n"
@@ -11505,12 +11312,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1512 ../scripts/debian-watch-4.pod:1381
+#: ../scripts/debian-watch.pod:1511 ../scripts/debian-watch-4.pod:1381
 msgid "direct access to the Subversion repository (HEAD)"
 msgstr "accès direct au dépôt Subversion (HEAD)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1514 ../scripts/debian-watch-4.pod:1383
+#: ../scripts/debian-watch.pod:1513 ../scripts/debian-watch-4.pod:1383
 msgid ""
 "If the upstream only publishes its code via the Subversion repository and its code has no web interface to obtain the release tarball, you can use B<uscan> to "
 "get the most recent source of a subtree in the repository with an automatically generated version string."
@@ -11519,7 +11326,7 @@ msgstr ""
 "est possible d’utiliser B<uscan> pour obtenir les dernières sources d’une sous-arborescence avec une chaîne de version générée automatiquement."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1519
+#: ../scripts/debian-watch.pod:1518
 #, no-wrap
 msgid ""
 "  Source: svn://svn.code.sf.net/p/jmol/code/trunk/\n"
@@ -11533,26 +11340,23 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1523
-#, fuzzy
-#| msgid ""
-#| "By default, B<uscan> generates the new upstream version by appending the revision number to \"0.0~svn\". This can later be changed using B<uversionmangle>."
+#: ../scripts/debian-watch.pod:1522
 msgid ""
 "By default, B<uscan> generates the new upstream version by appending the revision number to \"0.0~svn\". This can later be changed using B<Filename-Mangle>."
-msgstr "Par défaut, B<uscan> génère la nouvelle version en ajoutant \"0.0~svn\" au numéro de révision. Ce peut être changé en utilisant B<uversionmangle>."
+msgstr "Par défaut, B<uscan> génère la nouvelle version en ajoutant \"0.0~svn\" au numéro de révision. Ce peut être changé en utilisant B<Filename-Mangle>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1527 ../scripts/debian-watch-4.pod:1397
+#: ../scripts/debian-watch.pod:1526 ../scripts/debian-watch-4.pod:1397
 msgid "Fossil"
 msgstr "Fossil"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1529 ../scripts/debian-watch-4.pod:1399
+#: ../scripts/debian-watch.pod:1528 ../scripts/debian-watch-4.pod:1399
 msgid "For Fossil based projects, the tarball URL can be deduced from the taglist page."
 msgstr "Pour les projets basés sur Fossil, l’URL de l’archive peut être déduite de la page listant les étiquettes."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1533
+#: ../scripts/debian-watch.pod:1532
 #, no-wrap
 msgid ""
 "  Source: http://grammalecte.net:8080/taglist\n"
@@ -11570,14 +11374,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1541
-#, fuzzy
-#| msgid "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
+#: ../scripts/debian-watch.pod:1540
 msgid "L<uscan(1)>, L<uscan-templates(5)>, L<mk-origtargz(1)>, L<perlre(1)>, L<uupdate(1)>, L<devscripts.conf(5)>"
-msgstr "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
+msgstr "L<uscan(1)>, L<uscan-templates(5)>, L<mk-origtargz(1)>, L<perlre(1)>, L<uupdate(1)>, L<devscripts.conf(5)>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1546 ../scripts/debian-watch-4.pod:1415 ../scripts/uscan.pl:829
+#: ../scripts/debian-watch.pod:1545 ../scripts/debian-watch-4.pod:1415 ../scripts/uscan.pl:829
 msgid ""
 "The original version of uscan was written by Christoph Lameter <clameter@debian.org>. Significant improvements, changes and bugfixes were made by Julian "
 "Gilbey <jdg@debian.org>. HTTP support was added by Piotr Roszatycki <dexter@debian.org>. The program was rewritten in Perl by Julian Gilbey. Xavier Guimard "
@@ -11594,10 +11396,8 @@ msgstr "debian/watch version 4 - Spécifications de l'ancient format, version 4"
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:9
-#, fuzzy
-#| msgid "The current version 4 format of F<debian/watch> can be summarized as follows:"
 msgid "This document describe old version 4 format of F<debian/watch>."
-msgstr "Le format de la version 4 actuelle de F<debian/watch> peut être résumé comme suit :"
+msgstr "Ce document décrit l'ancienne version 4 du fichier F<debian/watch>."
 
 #. type: =head1
 #: ../scripts/debian-watch-4.pod:11
@@ -11606,10 +11406,8 @@ msgstr "FORMAT DU FICHIER DE VEILLE, VERSION 4"
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:13
-#, fuzzy
-#| msgid "The current version 4 format of F<debian/watch> can be summarized as follows:"
 msgid "The version 4 format of F<debian/watch> can be summarized as follows:"
-msgstr "Le format de la version 4 actuelle de F<debian/watch> peut être résumé comme suit :"
+msgstr "Le format de la version 4 de F<debian/watch> peut être résumé comme suit :"
 
 #. type: =item
 #: ../scripts/debian-watch-4.pod:17
@@ -11643,12 +11441,10 @@ msgstr "B<version=4>"
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:38
-#, fuzzy
-#| msgid "If you use \"B<version=3>\" instead here, some features may not work as documented here.  See L<HISTORY AND UPGRADING>."
 msgid "If you use \"B<version=3>\" instead here, some features may not work as documented here.  See L<uscan(1)/HISTORY AND UPGRADING>."
 msgstr ""
-"Si vous utilisez ici \"B<version=3>\" à la place, certaines fonctionnalités peuvent ne pas fonctionner comme cela est documenté ici. Voir L<HISTORIQUE ET MISE "
-"À NIVEAU>."
+"Si vous utilisez ici \"B<version=3>\" à la place, certaines fonctionnalités peuvent ne pas fonctionner comme cela est documenté ici. Voir L<uscan(1)/"
+"HISTORIQUE ET MISE À NIVEAU>."
 
 #. type: =item
 #: ../scripts/debian-watch-4.pod:41
@@ -11905,6 +11701,11 @@ msgid "B<compression=>I<method>"
 msgstr "B<compression=>I<méthode>"
 
 #. type: =item
+#: ../scripts/debian-watch-4.pod:242
+msgid "* B<repack> is set in the watch line as B<opts=\"repack,>I<...>B<\">."
+msgstr "* B<repack> est configuré sur la ligne de veille de cette manière : B<opts=\"repack,>I<...>B<\">."
+
+#. type: =item
 #: ../scripts/debian-watch-4.pod:255
 msgid "B<repack>"
 msgstr "B<repack>"
@@ -11958,35 +11759,24 @@ msgstr "B<pretty=>I<règle>"
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:335
-#, fuzzy
-#| msgid ""
-#| "Set the upstream version string to an arbitrary format as an optional B<opts> argument when the I<matching-pattern> is B<HEAD> or B<heads/>I<branch> for "
-#| "B<git> mode.  For the exact syntax, see the B<git-log> manpage under B<tformat>.  The default is B<pretty=0.0~git%cd.%h>.  No B<uversionmangle> rules is "
-#| "applicable for this case."
 msgid ""
 "Set the upstream version string to an arbitrary format as an optional B<opts> argument when the I<matching-pattern> is B<HEAD> or B<heads/>I<branch> for "
 "B<git> mode. For the exact syntax, see the B<git-log> manpage under B<tformat>.  The default is B<pretty=0.0~git%cd.%h>. No version mangling rule is necessary "
 "for this case."
 msgstr ""
-"Configurer la chaîne de version amont à un format arbitraire comme un argument optionnel de B<opts> quand le I<motif_correspondant> est B<HEAD> ou B<heads/"
-">I<branch> pour le mode B<git>. Pour connaître la syntaxe exacte, voir la page de manuel de B<git-log> avec B<tformat>. Le format par défaut est "
-"B<pretty=0.0~git%cd.%h>. Aucune règle B<uversionmangle> n’est applicable dans ce cas."
+"Configurer la chaîne de version amont à un format arbitraire quand le I<motif_correspondant> est B<HEAD> ou B<heads/>I<branch> pour le mode B<git>. Pour "
+"connaître la syntaxe exacte, voir la page de manuel de B<git-log> avec B<tformat>. Le format par défaut est B<pretty=0.0~git%cd.%h>. Aucune règle de "
+"manipulation n’est nécessaire dans ce cas."
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:341
-#, fuzzy
-#| msgid ""
-#| "When B<pretty=describe> is used, the upstream version string is the output of the \"B<git describe --tags | sed s/-/./g>\" command instead. For example, if "
-#| "the commit is the B<5>-th after the last tag B<v2.17.12> and its short hash is B<ged992511>, then the string is B<v2.17.12.5.ged992511> .  For this case, "
-#| "it is good idea to add B<uversionmangle=s/^/0.0~/> or B<uversionmangle=s/^v//> to make the upstream version string compatible with Debian.  Please note "
-#| "that in order for B<pretty=describe> to function well, upstream need to avoid tagging with random alphabetic tags."
 msgid ""
 "When B<pretty=describe> is used, the upstream version string is the output of the \"B<git describe --tags | sed s/-/./g>\" command instead. For example, if "
 "the commit is the B<5>-th after the last tag B<v2.17.12> and its short hash is B<ged992511>, then the string is B<v2.17.12.5.ged992511>. For this case, it is "
 "recommended to add B<filenamemangle=s/^(@PACKAGE@)-/$1-0.0~/> or B<filenamemangle=s/^(@PACKAGE@-)v/$1/> to make the upstream version string suitable for "
 "Debian. Please note that in order for B<pretty=describe> to function well, upstream needs to avoid tagging with random alphabetic tags."
 msgstr ""
-"Lorsque B<pretty=describe> est utilisé, la chaîne de version amont est la sortie de la commande \"B<git describe --tags | sed s/-/./g>\". Par exemple, si "
+"Lorsque B<Pretty: describe> est utilisé, la chaîne de version amont est la sortie de la commande \"B<git describe --tags | sed s/-/./g>\". Par exemple, si "
 "l’envoi (commit) est le B<cinq>uième après la dernière étiquette B<v2.17.12> et son empreinte courte est B<ged992511>, alors, la chaîne est "
 "B<v2.17.12.5.ged992511>. Dans ce cas, c’est une bonne idée d’ajouter B<uversionmangle=s/^/0.0~/> ou B<uversionmangle=s/^v//> pour rendre la chaîne de la "
 "version amont compatible avec Debian. Veuillez noter qu’afin que B<pretty=describe> fonctionne bien, l’amont doit éviter d’étiqueter avec des étiquettes "
@@ -11994,8 +11784,6 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:350
-#, fuzzy
-#| msgid "The B<pretty=describe> forces to set B<gitmode=full> to make a full local clone of the repository automatically."
 msgid "Using B<pretty=describe> also sets B<gitmode=full> to make a full local clone of the repository automatically."
 msgstr "L’option B<pretty=describe> contraint à configurer B<gitmode=full> pour créer automatiquement un clone local complet du dépôt."
 
@@ -12003,6 +11791,16 @@ msgstr "L’option B<pretty=describe> contraint à configurer B<gitmode=full> po
 #: ../scripts/debian-watch-4.pod:353
 msgid "B<date=>I<rule>"
 msgstr "B<date=>I<règle>"
+
+#. type: textblock
+#: ../scripts/debian-watch-4.pod:355
+msgid ""
+"Set the date string used by the B<pretty> option to an arbitrary format as an optional B<opts> argument when the I<matching-pattern> is B<HEAD> or B<heads/"
+">I<branch> for B<git> mode.  For the exact syntax, see the B<strftime> manpage.  The default is B<date=%Y%m%d>."
+msgstr ""
+"Configurer la chaîne de date utilisée par l’option B<pretty> à un format arbitraire comme un paramètre optionnel de B<opts> quand le I<motif_correspondant> "
+"est B<HEAD> ou B<heads/>I<branch> pour le mode B<git>. Pour connaître la syntaxe exacte, voir la page de manuel B<strftime>. Le format par défaut est "
+"B<date=%Y%m%d>."
 
 #. type: =item
 #: ../scripts/debian-watch-4.pod:360
@@ -13263,6 +13061,11 @@ msgstr ""
 "\n"
 
 #. type: textblock
+#: ../scripts/debian-watch-4.pod:1347
+msgid "The generation of the upstream version string may the adjusted to your taste by adding B<pretty> and B<date> options to the B<opts> arguments."
+msgstr "La création de la chaîne de version amont peut être ajustée à votre goût en ajoutant les options B<pretty> et B<date> aux arguments de B<opts>."
+
+#. type: textblock
 #: ../scripts/debian-watch-4.pod:1356
 msgid "Use B<gitmodules> to clone all submodules:"
 msgstr "Utiliser B<gitmodules> pour cloner tous les sous-modules :"
@@ -13335,12 +13138,9 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:1393
-#, fuzzy
-#| msgid ""
-#| "By default, B<uscan> generates the new upstream version by appending the revision number to \"0.0~svn\". This can later be changed using B<uversionmangle>."
 msgid ""
 "By default, B<uscan> generates the new upstream version by appending the revision number to \"0.0~svn\". This can later be changed using B<filenamemangle>."
-msgstr "Par défaut, B<uscan> génère la nouvelle version en ajoutant \"0.0~svn\" au numéro de révision. Ce peut être changé en utilisant B<uversionmangle>."
+msgstr "Par défaut, B<uscan> génère la nouvelle version en ajoutant \"0.0~svn\" au numéro de révision. Ce peut être changé en utilisant B<Filename-Mangle>."
 
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1401
@@ -13366,10 +13166,8 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:1411
-#, fuzzy
-#| msgid "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
 msgid "uscan(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
-msgstr "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
+msgstr "uscan(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
 
 #. type: textblock
 #: ../scripts/debrepro.pod:3
@@ -16400,19 +16198,14 @@ msgstr "B<debrebuild>(1)"
 
 #. type: Plain text
 #: ../doc/devscripts.7:75
-#, fuzzy
-#| msgid ""
-#| "Given a buildinfo file, builds the referenced source package in an environment documented in the provided buildinfo file. The build can be performed by "
-#| "sbuild or other builders in a chroot environment created by debootsnap. The generated artifacts will be verified against the hashes from the buildinfo "
-#| "file. [sbuild | mmdebstrap, python3-pycurl, libdpkg-perl]"
 msgid ""
 "Given a buildinfo file, builds the referenced source package in an environment documented in the provided buildinfo file. The build can be performed by sbuild "
 "or other builders in a chroot environment created by debootsnap. The generated artifacts will be verified against the hashes from the buildinfo file. [sbuild "
 "| mmdebstrap, python3-pycurl, libdpkg-perl, libstring-shellquote-perl]"
 msgstr ""
-"Étant donné un fichier buildinfo, construire le paquet source référencé dans un environnement documenté dans le fichier buildinfo fourni. La construction peut "
+"Étant donné un fichier buildinfo, construit le paquet source référencé dans un environnement documenté dans le fichier buildinfo fourni. La construction peut "
 "être effectuée par sbuild ou d’autres outils de construction dans un environnement chroot créé par debootsnap. Les artéfacts générés seront vérifiés avec les "
-"sommes de contrôle spécifiées dans le fichier buildinfo. [sbuild | mmdebstrap, python3-pycurl, libdpkg-perl]"
+"sommes de contrôle spécifiées dans le fichier buildinfo. [sbuild | mmdebstrap, python3-pycurl, libdpkg-perl, libstring-shellquote-perl]"
 
 #. type: IP
 #: ../doc/devscripts.7:75
@@ -24726,14 +24519,11 @@ msgstr "FORMAT DU FICHIER DE VEILLE"
 
 #. type: textblock
 #: ../scripts/uscan.pl:135
-#, fuzzy
-#| msgid ""
-#| "The current debian/watch format is describe in L<debian-watch(5)> manpage. Old formats I<(version 1 to 4)> are described in L<debian-watch-4(5)> manpage."
 msgid ""
 "The current debian/watch format is described in L<debian-watch(5)> manpage.  Old formats I<(version 1 to 4)> are described in L<debian-watch-4(5)> manpage."
 msgstr ""
-"Le format actuel de debian/watch est décrit dans la page de manuel L<debian-watch(5)>. Les formats précédents I<(version 1 à 4)> le sont dans la page L<debian-"
-"watch-4(5)>."
+"Le format actuel de debian/watch est décrit dans la page de manuel L<debian-watch(5)>. Les formats précédents I<(versions 1 à 4)> le sont dans la page "
+"L<debian-watch-4(5)>."
 
 #. type: =head1
 #: ../scripts/uscan.pl:138
