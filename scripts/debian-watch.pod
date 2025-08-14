@@ -82,7 +82,7 @@ currently handling. Value is empty if used in main paragraph.
 
 =item B<@ANY_VERSION@>
 
-This is substituted by the legal upstream version regex I<(capturing)>.
+This is substituted by the generic upstream version regex I<(capturing)>.
 
   [-_]?[Vv]?(\d[\-+\.:\~\da-zA-Z]*)
 
@@ -237,7 +237,7 @@ L<uscan(1)/DEVSCRIPTS CONFIGURATION VARIABLES>.
 
 =item * B<--repack> is set on the commandline.  See L<uscan(1)/COMMANDLINE OPTIONS>.
 
-=item * B<repack> is set in the watch line as B<opts="repack,>I<...>B<">.
+=item * B<repack> is set in the watch line as B<Repack: yes>.
 
 =item * The upstream archive is of B<zip> type including B<jar>, B<xpi>, ...
 
@@ -360,9 +360,9 @@ B<none> are reported as errors.
 
 =item B<Pretty:> I<< <rule> >>
 
-Set the upstream version string to an arbitrary format as an optional B<opts>
-argument when the I<matching-pattern> is B<HEAD> or B<heads/>I<branch> for
-B<git> mode. For the exact syntax, see the B<git-log> manpage under B<tformat>.
+Set the upstream version string to an arbitrary format when the
+I<matching-pattern> is B<HEAD> or B<heads/>I<branch> for B<git> mode.
+For the exact syntax, see the B<git-log> manpage under B<tformat>.
 The default is B<Pretty: 0.0~git%cd.%h>. No version mangling rule is necessary
 for this case.
 
@@ -380,10 +380,9 @@ clone of the repository automatically.
 
 =item B<Date:> I<< <rule> >>
 
-Set the date string used by the B<pretty> option to an arbitrary format as an
-optional B<opts> argument when the I<matching-pattern> is B<HEAD> or
-B<heads/>I<branch> for B<git> mode.  For the exact syntax, see the
-B<strftime> manpage.  The default is B<date=%Y%m%d>.
+Set the date string used by the B<pretty> option to an arbitrary format when
+the I<Matching-Pattern> is B<HEAD> or B<heads/>I<branch> for B<git> mode.
+For the exact syntax, see the B<strftime> manpage.  The default is B<date=%Y%m%d>.
 
 =item B<Git-Export:> I<< <mode> >>
 
@@ -801,7 +800,7 @@ report an error.
 If the B<Oversion-Mangle> rule exists, the source tarball version I<oversion> is
 generated from the downloaded upstream version I<uversion> by applying this
 rule. This rule is useful to add suffix such as B<+dfsg> to the version of all
-the source packages of the MUT package for which the repacksuffix mechanism
+the source packages of the MUT package for which the B<Repack-Suffix> mechanism
 doesn't work.
 
 B<uscan> invokes B<mk-origtargz> to create the source tarball properly named
@@ -822,7 +821,7 @@ package name found in F<debian/changelog>. The generated symlink may be:
 
 =back
 
-Usually, there is no need to set up B<opts="Dversion-Mangle:> I<...> B<"> for
+Usually, there is no need to set up B<Dversion-Mangle: I<...>> for
 this case.
 
 =item case B: packaging of the upstream tarball after removing non-DFSG files
@@ -831,14 +830,16 @@ B<mk-origtargz> checks the filename glob of the B<Files-Excluded> stanza in the
 first section of F<debian/copyright>, removes matching files to create a
 repacked upstream tarball.  Normally, the repacked upstream tarball is renamed
 with I<suffix> to I<< ../bar_<oversion><suffix>.orig.tar.gz >> using
-the B<repacksuffix> option for the single upstream package.    Here I<< <oversion> >>
+the B<Repack-Suffix:> option for the single upstream package.    Here I<< <oversion> >>
 is updated to be I<< <oversion><suffix> >>.
 
 The removal of files is required if files are not DFSG-compliant.  For such
 case, B<+dfsg> is used as I<suffix>.
 
 So the combined options are set as
-B<opts="Dversion-Mangle=s/\+dfsg\d*$// ,repacksuffix=+dfsg">, instead.
+
+  Dversion-Mangle: s/\+dfsg\d*$//
+  Repack-Suffix: +dfsg">
 
 For example, the repacked upstream tarball may be:
 
@@ -1081,7 +1082,7 @@ could be handled as:
   Matching-Pattern: \?path=&dl_version=@ANY_VERSION@
   Filename-Mangle: s/.*=(.*)/foo-$1\.tar\.gz/
 
-If the href string has no version using <I>matching-pattern>, the version can
+If the href string has no version using I<matching-pattern>, the version can
 be obtained from the full URL using B<Filename-Mangle>.
 
   Version: 5
@@ -1255,7 +1256,7 @@ In case of release that does not use tags or deleted tags:
   Searchmode: plain
 
 If upstream releases alpha/beta tarballs, you will need to make use of the
-B<Uversion-Mangle> option: F<Uversion-Mangle=s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>
+B<Uversion-Mangle> option: F<Uversion-Mangle: s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>
 
 If upstream forget to tag a release for instance here the C<1.2.3> version corresponding
 to commit C<0123456789abcdf01234567890abcef012345678>, you could download it,
@@ -1465,7 +1466,7 @@ generates the new upstream version with "B<git log --date=format:%Y%m%d
 behavior.
 
 The generation of the upstream version string may the adjusted to your taste by
-adding B<pretty> and B<date> options to the B<opts> arguments.
+adding B<Pretty> and B<Date> options.
 
 =head2 direct access to the git repository (with submodules)
 
