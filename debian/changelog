@@ -4,6 +4,7 @@ devscripts (2.25.18) UNRELEASED; urgency=medium
   * uscan:
     - When --update-watchfile, try to use templates
     - Add libmetacpan-client-perl into suggested packages
+  * Update French translation
 
   [ Sean Whitton ]
   * Delete git-deborig.
@@ -16,7 +17,14 @@ devscripts (2.25.18) UNRELEASED; urgency=medium
   [ Bas Couwenberg ]
   * debchange: trixie is now stable, forky is testing.
 
- -- Bas Couwenberg <sebastic@debian.org>  Tue, 12 Aug 2025 08:29:49 +0200
+  [ Julien Plissonneau Duquène ]
+  * uscan:
+    - Add a test case for using --download-version with version mangling in
+      git mode.
+    - Match unmangled versions against --download-version (Closes: #1100020)
+    - Add NEWS entry about d/watch breaking changes
+
+ -- Yadd <yadd@debian.org>  Thu, 14 Aug 2025 14:27:18 +0200
 
 devscripts (2.25.17) experimental; urgency=medium
 
