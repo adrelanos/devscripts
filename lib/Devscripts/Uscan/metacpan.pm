@@ -37,8 +37,8 @@ sub metacpan_search {
             }
         }
         my $priority = $mangled_version . '-' . get_priority($file);
-        push @files, [$priority, $mangled_version, $file, $match];
-        #print STDERR Dumper($release);use Data::Dumper;
+        push @files,
+          [$priority, $mangled_version, $file, $match, $release->version];
     }
     if (@files) {
         @files = Devscripts::Versort::versort(@files);
@@ -49,13 +49,14 @@ sub metacpan_search {
         }
         uscan_verbose $msg;
     }
-    my ($newversion, $newfile);
+    my ($mangled_newversion, $newversion, $newfile);
     if (defined $self->shared->{download_version}) {
 
         # extract ones which has $match in the above loop defined
         my @vfiles = grep { $$_[3] } @files;
         if (@vfiles) {
-            (undef, $newversion, $newfile, undef) = @{ $vfiles[0] };
+            (undef, $mangled_newversion, $newfile, undef, $newversion)
+              = @{ $vfiles[0] };
         } else {
             uscan_warn
 "In $self->{watchfile} no matching files for version $self->{shared}->{download_version}"
@@ -64,14 +65,16 @@ sub metacpan_search {
         }
     } else {
         if (@files) {
-            (undef, $newversion, $newfile, undef) = @{ $files[0] };
+            (undef, $mangled_newversion, $newfile, undef, $newversion)
+              = @{ $files[0] };
         } else {
             uscan_warn
-"In $self->{watchfile} no matching files for dist\n  $self->{parse_result}->{base}";
+              "In $self->{watchfile} no matching files for watch source\n  "
+              . $self->{watchSource}->{source};
             return undef;
         }
     }
-    return ($newversion, $newfile);
+    return ($mangled_newversion, $newversion, $newfile);
 }
 
 sub metacpan_upstream_url {
