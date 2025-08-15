@@ -12,7 +12,7 @@ template to use and the specific arguments. Example:
   Version: 5
 
   Template: Github
-  Author: guimard
+  Owner: guimard
   Project: llng-docker
 
 Other parameters can be added as usual. Example:
@@ -20,7 +20,7 @@ Other parameters can be added as usual. Example:
   Version: 5
 
   Template: Github
-  Author: guimard
+  Owner: guimard
   Project: llng-docker
   Version-Mangle: auto
 
@@ -44,7 +44,7 @@ This template uses GitHub API to find archives to download.
 
 =over
 
-=item * B<Author>
+=item * B<Owner>
 
 =item * B<Project>
 
@@ -57,7 +57,7 @@ Example for https://github.com/guimard/llng-docker:
   Version: 5
 
   Template: Github
-  Author: guimard
+  Owner: guimard
   Project: llng-docker
 
 =head2 Metacpan

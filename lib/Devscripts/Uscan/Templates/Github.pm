@@ -5,13 +5,13 @@ use strict;
 sub transform {
     my $watchSource = shift;
     delete $watchSource->{template};
-    my $author  = delete $watchSource->{author};
+    my $owner   = delete $watchSource->{owner};
     my $project = delete $watchSource->{project};
-    die 'Missing author'  unless $author;
+    die 'Missing owner'   unless $owner;
     die 'Missing project' unless $project;
 
     $watchSource->{source}
-      ||= "https://api.github.com/repos/$author/$project/git/matching-refs/tags/";
+      ||= "https://api.github.com/repos/$owner/$project/git/matching-refs/tags/";
     $watchSource->{matchingpattern}
       ||= 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\-)?@ANY_VERSION@';
     $watchSource->{downloadurlmangle}

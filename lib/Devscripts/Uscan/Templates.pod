@@ -50,7 +50,7 @@ Object received by B<transform>:
 
     version  => 5,
     _raw     => 'Template: GitHub
-  Author: linagora
+  Owner: linagora
   Project: simple-oidc-client
   Version-Mangle: auto
   ',
@@ -69,7 +69,7 @@ Object returned by B<Devscripts::Uscan::Templates::Github>:
 
     version => 5,
     _raw    => 'Template: GitHub
-  Author: linagora
+  Owner: linagora
   Project: simple-oidc-client
   Version-Mangle: auto
   '
