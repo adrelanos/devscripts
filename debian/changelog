@@ -1,3 +1,10 @@
+devscripts (2.25.19) UNRELEASED; urgency=medium
+
+  * Start 2.25.19 development. d/changelog entries will be written on
+    release using the git commit messages.
+
+ -- Otto Kekäläinen <otto@debian.org>  Fri, 15 Aug 2025 15:18:55 -0700
+
 devscripts (2.25.18) unstable; urgency=medium
 
   [ Yadd ]
