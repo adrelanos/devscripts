@@ -4,15 +4,31 @@ devscripts (2.25.18) unstable; urgency=medium
   * uscan:
     - When --update-watchfile, try to use templates
     - Add libmetacpan-client-perl into suggested packages
+    - Add metacpan autopkgtest (with restriction needs-internet)
   * Update French translation
 
   [ Sean Whitton ]
-  * Delete git-deborig.
-    Script is moving to the git-debpush package.  See #1105759.
+  * Delete git-deborig that is moving to the git-debpush package
+    (Related: #1105759)
     - Drop deps and recs on libgit-wrapper-perl, liblist-compare-perl,
-      libtry-tiny-perl.
-  * Add Recommends on git-debpush.
-  * README.md: debrebuild requires libstring-shellquote-perl.
+      libtry-tiny-perl
+  * Add Recommends on git-debpush
+  * README.md: debrebuild requires libstring-shellquote-perl
+
+  [ Hugh McMaster ]
+  * uscan:
+    - test/test_uscan_git: Convert tests to watch file Version 5 and refactor2
+    - uscan/WatchSource.pm: Remove boolean 'gitmodules' option
+    - uscan: Better handle Git-Modules: 'yes' and 'all' values
+    - uscan/Downloader.pm: Pass '--quiet' to git if not in verbose or debug mode
+    - uscan/git.pm: Pass '--quiet' to git if not in verbose or debug mode
+    - uscan/WatchSource.pm: Avoid leading whitespace in raw watch file output
+
+  [ Otto Kekäläinen ]
+  * dep-14-convert: Use 'upstream' as fallback if no merges found (Closes: #1110088)
+
+  [ Alexandre Detiste ]
+  * what-patch: Remove dead code testing for former removed patch systems
 
   [ Bas Couwenberg ]
   * debchange: trixie is now stable, forky is testing.
@@ -23,6 +39,9 @@ devscripts (2.25.18) unstable; urgency=medium
       git mode.
     - Match unmangled versions against --download-version (Closes: #1100020)
     - Add NEWS entry about d/watch breaking changes
+
+  [ Dorle Osterode ]
+  * (de) po4a/po/de.po: Update translation
 
  -- Sean Whitton <spwhitton@spwhitton.name>  Fri, 15 Aug 2025 22:48:48 +0100
 
