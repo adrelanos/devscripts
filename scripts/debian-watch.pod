@@ -358,29 +358,29 @@ B<none> are reported as errors.
 
 =over
 
-=item B<Pretty:> I<< <rule> >>
+=item B<Git-Pretty:> I<< <rule> >>
 
 Set the upstream version string to an arbitrary format when the
 I<matching-pattern> is B<HEAD> or B<heads/>I<branch> for B<git> mode.
 For the exact syntax, see the B<git-log> manpage under B<tformat>.
-The default is B<Pretty: 0.0~git%cd.%h>. No version mangling rule is necessary
+The default is B<Git-Pretty: 0.0~git%cd.%h>. No version mangling rule is necessary
 for this case.
 
-When B<Pretty: describe> is used, the upstream version string is the output of
+When B<Git-Pretty: describe> is used, the upstream version string is the output of
 the "B<git describe --tags | sed s/-/./g>" command instead. For example, if the
 commit is the B<5>-th after the last tag B<v2.17.12> and its short hash is
 B<ged992511>, then the string is B<v2.17.12.5.ged992511>. For this case, it is
 recommended to add B<Filename-Mangle: s/^(@PACKAGE@)-/$1-0.0~/> or
 B<Filename-Mangle: s/^(@PACKAGE@-)v/$1/> to make the upstream version string
-suitable for Debian. Please note that in order for B<Pretty: describe> to
+suitable for Debian. Please note that in order for B<Git-Pretty: describe> to
 function well, upstream need to avoid tagging with random alphabetic tags.
 
-Using B<Pretty: describe> also sets B<Git-Mode: full> to make a full local
+Using B<Git-Pretty: describe> also sets B<Git-Mode: full> to make a full local
 clone of the repository automatically.
 
-=item B<Date:> I<< <rule> >>
+=item B<Git-Date:> I<< <rule> >>
 
-Set the date string used by the B<pretty> option to an arbitrary format when
+Set the date string used by the B<Git-Pretty> option to an arbitrary format when
 the I<Matching-Pattern> is B<HEAD> or B<heads/>I<branch> for B<git> mode.
 For the exact syntax, see the B<strftime> manpage.  The default is B<date=%Y%m%d>.
 
@@ -1466,7 +1466,7 @@ generates the new upstream version with "B<git log --date=format:%Y%m%d
 behavior.
 
 The generation of the upstream version string may the adjusted to your taste by
-adding B<Pretty> and B<Date> options.
+adding B<Git-Pretty> and B<Git-Date> options.
 
 =head2 direct access to the git repository (with submodules)
 

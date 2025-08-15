@@ -173,7 +173,7 @@ testGit() {
 }
 
 testGitHead() {
-    makeDebianDir "Pgp-Mode: none, Pretty: 0.0+git%cd.%h" "HEAD"
+    makeDebianDir "Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     spawnGitRepo
     runTest
     local orig=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*\.orig\.tar\.xz$/')
@@ -276,7 +276,7 @@ testGitUpstreamIgnoreExclusions() {
 MODULE1=subrepo
 
 testGitWithSubmodulesInit() {
-    makeDebianDir "Git-Modules: all, Pgp-Mode: none, Pretty: 0.0+git%cd.%h" "HEAD"
+    makeDebianDir "Git-Modules: all, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     spawnGitRepo
     spawnGitDaemon
     spawnGitSubmodule ${MODULE1}
@@ -303,7 +303,7 @@ testGitHeadWithSubmodules() {
 }
 
 testGitHeadWithSubmodulesIgnoreExclusions() {
-    writeDebianWatch "Git-Export: all, Git-Modules: all, Pgp-Mode: none, Pretty: 0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "Git-Export: all, Git-Modules: all, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     local orig_xz=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
     local upstream_xz=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)

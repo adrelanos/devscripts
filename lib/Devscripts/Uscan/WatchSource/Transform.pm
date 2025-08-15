@@ -14,6 +14,8 @@ use constant {
     DEB_EXT => '(?:[\+~](debian|dfsg|ds|deb)(\.)?(\d+)?$)',
 
     ALIASES => {
+        date           => 'gitdate',
+        pretty         => 'gitpretty',
         versionregex   => 'matchingpattern',
         versionpattern => 'matchingpattern',
     },

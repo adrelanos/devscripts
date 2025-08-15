@@ -13,8 +13,11 @@ my %order = (
     'Matching-Pattern' => 4,
 );
 
-# Prepare attributs name changes between version 4 and version 5
-our %RENAMED = ();
+# Prepare attributes name changes between version 4 and version 5
+our %RENAMED = (
+    date   => 'Git-Date',
+    pretty => 'Git-Pretty',
+);
 
 # Template transformers
 my @templates = (

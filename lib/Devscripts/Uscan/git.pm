@@ -23,7 +23,7 @@ sub git_search {
         push(@args, '--quiet') if not $verbose;
         push(@args, '--bare')  if not $self->git->{modules};
 
-        if ($self->pretty eq 'describe') {
+        if ($self->gitpretty eq 'describe') {
             $self->git->{mode} = 'full';
         }
 
@@ -48,7 +48,7 @@ sub git_search {
 
         chdir "$self->{downloader}->{destdir}/$self->{gitrepo_dir}";
 
-        if ($self->pretty eq 'describe') {
+        if ($self->gitpretty eq 'describe') {
             # use unannotated tags to be on safe side
             uscan_debug "git describe --tags";
             spawn(
@@ -72,8 +72,8 @@ sub git_search {
             $ENV{TZ} = 'UTC';
             @args = ('-1');
             push(@args, '-b', $newfile) if ($newfile ne 'HEAD');
-            push(@args, "--date=format-local:$self->{date}");
-            push(@args, "--pretty=$self->{pretty}");
+            push(@args, "--date=format-local:$self->{gitdate}");
+            push(@args, "--pretty=$self->{gitpretty}");
 
             uscan_debug "git log " . join(' ', @args);
 

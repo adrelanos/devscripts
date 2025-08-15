@@ -161,7 +161,7 @@ foreach (qw(force_repack type upstream_url newfile_base)) {
 }
 
 # 3.1 - Attributes initialized with default value, modified by watch source options
-has date => (
+has gitdate => (
     is      => 'rw',
     default => sub { '%Y%m%d' },
 );
@@ -187,7 +187,7 @@ has pgpmode => (
     is      => 'rw',
     default => sub { 'default' },
 );
-has pretty => (
+has gitpretty => (
     is      => 'rw',
     default => sub { '0.0~git%cd.%h' },
 );
@@ -403,20 +403,17 @@ sub parse {
         # $ regexp-assemble <<EOF
         # component
         # ctype
-        # date
-        # gitexport
-        # gitmode
-        # gitmodules
+        # gitdate
+        # gitpretty
         # hrefdecode
         # mode
         # pgpmode
-        # pretty
         # repacksuffix
         # searchmode
         # unzipopt
         # EOF
         elsif ($optName
-            =~ /^((?:(?:(?:(?:search)?m|hrefdec)od|dat)e|c(?:omponent|type)|p(?:gpmode|retty)|repacksuffix|unzipopt))$/
+            =~ /^(?:(?:(?:search|pgp)?m|hrefdec)ode|c(?:omponent|type)|git(?:pretty|date)|repacksuffix|unzipopt)$/
         ) {
             $self->$optName($optVal);
         } elsif ($optName =~ /^git(export|mode)$/) {
