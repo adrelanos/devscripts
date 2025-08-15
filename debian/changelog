@@ -1,4 +1,4 @@
-devscripts (2.25.18) UNRELEASED; urgency=medium
+devscripts (2.25.18) unstable; urgency=medium
 
   [ Yadd ]
   * uscan:
@@ -24,7 +24,7 @@ devscripts (2.25.18) UNRELEASED; urgency=medium
     - Match unmangled versions against --download-version (Closes: #1100020)
     - Add NEWS entry about d/watch breaking changes
 
- -- Yadd <yadd@debian.org>  Thu, 14 Aug 2025 14:27:18 +0200
+ -- Sean Whitton <spwhitton@spwhitton.name>  Fri, 15 Aug 2025 22:48:48 +0100
 
 devscripts (2.25.17) experimental; urgency=medium
 
