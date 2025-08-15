@@ -11,7 +11,7 @@ sub transform {
     $watchSource->{source} ||= $dist;
     die 'Missing Dist' unless $watchSource->{source};
     $watchSource->{matchingpattern}
-      ||= "https://cpan.metacpan.org/.*$watchSource->{source}-\@ANY_VERSION@";
+      ||= "https://cpan.metacpan.org/.*$watchSource->{source}-\@ANY_VERSION@\@ARCHIVE_EXT@";
     $watchSource->{pgpmode} ||= 'none';
     return $watchSource;
 }

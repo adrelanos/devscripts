@@ -29,6 +29,7 @@ sub uscan {
 
     # Search for watchfiles
     my @wf = find_watch_files($config);
+    return (1, $found) unless @wf;
     foreach (@wf) {
 
         # Read watchfiles
