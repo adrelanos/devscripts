@@ -25,6 +25,7 @@ po4a/pt/*.5
 po4a/pt/*.dbk
 po4a/pt/*.pl
 po4a/pt/*.pod
+po4a/po/*.mo
 po4a/translate
 scripts/bash_completion/*
 scripts/annotate-output
