@@ -78,3 +78,19 @@ This template uses L<MetaCPAN::Client(3pm)> to download package.
 
   Template: Metacpan
   Dist: MetaCPAN-Client
+
+=head1 Adding templates
+
+If you want to add a template in uscan, you can find the documentation here:
+
+  $ perldoc /usr/share/perl5/Devscripts/Uscan/Templates.pod
+
+Then build a merge-request into the L<devscripts project|https://salsa.debian.org/debian/devscripts>.
+
+=head1 Authors
+
+=over
+
+=item * Xavier Guimard E<lt>yadd@debian.orgE<gt>
+
+=back
