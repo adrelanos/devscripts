@@ -1,5 +1,4 @@
 Tests:
- metacpan,
  shunit2,
 Depends:
  debhelper,
