@@ -45,6 +45,7 @@ Tests:
  metacpan,
 Depends:
  debhelper,
+ gpgv,
  libfile-dirlist-perl,
  libfile-homedir-perl,
  libfile-touch-perl,
