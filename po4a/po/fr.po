@@ -11552,8 +11552,9 @@ msgstr ""
 "Configure la chaîne de version amont à un format arbitraire quand le "
 "I<motif_correspondant> est B<HEAD> ou B<heads/>I<branch> pour le mode "
 "B<git>. Pour connaître la syntaxe exacte, voir la page de manuel de B<git-"
-"log> avec B<tformat>. Le format par défaut est B<Git-Pretty: 0.0~git%cd.%h>. "
-"Aucune règle de manipulation n'est nécessaire dans ce cas."
+"log> à la rubrique B<tformat>. Le format par défaut est B<Git-Pretty: "
+"0.0~git%cd.%h>. Aucune règle de manipulation de version n’est nécessaire "
+"dans ce cas."
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:377
@@ -11571,12 +11572,12 @@ msgstr ""
 "Lorsque B<Git-Pretty: describe> est utilisé, la chaîne de version amont est "
 "la sortie de la commande \"B<git describe --tags | sed s/-/./g>\". Par "
 "exemple, si l’envoi (commit) est le B<cinq>uième après la dernière étiquette "
-"B<v2.17.12> et son empreinte courte est B<ged992511>, alors, la chaîne est "
-"B<v2.17.12.5.ged992511>. Dans ce cas, c’est une bonne idée d’ajouter "
-"B<uversionmangle=s/^/0.0~/> ou B<uversionmangle=s/^v//> pour rendre la "
-"chaîne de la version amont compatible avec Debian. Veuillez noter qu’afin "
-"que B<Git-Pretty: Describe> fonctionne bien, l’amont doit éviter d’étiqueter "
-"avec des étiquettes alphabétiques aléatoires."
+"B<v2.17.12> et son empreinte courte est B<ged992511>, alors la chaîne est "
+"B<v2.17.12.5.ged992511>. Dans ce cas, il est recommandé d’ajouter B<Filename-"
+"Mangle: s/^(@PACKAGE@)-/$1-0.0~/> ou B<Filename-Mangle: s/^(@PACKAGE@-)v/$1/"
+"> afin de mettre la chaîne de version en conformité pour Debian. Veuillez "
+"noter que pour que B<Git-Pretty: describe> fonctionne bien, le projet amont "
+"doit éviter d'étiqueter avec n’importe quelles étiquettes alphabétiques."
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:386
@@ -11584,8 +11585,8 @@ msgid ""
 "Using B<Git-Pretty: describe> also sets B<Git-Mode: full> to make a full "
 "local clone of the repository automatically."
 msgstr ""
-"L’option B<Git-Pretty: describe> contraint à configurer B<Git-Mode: full> "
-"pour créer automatiquement un clone local complet du dépôt."
+"Utiliser B<Git-Pretty: describe> entraîne B<Git-Mode: full> pour créer "
+"automatiquement un clone local complet du dépôt."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:389
@@ -14485,7 +14486,8 @@ msgid ""
 "Mangle>."
 msgstr ""
 "Par défaut, B<uscan> génère la nouvelle version en ajoutant \"0.0~svn\" au "
-"numéro de révision. Ce peut être changé en utilisant B<Filename-Mangle>."
+"numéro de révision. Cela peut ensuite être modifié en utilisant B<Filename-"
+"Mangle>."
 
 #. type: =head2
 #: ../scripts/debian-watch.pod:1534 ../scripts/debian-watch-4.pod:1397
@@ -15052,11 +15054,12 @@ msgid ""
 "under B<tformat>.  The default is B<pretty=0.0~git%cd.%h>. No version "
 "mangling rule is necessary for this case."
 msgstr ""
-"Configurer la chaîne de version amont à un format arbitraire quand le "
-"I<motif_correspondant> est B<HEAD> ou B<heads/>I<branch> pour le mode "
-"B<git>. Pour connaître la syntaxe exacte, voir la page de manuel de B<git-"
-"log> avec B<tformat>. Le format par défaut est B<pretty=0.0~git%cd.%h>. "
-"Aucune règle de manipulation n’est nécessaire dans ce cas."
+"Configure la chaîne de version amont à un format arbitraire comme argument "
+"optionnel de B<opts> quand le I<motif_correspondant> est B<HEAD> ou B<heads/"
+">I<branch> pour le mode B<git>. Pour connaître la syntaxe exacte, voir la "
+"page de manuel de B<git-log> à la rubrique B<tformat>. Le format par défaut "
+"est B<pretty=0.0~git%cd.%h>. Aucune règle de manipulation de version n’est "
+"nécessaire dans ce cas."
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:341
@@ -15071,15 +15074,16 @@ msgid ""
 "to function well, upstream needs to avoid tagging with random alphabetic "
 "tags."
 msgstr ""
-"Lorsque B<Pretty: describe> est utilisé, la chaîne de version amont est la "
+"Lorsque B<pretty=describe> est utilisé, la chaîne de version amont est la "
 "sortie de la commande \"B<git describe --tags | sed s/-/./g>\". Par exemple, "
 "si l’envoi (commit) est le B<cinq>uième après la dernière étiquette "
-"B<v2.17.12> et son empreinte courte est B<ged992511>, alors, la chaîne est "
-"B<v2.17.12.5.ged992511>. Dans ce cas, c’est une bonne idée d’ajouter "
-"B<uversionmangle=s/^/0.0~/> ou B<uversionmangle=s/^v//> pour rendre la "
-"chaîne de la version amont compatible avec Debian. Veuillez noter qu’afin "
-"que B<pretty=describe> fonctionne bien, l’amont doit éviter d’étiqueter avec "
-"des étiquettes alphabétiques aléatoires."
+"B<v2.17.12> et son empreinte courte est B<ged992511>, alors la chaîne est "
+"B<v2.17.12.5.ged992511>. Dans ce cas, il est recommandé d’ajouter "
+"B<filenamemangle=s/^(@PACKAGE@)-/$1-0.0~/> ou B<filenamemangle=s/"
+"^(@PACKAGE@-)v/$1/> afin  de mettre la chaîne de version en conformité pour "
+"Debian. Veuillez noter que pour que B<pretty=describe> fonctionne bien, le "
+"projet amont doit éviter d'étiqueter avec n’importe quelles étiquettes "
+"alphabétiques."
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:350
@@ -15087,8 +15091,8 @@ msgid ""
 "Using B<pretty=describe> also sets B<gitmode=full> to make a full local "
 "clone of the repository automatically."
 msgstr ""
-"L’option B<pretty=describe> contraint à configurer B<gitmode=full> pour "
-"créer automatiquement un clone local complet du dépôt."
+"Utiliser B<pretty=describe> entraîne B<gitmode=full> pour créer "
+"automatiquement un clone local complet du dépôt."
 
 #. type: =item
 #: ../scripts/debian-watch-4.pod:353
@@ -16633,7 +16637,8 @@ msgid ""
 "B<filenamemangle>."
 msgstr ""
 "Par défaut, B<uscan> génère la nouvelle version en ajoutant \"0.0~svn\" au "
-"numéro de révision. Ce peut être changé en utilisant B<Filename-Mangle>."
+"numéro de révision. Cela peut ensuite être modifié en utilisant "
+"B<filenamemangle>."
 
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1401
@@ -30704,11 +30709,6 @@ msgstr "FORMAT DU FICHIER DE VEILLE"
 
 #. type: textblock
 #: ../scripts/uscan.pl:135
-#, fuzzy
-#| msgid ""
-#| "The current debian/watch format is described in L<debian-watch(5)> "
-#| "manpage.  Old formats I<(version 1 to 4)> are described in L<debian-"
-#| "watch-4(5)> manpage."
 msgid ""
 "The current debian/watch format is described in L<debian-watch(5)> manpage.  "
 "Old formats I<(version 1 to 4)> are described in L<debian-watch-4(5)> "
