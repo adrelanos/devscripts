@@ -45,6 +45,14 @@ values for next paragraphs
 =item * The following paragraphs (watch sources) specify the rules for the
 selection of the candidate upstream tarball URLs:
 
+=item * You can disable uscan temporarily by adding "Untrackable: E<lt>reasonE<gt>"
+
+  Version: 5
+  Untrackable: temporarily I don't want to update this
+
+  Source: https://keeped-site-to-be-used-later/
+  Matching-Pattern: .*@ANY_VERSION@@ARCHIVE_EXT@
+
 =over
 
 =item * The B<Source:> field is required. It gives the URL where B<uscan> will

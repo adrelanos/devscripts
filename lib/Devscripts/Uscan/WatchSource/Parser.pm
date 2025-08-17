@@ -45,8 +45,14 @@ sub parseWatchFile {
           . '), skipping this file';
     }
     $self->watch_version($self->commonOpts->{version});
+    if ($self->commonOpts->{untrackable}) {
+        uscan_warn "Untrackable project: " . $self->commonOpts->{untrackable};
+        return;
+    }
     my $line;
+    my $found;
     while (defined($line = $watchFileHandle->getline)) {
+        $found++;
         my $watchOptions = $map->($line);
         unless ($watchOptions->{source} || $watchOptions->{template}) {
             uscan_warn
@@ -60,6 +66,13 @@ sub parseWatchFile {
         }
 
         push @{ $self->watchOptions }, $watchOptions;
+    }
+    if (!$found
+        and ($self->commonOpts->{source} or $self->commonOpts->{template})) {
+        push @{ $self->watchOptions },
+          {
+            map  { ($_ => $self->commonOpts->{$_}) }
+            grep { $_ ne 'version' } keys %{ $self->commonOpts } };
     }
 }
 

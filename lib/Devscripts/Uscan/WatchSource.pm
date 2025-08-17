@@ -372,7 +372,7 @@ sub parse {
           if $optName
           =~ /(?:source|version|versionschema|matchingpattern|_raw|updatescript)$/;
         my $optVal = $opts->{$optName};
-        uscan_verbose "Parsing $optName=$optVal";
+        uscan_verbose "Parsing $optName: $optVal";
         if ($optName =~ /^(?:nopas(?:sive|v)|pas(?:sive|v)|active)$/) {
             uscan_warn
               "Option $optName is deprecated, only passive mode is available";
