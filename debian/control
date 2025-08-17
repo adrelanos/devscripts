@@ -160,6 +160,7 @@ Suggests:
 Breaks:
  hardening-includes,
  ubuntu-dev-tools (<< 0.147~),
+ dh-nodejs (<< 0.16.0~),
 Replaces:
  hardening-includes,
  ubuntu-dev-tools (<< 0.124~),
