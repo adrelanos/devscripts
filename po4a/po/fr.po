@@ -10,14 +10,14 @@
 # PHAN Thi Thanh <pthanh2003@hotmail.com>, 2009.
 # David Prévot <david@tilapin.org>, 2010-2014.
 # Jean-Pierre Giraud <jean-pierregiraud@neuf.fr>, 2017-2018.
-# Xavier Guimard <yadd@debian.org>, 2018.
+# Xavier Guimard <yadd@debian.org>, 2018-2025.
 # Julien Plissonneau Duquène <sre4ever@free.fr>, 2025.
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
 "POT-Creation-Date: 2025-08-17 06:24+0200\n"
-"PO-Revision-Date: 2025-08-17 06:26+0200\n"
-"Last-Translator: Julien Plissonneau Duquène <sre4ever@free.fr>\n"
+"PO-Revision-Date: 2025-08-17 20:54+0000\n"
+"Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -10690,7 +10690,7 @@ msgid ""
 "* Key names hyphens are ignored. Then B<Matching-Pattern> is equivalent to "
 "B<Matchingpattern>"
 msgstr ""
-"* Les tirest des soms de clefs sont ignorés. Ainsi B<Matching-Pattern> est "
+"* Les tirets des noms de clefs sont ignorés. Ainsi B<Matching-Pattern> est "
 "équivalent à B<Matchingpattern>"
 
 #. type: =item
@@ -10746,6 +10746,8 @@ msgid ""
 "* You can disable uscan temporarily by adding \"Untrackable: "
 "E<lt>reasonE<gt>\""
 msgstr ""
+"* Vous pouvez désactiver uscan temporairement en ajoutant \"Untrackable: "
+"E<lt>raisonE<gt>\""
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:50
@@ -10755,6 +10757,9 @@ msgid ""
 "  Untrackable: temporarily I don't want to update this\n"
 "\n"
 msgstr ""
+"  Version: 5\n"
+"  Untrackable: pour le moment je ne veux pas de mises à jour\n"
+"\n"
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:53
@@ -10841,7 +10846,7 @@ msgid ""
 "is currently handling. Value is empty if used in main paragraph."
 msgstr ""
 "C'est remplacé par le nom du composant que uscan est en train d'examiner. La "
-"valuer est vide is utilisé dans un paragraphe principal."
+"valeur est vide quand utilisé dans un paragraphe principal."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:91 ../scripts/debian-watch-4.pod:163
@@ -11140,7 +11145,7 @@ msgid ""
 msgstr ""
 "Configurer le nom de l’archive source secondaire comme I<< "
 "<spkg>_<oversion>.orig-<composant>.tar.gz >> pour un paquet B<MUT> I<(paquet "
-"avec plusiurs archives amont)>."
+"avec plusieurs archives amont)>."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:201
@@ -11686,7 +11691,7 @@ msgid ""
 msgstr ""
 "Pour cloner une sélection de sous-modules, utiliser une liste dont les "
 "éléments sont séparés par des points-virgules. Par exemple : B<Git-Modules: "
-"m4;do>c/common."
+"m4;doc/common>."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:424
@@ -11699,7 +11704,7 @@ msgid ""
 "When set to B<yes>, disable all site specific special case code such as URL "
 "redirector uses and page content alterations. (persistent)"
 msgstr ""
-"When set to B<yes>, désactive tout le code spécifique au site de cas "
+"Quand positionné à B<yes>, désactive tout le code spécifique au site de cas "
 "particuliers tels que les utilisations de redirecteur d’URL et les "
 "altérations de contenu de page. (Persistant)"
 
@@ -11743,8 +11748,8 @@ msgid ""
 "Use B<Pgp-Sig-Url-Mangle:> I<< <rules> >> to generate the candidate upstream "
 "signature file URL string from the upstream tarball URL. (default)"
 msgstr ""
-"Utiliser B<Pgp-Sig-Url-Mangle:>I<<règles >> pour créer la chaîne d’URL du "
-"fichier de signature amont candidat à partir de l’URL de l’archive amont. "
+"Utiliser B<Pgp-Sig-Url-Mangle:> I<< <règles> >> pour créer la chaîne d’URL "
+"du fichier de signature amont candidat à partir de l’URL de l’archive amont. "
 "(Par défaut)"
 
 #. type: textblock
@@ -11853,7 +11858,7 @@ msgstr ""
 #. type: =head3
 #: ../scripts/debian-watch.pod:492
 msgid "Parsing options"
-msgstr "Options d'examen"
+msgstr "Options d’examen"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:496
@@ -12007,7 +12012,7 @@ msgstr "Une substitution telle que B<< s/PRE/~pre/; s/RC/~rc/ >> peut aider."
 #. type: =item
 #: ../scripts/debian-watch.pod:552
 msgid "B<Page-Mangle:> I<< <rules> >>"
-msgstr "B<Page-Mangle:> I<< <rules> >>"
+msgstr "B<Page-Mangle:> I<< <règles> >>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:554 ../scripts/debian-watch-4.pod:499
@@ -12086,7 +12091,7 @@ msgstr ""
 #. type: =item
 #: ../scripts/debian-watch.pod:578 ../scripts/debian-watch-4.pod:517
 msgid "B<hrefdecode=percent-encoding>"
-msgstr "B<hrefdecode=percent-encoding>"
+msgstr "B<hrefdecode=encodage-pourcent>"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:580
@@ -12098,7 +12103,7 @@ msgid ""
 msgstr ""
 "Lorque mis à B<yes>, Convertit la valeur href de l’archive amont "
 "sélectionnée de la forme hexadécimale encodée vers une URL décodée normale "
-"pour des sites web particuliers. Seul B<percent-encoding> est disponible et "
+"pour des sites web particuliers. Seul B<encodage-pourcent> est disponible et "
 "est décodé avec l’instruction B<s/%([A-Fa-f\\d]{2})/chr hex $1/eg>."
 
 #. type: =item
@@ -15386,7 +15391,7 @@ msgid ""
 msgstr ""
 "Convertir la chaîne des références href de l’archive amont sélectionnée de "
 "la chaîne hexadécimale encodée en pourcent vers la chaîne décodée de l’URL "
-"normale pour les sites web embrouillés. Seul B<percent-encoding> est "
+"normale pour les sites web embrouillés. Seul B<encodage-pourcent> est "
 "disponible et est décodé avec l’instruction B<s/%([A-Fa-f\\d]{2})/chr hex $1/"
 "eg>."
 
@@ -20332,7 +20337,7 @@ msgid ""
 "List contents of current package.  Do this after a successful \"debuild\" to "
 "see if the package looks all right."
 msgstr ""
-"Lister le contenu du paquet courant. Le faire après la réussite de "
+"Liste le contenu du paquet courant. Le faire après la réussite de "
 "\"debuild\" pour voir si le paquet semble correct."
 
 #. type: IP
@@ -20349,7 +20354,7 @@ msgid ""
 "depending upon the options given to it. [libdistro-info-perl, libsoap-lite-"
 "perl]*"
 msgstr ""
-"Modifier debian/changelog et gèrer les numéros de version. Il augmentera la "
+"Modifie debian/changelog et gère les numéros de version. Il augmentera la "
 "version ou ajoutera une entrée dans l’actuelle suivant les options données "
 "en paramètre. [libdistro-info-perl, libsoap-lite-perl]*"
 
@@ -20362,7 +20367,7 @@ msgstr "B<debcheckout>(1)"
 #. type: Plain text
 #: ../doc/devscripts.7:57
 msgid "checkout the development repository of a Debian package. *"
-msgstr "récupèrer le contenu du dépôt d’un paquet Debian. *"
+msgstr "récupère le contenu du dépôt d’un paquet Debian. *"
 
 #. type: IP
 #: ../doc/devscripts.7:57
@@ -20379,7 +20384,7 @@ msgid ""
 "files).  It will keep the .diffs and original files, though, so that the "
 "binaries and other files can be rebuilt if necessary. *"
 msgstr ""
-"Nettoyer un répertoire source Debian. debclean nettoie tous les répertoires "
+"Nettoie un répertoire source Debian. debclean nettoie tous les répertoires "
 "source Debian présents dans le répertoire courant et, si demandé, efface "
 "aussi les fichiers générés depuis ces répertoires (c’est à dire les "
 "fichiers  .deb, .dsc et .changes). Il conserve en revanche les fichiers "
@@ -20399,9 +20404,9 @@ msgid ""
 "Debian package releases. [cvs | darcs | subversion | svk | tla | bzr | git-"
 "core | mercurial, libtimedate-perl]"
 msgstr ""
-"Soumettre les changements vers CVS, Darcs, Subversion, SVK, GNU Arch, "
-"Bazaar, Git ou Mercurial en basant le message de modification sur le journal "
-"de modifications. [cvs | darcs | subversion | svk | tla | bzr | git | "
+"Soumets les changements vers CVS, Darcs, Subversion, SVK, GNU Arch, Bazaar, "
+"Git ou Mercurial en basant le message de modification sur le journal de "
+"modifications. [cvs | darcs | subversion | svk | tla | bzr | git | "
 "mercurial, libtimedate-perl]"
 
 #. type: IP
@@ -20442,7 +20447,7 @@ msgid ""
 "patches still apply to newer versions of those packages. [python3-debian, "
 "python3-unidiff, quilt]"
 msgstr ""
-"Appliquer les différentiels unifiés de deux paquets source Debian, tels ceux "
+"Applique les différentiels unifiés de deux paquets source Debian, tels ceux "
 "générés par debdiff, à un paquet source Debian cible. Toute modification "
 "apportée à debian / changelog est traitée spécialement afin d’éviter les "
 "conflits générés par les différences de changelog lorsqu’il est appliqué "
@@ -20482,12 +20487,11 @@ msgid ""
 "ability to install the package with a very short command is very useful when "
 "troubleshooting packages."
 msgstr ""
-"Installer le paquet actuel en utilisant dpkg. Il suppose que le paquet "
-"actuel vient d’être construit (par exemple, par debuild) et que le "
-"fichier .deb se trouve dans le répertoire parent et qu’il exécutera "
-"effectivement dpkg -i sur ce fichier .deb. La possibilité d’installer le "
-"paquet à l’aide d’une commande très courte est très utile lors du dépannage "
-"de paquet."
+"Installe le paquet actuel en utilisant dpkg. Il suppose que le paquet actuel "
+"vient d’être construit (par exemple, par debuild) et que le fichier .deb se "
+"trouve dans le répertoire parent et qu’il exécutera effectivement dpkg -i "
+"sur ce fichier .deb. La possibilité d’installer le paquet à l’aide d’une "
+"commande très courte est très utile lors du dépannage de paquet."
 
 #. type: IP
 #: ../doc/devscripts.7:69
@@ -20505,7 +20509,7 @@ msgid ""
 "same version as recorded in the buildinfo file. [apt-utils, equivs, "
 "mmdebstrap, python3-debian, python3-pycurl, python3-requests]"
 msgstr ""
-"Combiner debootstrap et snapshot.debian.org pour créer un \"chroot\" "
+"Combine debootstrap et snapshot.debian.org pour créer un \"chroot\" "
 "contenant exactement la sélection de paquets demandés. Ceci peut être "
 "utilisé pour recréer un chroot passé, par exemple pour reproduire un bogue. "
 "Cet outil est également utilisé par debrebuild pour construire un paquet "
@@ -20526,7 +20530,7 @@ msgid ""
 "and then calls dupload or dput to actually perform the upload. [dupload | "
 "dput, ssh-client]"
 msgstr ""
-"Une enveloppe autour de dupload ou dput qui détermine quelle version "
+"Une encapsulation de dupload ou dput qui détermine quelle version "
 "télécharger, puis appelle dupload ou dput pour effectuer le téléchargement. "
 "[dupload | dput, ssh-client]"
 
@@ -20591,7 +20595,7 @@ msgid ""
 "runs debsign on the remote machine over an SSH connection. [gnupg, debian-"
 "keyring, ssh-client]"
 msgstr ""
-"Transférer une paire de fichiers à signer .changes et .dsc et lancer debsign "
+"Transfère une paire de fichiers à signer .changes et .dsc et lance debsign "
 "sur la machine distante au travers d’une connection SSH. [gnupg, debian-"
 "keyring, ssh-client]"
 
@@ -20610,7 +20614,7 @@ msgid ""
 "This script is capable of automatically downloading the .changes and .dsc "
 "files from a remote machine. [gnupg, debian-keyring, ssh-client]*"
 msgstr ""
-"Utiliser GNU Privacy Guard pour signer les fichiers de changements (et "
+"Utilise GNU Privacy Guard pour signer les fichiers de changements (et "
 "éventuellement dsc) créés en exécutant dpkg-buildpackage avec les options "
 "sans signature. Utile si vous construisez un paquet sur une machine distante "
 "et souhaitez le signer sur un ordinateur local. Ce script est capable de "
@@ -20646,9 +20650,9 @@ msgid ""
 "check that the package does not have any major policy violations. [lintian, "
 "gnupg]*"
 msgstr ""
-"Une enveloppe pour construire un paquet (c’est-à-dire, dpkg-buildpackage) "
-"afin d’éviter les problèmes des permissions insuffisantes, des chemins "
-"incorrects, etc. Debuild configure l’environnement approprié pour la "
+"Une encapsulation pour construire un paquet (c’est-à-dire, dpkg-"
+"buildpackage) afin d’éviter les problèmes des permissions insuffisantes, des "
+"chemins incorrects, etc. Debuild configure l’environnement approprié pour la "
 "construction d’un paquet. Debuild exécute également lintian pour vérifier "
 "que le paquet ne comporte pas de violation majeure de la politique. "
 "[lintian, gnupg]*"
@@ -20667,7 +20671,7 @@ msgid ""
 "defined in debian/control to avoid the package installation failing on file "
 "conflicts."
 msgstr ""
-"Vérifier (en utilisant apt-file) si un paquet Debian installe des fichiers "
+"Vérifie (en utilisant apt-file) si un paquet Debian installe des fichiers "
 "sous un chemin complet identique à ceux de tout autre paquet, et s’il y a "
 "des Breaks/Replaces (ou Conflicts) définis dans debian/control pour éviter "
 "que l’installation du paquet échoue à cause de conflits de fichiers."
@@ -20771,7 +20775,7 @@ msgid ""
 "download all references files. Specify a package name to download it from "
 "the configured apt repository. [wget | curl]"
 msgstr ""
-"Télécharger les paquets source et binaires Debian. Pointe sur un "
+"Télécharge les paquets source et binaires Debian. Pointer sur un "
 "fichier .changes ou .dsc pour télécharger tous les fichiers de référence. "
 "Indiquer un nom de paquet pour le télécharger depuis le référentiel apt "
 "configuré. [wget | curl]"
@@ -20806,7 +20810,7 @@ msgid ""
 "the Build-Depends etc. lines in the debian/control file. [build-essential, "
 "strace]"
 msgstr ""
-"Exécuter une commande spécifiée (telle que debian/rules build) ou dpkg-"
+"Exécute une commande spécifiée (telle que debian/rules build) ou dpkg-"
 "buildpackage, respectivement, pour déterminer les paquets utilisés lors du "
 "processus de construction. Ces informations peuvent être utiles lorsque vous "
 "essayez de déterminer les paquets nécessaires dans les lignes Build-Depends "
@@ -20862,7 +20866,7 @@ msgstr "B<getbuildlog>(1)"
 #: ../doc/devscripts.7:115
 msgid "download package build logs from Debian auto-builders. [wget]"
 msgstr ""
-"télécharger les journaux de construction de paquet des serveurs Debian de "
+"télécharge les journaux de construction de paquet des serveurs Debian de "
 "construction automatique. [wget]"
 
 #. type: IP
@@ -20915,8 +20919,8 @@ msgid ""
 "List all uploads of packages by the given uploader or maintainer and display "
 "them ordered by the last upload of that package, oldest uploads first."
 msgstr ""
-"Afficher la liste de tous les envois de paquets d’un uploader ou d’un "
-"responsable, et les afficher à partir du dernier envoi."
+"Affiche la liste de tous les envois de paquets d’un uploader ou d’un "
+"responsable, et les trie par date croissante de téléversement."
 
 #. type: IP
 #: ../doc/devscripts.7:123
@@ -20938,7 +20942,7 @@ msgstr "B<mass-bug>(1)"
 #. type: Plain text
 #: ../doc/devscripts.7:127
 msgid "mass-file bug reports. [bsd-mailx | mailx]"
-msgstr "soumet en masse des rapports de bogue. [bsd-mailx | mailx]"
+msgstr "soumets en masse des rapports de bogue. [bsd-mailx | mailx]"
 
 #. type: IP
 #: ../doc/devscripts.7:127
@@ -20968,7 +20972,7 @@ msgid ""
 "may be installed to satisfy the build-dependencies of the given package. "
 "[equivs]"
 msgstr ""
-"À partir d’un nom de paquet ou d’un fichier \"control\", créer un paquet "
+"À partir d’un nom de paquet ou d’un fichier \"control\", crée un paquet "
 "binaire qui peut être installé pour satisfaire les dépendances de "
 "construction d’un paquet. [equivs]"
 
@@ -20984,7 +20988,7 @@ msgid ""
 "Rename upstream tarball, optionally changing the compression and removing "
 "unwanted files. [libfile-which-perl, unzip, xz-utils, file]"
 msgstr ""
-"Renommer l’archive amont, en modifiant éventuellement la compression et en "
+"Renomme l’archive amont, en modifiant éventuellement la compression et en "
 "supprimant les fichiers non désirés. [libfile-which-perl, unzip, xz-utils, "
 "file]"
 
@@ -20997,7 +21001,7 @@ msgstr "B<namecheck>(1)"
 #. type: Plain text
 #: ../doc/devscripts.7:135
 msgid "Check project names are not already taken."
-msgstr "Vérifier la disponibilité des noms de projet."
+msgstr "Vérifie la disponibilité des noms de projet."
 
 #. type: IP
 #: ../doc/devscripts.7:135
@@ -21156,7 +21160,7 @@ msgid ""
 "supports calculating the paths for branches and tags in a repository "
 "independent fashion. Used by debcommit to generate svn tags. [subversion]"
 msgstr ""
-"Imprimer le chemin d’accès au référentiel Subversion d’une extraction "
+"Imprime le chemin d’accès au référentiel Subversion d’une extraction "
 "Subversion. Prend également en charge le calcul des chemins des branches et "
 "des balises de manière indépendante du référentiel. Utilisé par debcommit "
 "pour générer des tags svn. [subversion]"
@@ -21190,7 +21194,7 @@ msgid ""
 "uploads to unstable are currently blocked. [libwww-perl, libyaml-libyaml-"
 "perl]"
 msgstr ""
-"Vérifier si l’un des paquets source listés est impliqué dans des transitions "
+"Vérifie si l’un des paquets source listés est impliqué dans des transitions "
 "pour lesquelles les téléversements vers unstable sont bloqués actuellement. "
 "[libwww-perl, libyaml-libyaml-perl]"
 
@@ -21212,7 +21216,7 @@ msgid ""
 "which-perl, liblwp-protocol-https-perl, libmoo-perl, libwww-perl, unzip, xz-"
 "utils]*"
 msgstr ""
-"Analyser et télécharger automatiquement les mises à jour du projet amont. "
+"Analyse et télécharge automatiquement les mises à jour du projet amont. "
 "Uscan peut également appeler un programme tel que uupdate pour tenter de "
 "mettre à jour la version debianisée en fonction de la nouvelle mise à jour. "
 "Bien que uscan puisse être utilisé pour publier automatiquement la version "
@@ -21236,10 +21240,10 @@ msgid ""
 "will be of help if you have to update your package.  It will try to apply "
 "the latest diffs to your package and tell you how successful it was. [patch]"
 msgstr ""
-"Mettre à jour le paquet avec une archive ou des correctifs d’un auteur "
-"amont. Cela aidera si vous devez mettre à jour votre paquet. Il essaie "
-"d’appliquer les dernières différences à votre paquet et vous rapporte son "
-"résultat. [patch]"
+"Mets à jour le paquet avec une archive ou des correctifs d’un auteur amont. "
+"Cela aidera si vous devez mettre à jour votre paquet. Il essaie d’appliquer "
+"les dernières différences à votre paquet et vous rapporte son résultat. "
+"[patch]"
 
 #. type: IP
 #: ../doc/devscripts.7:165
@@ -21278,7 +21282,7 @@ msgid ""
 "Retrieve information about Debian Maintainer access control lists. [gnupg, "
 "libencode-locale-perl, libwww-perl, debian-keyring]"
 msgstr ""
-"Récupérer des renseignements sur les listes de contrôle d’accès de "
+"Récupère des renseignements sur les listes de contrôle d’accès de "
 "mainteneurs Debian. [gnupg, libencode-locale-perl, libwww-perl, debian-"
 "keyring]"
 
@@ -27026,7 +27030,7 @@ msgid ""
 "  salsa update_watch5 --group js-team --all\n"
 "\n"
 msgstr ""
-"  # salsa <command> <parameters> <options>\n"
+"  # salsa <commande> <paramètres> <options>\n"
 "  salsa add_user developer foobar --group-id 2665\n"
 "  salsa delete_user foobar --group js-team\n"
 "  salsa search_groups perl-team/modules\n"
@@ -28177,13 +28181,13 @@ msgid ""
 "Update C<debian/watch> file for each given project to L<version 5|debian-"
 "watch(5)>."
 msgstr ""
-"Met à jour le fichier C<debian/watch> dans la L<version 5|debian-watch(5)> "
+"Mets à jour le fichier C<debian/watch> dans la L<version 5|debian-watch(5)> "
 "pour chaque projet donné."
 
 #. type: textblock
 #: ../scripts/salsa.pl:432
 msgid "Options B<--all> and B<--debian-branch> are usable here."
-msgstr "Les options B<--all> et B<--debian-branch> sont utilisable ici."
+msgstr "Les options B<--all> et B<--debian-branch> sont utilisables ici."
 
 #. type: textblock
 #: ../scripts/salsa.pl:436
@@ -30826,7 +30830,7 @@ msgstr ""
 "Le fichier F<debian/copyright> peut également contenir des entrées B<Files-"
 "Included> et B<Files-Included->I<component> qui ré-incluent des fichiers "
 "précédemment exclus. C'est pratique pour exclure un répertoire à l'exception "
-"des quelques fichiers :"
+"de quelques fichiers :"
 
 #. type: verbatim
 #: ../scripts/uscan.pl:184
