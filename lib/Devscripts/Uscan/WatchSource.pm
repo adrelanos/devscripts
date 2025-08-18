@@ -498,6 +498,15 @@ sub parse {
         # set $lastversion = $previous_newversion later
     }
 
+    # Check for Matching-Pattern
+    unless ($filepattern) {
+        uscan_warn
+          'No Matching-Pattern found, using .*?@ANY_VERSION@@ARCHIVE_EXT@';
+        $filepattern
+          = '.*?'
+          . &Devscripts::Uscan::WatchSource::Transform::ANY_VERSION
+          . &Devscripts::Uscan::WatchSource::Transform::ARCHIVE_EXT;
+    }
     # Check $filepattern has ( ...)
     if ($filepattern !~ /\([^?].*\)/) {
         if (($self->mode eq 'git' or $self->mode eq 'svn')
