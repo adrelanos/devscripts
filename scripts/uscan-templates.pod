@@ -34,6 +34,8 @@ Here is the list of available templates:
 
 =item * L</Metacpan>
 
+=item * L</Npmregistry>
+
 =back
 
 =head2 Github
@@ -78,6 +80,31 @@ This template uses L<MetaCPAN::Client(3pm)> to download package.
 
   Template: Metacpan
   Dist: MetaCPAN-Client
+
+=head2 Npmregistry
+
+This template just replaces:
+
+  Version: 5
+
+  Template: Npmregistry
+  Dist: @lemonldapng/handler
+
+by:
+
+  Version: 5
+
+  Source: https://registry.npmjs.org/@lemonldapng/handler
+  Matching-Pattern: https://registry.npmjs.org/@lemonldapng/handler/-/handler-@ANY_VERSION@@ARCHIVE_EXT@
+  Searchmode: plain
+
+=head3 Specific parameters
+
+=over
+
+=item * B<Dist>: distribution name
+
+=back
 
 =head1 Adding templates
 

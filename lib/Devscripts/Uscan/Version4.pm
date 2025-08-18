@@ -50,6 +50,17 @@ qr#https:\/\/(?:fastapi.metacpan.org\/v1\/release|metacpan.org\/(?:release|dist)
             return $res;
         }
     ],
+    # Npm registry
+    [
+        qr#https://registry.npmjs.org/([\@\w\-/]+)# => sub {
+            my ($res) = @_;
+            $res->{Template} = 'Npmregistry', $res->{Dist} = $1;
+            delete $res->{$_}
+              foreach (
+                qw(Source Matching-Pattern Filenamemangle Pgpmode Searchmode));
+            return $res;
+        }
+    ],
 );
 
 sub new {

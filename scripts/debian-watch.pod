@@ -1350,9 +1350,10 @@ npmjs.org modules are published in JSON files. Here is a way to read them:
 
   Version: 5
 
-  Source: https://registry.npmjs.org/aes-js
-  Matching-Pattern: https://registry.npmjs.org/aes-js/-/aes-js-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Template: Npmregistry
+  Dist: @lemonldap/handler
+
+See L<uscan-templates(5)> for more.
 
 =head2 Grouped package
 
