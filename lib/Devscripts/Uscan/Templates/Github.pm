@@ -16,8 +16,11 @@ sub transform {
       ||= 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\-)?@ANY_VERSION@';
     $watchSource->{downloadurlmangle}
       ||= 's%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g';
-    $watchSource->{filenamemangle}
-      ||= 's%.*/(?:[^/]+\-)?@ANY_VERSION@%@PACKAGE@-$1.tar.gz%';
+    $watchSource->{filenamemangle} ||= (
+        $watchSource->{component}
+        ? 's%.*/(?:[^/]+\-)?@ANY_VERSION@%@PACKAGE@-@COMPONENT@-$1.tar.gz%'
+        : 's%.*/(?:[^/]+\-)?@ANY_VERSION@%@PACKAGE@-$1.tar.gz%'
+    );
     $watchSource->{searchmode} ||= 'plain';
     $watchSource->{pgpmode}    ||= 'none';
     return $watchSource;
