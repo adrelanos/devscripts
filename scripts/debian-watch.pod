@@ -1227,11 +1227,22 @@ search for the browser download URL (API key F<browser_download_url>):
 
   Version: 5
 
+  Template: Github
+  Owner: <user>
+  Project: <project>
+
+which is equivalent to:
+
+  Version: 5
+
   Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/
   Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@
   Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g
   Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%
-  Searchmode: plain
+  Search-Mode: plain
+  Pgp-Mode: plain
+
+See L<uscan-templates(5)> for more.
 
 It is also possible to filter tags by prefix. For example to get only tags
 starting by C<v1>:
