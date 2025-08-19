@@ -140,6 +140,7 @@ Suggests:
  how-can-i-help,
  libauthen-sasl-perl,
  libdbd-pg-perl,
+ libgitlab-api-v4-perl (>= 0.13),
  libterm-size-perl,
  libtimedate-perl,
  libyaml-libyaml-perl,
