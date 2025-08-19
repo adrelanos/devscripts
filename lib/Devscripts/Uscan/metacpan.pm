@@ -5,7 +5,13 @@ use Devscripts::Uscan::Output;
 use Devscripts::Uscan::Utils;
 use Devscripts::Uscan::_xtp;
 use Moo::Role;
-use MetaCPAN::Client;
+
+BEGIN {
+    eval 'use MetaCPAN::Client';
+    if ($@) {
+        die "You must install libmetacpan-client-perl";
+    }
+}
 
 sub metacpan_search {
     my ($self) = @_;
