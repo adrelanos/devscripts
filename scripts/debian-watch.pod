@@ -1555,6 +1555,32 @@ For Fossil based projects, the tarball URL can be deduced from the taglist page.
   Filename-Mangle: s/timeline\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/
   Searchmode: plain
 
+=head2 Gitlab
+
+Gitlab uses a specific way to expose archive corresponding to tags. Uscan
+embeds a B<Mode: gitlab> to be able to download such archives. Examples:
+
+=over
+
+=item * Using templates
+
+  Version: 5
+
+  Template: Gitlab
+  Dist: https://salsa.debian.org/debian/devscripts
+
+=item * Using B<Mode: gitlab>
+
+  Version: 5
+
+  Source: https://salsa.debian.org/debian/devscripts
+  Mode: gitlab
+  Matching-Pattern: @STABLE_VERSION@
+  Pgp-Mode: none
+  Filename-Mangle: s/.*(@ARCHIVE_EXT@)/@PACKAGE@.tar.gz/
+
+=back
+
 =head1 SEE ALSO
 
 L<uscan(1)>, L<uscan-templates(5)>, L<mk-origtargz(1)>, L<perlre(1)>,

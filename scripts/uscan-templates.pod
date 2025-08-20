@@ -36,6 +36,8 @@ Here is the list of available templates:
 
 =item * L</Npmregistry>
 
+=item * L<Gitlab>
+
 =back
 
 =head2 Github
@@ -105,6 +107,25 @@ by:
 =item * B<Dist>: distribution name
 
 =back
+
+=head2 Gitlab
+
+This template uses B<Mode: gitlab> to download package.
+
+=head3 Specific parameters
+
+=over
+
+=item * B<Dist>: URL to the project
+
+=back
+
+=head3 Example
+
+  Version: 5
+
+  Template: Gitlab
+  Dist: https://salsa.debian.org/debian/devscripts
 
 =head1 Adding templates
 
