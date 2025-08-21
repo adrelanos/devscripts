@@ -7,7 +7,7 @@ use Exporter 'import';
 use Devscripts::Uscan::Output;
 use Devscripts::Uscan::Utils;
 
-our @EXPORT = ('partial_version');
+our @EXPORT = qw(partial_version sortAndMangle);
 
 sub _xtp_newfile_base {
     my ($self) = @_;
@@ -85,6 +85,47 @@ sub partial_version {
         }
     }
     return ($d1, $d2, $d3);
+}
+
+sub sortAndMangle {
+    my ($watchSource, @files) = @_;
+    if (@files) {
+        @files = Devscripts::Versort::versort(@files);
+        my $msg
+          = "Found the following matching files on the web page (newest first):\n";
+        foreach my $file (@files) {
+            $msg .= "   $$file[2] ($$file[1]) index=$$file[0] $$file[3]\n";
+        }
+        uscan_verbose $msg;
+    }
+    my ($mangled_newversion, $newversion, $newfile);
+    if (defined $watchSource->shared->{download_version}
+        and not $self->versionmode eq 'ignore') {
+
+        # extract ones which has $match in the above loop defined
+        my @vfiles = grep { $$_[3] } @files;
+        if (@vfiles) {
+            (undef, $mangled_newversion, $newfile, undef, $newversion)
+              = @{ $vfiles[0] };
+        } else {
+            uscan_warn
+              "In $watchSource->{watchfile} no matching files for version "
+              . "$watchSource->{shared}->{download_version}"
+              . " in watch line";
+            return undef;
+        }
+    } else {
+        if (@files) {
+            (undef, $mangled_newversion, $newfile, undef, $newversion)
+              = @{ $files[0] };
+        } else {
+            uscan_warn
+"In $watchSource->{watchfile} no matching files for watch source\n  "
+              . $watchSource->{watchSource}->{source};
+            return undef;
+        }
+    }
+    return ($mangled_newversion, $newversion, $newfile);
 }
 
 1;

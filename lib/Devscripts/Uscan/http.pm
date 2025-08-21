@@ -115,42 +115,7 @@ sub http_search {
         return undef;
     }
 
-    if (@hrefs) {
-        @hrefs = Devscripts::Versort::versort(@hrefs);
-        my $msg
-          = "Found the following matching hrefs on the web page (newest first):\n";
-        foreach my $href (@hrefs) {
-            $msg .= "   $$href[2] ($$href[1]) index=$$href[0] $$href[3]\n";
-        }
-        uscan_verbose $msg;
-    }
-    my ($mangled_newversion, $newversion, $newfile);
-    if (defined $self->shared->{download_version}
-        and not $self->versionmode eq 'ignore') {
-
-        # extract ones which has $match in the above loop defined
-        my @vhrefs = grep { $$_[3] } @hrefs;
-        if (@vhrefs) {
-            (undef, $mangled_newversion, $newfile, undef, $newversion)
-              = @{ $vhrefs[0] };
-        } else {
-            uscan_warn
-"In $self->{watchfile} no matching hrefs for version $self->{shared}->{download_version}"
-              . " in watch source\n  $self->{watchSource}->{source}";
-            return undef;
-        }
-    } else {
-        if (@hrefs) {
-            (undef, $mangled_newversion, $newfile, undef, $newversion)
-              = @{ $hrefs[0] };
-        } else {
-            uscan_warn
-              "In $self->{watchfile} no matching files for watch source\n  "
-              . $self->{watchSource}->{source};
-            return undef;
-        }
-    }
-    return ($mangled_newversion, $newversion, $newfile);
+    return sortAndMangle($self, @hrefs);
 }
 
 #######################################################################

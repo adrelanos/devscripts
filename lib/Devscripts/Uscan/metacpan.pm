@@ -46,41 +46,7 @@ sub metacpan_search {
         push @files,
           [$priority, $mangled_version, $file, $match, $release->version];
     }
-    if (@files) {
-        @files = Devscripts::Versort::versort(@files);
-        my $msg
-          = "Found the following matching files on the web page (newest first):\n";
-        foreach my $file (@files) {
-            $msg .= "   $$file[2] ($$file[1]) index=$$file[0] $$file[3]\n";
-        }
-        uscan_verbose $msg;
-    }
-    my ($mangled_newversion, $newversion, $newfile);
-    if (defined $self->shared->{download_version}) {
-
-        # extract ones which has $match in the above loop defined
-        my @vfiles = grep { $$_[3] } @files;
-        if (@vfiles) {
-            (undef, $mangled_newversion, $newfile, undef, $newversion)
-              = @{ $vfiles[0] };
-        } else {
-            uscan_warn
-"In $self->{watchfile} no matching files for version $self->{shared}->{download_version}"
-              . " in watch line";
-            return undef;
-        }
-    } else {
-        if (@files) {
-            (undef, $mangled_newversion, $newfile, undef, $newversion)
-              = @{ $files[0] };
-        } else {
-            uscan_warn
-              "In $self->{watchfile} no matching files for watch source\n  "
-              . $self->{watchSource}->{source};
-            return undef;
-        }
-    }
-    return ($mangled_newversion, $newversion, $newfile);
+    return sortAndMangle($self, @files);
 }
 
 sub metacpan_upstream_url {
