@@ -1,9 +1,9 @@
-package Devscripts::Uscan::metacpan;
+package Devscripts::Uscan::Modes::Metacpan;
 
 use strict;
 use Devscripts::Uscan::Output;
 use Devscripts::Uscan::Utils;
-use Devscripts::Uscan::_xtp;
+use Devscripts::Uscan::Modes::_xtp;
 use Moo::Role;
 
 BEGIN {
@@ -54,7 +54,7 @@ sub metacpan_upstream_url {
     return $self->search_result->{newfile};
 }
 
-*metacpan_newfile_base = \&Devscripts::Uscan::_xtp::_xtp_newfile_base;
+*metacpan_newfile_base = \&Devscripts::Uscan::Modes::_xtp::_xtp_newfile_base;
 
 sub metacpan_clean { 0 }
 

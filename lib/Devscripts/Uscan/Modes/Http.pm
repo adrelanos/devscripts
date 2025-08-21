@@ -1,13 +1,13 @@
-package Devscripts::Uscan::http;
+package Devscripts::Uscan::Modes::Http;
 
 use strict;
 use Cwd qw/abs_path/;
 use Devscripts::Uscan::Output;
 use Devscripts::Uscan::Utils;
-use Devscripts::Uscan::_xtp;
+use Devscripts::Uscan::Modes::_xtp;
 use Moo::Role;
 
-*http_newfile_base = \&Devscripts::Uscan::_xtp::_xtp_newfile_base;
+*http_newfile_base = \&Devscripts::Uscan::Modes::_xtp::_xtp_newfile_base;
 
 ##################################
 # search $newversion (http mode)

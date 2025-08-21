@@ -71,11 +71,11 @@ sub newest_dir ($$$$$$$) {
     my ($newdir);
     uscan_verbose "Requesting URL:\n   $site$dir";
     if ($site =~ m%^http(s)?://%) {
-        require Devscripts::Uscan::http;
-        $newdir = Devscripts::Uscan::http::http_newdir($1, @_);
+        require Devscripts::Uscan::Modes::Http;
+        $newdir = Devscripts::Uscan::Modes::Http::http_newdir($1, @_);
     } elsif ($site =~ m%^ftp://%) {
-        require Devscripts::Uscan::ftp;
-        $newdir = Devscripts::Uscan::ftp::ftp_newdir(@_);
+        require Devscripts::Uscan::Modes::Ftp;
+        $newdir = Devscripts::Uscan::Modes::Ftp::ftp_newdir(@_);
     } else {
         # Neither HTTP nor FTP site
         uscan_warn "neither HTTP nor FTP site, impossible case for newdir().";

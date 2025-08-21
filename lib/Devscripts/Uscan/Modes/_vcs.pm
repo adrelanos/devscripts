@@ -1,5 +1,5 @@
 # Common sub shared between git and svn
-package Devscripts::Uscan::_vcs;
+package Devscripts::Uscan::Modes::_vcs;
 
 use strict;
 use Devscripts::Uscan::Output;

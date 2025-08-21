@@ -448,7 +448,7 @@ sub parse {
             $self->$optName([split /;/, $optVal]);
         } elsif ($optName eq 'versionschema') {
             $self->versionmode($optVal);
-        } else {
+        } elsif ($optName ne 'versionconstraint') {
             uscan_warn "unrecognized option $optName: $optVal";
         }
     }
@@ -865,10 +865,10 @@ Search new file link and new version on the remote site using either:
 
 =over
 
-=item L<Devscripts::Uscan::http>::http_search()
-=item L<Devscripts::Uscan::ftp>::ftp_search()
-=item L<Devscripts::Uscan::git>::git_search()
-=item L<Devscripts::Uscan::svn>::svn_search()
+=item L<Devscripts::Uscan::Modes::Http>::http_search()
+=item L<Devscripts::Uscan::Modes::Ftp>::ftp_search()
+=item L<Devscripts::Uscan::Modes::Git>::git_search()
+=item L<Devscripts::Uscan::Modes::Svn>::svn_search()
 
 =back
 
@@ -937,10 +937,10 @@ Transform newfile/newversion into upstream url using either:
 
 =over
 
-=item L<Devscripts::Uscan::http>::http_upstream_url()
-=item L<Devscripts::Uscan::ftp>::ftp_upstream_url()
-=item L<Devscripts::Uscan::git>::git_upstream_url()
-=item L<Devscripts::Uscan::svn>::svn_upstream_url()
+=item L<Devscripts::Uscan::Modes:Http>::http_upstream_url()
+=item L<Devscripts::Uscan::Modes:Ftp>::ftp_upstream_url()
+=item L<Devscripts::Uscan::Modes:Git>::git_upstream_url()
+=item L<Devscripts::Uscan::Modes:Svn>::svn_upstream_url()
 
 =back
 
@@ -973,10 +973,10 @@ Calculates the filename (filenamemangled) for downloaded file using either:
 
 =over
 
-=item L<Devscripts::Uscan::http>::http_newfile_base()
-=item L<Devscripts::Uscan::ftp>::ftp_newfile_base()
-=item L<Devscripts::Uscan::git>::git_newfile_base()
-=item L<Devscripts::Uscan::svn>::svn_newfile_base()
+=item L<Devscripts::Uscan::Modes:Http>::http_newfile_base()
+=item L<Devscripts::Uscan::Modes:Ftp>::ftp_newfile_base()
+=item L<Devscripts::Uscan::Modes:Git>::git_newfile_base()
+=item L<Devscripts::Uscan::Modes:Svn>::svn_newfile_base()
 
 =back
 
@@ -1714,10 +1714,10 @@ Clean temporary files using either:
 
 =over
 
-=item L<Devscripts::Uscan::http>::http_clean()
-=item L<Devscripts::Uscan::ftp>::ftp_clean()
-=item L<Devscripts::Uscan::git>::git_clean()
-=item L<Devscripts::Uscan::svn>::svn_clean()
+=item L<Devscripts::Uscan::Modes:Http>::http_clean()
+=item L<Devscripts::Uscan::Modes:Ftp>::ftp_clean()
+=item L<Devscripts::Uscan::Modes:Git>::git_clean()
+=item L<Devscripts::Uscan::Modes:Svn>::svn_clean()
 
 =back
 
@@ -1734,7 +1734,8 @@ sub _do {
     my $mode = $self->mode;
     $mode =~ s/git-dumb/git/;
     $sub = $mode . "_$sub";
-    with("Devscripts::Uscan::$mode") unless ($self->can($sub));
+    with('Devscripts::Uscan::Modes::' . ucfirst(lc $mode))
+      unless ($self->can($sub));
     if ($@) {
         uscan_warn "Unknown '$mode' mode set in $self->{watchfile} ($@)";
         $self->status(1);

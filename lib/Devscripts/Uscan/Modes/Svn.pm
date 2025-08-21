@@ -1,10 +1,10 @@
-package Devscripts::Uscan::svn;
+package Devscripts::Uscan::Modes::Svn;
 
 use strict;
 use Cwd qw/abs_path/;
 use Devscripts::Uscan::Output;
 use Devscripts::Uscan::Utils;
-use Devscripts::Uscan::_vcs;
+use Devscripts::Uscan::Modes::_vcs;
 use Dpkg::IPC;
 use File::Path 'remove_tree';
 use Moo::Role;
@@ -59,7 +59,7 @@ sub svn_upstream_url {
     return $upstream_url;
 }
 
-*svn_newfile_base = \&Devscripts::Uscan::_vcs::_vcs_newfile_base;
+*svn_newfile_base = \&Devscripts::Uscan::Modes::_vcs::_vcs_newfile_base;
 
 sub svn_clean { }
 

@@ -1,5 +1,5 @@
 # Common sub shared between http and ftp
-package Devscripts::Uscan::_xtp;
+package Devscripts::Uscan::Modes::_xtp;
 
 use strict;
 use File::Basename;
@@ -100,7 +100,7 @@ sub sortAndMangle {
     }
     my ($mangled_newversion, $newversion, $newfile);
     if (defined $watchSource->shared->{download_version}
-        and not $self->versionmode eq 'ignore') {
+        and not $watchSource->versionmode eq 'ignore') {
 
         # extract ones which has $match in the above loop defined
         my @vfiles = grep { $$_[3] } @files;

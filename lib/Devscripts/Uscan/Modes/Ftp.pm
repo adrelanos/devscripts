@@ -1,10 +1,10 @@
-package Devscripts::Uscan::ftp;
+package Devscripts::Uscan::Modes::Ftp;
 
 use strict;
 use Cwd qw/abs_path/;
 use Devscripts::Uscan::Output;
 use Devscripts::Uscan::Utils;
-use Devscripts::Uscan::_xtp;
+use Devscripts::Uscan::Modes::_xtp;
 use Moo::Role;
 
 #######################################################################
@@ -107,7 +107,7 @@ sub ftp_upstream_url {
     return $self->parse_result->{base} . $self->search_result->{newfile};
 }
 
-*ftp_newfile_base = \&Devscripts::Uscan::_xtp::_xtp_newfile_base;
+*ftp_newfile_base = \&Devscripts::Uscan::Modes::_xtp::_xtp_newfile_base;
 
 sub ftp_newdir {
     my ($line, $site, $dir, $pattern, $dirversionmangle, $watchfile,
