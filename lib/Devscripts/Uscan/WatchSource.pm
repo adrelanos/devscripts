@@ -156,7 +156,7 @@ foreach (qw(sites basedirs patterns)) {
 foreach (qw(parse_result search_result)) {
     has $_ => (is => 'rw', default => sub { {} });
 }
-foreach (qw(force_repack type upstream_url newfile_base)) {
+foreach (qw(force_repack type upstream_url newfile_base releaseonly)) {
     has $_ => (is => 'rw');
 }
 
@@ -393,8 +393,9 @@ sub parse {
         # $ regexp-assemble <<EOF
         # decompress
         # repack
+        # releaseonly
         # EOF
-        elsif ($optName =~ /^(?:decompress|repack)$/) {
+        elsif ($optName =~ /^(?:re(?:leaseonly|pack)|decompress)$/) {
             $self->setBooleanValue($optName, $optVal);
         }
 

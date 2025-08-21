@@ -11,7 +11,8 @@ sub transform {
     die 'Missing project' unless $project;
 
     $watchSource->{source}
-      ||= "https://api.github.com/repos/$owner/$project/git/matching-refs/tags/";
+      ||= "https://api.github.com/repos/$owner/$project/git/matching-refs/"
+      . ($watchSource->{releaseonly} ? 'release/' : 'tags/');
     $watchSource->{matchingpattern}
       ||= 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\-)?@ANY_VERSION@';
     $watchSource->{downloadurlmangle}

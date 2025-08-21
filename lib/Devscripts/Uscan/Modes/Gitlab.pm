@@ -58,7 +58,9 @@ sub gitlab_search {
 
     # Get versions that match
     my @tags = map {
-        ($_->{name} && $_->{name} =~ /^$self->{parse_result}->{filepattern}$/)
+        (         $_->{name}
+              and $_->{name} =~ /^$self->{parse_result}->{filepattern}$/
+              and (!$self->releaseonly or $_->{release}))
           ? [
             $_->{name},
 "$baseUrl/projects/$projectId/repository/archive.tar.gz?sha=$_->{name}"

@@ -48,9 +48,11 @@ This template uses GitHub API to find archives to download.
 
 =over
 
-=item * B<Owner>
+=item * B<Owner> I<< <owner> >>
 
-=item * B<Project>
+=item * B<Project> I<< <project> >>
+
+=item * B<Release-Only> I<< <yes> >>: when set, search only in "/release" instead of "/tags"
 
 =back
 
@@ -117,6 +119,8 @@ This template uses B<Mode: gitlab> to download package.
 =over
 
 =item * B<Dist>: URL to the project
+
+=item * B<Release-Only> I<< <yes> >>: when set, search only in "/release" instead of "/tags"
 
 =back
 
