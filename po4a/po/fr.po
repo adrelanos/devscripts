@@ -15,8 +15,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
-"POT-Creation-Date: 2025-08-19 14:22+0200\n"
-"PO-Revision-Date: 2025-08-19 14:23+0200\n"
+"POT-Creation-Date: 2025-08-23 01:47+0200\n"
+"PO-Revision-Date: 2025-08-23 01:50+0200\n"
 "Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "Language: fr\n"
@@ -380,7 +380,7 @@ msgstr ""
 #: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4331 ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:110
 #: ../scripts/deb2apptainer.1:136 ../scripts/deb2docker.1:106 ../scripts/debc.1:125 ../scripts/debchange.1:486 ../scripts/debcheckout.pl:231
 #: ../scripts/debclean.1:110 ../scripts/debcommit.pl:972 ../scripts/debdiff.1:251 ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
-#: ../scripts/debian-watch.pod:1558 ../scripts/debian-watch-4.pod:1409 ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132 ../scripts/deb-reversion.dbk:247
+#: ../scripts/debian-watch.pod:1584 ../scripts/debian-watch-4.pod:1409 ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132 ../scripts/deb-reversion.dbk:247
 #: ../scripts/deb-why-removed.pl:247 ../scripts/debrsign.1:66 ../scripts/debsign.1:132 ../scripts/debsnap.1:138 ../scripts/debuild.1:447
 #: ../scripts/dep3changelog.1:28 ../scripts/dep-14-convert-git-branch-names.1:48 ../scripts/dget.pl:763 ../scripts/diff2patches.1:45
 #: ../scripts/dpkg-depcheck.1:118 ../scripts/dpkg-genbuilddeps.1:30 ../scripts/dscverify.1:81 ../scripts/grep-excuses.1:61 ../scripts/hardening-check.pl:704
@@ -415,7 +415,7 @@ msgstr ""
 #. type: SH
 #: ../scripts/annotate-output.1:115 ../scripts/archpath.1:54 ../scripts/build-rdeps.pl:743 ../scripts/checkbashisms.1:74 ../scripts/cowpoke.1:385
 #: ../scripts/dcmd.1:113 ../scripts/dd-list.1:107 ../scripts/debc.1:129 ../scripts/debchange.1:493 ../scripts/debcheckout.pl:236 ../scripts/debclean.1:113
-#: ../scripts/debcommit.pl:968 ../scripts/debdiff.1:259 ../scripts/debi.1:133 ../scripts/debian-watch.pod:1563 ../scripts/debian-watch-4.pod:1413
+#: ../scripts/debcommit.pl:968 ../scripts/debdiff.1:259 ../scripts/debi.1:133 ../scripts/debian-watch.pod:1589 ../scripts/debian-watch-4.pod:1413
 #: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136 ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70 ../scripts/debsign.1:143
 #: ../scripts/debuild.1:459 ../scripts/dep3changelog.1:26 ../scripts/dget.pl:755 ../scripts/diff2patches.1:48 ../scripts/dpkg-genbuilddeps.1:36
 #: ../scripts/dscextract.1:32 ../scripts/dscverify.1:85 ../scripts/getbuildlog.1:41 ../scripts/grep-excuses.1:63 ../scripts/hardening-check.pl:692
@@ -9230,7 +9230,7 @@ msgstr "C’est utile si le contenu de la page n’est pas au format HTML mais a
 #: ../scripts/debian-watch.pod:1301 ../scripts/debian-watch.pod:1309 ../scripts/debian-watch.pod:1318 ../scripts/debian-watch.pod:1333
 #: ../scripts/debian-watch.pod:1340 ../scripts/debian-watch.pod:1348 ../scripts/debian-watch.pod:1362 ../scripts/debian-watch.pod:1454
 #: ../scripts/debian-watch.pod:1476 ../scripts/debian-watch.pod:1499 ../scripts/debian-watch.pod:1510 ../scripts/debian-watch.pod:1525
-#: ../scripts/debian-watch.pod:1550
+#: ../scripts/debian-watch.pod:1550 ../scripts/debian-watch.pod:1567 ../scripts/debian-watch.pod:1574
 #, no-wrap
 msgid ""
 "  Version: 5\n"
@@ -11428,13 +11428,63 @@ msgstr ""
 "  Searchmode: plain\n"
 "\n"
 
+#. type: =head2
+#: ../scripts/debian-watch.pod:1558
+msgid "Gitlab"
+msgstr "Gitlab"
+
 #. type: textblock
 #: ../scripts/debian-watch.pod:1560
+msgid "Gitlab uses a specific way to expose archive corresponding to tags. Uscan embeds a B<Mode: gitlab> to be able to download such archives. Examples:"
+msgstr "Gitlab expose de façon particulière les archives correspondant aux tags. Uscan embarque un B<Mode: gitlab> à cet effet. Exemples :"
+
+#. type: =item
+#: ../scripts/debian-watch.pod:1565
+msgid "* Using templates"
+msgstr "* En utilisant les \"templates\""
+
+#. type: verbatim
+#: ../scripts/debian-watch.pod:1569
+#, no-wrap
+msgid ""
+"  Template: Gitlab\n"
+"  Dist: https://salsa.debian.org/debian/devscripts\n"
+"\n"
+msgstr ""
+"  Template: Gitlab\n"
+"  Dist: https://salsa.debian.org/debian/devscripts\n"
+"\n"
+
+#. type: =item
+#: ../scripts/debian-watch.pod:1572
+msgid "* Using B<Mode: gitlab>"
+msgstr "* Using B<Mode: gitlab>"
+
+#. type: verbatim
+#: ../scripts/debian-watch.pod:1576
+#, no-wrap
+msgid ""
+"  Source: https://salsa.debian.org/debian/devscripts\n"
+"  Mode: gitlab\n"
+"  Matching-Pattern: @STABLE_VERSION@\n"
+"  Pgp-Mode: none\n"
+"  Filename-Mangle: s/.*(@ARCHIVE_EXT@)/@PACKAGE@.tar.gz/\n"
+"\n"
+msgstr ""
+"  Source: https://salsa.debian.org/debian/devscripts\n"
+"  Mode: gitlab\n"
+"  Matching-Pattern: @STABLE_VERSION@\n"
+"  Pgp-Mode: none\n"
+"  Filename-Mangle: s/.*(@ARCHIVE_EXT@)/@PACKAGE@.tar.gz/\n"
+"\n"
+
+#. type: textblock
+#: ../scripts/debian-watch.pod:1586
 msgid "L<uscan(1)>, L<uscan-templates(5)>, L<mk-origtargz(1)>, L<perlre(1)>, L<uupdate(1)>, L<devscripts.conf(5)>"
 msgstr "L<uscan(1)>, L<uscan-templates(5)>, L<mk-origtargz(1)>, L<perlre(1)>, L<uupdate(1)>, L<devscripts.conf(5)>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1565 ../scripts/debian-watch-4.pod:1415 ../scripts/uscan.pl:829
+#: ../scripts/debian-watch.pod:1591 ../scripts/debian-watch-4.pod:1415 ../scripts/uscan.pl:829
 msgid ""
 "The original version of uscan was written by Christoph Lameter <clameter@debian.org>. Significant improvements, changes and bugfixes were made by Julian "
 "Gilbey <jdg@debian.org>. HTTP support was added by Piotr Roszatycki <dexter@debian.org>. The program was rewritten in Perl by Julian Gilbey. Xavier Guimard "

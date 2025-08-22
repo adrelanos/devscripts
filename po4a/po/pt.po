@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.25.12\n"
-"POT-Creation-Date: 2025-08-19 14:22+0200\n"
+"POT-Creation-Date: 2025-08-23 01:47+0200\n"
 "PO-Revision-Date: 2025-05-18 06:15+0100\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -517,7 +517,7 @@ msgstr ""
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
 #: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:251
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
-#: ../scripts/debian-watch.pod:1558 ../scripts/debian-watch-4.pod:1409
+#: ../scripts/debian-watch.pod:1584 ../scripts/debian-watch-4.pod:1409
 #: ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132
 #: ../scripts/deb-reversion.dbk:247 ../scripts/deb-why-removed.pl:247
 #: ../scripts/debrsign.1:66 ../scripts/debsign.1:132 ../scripts/debsnap.1:138
@@ -568,7 +568,7 @@ msgstr ""
 #: ../scripts/debc.1:129 ../scripts/debchange.1:493
 #: ../scripts/debcheckout.pl:236 ../scripts/debclean.1:113
 #: ../scripts/debcommit.pl:968 ../scripts/debdiff.1:259 ../scripts/debi.1:133
-#: ../scripts/debian-watch.pod:1563 ../scripts/debian-watch-4.pod:1413
+#: ../scripts/debian-watch.pod:1589 ../scripts/debian-watch-4.pod:1413
 #: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136
 #: ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70
 #: ../scripts/debsign.1:143 ../scripts/debuild.1:459
@@ -11891,7 +11891,8 @@ msgstr ""
 #: ../scripts/debian-watch.pod:1362 ../scripts/debian-watch.pod:1454
 #: ../scripts/debian-watch.pod:1476 ../scripts/debian-watch.pod:1499
 #: ../scripts/debian-watch.pod:1510 ../scripts/debian-watch.pod:1525
-#: ../scripts/debian-watch.pod:1550
+#: ../scripts/debian-watch.pod:1550 ../scripts/debian-watch.pod:1567
+#: ../scripts/debian-watch.pod:1574
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14712,8 +14713,54 @@ msgid ""
 "\n"
 msgstr ""
 
+#. type: =head2
+#: ../scripts/debian-watch.pod:1558
+msgid "Gitlab"
+msgstr ""
+
 #. type: textblock
 #: ../scripts/debian-watch.pod:1560
+msgid ""
+"Gitlab uses a specific way to expose archive corresponding to tags. Uscan "
+"embeds a B<Mode: gitlab> to be able to download such archives. Examples:"
+msgstr ""
+
+#. type: =item
+#: ../scripts/debian-watch.pod:1565
+#, fuzzy
+#| msgid "B<date>"
+msgid "* Using templates"
+msgstr "B<date>"
+
+#. type: verbatim
+#: ../scripts/debian-watch.pod:1569
+#, fuzzy, no-wrap
+#| msgid "GitLab API.  Default: L<https://salsa.debian.org/api/v4>."
+msgid ""
+"  Template: Gitlab\n"
+"  Dist: https://salsa.debian.org/debian/devscripts\n"
+"\n"
+msgstr "API GitLab.  Predefinição: L<https://salsa.debian.org/api/v4>."
+
+#. type: =item
+#: ../scripts/debian-watch.pod:1572
+msgid "* Using B<Mode: gitlab>"
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/debian-watch.pod:1576
+#, no-wrap
+msgid ""
+"  Source: https://salsa.debian.org/debian/devscripts\n"
+"  Mode: gitlab\n"
+"  Matching-Pattern: @STABLE_VERSION@\n"
+"  Pgp-Mode: none\n"
+"  Filename-Mangle: s/.*(@ARCHIVE_EXT@)/@PACKAGE@.tar.gz/\n"
+"\n"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/debian-watch.pod:1586
 #, fuzzy
 #| msgid "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
 msgid ""
@@ -14722,7 +14769,7 @@ msgid ""
 msgstr "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1565 ../scripts/debian-watch-4.pod:1415
+#: ../scripts/debian-watch.pod:1591 ../scripts/debian-watch-4.pod:1415
 #: ../scripts/uscan.pl:829
 msgid ""
 "The original version of uscan was written by Christoph Lameter "
