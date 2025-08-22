@@ -73,6 +73,7 @@ sub git_search {
             @args = ('-1');
             push(@args, '-b', $newfile) if ($newfile ne 'HEAD');
             push(@args, "--date=format-local:$self->{gitdate}");
+            push(@args, "--no-show-signature");
             push(@args, "--pretty=$self->{gitpretty}");
 
             uscan_debug "git log " . join(' ', @args);
