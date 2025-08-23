@@ -1,9 +1,38 @@
-devscripts (2.25.19) UNRELEASED; urgency=medium
+devscripts (2.25.19) unstable; urgency=medium
 
-  * Start 2.25.19 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Yadd ]
+  * Fix autopkgtest
+  * Indicates that debian/watch version 5 breaks dh-nodejs <= 0.16.0~
+  * Update French translation
+  * Dependencies:
+    * Move libio-string-perl from recommended dependencies to required ones
+    * Move libmetacpan-client-perl from suggested dependencies to recommended
+      ones
+    * Suggests libgitlab-api-v4-perl (needed by salsa)
+  * uscan:
+    - add "Untrackable" field to disable uscan + allow one paragraph
+    - in version=5, rename Pretty and Date into Git-Pretty and Git-Date
+    - set a default value for Matching-Pattern
+    - better error message when libmetacpan-client-perl is missing (Metacpan
+      template)
+    - group some duplicated code
+    - move "modes" into dedicated folder
+    - use debian/upstream/metadata if debian/watch is missing and a
+      corresponding template exists (Closes: #1111114)
+    - Templates:
+      * add template for npmjs.com registry
+      * add Gitlab template and mode
+      * fix component filenames in Github template
+      * update Github examples
+      * add "Release-Only" parameter for Github and Gitlab templates
 
- -- Otto Kekäläinen <otto@debian.org>  Fri, 15 Aug 2025 15:18:55 -0700
+  [ Julien Plissonneau Duquène ]
+  * Update and fix french translations
+
+  [ наб ]
+  * uscan: mode=git: don't choke on signed commits
+
+ -- Yadd <yadd@debian.org>  Sat, 23 Aug 2025 01:47:47 +0200
 
 devscripts (2.25.18) unstable; urgency=medium
 
