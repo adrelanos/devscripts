@@ -10,7 +10,7 @@ sub transform {
     $name =~ s#.*/##;
     $watchSource->{source} ||= "https://registry.npmjs.org/$dist";
     $watchSource->{matchingpattern}
-      ||= "https://registry.npmjs.org/$dist/-/$name-\@ANY_VERSION@\@ARCHIVE_EXT@";
+      ||= "https://registry.npmjs.org/$dist/-/$name-$watchSource->{versiontype}\@ARCHIVE_EXT@";
     $watchSource->{uversionmangle} ||= 'auto';
     $watchSource->{filenamemangle} ||= 'auto';
     $watchSource->{pgpmode}        ||= 'none';
