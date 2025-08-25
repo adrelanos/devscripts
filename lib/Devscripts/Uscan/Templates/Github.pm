@@ -14,7 +14,9 @@ sub transform {
       ||= "https://api.github.com/repos/$owner/$project/git/matching-refs/"
       . ($watchSource->{releaseonly} ? 'release/' : 'tags/');
     $watchSource->{matchingpattern}
-      ||= 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\-)?@ANY_VERSION@';
+      ||= 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\-)?'
+      . $watchSource->{versiontype}
+      . '(?:(?=")|$)';
     $watchSource->{downloadurlmangle}
       ||= 's%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g';
     $watchSource->{filenamemangle} ||= (

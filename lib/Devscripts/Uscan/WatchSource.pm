@@ -117,7 +117,7 @@ foreach (qw(
     component ctype hrefdecode repacksuffix unzipopt searchmode
     dirversionmangle downloadurlmangle dversionmangle filenamemangle pagemangle
     oversionmangle oversionmanglepagemangle pgpsigurlmangle uversionmangle
-    versionmangle
+    versionmangle versiontype
     )
 ) {
     has $_ => (
@@ -411,10 +411,11 @@ sub parse {
         # pgpmode
         # repacksuffix
         # searchmode
+        # versiontype
         # unzipopt
         # EOF
         elsif ($optName
-            =~ /^(?:(?:(?:search|pgp)?m|hrefdec)ode|c(?:omponent|type)|git(?:pretty|date)|repacksuffix|unzipopt)$/
+            =~ /^(?:(?:(?:(?:search|pgp)?m|hrefdec)od|versiontyp)e|c(?:omponent|type)|git(?:pretty|date)|repacksuffix|unzipopt)$/
         ) {
             $self->$optName($optVal);
         } elsif ($optName =~ /^git(export|mode)$/) {
