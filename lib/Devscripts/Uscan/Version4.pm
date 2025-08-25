@@ -213,7 +213,8 @@ EOF
                 }
             }
             ($base, $filepattern, $lastversion, $action) = split /\s+/, $_, 4;
-            if ($base =~ s%/([^/]*(?:\@.*\@|\([^/]*\))[^/]*)$%/%) {
+            if ($base
+                =~ s%/([^/]*(?:\@(?!PACKAGE)[^@/]*\@|\([^/]*\))[^/]*)$%/%) {
 
                # Last component of $base has a pair of parentheses, so no
                # separate filepattern field; we remove the filepattern from the
