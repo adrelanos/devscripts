@@ -22,6 +22,7 @@ _uscan_completion () {
     opts+=" --no-dehs --dehs --no-conf --noconf --watchfile --destdir"
     opts+=" --package --no-exclusion --vcs-export-uncompressed"
     opts+=" --symlink --rename --repack --compression --copyright-file"
+    opts+=" --update-watchfile"
 
     case "${prev}" in
         --compression)
