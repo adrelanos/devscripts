@@ -108,7 +108,7 @@ by:
 
   Source: https://registry.npmjs.org/@lemonldapng/handler
   Matching-Pattern: https://registry.npmjs.org/@lemonldapng/handler/-/handler-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Search-Mode: plain
 
 =head3 Specific parameters
 

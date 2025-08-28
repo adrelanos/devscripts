@@ -1253,7 +1253,7 @@ starting by C<v1>:
   Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@
   Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g
   Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%
-  Searchmode: plain
+  Search-Mode: plain
 
 Alternatives with releases only (if upstream does not delete tag after release):
 
@@ -1263,7 +1263,7 @@ Alternatives with releases only (if upstream does not delete tag after release):
   Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@
   Download-Url-Mangle: s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g
   Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%
-  Searchmode: plain
+  Search-Mode: plain
 
 In case of release that does not use tags or deleted tags:
 
@@ -1272,7 +1272,7 @@ In case of release that does not use tags or deleted tags:
   Source: https://api.github.com/repos/<user>/<project>/releases?per_page=100
   Matching-Pattern: https://api.github.com/repos/<user>/<project>/tarball/@ANY_VERSION@
   Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%
-  Searchmode: plain
+  Search-Mode: plain
 
 If upstream releases alpha/beta tarballs, you will need to make use of the
 B<Uversion-Mangle> option: F<Uversion-Mangle: s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>
@@ -1289,7 +1289,7 @@ B<Download-Url-Mangle> options:
   Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarball/0123456789abcdf01234567890abcef012345678%g
   Filename-Mangle: s%.*%1.2.3~git.tar.gz%
   Oversion-Mangle: s/.*/1.2.3~git/g
-  Searchmode: plain
+  Search-Mode: plain
 
 Remember, in this case, after B<gbp> B<import-orig> B<--uscan> to revert
 the F<debian/watch> file.
@@ -1376,22 +1376,22 @@ a way to group them:
 
   Source: https://registry.npmjs.org/mongodb
   Matching-Pattern: https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Search-Mode: plain
 
   Component: bson
   Source: https://registry.npmjs.org/bson
   Matching-Pattern: https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Search-Mode: plain
 
   Component: mongodb-core
   Source: https://registry.npmjs.org/mongodb-core
   Matching-Pattern: https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Search-Mode: plain
 
   Component: requireoptional
   Source: https://registry.npmjs.org/require_optional
   Matching-Pattern: https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Search-Mode: plain
 
 Package version is then the concatenation of upstream versions separated by
 "+~".
@@ -1404,22 +1404,22 @@ In this case, the main source is automatically declared as "group":
 
   Source: https://registry.npmjs.org/mongodb
   Matching-Pattern: https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Search-Mode: plain
 
   Component: bson
   Source: https://registry.npmjs.org/bson
   Matching-Pattern: https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Search-Mode: plain
 
   Component: mongodb-core
   Source: https://registry.npmjs.org/mongodb-core
   Matching-Pattern: https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Search-Mode: plain
 
   Component: requireoptional
   Source: https://registry.npmjs.org/require_optional
   Matching-Pattern: https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@
-  Searchmode: plain
+  Search-Mode: plain
 
 The "checksum" is made up of the separate sum of each number composing the
 component versions and prefixed with ~cs (short for checksum).  Following is an
@@ -1553,7 +1553,7 @@ For Fossil based projects, the tarball URL can be deduced from the taglist page.
   Matching-Pattern: /timeline\?t=@ANY_VERSION@
   Download-Url-Mangle: s#/timeline\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar.gz?r=$1#
   Filename-Mangle: s/timeline\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/
-  Searchmode: plain
+  Search-Mode: plain
 
 =head2 Gitlab
 
