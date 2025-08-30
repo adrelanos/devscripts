@@ -10,11 +10,11 @@ sub transform {
     die "Bad dist: $url" unless $url =~ m#^https?://#;
     $url =~ s#/+$##;
     $watchSource->{source}          ||= $url;
-    $watchSource->{matchingpattern} ||= '.*@ANY_VERSION@';
+    $watchSource->{matchingpattern} ||= ".*$watchSource->{versiontype}";
     $watchSource->{filenamemangle}  ||= (
         $watchSource->{component}
-        ? 's%.*?@ANY_VERSION@$%@PACKAGE@-@COMPONENT@-$1.tar.gz%'
-        : 's%.*?@ANY_VERSION@$%@PACKAGE@-$1.tar.gz%'
+        ? "s%.*?$watchSource->{versiontype}\$%\@PACKAGE\@-\@COMPONENT\@-\$1.tar.gz%"
+        : "s%.*?$watchSource->{versiontype}\$%\@PACKAGE\@-\$1.tar.gz%"
     );
     $watchSource->{uversionmangle} = 'auto';
     $watchSource->{pgpmode} ||= 'none';

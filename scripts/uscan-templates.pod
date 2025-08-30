@@ -54,6 +54,10 @@ This template uses GitHub API to find archives to download.
 
 =item * B<Release-Only> I<< <yes> >>: when set, search only in "/release" instead of "/tags"
 
+=item * B<Version-Type> I<< (default: B<ANY_VERSION>) >>: by default, templates
+use B<ANY_VERSION> macro to find valid version. You can override this here
+using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
+
 =back
 
 =head3 Example
@@ -75,6 +79,10 @@ This template uses L<MetaCPAN::Client(3pm)> to download package.
 =over
 
 =item * B<Dist>: distribution name I<(with "::" or "-")>
+
+=item * B<Version-Type> I<< (default: B<ANY_VERSION>) >>: by default, templates
+use B<ANY_VERSION> macro to find valid version. You can override this here
+using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
 
 =back
 
@@ -108,6 +116,10 @@ by:
 
 =item * B<Dist>: distribution name
 
+=item * B<Version-Type> I<< (default: B<ANY_VERSION>) >>: by default, templates
+use B<ANY_VERSION> macro to find valid version. You can override this here
+using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
+
 =back
 
 =head2 Gitlab
@@ -121,6 +133,10 @@ This template uses B<Mode: gitlab> to download package.
 =item * B<Dist>: URL to the project
 
 =item * B<Release-Only> I<< <yes> >>: when set, search only in "/release" instead of "/tags"
+
+=item * B<Version-Type> I<< (default: B<ANY_VERSION>) >>: by default, templates
+use B<ANY_VERSION> macro to find valid version. You can override this here
+using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
 
 =back
 

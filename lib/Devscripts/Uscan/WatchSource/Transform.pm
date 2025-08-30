@@ -57,6 +57,15 @@ sub transformWatchSource {
 qq'Template "$watchSource->{template}" has no transform function';
                 return;
             }
+
+          # Templates can use Version-Type to define type of versions to accept
+            $watchSource->{versiontype} ||= 'ANY_VERSION';
+            unless ($watchSource->{versiontype} =~ /^[A-Z_]+$/
+                and __PACKAGE__->can($watchSource->{versiontype})) {
+                uscan_die 'Bad Version-Type';
+                return;
+            }
+            $watchSource->{versiontype} = "\@$watchSource->{versiontype}\@";
             my $tmp = eval { $transform->($watchSource) };
             if ($@) {
                 uscan_die "$pkg failed: $@";
