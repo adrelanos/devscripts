@@ -156,7 +156,7 @@ Templates simplify the write of B<debian/watch> files. See L<uscan-templates(5)>
 =item * B<Source> I<< <url> >>
 
 URL where B<uscan> will look at candidate upstream tarballs
-(required)
+I<(required unless a template is used)>
 
 =item * B<Matching-Pattern:> I<< <regex> >>
 
