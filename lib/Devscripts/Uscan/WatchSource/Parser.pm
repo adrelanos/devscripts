@@ -14,7 +14,12 @@ sub parseWatchFile {
             foreach my $line (@lines) {
                 # Skip comments and blank lines
                 next if $line =~ /^\s*(?:#.*)$/;
-                unless ($line =~ /^([\w\-]+)\s*:\s*(.*?)\s*$/) {
+                # Distinct rejection message for bad "version" line
+                if ($line =~ /^version\s*=\s*(.*?)\s*$/i and $1 >= 5) {
+                    uscan_die
+"Malformed version line: $line, only 'Version: X' is allowed when using version >= 5";
+                    # Valid rfc822 field
+                } elsif ($line !~ /^([\w\-]+)\s*:\s*(.*?)\s*$/) {
                     die "Unable to parse line '$line', skipping";
                 }
                 my ($k, $v) = (lc($1), $2);
