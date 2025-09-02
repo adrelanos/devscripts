@@ -49,7 +49,10 @@ sub transformWatchSource {
             $templates->{current} = $watchSource->{template};
             eval "require $pkg";
             if ($@) {
-                uscan_die qq'Unknown template "$watchSource->{template}": $@';
+                uscan_die qq'Template "$watchSource->{template}" is unknown,'
+                  . "maybe you should upgrade devscripts:\n"
+                  . $@;
+                return;
             }
             my $transform = eval "$pkg->can('transform')";
             if (!$transform) {
