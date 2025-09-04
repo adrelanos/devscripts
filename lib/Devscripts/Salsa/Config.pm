@@ -23,6 +23,7 @@ foreach (qw(
     wiki
     no_wait
     dep14
+    branch ref commit_message content_from_file
     avatar_path desc desc_pattern
     email disable_email email_recipient
     irc_channel
@@ -131,7 +132,8 @@ use constant keys => [
     ['all'],
     ['all-archived'],
     ['archived!', 'SALSA_ARCHIVED', 'bool', 0],
-    ['skip=s',    'SALSA_SKIP',     undef,  sub { [] }],
+    ['ref=s'],
+    ['skip=s', 'SALSA_SKIP', undef, sub { [] }],
     [
         'skip-file=s',
         'SALSA_SKIP_FILE',
@@ -317,6 +319,7 @@ use constant keys => [
 
     # Branch
     ['dep14!', 'SALSA_DEP14', 'bool'],
+    ['branch|b=s'],
     ['rename-head!',    'SALSA_RENAME_HEAD',   'bool'],
     ['source-branch=s', 'SALSA_SOURCE_BRANCH', undef, 'master'],
     ['debian-branch=s', 'SALSA_DEBIAN_BRANCH'],
@@ -350,6 +353,10 @@ use constant keys => [
 
     # Last-CI options
     ['retry-failed-pipelines', 'SALSA_RETRY_FAILED_PIPELINES', 'bool', 0],
+
+    # File options
+    ['commit-message|m=s'],
+    ['content-from-file|c=s'],
 
     # Merge requests
     ['mr-allow-squash!', 'SALSA_MR_ALLOW_SQUASH', 'bool', 1],

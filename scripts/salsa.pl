@@ -408,6 +408,46 @@ You can use B<--dep14> to use DEP-14 default branch mappings.
 
   salsa rename_branches --dep14 my-project
 
+=item B<file>
+
+Manipulate repository files on Salsa.
+
+  salsa file <get|create|edit|delete|create_or_edit> <project_name> <file_path> [options]
+
+=over
+
+=item B<get>
+
+Retrieves the content of a file from a repository.
+
+  salsa file get my-project README.md --ref my-branch
+
+=item B<create>
+
+Creates a new file in a repository.
+
+  salsa file create my-project README.md --content-from-file path/to/README.md --branch my-branch --commit-message "Add README"
+
+=item B<edit>
+
+Edits an existing file in a repository.
+
+  salsa file edit my-project README.md --content-from-file path/to/README.md --branch my-branch --commit-message "Update README"
+
+=item B<delete>
+
+Deletes a file from a repository.
+
+  salsa file delete my-project README.md --branch my-branch --commit-message "Remove README"
+
+=item B<create_or_edit>
+
+Creates a new file or edits an existing file in a repository.
+
+  salsa file create_or_edit my-project README.md --content-from-file path/to/README.md --branch my-branch --commit-message "Update README"
+
+=back
+
 =item B<search_projects> or B<search_repo> or B<search>
 
 Search for a project using given string. Shows name, owner ID and other
@@ -993,6 +1033,22 @@ default branch.
 Use DEP-14 default branch mappings for C<rename_branches> command.
 
 C<.devscripts> value: B<SALSA_DEP14> (yes/no)
+
+=item B<--branch>
+
+Branch to use for C<file> command.
+
+=item B<--ref>
+
+Ref to use for C<file get> command.
+
+=item B<--commit-message>
+
+Commit message to use for C<file> command.
+
+=item B<--content-from-file>
+
+File to read content from, for the C<file> command.
 
 =back
 
