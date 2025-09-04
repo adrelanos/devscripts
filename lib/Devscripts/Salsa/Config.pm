@@ -21,6 +21,8 @@ foreach (qw(
     infrastructure issues jobs lfs monitor mr packages pages releases
     repo request_access requirements security_compliance service_desk snippets
     wiki
+    no_wait
+    dep14
     avatar_path desc desc_pattern
     email disable_email email_recipient
     irc_channel
@@ -92,6 +94,7 @@ use constant keys => [
     # Responses
     ['yes!',    'SALSA_YES',     sub { info(1, "SALSA_YES", @_) }],
     ['no-fail', 'SALSA_NO_FAIL', 'bool'],
+    ['no-wait', 'SALSA_NO_WAIT', 'bool'],
 
     # Output
     ['verbose!', 'SALSA_VERBOSE', sub { $verbose = 1 }],
@@ -313,6 +316,7 @@ use constant keys => [
     ],
 
     # Branch
+    ['dep14!', 'SALSA_DEP14', 'bool'],
     ['rename-head!',    'SALSA_RENAME_HEAD',   'bool'],
     ['source-branch=s', 'SALSA_SOURCE_BRANCH', undef, 'master'],
     ['debian-branch=s', 'SALSA_DEBIAN_BRANCH'],

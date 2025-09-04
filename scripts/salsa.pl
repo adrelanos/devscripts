@@ -391,6 +391,23 @@ Examples:
 Rename branch given in B<--source-branch> with name given in B<--dest-branch>.
 You can use B<--no-fail>, B<--all> and B<--all-archived> options here.
 
+=item B<rename_branches>
+
+Rename several branches at once in a given project.
+The first argument is the project name, followed by branch mappings.
+The default branch is detected automatically and updated if renamed.
+
+  salsa rename_branches my-project master:debian/latest debian/master:debian/unstable
+
+You can use B<--no-wait> to avoid waiting for the changes to be reflected on the server,
+and B<--no-fail> to continue even if a branch rename fails.
+
+  salsa rename_branches --no-wait --no-fail my-project master:debian/latest
+
+You can use B<--dep14> to use DEP-14 default branch mappings.
+
+  salsa rename_branches --dep14 my-project
+
 =item B<search_projects> or B<search_repo> or B<search>
 
 Search for a project using given string. Shows name, owner ID and other
@@ -924,6 +941,12 @@ when set to yes.
 
 C<.devscripts> value: B<SALSA_NO_FAIL> (yes/no, default: no)
 
+=item B<--no-wait>
+
+Don't wait for the server to confirm the changes.
+
+C<.devscripts> value: B<SALSA_NO_WAIT> (yes/no, default: no)
+
 =item B<--rename-head>, B<--no-rename-head>
 
 Rename HEAD branch given by B<--source-branch> into B<--dest-branch> and change
@@ -957,6 +980,12 @@ C<.devscripts> value: B<SALSA_TAGPENDING> (yes/ignore/no, default: ignore)
 
 Set the branch to update for B<update_watch5> command. Default to project's
 default branch.
+
+=item B<--dep14>
+
+Use DEP-14 default branch mappings for C<rename_branches> command.
+
+C<.devscripts> value: B<SALSA_DEP14> (yes/no)
 
 =back
 
