@@ -448,6 +448,13 @@ Update C<debian/watch> file for each given project to L<version 5|debian-watch(5
 
 Options B<--all> and B<--debian-branch> are usable here.
 
+=item B<update_gbp_conf>
+
+Update debian/gbp.conf with the branches discovered on the server.
+The first argument is the project name.
+
+  salsa update_gbp_conf my-project
+
 =item B<path>
 
 Little subcommand to get salsa path from a local git repo:
