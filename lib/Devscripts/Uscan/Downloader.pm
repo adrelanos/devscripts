@@ -127,7 +127,7 @@ sub download ($$$$$$$$) {
                   . $response->status_line);
             return 0;
         }
-    } else {    # elsif ($$optref{'mode'} eq 'git')
+    } else {    # $mode eq 'svn' or $mode eq 'git'
         my $destdir = $self->destdir;
         my $curdir  = cwd();
         $fname =~ m%(.*)/$pkg-([^_/]*)\.tar(?:\.(gz|xz|bz2|lzma|zstd?))?%;
@@ -171,92 +171,48 @@ sub download ($$$$$$$$) {
                 '-cvf',         "$abs_dst/$pkg-$ver.tar",
                 "$pkg-$ver"
             );
-        } elsif ($self->git_upstream) {
-            my ($infodir, $attr_file, $attr_bkp);
-            if ($self->git_export_all) {
-                # override any export-subst and export-ignore attributes
-                uscan_debug 'git rev-parse --git-path info/';
-                spawn(
-                    exec      => [qw|git rev-parse --git-path info/|],
-                    to_string => \$infodir,
-                );
-                chomp $infodir;
-                mkdir $infodir unless -e $infodir;
-                uscan_debug 'git rev-parse --git-path info/attributes';
-                spawn(
-                    exec => [qw|git rev-parse --git-path info/attributes|],
-                    to_string => \$attr_file,
-                );
-                chomp $attr_file;
-                uscan_debug 'git rev-parse --git-path info/attributes-uscan';
-                spawn(
-                    exec =>
-                      [qw|git rev-parse --git-path info/attributes-uscan|],
-                    to_string => \$attr_bkp,
-                );
-                chomp $attr_bkp;
-                rename $attr_file, $attr_bkp if -e $attr_file;
-                my $attr_fh;
-
-                unless (open($attr_fh, '>', $attr_file)) {
-                    rename $attr_bkp, $attr_file if -e $attr_bkp;
-                    uscan_die("could not open $attr_file for writing");
-                }
-                print $attr_fh "* -export-subst\n* -export-ignore\n";
-                close $attr_fh;
-            }
-
-            uscan_exec_no_fail('git', 'archive', '--format=tar',
-                "--prefix=$pkg-$ver/", "--output=$abs_dst/$pkg-$ver.tar",
-                $gitref) == 0
-              or $clean_and_die->("git archive failed");
-
-            if ($self->git_export_all) {
-                # restore attributes
-                if (-e $attr_bkp) {
-                    rename $attr_bkp, $attr_file;
-                } else {
-                    unlink $attr_file;
-                }
-            }
         } else {
-            # clone main repository
-            if ($self->gitrepo_state == 0) {
-                my @opts = ();
-                push(@opts, '--quiet') if not $verbose;
-                push(@opts, '--bare')  if not $optref->git->{modules};
+            my @attr_files;
 
-                if ($optref->git->{mode} eq 'shallow') {
-                    my $tag = $gitref;
-                    $tag =~ s#^refs/(?:tags|heads)/##;
-                    push(@opts, '--depth=1', '-b', $tag);
-                    $self->gitrepo_state(1);
-                } else {
-                    $self->gitrepo_state(2);
-                }
-                uscan_exec('git', 'clone', @opts, $base,
-                    "$destdir/$gitrepo_dir");
-            }
-            # clone submodules
-            if ($optref->git->{modules}) {
-                my @opts = ();
-                push(@opts, '--quiet') if not $verbose;
-                push(@opts, qw/update --init --recursive/);
-                push(@opts, '--depth=1') if $self->gitrepo_state == 1;
-                push(@opts, '--');
-                foreach my $m (@{ $optref->git->{modules} }) {
-                    push(@opts, "$m");
-                }
-                chdir "$destdir/$gitrepo_dir";
-                uscan_exec('git', 'submodule', @opts);
-            }
+            if (!$self->git_upstream) {
+                # clone main repository
+                if ($self->gitrepo_state == 0) {
+                    my @opts = ();
+                    push(@opts, '--quiet') if not $verbose;
+                    push(@opts, '--bare')  if not $optref->git->{modules};
 
-            chdir "$destdir/$gitrepo_dir"
-              or
-              $clean_and_die->("Unable to chdir($destdir/$gitrepo_dir): $!");
+                    if ($optref->git->{mode} eq 'shallow') {
+                        my $tag = $gitref;
+                        $tag =~ s#^refs/(?:tags|heads)/##;
+                        push(@opts, '--depth=1', '-b', $tag);
+                        $self->gitrepo_state(1);
+                    } else {
+                        $self->gitrepo_state(2);
+                    }
+                    uscan_exec('git', 'clone', @opts, $base,
+                        "$destdir/$gitrepo_dir");
+                }
+                # clone submodules
+                if ($optref->git->{modules}) {
+                    my @opts = ();
+                    push(@opts, '--quiet') if not $verbose;
+                    push(@opts, qw/update --init --recursive/);
+                    push(@opts, '--depth=1') if $self->gitrepo_state == 1;
+                    push(@opts, '--');
+                    foreach my $m (@{ $optref->git->{modules} }) {
+                        push(@opts, "$m");
+                    }
+                    chdir "$destdir/$gitrepo_dir";
+                    uscan_exec('git', 'submodule', @opts);
+                }
+
+                chdir "$destdir/$gitrepo_dir"
+                  or $clean_and_die->(
+                    "Unable to chdir($destdir/$gitrepo_dir): $!");
+            }
 
             if ($self->git_export_all) {
-                my (@info_dirs, @attr_files);
+                my @info_dirs;
                 my @arr_refs = (\@info_dirs, \@attr_files);
                 my @gitpaths = ("info/", "info/attributes");
 
@@ -290,6 +246,11 @@ sub download ($$$$$$$$) {
 
                 # override any export-subst and export-ignore attributes
                 foreach my $attr_file (@attr_files) {
+                    if ($self->git_upstream) {
+                        rename($attr_file, "$attr_file-uscan")
+                          if -e $attr_file;
+                    }
+
                     my $attr_fh;
                     open($attr_fh, '>', $attr_file);
                     print $attr_fh "* -export-subst\n* -export-ignore\n";
@@ -312,6 +273,15 @@ sub download ($$$$$$$$) {
                   "&& rm $abs_dst/\$sha1.tar";
                 uscan_exec_no_fail('git', 'submodule', 'foreach', $cmd) == 0
                   or $clean_and_die->("git archive (submodules) failed");
+            }
+
+            if ($self->git_upstream and $self->git_export_all) {
+                # restore attributes
+                foreach my $attr_file (@attr_files) {
+                    (-e "$attr_file-uscan")
+                      ? rename("$attr_file-uscan", $attr_file)
+                      : unlink $attr_file;
+                }
             }
 
             chdir "$curdir"
