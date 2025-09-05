@@ -142,8 +142,6 @@ makeDebianDir() {
     mkdir -p "$TEMP_PKG_DIR"/$PKG/debian/upstream
     mkdir -p "$TEMP_PKG_DIR"/$PKG/debian/source
 
-    writeDebianWatch "${1:-}" "${2:-}"
-
     cat <<END > "$TEMP_PKG_DIR/$PKG/debian/changelog"
 $PKG (0-1) unstable; urgency=low
 
@@ -162,7 +160,8 @@ runTest() {
 }
 
 testGit() {
-    makeDebianDir "Pgp-Mode: none"
+    makeDebianDir
+    writeDebianWatch "Pgp-Mode: none"
     spawnGitRepo
     runTest
     local tarball=${PKG}_2.0.orig.tar.xz
@@ -173,7 +172,8 @@ testGit() {
 }
 
 testGitHead() {
-    makeDebianDir "Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    makeDebianDir
+    writeDebianWatch "Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     spawnGitRepo
     runTest
     local orig=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*\.orig\.tar\.xz$/')
@@ -185,7 +185,8 @@ testGitHead() {
 }
 
 testGitIgnoreExclusions() {
-    makeDebianDir "Git-Export: all"
+    makeDebianDir
+    writeDebianWatch "Git-Export: all"
     spawnGitRepo
     runTest
     assertTrue 'downloaded tarball is incomplete' \
@@ -194,7 +195,8 @@ testGitIgnoreExclusions() {
 }
 
 testGitSignedTag() {
-    makeDebianDir "Pgp-Mode: gittag"
+    makeDebianDir
+    writeDebianWatch "Pgp-Mode: gittag"
     spawnGitRepo
     runTest
     local tarball=${PKG}_2.0.orig.tar.xz
@@ -205,7 +207,8 @@ testGitSignedTag() {
 }
 
 testGitSignedTagWithDestDir() {
-    makeDebianDir "Pgp-Mode: gittag"
+    makeDebianDir
+    writeDebianWatch "Pgp-Mode: gittag"
     spawnGitRepo
     local destdir=$TEMP_PKG_DIR/destdir
     mkdir -p $destdir
@@ -218,7 +221,8 @@ testGitSignedTagWithDestDir() {
 }
 
 testGitUncompressed() {
-    makeDebianDir "Pgp-Mode: none"
+    makeDebianDir
+    writeDebianWatch "Pgp-Mode: none"
     spawnGitRepo
     runTest "--vcs-export-uncompressed"
     local tarball=${PKG}_2.0.orig.tar.xz
@@ -229,7 +233,8 @@ testGitUncompressed() {
 }
 
 testGitVersionMangle() {
-    makeDebianDir "Pgp-Mode: none, Version-Mangle: s/-rc-/~rc-/"
+    makeDebianDir
+    writeDebianWatch "Pgp-Mode: none, Version-Mangle: s/-rc-/~rc-/"
     spawnGitRepo
     runTest "--download-version 1.0-rc-1"
     local tarball=${PKG}_1.0\~rc-1.orig.tar.xz
@@ -240,7 +245,8 @@ testGitVersionMangle() {
 }
 
 testGitUpstream() {
-    makeDebianDir "Pgp-Mode: none"
+    makeDebianDir
+    writeDebianWatch "Pgp-Mode: none"
     spawnGitRepo
     spawnGitUpstreamRemote
     runTest
@@ -252,7 +258,8 @@ testGitUpstream() {
 }
 
 testGitUpstreamSignedTag() {
-    makeDebianDir "Pgp-Mode: gittag"
+    makeDebianDir
+    writeDebianWatch "Pgp-Mode: gittag"
     spawnGitRepo
     spawnGitUpstreamRemote
     runTest
@@ -264,7 +271,8 @@ testGitUpstreamSignedTag() {
 }
 
 testGitUpstreamIgnoreExclusions() {
-    makeDebianDir "Git-Export: all"
+    makeDebianDir
+    writeDebianWatch "Git-Export: all"
     spawnGitRepo
     spawnGitUpstreamRemote
     runTest
@@ -276,13 +284,14 @@ testGitUpstreamIgnoreExclusions() {
 MODULE1=subrepo
 
 testGitWithSubmodulesInit() {
-    makeDebianDir "Git-Modules: all, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    makeDebianDir
     spawnGitRepo
     spawnGitDaemon
     spawnGitSubmodule ${MODULE1}
 }
 
 testGitHeadWithSubmodules() {
+    writeDebianWatch "Git-Modules: all, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     local orig_xz=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
     local upstream_xz=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
