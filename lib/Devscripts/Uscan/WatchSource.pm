@@ -421,7 +421,7 @@ sub parse {
         } elsif ($optName =~ /^git(export|mode)$/) {
             $self->git->{$1} = $optVal;
         } elsif ($optName eq 'gitmodules') {
-            if ($optVal eq 'all' or 'yes') {
+            if ($optVal eq 'all' or $optVal eq 'yes') {
                 $self->git->{modules} = ['.'];
             } else {
                 $self->git->{modules} = [split /;/, $optVal];
