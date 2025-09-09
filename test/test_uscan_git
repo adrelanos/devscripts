@@ -40,6 +40,9 @@ trap cleanup EXIT
 
 spawnGitDaemon() {
     [ -n "$TEMP_PKG_DIR" ] || fail "unexpected testsuite error"
+    if pidof -q git-daemon; then
+        kill `pidof git-daemon`
+    fi
     (
         local srv=${1:-srv}
         mkdir -p "$TEMP_PKG_DIR/$srv" || exit 1
