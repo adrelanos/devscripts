@@ -97,13 +97,6 @@ spawnGitSubmodule() {
     cd "$TEMP_PKG_DIR/repo" || exit 1
     chronic_sh git submodule add "git://localhost/${1}.git"
     chronic_sh git commit -a -m "Add submodule: '${1}'"
-    local version="3.0"
-    cat >> changelog <<END
-Version $version
-
-END
-    chronic_sh git commit -a -m "Releasing $version"
-    chronic_sh git tag -s -u 72543FAF -m "Version $version" "v$version"
     cd - > /dev/null || exit 1
 }
 
@@ -284,13 +277,24 @@ testGitUpstreamIgnoreExclusions() {
     cleanup
 }
 
-MODULE1=subrepo
+MODULE1=subrepo1
+MODULE2=subrepo2
 
 testGitWithSubmodulesInit() {
     makeDebianDir
     spawnGitRepo
     spawnGitDaemon
     spawnGitSubmodule ${MODULE1}
+    spawnGitSubmodule ${MODULE2}
+    cd "$TEMP_PKG_DIR/repo" || exit 1
+    local version="3.0"
+    cat >> changelog <<END
+Version $version
+
+END
+    chronic_sh git commit -a -m "Releasing $version"
+    chronic_sh git tag -s -u 72543FAF -m "Version $version" "v$version"
+    cd - > /dev/null || exit 1
 }
 
 testGitHeadWithSubmodules() {
@@ -308,11 +312,13 @@ testGitHeadWithSubmodules() {
     assertTrue "downloaded tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
         '${version_dir}/file.c' \
-        '${version_dir}/${MODULE1}/file.c'"
+        '${version_dir}/${MODULE1}/file.c' \
+        '${version_dir}/${MODULE2}/file.c'"
     assertFalse "invalid tarball; extra.c should not be present" \
         "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
         '${version_dir}/extra.c' \
-        '${version_dir}/${MODULE1}/extra.c'"
+        '${version_dir}/${MODULE1}/extra.c' \
+        '${version_dir}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
 }
@@ -334,7 +340,9 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
         '${version_dir}/file.c' \
         '${version_dir}/extra.c' \
         '${version_dir}/${MODULE1}/file.c' \
-        '${version_dir}/${MODULE1}/extra.c'"
+        '${version_dir}/${MODULE1}/extra.c' \
+        '${version_dir}/${MODULE2}/file.c' \
+        '${version_dir}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
 }
@@ -353,11 +361,13 @@ testGitTagWithSubmodules() {
     assertTrue "downloaded tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$tarball' \
         '${PKG}-${version}/file.c' \
-        '${PKG}-${version}/${MODULE1}/file.c'"
+        '${PKG}-${version}/${MODULE1}/file.c' \
+        '${PKG}-${version}/${MODULE2}/file.c'"
     assertFalse "invalid tarball; extra.c should not be present" \
         "tar -tf '$TEMP_PKG_DIR/$tarball' \
         '${PKG}-${version}/extra.c' \
-        '${PKG}-${version}/${MODULE1}/extra.c'"
+        '${PKG}-${version}/${MODULE1}/extra.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 }
@@ -378,7 +388,9 @@ testGitTagWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
-        '${PKG}-${version}/${MODULE1}/extra.c'"
+        '${PKG}-${version}/${MODULE1}/extra.c' \
+        '${PKG}-${version}/${MODULE2}/file.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 }
@@ -402,11 +414,13 @@ testGitUpstreamWithSubmodules() {
     assertTrue "downloaded tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$tarball' \
         '${PKG}-${version}/file.c' \
-        '${PKG}-${version}/${MODULE1}/file.c'"
+        '${PKG}-${version}/${MODULE1}/file.c' \
+        '${PKG}-${version}/${MODULE2}/file.c'"
     assertFalse "invalid tarball; extra.c should not be present" \
         "tar -tf '$TEMP_PKG_DIR/$tarball' \
         '${PKG}-${version}/extra.c' \
-        '${PKG}-${version}/${MODULE1}/extra.c'"
+        '${PKG}-${version}/${MODULE1}/extra.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 }
@@ -427,7 +441,9 @@ testGitUpstreamWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
-        '${PKG}-${version}/${MODULE1}/extra.c'"
+        '${PKG}-${version}/${MODULE1}/extra.c' \
+        '${PKG}-${version}/${MODULE2}/file.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 }
