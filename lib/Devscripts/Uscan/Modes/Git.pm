@@ -108,14 +108,14 @@ sub git_search {
             # `git remote show` output
             if ($out and $out =~ /^(\S+)\s+\Q$self->{parse_result}->{base}\E/m)
             {
-                @args = ('git', 'fetch');
+                @args = ('fetch');
                 push(@args, '--recurse-submodules') if $self->git->{modules};
                 $self->downloader->git_upstream($1);
                 uscan_warn
                   "Using $self->{downloader}->{git_upstream} remote origin";
                 # Found, launch a "fetch" to be up to date
                 spawn(
-                    exec => ['git', 'fetch', $self->downloader->git_upstream],
+                    exec => ['git', @args, $self->downloader->git_upstream],
                     wait_child => 1
                 );
                 @args = ('show-ref');
