@@ -108,6 +108,8 @@ sub git_search {
             # `git remote show` output
             if ($out and $out =~ /^(\S+)\s+\Q$self->{parse_result}->{base}\E/m)
             {
+                @args = ('git', 'fetch');
+                push(@args, '--recurse-submodules') if $self->git->{modules};
                 $self->downloader->git_upstream($1);
                 uscan_warn
                   "Using $self->{downloader}->{git_upstream} remote origin";
