@@ -231,7 +231,8 @@ sub download ($$$$$$$$) {
                     push(@{ $arr_refs[$i] }, split(/\n/, $tmp));
 
                     if ($optref->git->{modules}) {
-                        my @git_sm = qw/git submodule --quiet foreach git/;
+                        my @git_sm
+                          = qw/git submodule --quiet foreach --recursive git/;
                         uscan_debug join(' ', @git_sm, @cmd);
                         spawn(
                             exec      => [@git_sm, @cmd],
@@ -269,11 +270,12 @@ sub download ($$$$$$$$) {
             # archive submodules, append to main tarball, clean up
             if ($optref->git->{modules}) {
                 my $cmd = join ' ',
-                  "git archive --format=tar --prefix=$pkg-$ver/\$sm_path/",
+                  "git archive --format=tar --prefix=$pkg-$ver/\$displaypath/",
                   "--output=$abs_dst/\$sha1.tar HEAD",
                   "&& tar -Af $abs_dst/$pkg-$ver.tar $abs_dst/\$sha1.tar",
                   "&& rm $abs_dst/\$sha1.tar";
-                uscan_exec_no_fail('git', 'submodule', 'foreach', $cmd) == 0
+                uscan_exec_no_fail('git', 'submodule', 'foreach',
+                    '--recursive', $cmd) == 0
                   or $clean_and_die->("git archive (submodules) failed");
             }
 
