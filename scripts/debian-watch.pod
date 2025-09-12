@@ -1219,7 +1219,7 @@ watch file for this site without using the redirector.
 
 Here, B<%> is used as the separator instead of the standard B</>.
 
-=head2 github.com
+=head2 GitHub
 
 For GitHub based projects, you can use the releases or tags API page.  If
 upstream releases properly named tarballs on their releases page, you can
@@ -1227,7 +1227,7 @@ search for the browser download URL (API key F<browser_download_url>):
 
   Version: 5
 
-  Template: Github
+  Template: GitHub
   Owner: <user>
   Project: <project>
 
@@ -1353,7 +1353,7 @@ watch file for this site without using the redirector.
 =head2 code.google.com
 
 Sites which used to be hosted on the Google Code service should have migrated
-to elsewhere (github?).  Please look for the newer upstream site if available.
+to elsewhere (GitHub?).  Please look for the newer upstream site if available.
 
 =head2 npmjs.org (node modules)
 
@@ -1555,9 +1555,9 @@ For Fossil based projects, the tarball URL can be deduced from the taglist page.
   Filename-Mangle: s/timeline\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/
   Search-Mode: plain
 
-=head2 Gitlab
+=head2 GitLab
 
-Gitlab uses a specific way to expose archive corresponding to tags. Uscan
+GitLab uses a specific way to expose archive corresponding to tags. Uscan
 embeds a B<Mode: gitlab> to be able to download such archives. Examples:
 
 =over
@@ -1566,7 +1566,7 @@ embeds a B<Mode: gitlab> to be able to download such archives. Examples:
 
   Version: 5
 
-  Template: Gitlab
+  Template: GitLab
   Dist: https://salsa.debian.org/debian/devscripts
 
 =item * Using B<Mode: gitlab>

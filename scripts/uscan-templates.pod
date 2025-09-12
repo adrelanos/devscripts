@@ -11,7 +11,7 @@ template to use and the specific arguments. Example:
 
   Version: 5
 
-  Template: Github
+  Template: GitHub
   Owner: guimard
   Project: llng-docker
 
@@ -19,7 +19,7 @@ Other parameters can be added as usual. Example:
 
   Version: 5
 
-  Template: Github
+  Template: GitHub
   Owner: guimard
   Project: llng-docker
   Version-Mangle: auto
@@ -30,17 +30,17 @@ Here is the list of available templates:
 
 =over
 
-=item * L</Github>
+=item * L</GitHub>
 
 =item * L</Metacpan>
 
 =item * L</Npmregistry>
 
-=item * L<Gitlab>
+=item * L<GitLab>
 
 =back
 
-=head2 Github
+=head2 GitHub
 
 This template uses GitHub API to find archives to download.
 
@@ -66,7 +66,7 @@ Example for https://github.com/guimard/llng-docker:
 
   Version: 5
 
-  Template: Github
+  Template: GitHub
   Owner: guimard
   Project: llng-docker
 
@@ -122,7 +122,7 @@ using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
 
 =back
 
-=head2 Gitlab
+=head2 GitLab
 
 This template uses B<Mode: gitlab> to download package.
 
@@ -144,7 +144,7 @@ using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
 
   Version: 5
 
-  Template: Gitlab
+  Template: GitLab
   Dist: https://salsa.debian.org/debian/devscripts
 
 =head1 Adding templates
