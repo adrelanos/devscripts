@@ -563,13 +563,16 @@ testGitTagWithSubmodulesIgnoreExclusions() {
     rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 }
 
-testGitUpstreamWithSubmodules() {
-    writeDebianWatch "Git-Modules: all, Pgp-Mode: none"
+testGitUpstreamWithSubmodulesInit() {
     spawnGitUpstreamRemote
     cd "$TEMP_PKG_DIR/$PKG" || exit 1
     chronic_sh git merge upstream
     chronic_sh git submodule update --init
     cd - > /dev/null || exit 1
+}
+
+testGitUpstreamWithSubmodules() {
+    writeDebianWatch "Git-Modules: all, Pgp-Mode: none"
     runTest
     local version="3.0"
     local tarball="${PKG}_${version}.orig.tar.xz"
