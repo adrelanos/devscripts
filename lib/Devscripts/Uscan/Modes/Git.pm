@@ -35,7 +35,7 @@ sub git_search {
         }
 
         if ($newfile ne 'HEAD') {
-            $newfile = s&^heads/&&;    # Set to <branch>
+            $newfile =~ s&^heads/&&;    # Set to <branch>
             push(@args, '-b', "$newfile");
         }
 
