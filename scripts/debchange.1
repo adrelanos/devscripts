@@ -138,9 +138,9 @@ command line option \fB\-\-check-dirname-regex\fR \fIregex\fR.  Here
 anchored at the beginning and the end.  If \fIregex\fR contains a '\fB/\fR',
 then it must match the full directory path.  If not, then it must
 match the full directory name.  If \fIregex\fR contains the string
-\'\fBPACKAGE\fR', this will be replaced by the source package name, as
+\(aq\fBPACKAGE\fR', this will be replaced by the source package name, as
 determined from the changelog.  The default value for the regex is:
-\'\fBPACKAGE(-.+)?\fR', thus matching directory names such as \fBPACKAGE\fR and
+\(aq\fBPACKAGE(-.+)?\fR', thus matching directory names such as \fBPACKAGE\fR and
 \fBPACKAGE-\fIversion\fR.
 .PP
 The default changelog to be edited is \fIdebian/changelog\fR; however,
