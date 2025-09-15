@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-08-31 21:50+0200\n"
+"POT-Creation-Date: 2025-09-15 19:04+0200\n"
 "PO-Revision-Date: 2025-07-25 15:40+0200\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -31339,7 +31339,7 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:138
-msgid "To convert a version=4 file into the last version, simply use:"
+msgid "To convert a version E<lt>= 4 file into the last version, simply use:"
 msgstr ""
 
 #. type: verbatim
@@ -34624,6 +34624,19 @@ msgstr ""
 "Diese Handbuchseite wurde für das Paket B<devscripts> durch den "
 "Paketbetreuer Julian Gilbey E<lt>jdg@debian.orgE<gt> geschrieben."
 
+#, no-wrap
+#~ msgid "I<git-deborig>(1)"
+#~ msgstr "I<git-deborig>(1)"
+
+#~ msgid ""
+#~ "try to produce Debian orig.tar using git-archive(1). [libdpkg-perl, "
+#~ "libgit-wrapper-perl, liblist-compare-perl, libstring-shellquote-perl, "
+#~ "libtry-tiny-perl]"
+#~ msgstr ""
+#~ "versucht, mittels git-archive(1) Debians orig.tar zu erstellen. [libdpkg-"
+#~ "perl, libgit-wrapper-perl, liblist-compare-perl, libstring-shellquote-"
+#~ "perl, libtry-tiny-perl]"
+
 #, fuzzy, no-wrap
 #~| msgid ""
 #~| "  version=4\n"
@@ -34653,19 +34666,6 @@ msgstr ""
 #~ msgstr ""
 #~ "Daher werden die kombinierten Optionen stattdessen als "
 #~ "B<opts=\"dversionmangle=s/\\+dfsg\\d*$// ,repacksuffix=+dfsg\"> gesetzt."
-
-#, no-wrap
-#~ msgid "I<git-deborig>(1)"
-#~ msgstr "I<git-deborig>(1)"
-
-#~ msgid ""
-#~ "try to produce Debian orig.tar using git-archive(1). [libdpkg-perl, "
-#~ "libgit-wrapper-perl, liblist-compare-perl, libstring-shellquote-perl, "
-#~ "libtry-tiny-perl]"
-#~ msgstr ""
-#~ "versucht, mittels git-archive(1) Debians orig.tar zu erstellen. [libdpkg-"
-#~ "perl, libgit-wrapper-perl, liblist-compare-perl, libstring-shellquote-"
-#~ "perl, libtry-tiny-perl]"
 
 #~ msgid "git-deborig - try to produce Debian orig.tar using git-archive(1)"
 #~ msgstr ""

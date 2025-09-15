@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-08-31 21:50+0200\n"
+"POT-Creation-Date: 2025-09-15 19:04+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24725,7 +24725,7 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:138
-msgid "To convert a version=4 file into the last version, simply use:"
+msgid "To convert a version E<lt>= 4 file into the last version, simply use:"
 msgstr ""
 
 #. type: verbatim
