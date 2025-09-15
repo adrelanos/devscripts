@@ -85,8 +85,8 @@ F<debian/changelog> file.
 
 =item B<@COMPONENT@>
 
-This is subsituted with the component name of the component name that uscan is
-currently handling. Value is empty if used in main paragraph.
+This is substituted with the component name that uscan is currently handling.
+Value is empty if used in main paragraph.
 
 =item B<@ANY_VERSION@>
 
@@ -100,7 +100,7 @@ This is substituted by the regex given by L<https://semver.org> I<(capturing)>.
 
   [-_]?[Vv]?((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-(?:(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+(?:[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?)
 
-This permits to accept "semantic versions" I<(ie "C<((MAJOR.MINOR.PATCH)(-PRERELEASE)?(+BUILD)?)>")>.
+This captures "semantic versions" I<(i.e. "C<((MAJOR.MINOR.PATCH)(-PRERELEASE)?(+BUILD)?)>")>.
 For example:
 
 =over
