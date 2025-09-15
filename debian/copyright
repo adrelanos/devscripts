@@ -179,6 +179,7 @@ License: GPL-3+
 Files: scripts/deb-check-file-conflicts
 Copyright: 2016 Maximiliano Curia <maxy@gnuservers.com.ar>,
   2025 Otto Kekäläinen <otto@debian.org>
+License: GPL-2+
 
 Files: scripts/deb-janitor
 Copyright: 2020-2021 Jelmer Vernooĳ <jelmer@debian.org>
