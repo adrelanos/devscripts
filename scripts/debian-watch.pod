@@ -6,7 +6,7 @@ debian/watch version 5 - Format specification for debian/watch.
 
 =head1 DESCRIPTION
 
-This document describe current version format of F<debian/watch> I<(version 5)>.
+This document describes the version format of F<debian/watch> I<(version 5)>.
 
 =head1 FORMAT OF THE WATCH FILE, VERSION 5
 
@@ -14,11 +14,11 @@ The version 5 format of F<debian/watch> can be summarized as follows:
 
 =over
 
-=item * File is written using rfc822-style, like other debian files.
+=item * File is written using rfc822-style, like other Debian files.
 
-=item * Key names are case-insensitive
+=item * Key names are case-insensitive.
 
-=item * Key names hyphens are ignored. Then B<Matching-Pattern> is equivalent
+=item * Hyphens in key names are ignored. B<Matching-Pattern> is equivalent
 to B<Matchingpattern>
 
 =item * A line started by B<#> (hash) is a comment line and dropped.
