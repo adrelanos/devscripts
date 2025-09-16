@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-debian/watch version 4 - Format specification for old format, version 4
+debian/watch - Format specification for version 4
 
 =head1 DESCRIPTION
 
