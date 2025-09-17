@@ -276,9 +276,6 @@ And now, in alphabetical order, the scripts:
   package.  It will try to apply the latest diffs to your package and
   tell you how successful it was. [patch]
 
-- what-patch: determine what patch system, if any, a source package is using.
-  [patchutils]
-
 - whodepends: check which maintainers' packages depend on a package.
 
 - who-permits-upload: Retrieve information about Debian Maintainer access
