@@ -28,9 +28,9 @@ And now, in alphabetical order, the scripts:
 - archpath: Prints arch (tla/Bazaar 1.x) package names. Also supports
   calculating the package names for other branches. [tla]
 
-- bts: A command-line tool for accessing the Debian Bug Tracking System, both
-  to send mails to control@bts.debian.org and to access the web pages and
-  SOAP interface of the BTS. [www-browser, libauthen-sasl-perl,
+- bts: A command-line tool for accessing the Debian Bug Tracking System,
+  both to send mails to control@bts.debian.org and to access the web pages
+  and SOAP interface of the BTS. [www-browser, libauthen-sasl-perl,
   libsoap-lite-perl, liburi-perl, libwww-perl, bsd-mailx | mailx]
 
 - build-rdeps: Searches for all packages that build-depend on a given
@@ -113,9 +113,9 @@ And now, in alphabetical order, the scripts:
 - debrebuild: Given a buildinfo file, builds the referenced source package
   in an environment documented in the provided buildinfo file. The build
   can be performed by sbuild or other builders in a chroot environment created
-  by debootsnap. The generated artifacts will be verified against the
-  hashes from the buildinfo file.
-  [sbuild | mmdebstrap, python3-pycurl, libdpkg-perl, libstring-shellquote-perl]
+  by debootsnap. The generated artifacts will be verified against the hashes
+  from the buildinfo file. [sbuild | mmdebstrap, python3-pycurl,
+  libdpkg-perl, libstring-shellquote-perl]
 
 - debrepro: A script that tests reproducibility of Debian packages. It will
   build a given source directory twice, with a set of variation between the
@@ -145,10 +145,10 @@ And now, in alphabetical order, the scripts:
   Debuild will also run lintian to check that the package does not
   have any major policy violations. [lintian, gnupg]*
 
-- deb-check-file-conflicts: Check (using apt-file) if a
-  Debian package installs files in the exact same path as any other package, and
-  if there are Breaks/Replaces (or Conflicts) defined in debian/control to avoid
-  the package installation failing on file conflicts.
+- deb-check-file-conflicts: Check (using apt-file) if a Debian package
+  installs files in the exact same path as any other package, and if
+  there are Breaks/Replaces (or Conflicts) defined in debian/control
+  to avoid the package installation failing on file conflicts.
 
 - deb-janitor: command-line client for interacting with the Debian Janitor.
 
@@ -184,7 +184,8 @@ And now, in alphabetical order, the scripts:
   [patchutils]
 
 - dscverify: check the signature and MD5 sums of a dsc file against the most
-  current Debian keyring on your system. [gnupg, debian-keyring, debian-tag2upload-keyring]
+  current Debian keyring on your system.
+  [gnupg, debian-keyring, debian-tag2upload-keyring]
 
 - edit-patch: add/edit a patch for a source package and commit the changes.
   [quilt]
@@ -192,7 +193,8 @@ And now, in alphabetical order, the scripts:
 - getbuildlog: download package build logs from Debian auto-builders. [wget]
 
 - grep-excuses: grep britney's excuses to find out what is happening to your
-  packages. [libdbd-pg-perl, libterm-size-perl, libyaml-libyaml-perl, wget, w3m]
+  packages.
+  [libdbd-pg-perl, libterm-size-perl, libyaml-libyaml-perl, wget, w3m]
 
 - hardening-check: report the hardening characteristics of a set of binaries.
 
