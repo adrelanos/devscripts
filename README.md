@@ -165,7 +165,7 @@ And now, in alphabetical order, the scripts:
 
 - dep3changelog: generate a changelog entry from a DEP3-style patch header.
 
-- dep-14-convert-git-branch-name: Convert git branches to follow DEP-14.
+- dep-14-convert-git-branch-names: Convert git branches to follow DEP-14.
 
 - dget: Downloads Debian source and binary packages. Point at a .changes or
   .dsc to download all references files. Specify a package name to download
