@@ -172,6 +172,10 @@ sub download ($$$$$$$$) {
                 "$pkg-$ver"
             );
         } else {
+            my @git = ('git');
+            push(@git, '--git-dir=.')
+              if not $optref->git->{modules}
+              and not $self->git_upstream;
             my @attr_files;
 
             if (!$self->git_upstream) {
@@ -217,22 +221,20 @@ sub download ($$$$$$$$) {
                 my @gitpaths = ("info/", "info/attributes");
 
                 for (my $tmp, my $i = 0 ; $i < @gitpaths ; $i++) {
-                    my @cmd
-                      = ("git", "rev-parse", "--git-path", ${ gitpaths [$i] });
-                    uscan_debug join ' ', @cmd;
+                    my @cmd = ("rev-parse", "--git-path", ${ gitpaths [$i] });
+                    uscan_debug join(' ', @git, @cmd);
                     spawn(
-                        exec      => [@cmd],
+                        exec      => [@git, @cmd],
                         to_string => \$tmp,
                     );
                     chomp $tmp;
                     push(@{ $arr_refs[$i] }, split(/\n/, $tmp));
 
                     if ($optref->git->{modules}) {
-                        uscan_debug 'git submodule --quiet foreach '
-                          . join(' ', @cmd);
+                        my @git_sm = qw/git submodule --quiet foreach git/;
+                        uscan_debug join(' ', @git_sm, @cmd);
                         spawn(
-                            exec =>
-                              ['git', 'submodule', '--quiet', 'foreach', @cmd],
+                            exec      => [@git_sm, @cmd],
                             to_string => \$tmp,
                         );
                         chomp $tmp;
@@ -259,7 +261,7 @@ sub download ($$$$$$$$) {
             }
 
             # archive main repository
-            uscan_exec_no_fail('git', 'archive', '--format=tar',
+            uscan_exec_no_fail(@git, 'archive', '--format=tar',
                 "--prefix=$pkg-$ver/",
                 "--output=$abs_dst/$pkg-$ver.tar", $gitref) == 0
               or $clean_and_die->("$gitrepo_dir", "git archive failed");

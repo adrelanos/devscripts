@@ -48,11 +48,16 @@ sub git_search {
 
         chdir "$self->{downloader}->{destdir}/$self->{gitrepo_dir}";
 
+        my @git = ('git');
+        push(@git, '--git-dir=.') if not $self->git->{modules};
+
         if ($self->gitpretty eq 'describe') {
+            # git describe
             # use unannotated tags to be on safe side
-            uscan_debug "git describe --tags";
+            @args = qw/describe --tags/;
+            uscan_debug join(' ', @git, @args);
             spawn(
-                exec       => ['git', 'describe', '--tags'],
+                exec       => [@git, @args],
                 wait_child => 1,
                 to_string  => \$newversion
             );
@@ -68,18 +73,19 @@ sub git_search {
                 return undef;
             }
         } else {
+            # git log
             my $tmp = $ENV{TZ};
             $ENV{TZ} = 'UTC';
-            @args = ('-1');
+            @args = qw/log -1/;
             push(@args, '-b', $newfile) if ($newfile ne 'HEAD');
             push(@args, "--date=format-local:$self->{gitdate}");
             push(@args, "--no-show-signature");
             push(@args, "--pretty=$self->{gitpretty}");
 
-            uscan_debug "git log " . join(' ', @args);
+            uscan_debug join(' ', @git, @args);
 
             spawn(
-                exec       => ['git', 'log', @args],
+                exec       => [@git, @args],
                 wait_child => 1,
                 to_string  => \$newversion
             );
