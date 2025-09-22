@@ -828,7 +828,8 @@ it is activated.
 
 =head1 SEE ALSO
 
-dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)
+dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5),
+debian-watch(5), debian-watch-4(5)
 
 =head1 AUTHOR
 
