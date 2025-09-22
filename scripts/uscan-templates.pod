@@ -38,6 +38,8 @@ Here is the list of available templates:
 
 =item * L<GitLab>
 
+=item * L<Pypi>
+
 =back
 
 =head2 GitHub
@@ -146,6 +148,29 @@ using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
 
   Template: GitLab
   Dist: https://salsa.debian.org/debian/devscripts
+
+=head2 Pypi
+
+This template uses pypi.debian.net to download the tarball.
+
+=head3 Specific parameters
+
+=over
+
+=item * B<Dist>: name of the project
+
+=item * B<Version-Type> I<< (default: B<ANY_VERSION>) >>: by default, templates
+use B<ANY_VERSION> macro to find valid version. You can override this here
+using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
+
+=back
+
+=head3 Example
+
+  Version: 5
+
+  Template: Pypi
+  Dist: bitbox02
 
 =head1 Adding templates
 
