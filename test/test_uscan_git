@@ -114,19 +114,27 @@ spawnGitUpstreamRemote() {
 PKG=foo
 
 writeDebianWatch() {
-    local watchargs=$(echo "$1" | sed -r 's/, ?/\n/g')
+    local watchargs=$(echo "${1:-}" | tr -d ' ' | tr ',' '\n')
     local gitref=${2:-"refs/tags/v([\\d\\.rc-]+)"}
-    local options=$(cat <<END
-Git-Mode: shallow
-Matching-Pattern: ${gitref}
-Mode: git
-Source: file:///${TEMP_PKG_DIR}/repo
-${watchargs}
-END
-)
+    declare -A array=(
+        [Git-Mode]="shallow"
+        [Matching-Pattern]="${gitref}"
+        [Mode]="git"
+        [Pgp-Mode]="none"
+        [Source]="file:///${TEMP_PKG_DIR}/repo"
+    )
 
-options=$(echo "${options}" | sort)
-echo -e "Version: 5\n\n${options}" > "$TEMP_PKG_DIR/$PKG/debian/watch"
+    for pair in $watchargs; do
+        IFS=":" read -r key value <<< "$pair"
+        array["$key"]="$value"
+    done
+
+    echo -e "Version: 5\n" > "$TEMP_PKG_DIR/$PKG/debian/watch"
+
+    local sorted_keys=$(printf "%s\n" "${!array[@]}" | sort)
+    for key in $sorted_keys; do
+        echo "$key: ${array[$key]}" >> "$TEMP_PKG_DIR/$PKG/debian/watch"
+    done
 }
 
 makeDebianDir() {
