@@ -165,7 +165,7 @@ runTest() {
 
 testGit() {
     makeDebianDir
-    writeDebianWatch "Pgp-Mode: none"
+    writeDebianWatch
     spawnGitRepo
     runTest
     local tarball=${PKG}_2.0.orig.tar.xz
@@ -177,7 +177,7 @@ testGit() {
 
 testGitHead() {
     makeDebianDir
-    writeDebianWatch "Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "Git-Pretty: 0.0+git%cd.%h" "HEAD"
     spawnGitRepo
     runTest
     local orig=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*\.orig\.tar\.xz$/')
@@ -226,7 +226,7 @@ testGitSignedTagWithDestDir() {
 
 testGitUncompressed() {
     makeDebianDir
-    writeDebianWatch "Pgp-Mode: none"
+    writeDebianWatch
     spawnGitRepo
     runTest "--vcs-export-uncompressed"
     local tarball=${PKG}_2.0.orig.tar.xz
@@ -238,7 +238,7 @@ testGitUncompressed() {
 
 testGitVersionMangle() {
     makeDebianDir
-    writeDebianWatch "Pgp-Mode: none, Version-Mangle: s/-rc-/~rc-/"
+    writeDebianWatch "Version-Mangle: s/-rc-/~rc-/"
     spawnGitRepo
     runTest "--download-version 1.0-rc-1"
     local tarball=${PKG}_1.0\~rc-1.orig.tar.xz
@@ -250,7 +250,7 @@ testGitVersionMangle() {
 
 testGitUpstream() {
     makeDebianDir
-    writeDebianWatch "Pgp-Mode: none"
+    writeDebianWatch
     spawnGitRepo
     spawnGitUpstreamRemote
     runTest
@@ -306,7 +306,7 @@ END
 }
 
 testGitHeadWithSubmodules() {
-    writeDebianWatch "Git-Modules: all, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "Git-Modules: all, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     local orig_xz=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
     local upstream_xz=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
@@ -330,7 +330,7 @@ testGitHeadWithSubmodules() {
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
 
-    writeDebianWatch "Git-Modules: ${MODULE1}, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "Git-Modules: ${MODULE1}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     assertTrue "Test 2: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
@@ -351,7 +351,7 @@ testGitHeadWithSubmodules() {
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
 
-    writeDebianWatch "Git-Modules: ${MODULE2}, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "Git-Modules: ${MODULE2}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     assertTrue "Test 3: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
@@ -374,7 +374,7 @@ testGitHeadWithSubmodules() {
 }
 
 testGitHeadWithSubmodulesIgnoreExclusions() {
-    writeDebianWatch "Git-Export: all, Git-Modules: all, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "Git-Export: all, Git-Modules: all, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     local orig_xz=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
     local upstream_xz=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
@@ -396,7 +396,7 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
 
-    writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     assertTrue "Test 2: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
@@ -417,7 +417,7 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
 
-    writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}, Pgp-Mode: none, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     assertTrue "Test 3: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
@@ -580,7 +580,7 @@ testGitUpstreamWithSubmodulesInit() {
 }
 
 testGitUpstreamWithSubmodules() {
-    writeDebianWatch "Git-Modules: all, Pgp-Mode: none"
+    writeDebianWatch "Git-Modules: all"
     runTest
     local version="3.0"
     local tarball="${PKG}_${version}.orig.tar.xz"
@@ -603,7 +603,7 @@ testGitUpstreamWithSubmodules() {
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 
-    writeDebianWatch "Git-Modules: ${MODULE1}, Pgp-Mode: none"
+    writeDebianWatch "Git-Modules: ${MODULE1}"
     runTest
     assertTrue "Test 2: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
@@ -624,7 +624,7 @@ testGitUpstreamWithSubmodules() {
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 
-    writeDebianWatch "Git-Modules: ${MODULE2}, Pgp-Mode: none"
+    writeDebianWatch "Git-Modules: ${MODULE2}"
     runTest
     assertTrue "Test 3: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
@@ -647,7 +647,7 @@ testGitUpstreamWithSubmodules() {
 }
 
 testGitUpstreamWithSubmodulesIgnoreExclusions() {
-    writeDebianWatch "Git-Export: all, Git-Modules: all, Pgp-Mode: none"
+    writeDebianWatch "Git-Export: all, Git-Modules: all"
     runTest
     local version="3.0"
     local tarball="${PKG}_${version}.orig.tar.xz"
@@ -672,7 +672,7 @@ testGitUpstreamWithSubmodulesIgnoreExclusions() {
     chronic_sh git submodule deinit -- ${MODULE2}
     cd - > /dev/null || exit 1
 
-    writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}, Pgp-Mode: none"
+    writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}"
     runTest
     assertTrue "Test 2: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
@@ -698,7 +698,7 @@ testGitUpstreamWithSubmodulesIgnoreExclusions() {
     chronic_sh git submodule update --init -- ${MODULE2}
     cd - > /dev/null || exit 1
 
-    writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}, Pgp-Mode: none"
+    writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}"
     runTest
     assertTrue "Test 3: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
