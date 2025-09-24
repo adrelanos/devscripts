@@ -169,9 +169,12 @@ testGit() {
     spawnGitRepo
     runTest
     local tarball=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$TEMP_PKG_DIR/$tarball' ]"
-    assertTrue 'pristine tarball should be a symlink' "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'downloaded tarfile not present' \
+        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'pristine tarball should be a symlink' \
+        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
     cleanup
 }
 
@@ -182,9 +185,12 @@ testGitHead() {
     runTest
     local orig=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*\.orig\.tar\.xz$/')
     local upstream=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*(?<!orig)\.tar\.xz$/')
-    assertTrue 'downloaded tarfile not present' "[ -f '$upstream' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$orig' ]"
-    assertTrue 'pristine tarball should be a symlink' "[ -L '$orig' ]"
+    assertTrue 'downloaded tarfile not present' \
+        "[ -f '$upstream' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$orig' ]"
+    assertTrue 'pristine tarball should be a symlink' \
+        "[ -L '$orig' ]"
     cleanup
 }
 
@@ -204,9 +210,12 @@ testGitSignedTag() {
     spawnGitRepo
     runTest
     local tarball=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$TEMP_PKG_DIR/$tarball' ]"
-    assertTrue 'pristine tarball should be a symlink' "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'downloaded tarfile not present' \
+        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'pristine tarball should be a symlink' \
+        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
     cleanup
 }
 
@@ -218,9 +227,12 @@ testGitSignedTagWithDestDir() {
     mkdir -p $destdir
     runTest "--destdir $TEMP_PKG_DIR/destdir"
     local tarball=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$destdir/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$destdir/$tarball' ]"
-    assertTrue 'pristine tarball should be a symlink' "[ -L '$destdir/$tarball' ]"
+    assertTrue 'downloaded tarfile not present' \
+        "[ -f '$destdir/${PKG}-2.0.tar.xz' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$destdir/$tarball' ]"
+    assertTrue 'pristine tarball should be a symlink' \
+        "[ -L '$destdir/$tarball' ]"
     cleanup
 }
 
@@ -230,9 +242,12 @@ testGitUncompressed() {
     spawnGitRepo
     runTest "--vcs-export-uncompressed"
     local tarball=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$TEMP_PKG_DIR/$tarball' ]"
-    assertTrue 'pristine tarball should not be a symlink' "[ ! -L '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'downloaded tarfile not present' \
+        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'pristine tarball should not be a symlink' \
+        "[ ! -L '$TEMP_PKG_DIR/$tarball' ]"
     cleanup
 }
 
@@ -242,9 +257,12 @@ testGitVersionMangle() {
     spawnGitRepo
     runTest "--download-version 1.0-rc-1"
     local tarball=${PKG}_1.0\~rc-1.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$TEMP_PKG_DIR/${PKG}-1.0-rc-1.tar.xz' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$TEMP_PKG_DIR/$tarball' ]"
-    assertTrue 'pristine tarball should be a symlink' "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'downloaded tarfile not present' \
+        "[ -f '$TEMP_PKG_DIR/${PKG}-1.0-rc-1.tar.xz' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'pristine tarball should be a symlink' \
+        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
     cleanup
 }
 
@@ -255,9 +273,12 @@ testGitUpstream() {
     spawnGitUpstreamRemote
     runTest
     local tarball=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$TEMP_PKG_DIR/$tarball' ]"
-    assertTrue 'pristine tarball should be a symlink' "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'downloaded tarfile not present' \
+        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'pristine tarball should be a symlink' \
+        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
     cleanup
 }
 
@@ -268,9 +289,12 @@ testGitUpstreamSignedTag() {
     spawnGitUpstreamRemote
     runTest
     local tarball=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' "[ -f '$TEMP_PKG_DIR/$tarball' ]"
-    assertTrue 'pristine tarball should be a symlink' "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'downloaded tarfile not present' \
+        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+    assertTrue 'pristine tarball should be a symlink' \
+        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
     cleanup
 }
 
