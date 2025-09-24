@@ -168,13 +168,13 @@ testGit() {
     writeDebianWatch
     spawnGitRepo
     runTest
-    local tarball=${PKG}_2.0.orig.tar.xz
+    local pristine=${PKG}_2.0.orig.tar.xz
     assertTrue 'downloaded tarfile not present' \
         "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
     assertTrue 'pristine tarball not created' \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     cleanup
 }
 
@@ -183,14 +183,14 @@ testGitHead() {
     writeDebianWatch "Git-Pretty: 0.0+git%cd.%h" "HEAD"
     spawnGitRepo
     runTest
-    local orig=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*\.orig\.tar\.xz$/')
+    local pristine=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*\.orig\.tar\.xz$/')
     local upstream=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*(?<!orig)\.tar\.xz$/')
     assertTrue 'downloaded tarfile not present' \
         "[ -f '$upstream' ]"
     assertTrue 'pristine tarball not created' \
-        "[ -f '$orig' ]"
+        "[ -f '$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
-        "[ -L '$orig' ]"
+        "[ -L '$pristine' ]"
     cleanup
 }
 
@@ -209,13 +209,13 @@ testGitSignedTag() {
     writeDebianWatch "Pgp-Mode: gittag"
     spawnGitRepo
     runTest
-    local tarball=${PKG}_2.0.orig.tar.xz
+    local pristine=${PKG}_2.0.orig.tar.xz
     assertTrue 'downloaded tarfile not present' \
         "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
     assertTrue 'pristine tarball not created' \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     cleanup
 }
 
@@ -225,14 +225,14 @@ testGitSignedTagWithDestDir() {
     spawnGitRepo
     local destdir=$TEMP_PKG_DIR/destdir
     mkdir -p $destdir
-    runTest "--destdir $TEMP_PKG_DIR/destdir"
-    local tarball=${PKG}_2.0.orig.tar.xz
+    runTest "--destdir $destdir"
+    local pristine=${PKG}_2.0.orig.tar.xz
     assertTrue 'downloaded tarfile not present' \
         "[ -f '$destdir/${PKG}-2.0.tar.xz' ]"
     assertTrue 'pristine tarball not created' \
-        "[ -f '$destdir/$tarball' ]"
+        "[ -f '$destdir/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
-        "[ -L '$destdir/$tarball' ]"
+        "[ -L '$destdir/$pristine' ]"
     cleanup
 }
 
@@ -241,13 +241,13 @@ testGitUncompressed() {
     writeDebianWatch
     spawnGitRepo
     runTest "--vcs-export-uncompressed"
-    local tarball=${PKG}_2.0.orig.tar.xz
+    local pristine=${PKG}_2.0.orig.tar.xz
     assertTrue 'downloaded tarfile not present' \
         "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar' ]"
     assertTrue 'pristine tarball not created' \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should not be a symlink' \
-        "[ ! -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ ! -L '$TEMP_PKG_DIR/$pristine' ]"
     cleanup
 }
 
@@ -256,13 +256,13 @@ testGitVersionMangle() {
     writeDebianWatch "Version-Mangle: s/-rc-/~rc-/"
     spawnGitRepo
     runTest "--download-version 1.0-rc-1"
-    local tarball=${PKG}_1.0\~rc-1.orig.tar.xz
+    local pristine=${PKG}_1.0\~rc-1.orig.tar.xz
     assertTrue 'downloaded tarfile not present' \
         "[ -f '$TEMP_PKG_DIR/${PKG}-1.0-rc-1.tar.xz' ]"
     assertTrue 'pristine tarball not created' \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     cleanup
 }
 
@@ -272,13 +272,13 @@ testGitUpstream() {
     spawnGitRepo
     spawnGitUpstreamRemote
     runTest
-    local tarball=${PKG}_2.0.orig.tar.xz
+    local pristine=${PKG}_2.0.orig.tar.xz
     assertTrue 'downloaded tarfile not present' \
         "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
     assertTrue 'pristine tarball not created' \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     cleanup
 }
 
@@ -288,13 +288,13 @@ testGitUpstreamSignedTag() {
     spawnGitRepo
     spawnGitUpstreamRemote
     runTest
-    local tarball=${PKG}_2.0.orig.tar.xz
+    local pristine=${PKG}_2.0.orig.tar.xz
     assertTrue 'downloaded tarfile not present' \
         "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
     assertTrue 'pristine tarball not created' \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     cleanup
 }
 
@@ -332,85 +332,85 @@ END
 testGitHeadWithSubmodules() {
     writeDebianWatch "Git-Modules: all, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
-    local orig_xz=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
-    local upstream_xz=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
-    local version_dir=$(echo "$upstream_xz" | cut -d '.' -f -3)
+    local pristine=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
+    local upstream=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
+    local version_dir=$(echo "$upstream" | cut -d '.' -f -3)
     assertTrue "Test 1: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 1 : pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/file.c' \
         '${version_dir}/${MODULE1}/file.c' \
         '${version_dir}/${MODULE2}/file.c'"
     assertFalse "Test 1: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/extra.c' \
         '${version_dir}/${MODULE1}/extra.c' \
         '${version_dir}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE1}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     assertTrue "Test 2: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 2: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/file.c' \
         '${version_dir}/${MODULE1}/file.c'"
     assertFalse "Test 2: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/extra.c' \
         '${version_dir}/${MODULE1}/extra.c' \
         '${version_dir}/${MODULE2}/file.c' \
         '${version_dir}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE2}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     assertTrue "Test 3: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 3: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/file.c' \
         '${version_dir}/${MODULE2}/file.c'"
     assertFalse "Test 3: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/extra.c' \
         '${version_dir}/${MODULE1}/file.c' \
         '${version_dir}/${MODULE1}/extra.c' \
         '${version_dir}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
 testGitHeadWithSubmodulesIgnoreExclusions() {
     writeDebianWatch "Git-Export: all, Git-Modules: all, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
-    local orig_xz=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
-    local upstream_xz=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
-    local version_dir=$(echo "$upstream_xz" | cut -d '.' -f -3)
+    local pristine=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
+    local upstream=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
+    local version_dir=$(echo "$upstream" | cut -d '.' -f -3)
     assertTrue "Test 1: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 1: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/file.c' \
         '${version_dir}/extra.c' \
         '${version_dir}/${MODULE1}/file.c' \
@@ -418,131 +418,133 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
         '${version_dir}/${MODULE2}/file.c' \
         '${version_dir}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     assertTrue "Test 2: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 2: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/file.c' \
         '${version_dir}/extra.c' \
         '${version_dir}/${MODULE1}/file.c' \
         '${version_dir}/${MODULE1}/extra.c'"
     assertFalse "Test 2: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/${MODULE2}/file.c' \
         '${version_dir}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
     assertTrue "Test 3: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/$upstream_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 3: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$orig_xz' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/file.c' \
         '${version_dir}/extra.c' \
         '${version_dir}/${MODULE2}/file.c' \
         '${version_dir}/${MODULE2}/extra.c'"
     assertFalse "Test 3: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$orig_xz' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${version_dir}/${MODULE1}/file.c' \
         '${version_dir}/${MODULE1}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$orig_xz" "$TEMP_PKG_DIR/$upstream_xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
 testGitTagWithSubmodules() {
     writeDebianWatch "Git-Modules: all"
     local version="3.0"
-    local tarball="${PKG}_${version}.orig.tar.xz"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
     runTest
     assertTrue "Test 1: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 1: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE2}/file.c'"
     assertFalse "Test 1: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$pristine' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE1}"
     runTest
     assertTrue "Test 2: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 2: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/${MODULE1}/file.c'"
     assertFalse "Test 2: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE2}"
     runTest
     assertTrue "Test 3: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 3: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/${MODULE2}/file.c'"
     assertFalse "Test 3: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
 testGitTagWithSubmodulesIgnoreExclusions() {
     writeDebianWatch "Git-Export: all, Git-Modules: all"
     runTest
     local version="3.0"
-    local tarball="${PKG}_${version}.orig.tar.xz"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
     assertTrue "Test 1: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 1: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
@@ -550,49 +552,49 @@ testGitTagWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}"
     runTest
     assertTrue "Test 2: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 2: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c'"
     assertFalse "Test 2: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}"
     runTest
     assertTrue "Test 3: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 3: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     assertFalse "Test 3: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
 testGitUpstreamWithSubmodulesInit() {
@@ -607,82 +609,84 @@ testGitUpstreamWithSubmodules() {
     writeDebianWatch "Git-Modules: all"
     runTest
     local version="3.0"
-    local tarball="${PKG}_${version}.orig.tar.xz"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
     assertTrue "Test 1: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 1: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE2}/file.c'"
     assertFalse "Test 1: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE1}"
     runTest
     assertTrue "Test 2: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 2: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/${MODULE1}/file.c'"
     assertFalse "Test 2: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE2}"
     runTest
     assertTrue "Test 3: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 3: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/${MODULE2}/file.c'"
     assertFalse "Test 3: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
 testGitUpstreamWithSubmodulesIgnoreExclusions() {
     writeDebianWatch "Git-Export: all, Git-Modules: all"
     runTest
     local version="3.0"
-    local tarball="${PKG}_${version}.orig.tar.xz"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
     assertTrue "Test 1: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
     assertTrue "Test 1: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 1: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$pristine' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
@@ -690,7 +694,7 @@ testGitUpstreamWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     cd "$TEMP_PKG_DIR/$PKG" || exit 1
     chronic_sh git submodule deinit -- ${MODULE2}
@@ -699,23 +703,23 @@ testGitUpstreamWithSubmodulesIgnoreExclusions() {
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}"
     runTest
     assertTrue "Test 2: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 2: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c'"
     assertFalse "Test 2: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     cd "$TEMP_PKG_DIR/$PKG" || exit 1
     chronic_sh git submodule deinit -- ${MODULE1}
@@ -725,23 +729,23 @@ testGitUpstreamWithSubmodulesIgnoreExclusions() {
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}"
     runTest
     assertTrue "Test 3: tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-${version}.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 3: pristine tarball not created" \
-        "[ -f '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: pristine tarball should be a symlink" \
-        "[ -L '$TEMP_PKG_DIR/$tarball' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: tarball is incomplete" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     assertFalse "Test 3: unexpected files in tarball" \
-        "tar -tf '$TEMP_PKG_DIR/$tarball' \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c'"
     # cleanup() omitted intentionally
-    rm -f "$TEMP_PKG_DIR/$tarball" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
 testGitWithSubmodulesCleanup() {
