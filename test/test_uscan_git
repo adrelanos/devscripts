@@ -183,14 +183,14 @@ testGitHead() {
     writeDebianWatch "Git-Pretty: 0.0+git%cd.%h" "HEAD"
     spawnGitRepo
     runTest
-    local pristine=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*\.orig\.tar\.xz$/')
-    local upstream=$(find "$TEMP_PKG_DIR" | perl -ne 'print if/\/foo.*(?<!orig)\.tar\.xz$/')
+    local pristine=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
+    local upstream=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
     assertTrue 'downloaded tarfile not present' \
-        "[ -f '$upstream' ]"
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue 'pristine tarball not created' \
-        "[ -f '$pristine' ]"
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
-        "[ -L '$pristine' ]"
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     cleanup
 }
 
