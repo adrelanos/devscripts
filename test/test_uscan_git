@@ -268,12 +268,27 @@ testGitUncompressed() {
 
 testGitVersionMangle() {
     makeDebianDir
-    writeDebianWatch "Version-Mangle: s/-rc-/~rc-/"
+    writeDebianWatch "Version-Mangle: s/-rc-/~rc/"
     spawnGitRepo
     runTest "--download-version 1.0-rc-1"
-    local pristine=${PKG}_1.0\~rc-1.orig.tar.xz
+    local pristine=${PKG}_1.0\~rc1.orig.tar.xz
     assertTrue 'downloaded tarfile not present' \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-1.0-rc-1.tar.xz' ]"
+        "[ -f '$TEMP_PKG_DIR/${PKG}-1.0~rc1.tar.xz' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue 'pristine tarball should be a symlink' \
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    cleanup
+}
+
+testGitVersionMangleDeb() {
+    makeDebianDir
+    writeDebianWatch "Version-Mangle: s/-rc-/~rc/"
+    spawnGitRepo
+    runTest "--download-debversion 1.0~rc1-1"
+    local pristine=${PKG}_1.0\~rc1.orig.tar.xz
+    assertTrue 'downloaded tarfile not present' \
+        "[ -f '$TEMP_PKG_DIR/${PKG}-1.0~rc1.tar.xz' ]"
     assertTrue 'pristine tarball not created' \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \

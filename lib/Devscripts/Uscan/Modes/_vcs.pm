@@ -14,7 +14,8 @@ our $progname = basename($0);
 sub _vcs_newfile_base {
     my ($self) = @_;
     # Compression may optionally be deferred to mk-origtargz
-    my $newfile_base = "$self->{pkg}-$self->{search_result}->{newversion}.tar";
+    my $newfile_base
+      = "$self->{pkg}-$self->{search_result}->{mangled_newversion}.tar";
     if (!$self->config->{vcs_export_uncompressed}) {
         $newfile_base .= '.' . get_suffix($self->compression);
     }
@@ -97,8 +98,10 @@ sub get_refs {
             and not $self->versionmode eq 'ignore') {
 
 # extract ones which has $version in the above loop matched with $download_version
-            my @vrefs
-              = grep { $$_[1] eq $self->shared->{download_version} } @refs;
+            my @vrefs = grep {
+                     $$_[0] eq $self->shared->{download_version}
+                  or $$_[1] eq $self->shared->{download_version}
+            } @refs;
             if (@vrefs) {
                 ($mangled_newversion, $newversion, $newfile) = @{ $vrefs[0] };
             } else {
