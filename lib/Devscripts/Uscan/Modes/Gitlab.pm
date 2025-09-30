@@ -62,7 +62,7 @@ sub gitlab_search {
               and $_->{name} =~ /^$self->{parse_result}->{filepattern}$/
               and (!$self->releaseonly or $_->{release}))
           ? [
-            $_->{name},
+            join(".", $_->{name} =~ m/^$self->{parse_result}->{filepattern}$/),
 "$baseUrl/projects/$projectId/repository/archive.tar.gz?sha=$_->{name}"
           ]
           : ()
