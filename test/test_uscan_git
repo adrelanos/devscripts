@@ -364,7 +364,7 @@ testGitHeadWithSubmodules() {
     runTest
     local pristine=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
     local upstream=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
-    local version_dir=$(echo "$upstream" | cut -d '.' -f -3)
+    local version=$(echo "${upstream#*-}" | cut -d '.' -f -3)
     assertTrue "Test 1: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 1 : pristine tarball not created" \
@@ -373,14 +373,14 @@ testGitHeadWithSubmodules() {
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/file.c' \
-        '${version_dir}/${MODULE1}/file.c' \
-        '${version_dir}/${MODULE2}/file.c'"
+        '${PKG}-${version}/file.c' \
+        '${PKG}-${version}/${MODULE1}/file.c' \
+        '${PKG}-${version}/${MODULE2}/file.c'"
     assertFalse "Test 1: unexpected files in tarball" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/extra.c' \
-        '${version_dir}/${MODULE1}/extra.c' \
-        '${version_dir}/${MODULE2}/extra.c'"
+        '${PKG}-${version}/extra.c' \
+        '${PKG}-${version}/${MODULE1}/extra.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
@@ -394,14 +394,14 @@ testGitHeadWithSubmodules() {
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/file.c' \
-        '${version_dir}/${MODULE1}/file.c'"
+        '${PKG}-${version}/file.c' \
+        '${PKG}-${version}/${MODULE1}/file.c'"
     assertFalse "Test 2: unexpected files in tarball" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/extra.c' \
-        '${version_dir}/${MODULE1}/extra.c' \
-        '${version_dir}/${MODULE2}/file.c' \
-        '${version_dir}/${MODULE2}/extra.c'"
+        '${PKG}-${version}/extra.c' \
+        '${PKG}-${version}/${MODULE1}/extra.c' \
+        '${PKG}-${version}/${MODULE2}/file.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
@@ -415,14 +415,14 @@ testGitHeadWithSubmodules() {
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/file.c' \
-        '${version_dir}/${MODULE2}/file.c'"
+        '${PKG}-${version}/file.c' \
+        '${PKG}-${version}/${MODULE2}/file.c'"
     assertFalse "Test 3: unexpected files in tarball" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/extra.c' \
-        '${version_dir}/${MODULE1}/file.c' \
-        '${version_dir}/${MODULE1}/extra.c' \
-        '${version_dir}/${MODULE2}/extra.c'"
+        '${PKG}-${version}/extra.c' \
+        '${PKG}-${version}/${MODULE1}/file.c' \
+        '${PKG}-${version}/${MODULE1}/extra.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
@@ -432,7 +432,7 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
     runTest
     local pristine=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
     local upstream=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
-    local version_dir=$(echo "$upstream" | cut -d '.' -f -3)
+    local version=$(echo "${upstream#*-}" | cut -d '.' -f -3)
     assertTrue "Test 1: tarfile not present" \
         "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "Test 1: pristine tarball not created" \
@@ -441,12 +441,12 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 1: tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/file.c' \
-        '${version_dir}/extra.c' \
-        '${version_dir}/${MODULE1}/file.c' \
-        '${version_dir}/${MODULE1}/extra.c' \
-        '${version_dir}/${MODULE2}/file.c' \
-        '${version_dir}/${MODULE2}/extra.c'"
+        '${PKG}-${version}/file.c' \
+        '${PKG}-${version}/extra.c' \
+        '${PKG}-${version}/${MODULE1}/file.c' \
+        '${PKG}-${version}/${MODULE1}/extra.c' \
+        '${PKG}-${version}/${MODULE2}/file.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
@@ -460,14 +460,14 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 2: tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/file.c' \
-        '${version_dir}/extra.c' \
-        '${version_dir}/${MODULE1}/file.c' \
-        '${version_dir}/${MODULE1}/extra.c'"
+        '${PKG}-${version}/file.c' \
+        '${PKG}-${version}/extra.c' \
+        '${PKG}-${version}/${MODULE1}/file.c' \
+        '${PKG}-${version}/${MODULE1}/extra.c'"
     assertFalse "Test 2: unexpected files in tarball" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/${MODULE2}/file.c' \
-        '${version_dir}/${MODULE2}/extra.c'"
+        '${PKG}-${version}/${MODULE2}/file.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
@@ -481,14 +481,14 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "Test 3: tarball is incomplete" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/file.c' \
-        '${version_dir}/extra.c' \
-        '${version_dir}/${MODULE2}/file.c' \
-        '${version_dir}/${MODULE2}/extra.c'"
+        '${PKG}-${version}/file.c' \
+        '${PKG}-${version}/extra.c' \
+        '${PKG}-${version}/${MODULE2}/file.c' \
+        '${PKG}-${version}/${MODULE2}/extra.c'"
     assertFalse "Test 3: unexpected files in tarball" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
-        '${version_dir}/${MODULE1}/file.c' \
-        '${version_dir}/${MODULE1}/extra.c'"
+        '${PKG}-${version}/${MODULE1}/file.c' \
+        '${PKG}-${version}/${MODULE1}/extra.c'"
     # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
