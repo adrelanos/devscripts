@@ -23085,7 +23085,7 @@ msgstr "Affiche un bref message d’aide."
 #: ../scripts/grep-excuses.1:29
 #, no-wrap
 msgid "B<--autopkgtests>"
-msgstr "B<--autopkgtest>"
+msgstr "B<--autopkgtests>"
 
 #. type: Plain text
 #: ../scripts/grep-excuses.1:37
