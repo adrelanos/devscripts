@@ -40,24 +40,22 @@ MODULE2=subrepo2
 . "${0%/*}/shunit2-helper-functions.sh"
 
 cleanup() {
-    rm -rf "$TEMP_PKG_DIR"
+    rm -rf "${TEMP_PKG_DIR}" "${TEMP_SRV_DIR}"
 }
 
 trap cleanup EXIT
 
 spawnGitDaemon() {
-    [ -n "$TEMP_PKG_DIR" ] || fail "unexpected testsuite error"
+    [ -n "${TEMP_SRV_DIR}" ] || fail "unexpected testsuite error"
     if pidof -q git-daemon; then
         kill `pidof git-daemon`
     fi
 
-    local srv=${1:-srv}
-    mkdir -p "$TEMP_PKG_DIR/$srv" || exit 1
-    chronic_sh git daemon --base-path="$TEMP_PKG_DIR/$srv" \
+    chronic_sh git daemon --base-path="${TEMP_SRV_DIR}" \
         --reuseaddr --detach \
-        --pid-file="$TEMP_PKG_DIR/$srv/pid"
+        --pid-file="${TEMP_SRV_DIR}/pid"
     local t=0
-    while [ ! -s "$TEMP_PKG_DIR/$srv/pid" ]; do
+    while [ ! -s "${TEMP_SRV_DIR}/pid" ]; do
         sleep 1s
         if [ $t -gt 5 ]; then
             echo "git daemon failed to start"
@@ -68,17 +66,16 @@ spawnGitDaemon() {
 }
 
 killGitDaemon() {
-    local srv=${1:-srv}
-    if [ -n "$TEMP_PKG_DIR" ] && [ -s "$TEMP_PKG_DIR/$srv/pid" ]; then
-        local pid=$(< "$TEMP_PKG_DIR/$srv/pid")
+    if [ -n "${TEMP_SRV_DIR}" ] && [ -s "${TEMP_SRV_DIR}/pid" ]; then
+        local pid=$(< "${TEMP_SRV_DIR}/pid")
         kill -9 "$pid"
     fi
 }
 
 spawnGitRepo() {
     local repo=${1:-repo}
-    mkdir -p "$TEMP_PKG_DIR/$repo"
-    (cd "$TEMP_PKG_DIR/$repo" || exit 1
+    mkdir -p "${TEMP_SRV_DIR}/$repo"
+    (cd "$TEMP_SRV_DIR/$repo" || exit 1
     chronic_sh git init
     git config user.name "Joe Developer"
     git config user.email "none@debian.org"
@@ -98,10 +95,10 @@ END
 }
 
 spawnGitSubmodule() {
-    spawnGitRepo "srv/${1}.git"
-    touch "$TEMP_PKG_DIR/srv/${1}.git/.git/git-daemon-export-ok"
-    cd "$TEMP_PKG_DIR/repo" || exit 1
-    chronic_sh git submodule add "git://localhost/${1}.git"
+    spawnGitRepo "${1}"
+    touch "${TEMP_SRV_DIR}/${1}/.git/git-daemon-export-ok"
+    cd "${TEMP_SRV_DIR}/repo" || exit 1
+    chronic_sh git submodule add "git://localhost/${1}"
     chronic_sh git commit -a -m "Add submodule: '${1}'"
     cd - > /dev/null || exit 1
 }
@@ -109,7 +106,7 @@ spawnGitSubmodule() {
 spawnGitUpstreamRemote() {
     cd "$TEMP_PKG_DIR/$PKG" || exit 1
     chronic_sh git init
-    chronic_sh git remote add upstream "file:///$TEMP_PKG_DIR/repo"
+    chronic_sh git remote add upstream "file:///${TEMP_SRV_DIR}/repo"
     chronic_sh git fetch upstream
     cd - > /dev/null || exit 1
 }
@@ -122,7 +119,7 @@ writeDebianWatch() {
         [Matching-Pattern]="${gitref}"
         [Mode]="git"
         [Pgp-Mode]="none"
-        [Source]="file:///${TEMP_PKG_DIR}/repo"
+        [Source]="file:///${TEMP_SRV_DIR}/repo"
     )
 
     for pair in $watchargs; do
@@ -162,6 +159,14 @@ runTest() {
     local cmd_arg="${1:-}"
     ( cd "$TEMP_PKG_DIR/$PKG" || exit 1 ; $COMMAND $cmd_arg --watchfile=debian/watch )
     assertEquals "uscan: exit_code!=0 but exit_code=0" "$?" "0"
+}
+
+testGitSetup() {
+    TEMP_SRV_DIR=$(mktemp -d --tmpdir="$SHUNIT_TMPDIR" uscan_git_srv.XXXXXX)
+    if [ -z "${TEMP_SRV_DIR}" ]; then
+        echo "Failed to create TEMP_SRV_DIR" >&2
+        exit 1
+    fi
 }
 
 testGit() {
@@ -346,7 +351,7 @@ testGitWithSubmodulesInit() {
     spawnGitDaemon
     spawnGitSubmodule ${MODULE1}
     spawnGitSubmodule ${MODULE2}
-    cd "$TEMP_PKG_DIR/repo" || exit 1
+    cd "${TEMP_SRV_DIR}/repo" || exit 1
     local version="3.0"
     cat >> changelog <<END
 Version $version
