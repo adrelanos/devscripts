@@ -140,7 +140,7 @@ writeDebianWatch() {
 }
 
 makeDebianDir() {
-    TEMP_PKG_DIR=$(mktemp -d --tmpdir="$SHUNIT_TMPDIR" uscan_git.XXXXXX)
+    TEMP_PKG_DIR=$(mktemp -d --tmpdir="$SHUNIT_TMPDIR" uscan_git_${PKG}.XXXXXX)
     if [ -z "$TEMP_PKG_DIR" ]; then
         echo "Failed to create TEMP_PKG_DIR" >&2
         exit 1
