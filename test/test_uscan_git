@@ -36,6 +36,9 @@ PKG=foo
 MODULE1=subrepo1
 MODULE2=subrepo2
 
+# shellcheck source=shunit2-helper-functions.sh
+. "${0%/*}/shunit2-helper-functions.sh"
+
 cleanup() {
     rm -rf "$TEMP_PKG_DIR"
 }
@@ -111,9 +114,6 @@ spawnGitUpstreamRemote() {
     chronic_sh git fetch upstream
     cd - > /dev/null || exit 1
 }
-
-# shellcheck source=shunit2-helper-functions.sh
-. "${0%/*}/shunit2-helper-functions.sh"
 
 writeDebianWatch() {
     local watchargs=$(echo "${1:-}" | tr -d ' ' | tr ',' '\n')
