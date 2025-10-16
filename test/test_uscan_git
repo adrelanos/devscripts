@@ -73,7 +73,7 @@ killGitDaemon() {
 }
 
 spawnGitRepo() {
-    local repo=${1:-repo}
+    local repo=${1:-${PKG}}
     mkdir -p "${TEMP_SRV_DIR}/$repo"
     (cd "$TEMP_SRV_DIR/$repo" || exit 1
     chronic_sh git init
@@ -97,7 +97,7 @@ END
 spawnGitSubmodule() {
     spawnGitRepo "${1}"
     touch "${TEMP_SRV_DIR}/${1}/.git/git-daemon-export-ok"
-    cd "${TEMP_SRV_DIR}/repo" || exit 1
+    cd "${TEMP_SRV_DIR}/${PKG}" || exit 1
     chronic_sh git submodule add "git://localhost/${1}"
     chronic_sh git commit -a -m "Add submodule: '${1}'"
     cd - > /dev/null || exit 1
@@ -106,7 +106,7 @@ spawnGitSubmodule() {
 spawnGitUpstreamRemote() {
     cd "$TEMP_PKG_DIR/$PKG" || exit 1
     chronic_sh git init
-    chronic_sh git remote add upstream "file:///${TEMP_SRV_DIR}/repo"
+    chronic_sh git remote add upstream "file:///${TEMP_SRV_DIR}/${PKG}"
     chronic_sh git fetch upstream
     cd - > /dev/null || exit 1
 }
@@ -119,7 +119,7 @@ writeDebianWatch() {
         [Matching-Pattern]="${gitref}"
         [Mode]="git"
         [Pgp-Mode]="none"
-        [Source]="file:///${TEMP_SRV_DIR}/repo"
+        [Source]="file:///${TEMP_SRV_DIR}/${PKG}"
     )
 
     for pair in $watchargs; do
@@ -351,7 +351,7 @@ testGitWithSubmodulesInit() {
     spawnGitDaemon
     spawnGitSubmodule ${MODULE1}
     spawnGitSubmodule ${MODULE2}
-    cd "${TEMP_SRV_DIR}/repo" || exit 1
+    cd "${TEMP_SRV_DIR}/${PKG}" || exit 1
     local version="3.0"
     cat >> changelog <<END
 Version $version
