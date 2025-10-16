@@ -50,22 +50,21 @@ spawnGitDaemon() {
     if pidof -q git-daemon; then
         kill `pidof git-daemon`
     fi
-    (
-        local srv=${1:-srv}
-        mkdir -p "$TEMP_PKG_DIR/$srv" || exit 1
-        chronic_sh git daemon --base-path="$TEMP_PKG_DIR/$srv" \
-            --reuseaddr --detach \
-            --pid-file="$TEMP_PKG_DIR/$srv/pid"
-        local t=0
-        while [ ! -s "$TEMP_PKG_DIR/$srv/pid" ]; do
-            sleep 1s
-            if [ $t -gt 5 ]; then
-                echo "git daemon failed to start"
-                exit 1
-            fi
-            t=$((t+1))
-        done
-    )
+
+    local srv=${1:-srv}
+    mkdir -p "$TEMP_PKG_DIR/$srv" || exit 1
+    chronic_sh git daemon --base-path="$TEMP_PKG_DIR/$srv" \
+        --reuseaddr --detach \
+        --pid-file="$TEMP_PKG_DIR/$srv/pid"
+    local t=0
+    while [ ! -s "$TEMP_PKG_DIR/$srv/pid" ]; do
+        sleep 1s
+        if [ $t -gt 5 ]; then
+            echo "git daemon failed to start"
+            exit 1
+        fi
+        t=$((t+1))
+    done
 }
 
 killGitDaemon() {
