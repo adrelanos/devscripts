@@ -36,6 +36,14 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
         pathprefix = "http://" + self.headers["Host"] + "/"
         assert self.path.startswith(pathprefix)
         sanitizedpath = urllib.parse.unquote(self.path.removeprefix(pathprefix))
+        # Adopt on disk path for deb.debian.org to the layout of snapshot.debian.org
+        # as the rest of the scripts assumes that layout.
+        cache = True
+        if sanitizedpath.startswith("debian/"):
+            # do not cache dists directory as it changes over time
+            if sanitizedpath.startswith("debian/dists"):
+                cache = False
+            sanitizedpath = "archive/debian/" + sanitizedpath
 
         # check validity and extract the timestamp
         try:
@@ -76,10 +84,10 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
             self.wfile.flush()
             return
 
-        self.do_download(path)
+        self.do_download(path, cache)
 
-    # pylint: disable=too-many-branches,too-many-statements
-    def do_download(self, path):
+    # pylint: disable=too-many-branches,too-many-statements,too-many-locals
+    def do_download(self, path, cache):
         # download fresh copy
         todownload = downloaded_bytes = 0
         partial_size = None
@@ -173,13 +181,17 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
                     self.wfile.write(buf)
                 except BrokenPipeError:
                     break
-                file.write(buf)
+                if cache:
+                    file.write(buf)
                 # now that snapshot.d.o is fixed, we do not need to throttle
                 # the download speed anymore
                 # sleep(0.5)  # 128 kB/s
         self.wfile.flush()
         if todownload == downloaded_bytes and downloaded_bytes > 0:
-            tmppath.rename(path)
+            if cache:
+                tmppath.rename(path)
+            else:
+                tmppath.unlink()
 
     # pylint: disable=redefined-builtin
     def log_message(self, format, *args):
@@ -201,12 +213,14 @@ def setupcache(cache, port):
     logging.info("using cache directory: %s", cachedir)
     os.makedirs(cachedir + "/pool", exist_ok=True)
 
-    # we are not using a ThreadedHTTPServer because
+    # we are not using a ThreadingHTTPServer because
     #  - additional complexity needed if one download created a .part file
     #    then apt stops reading while we still try to read from snapshot and
     #    apt retries the same download trying to write to the same .part file
     #    opened in another threat
     #  - snapshot.d.o really doesn't like fast downloads, so we do it serially
+    #  - note that the Acquire::Queue-Mode "access" in debootsnap can be dropped
+    #    if this is changed.
     httpd = http.server.HTTPServer(
         server_address=("127.0.0.1", port),
         RequestHandlerClass=partial(Proxy, directory=cachedir),

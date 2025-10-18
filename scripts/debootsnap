@@ -42,6 +42,7 @@ from contextlib import contextmanager
 from functools import partial
 from operator import itemgetter
 
+import apt
 import requests
 from debian.deb822 import BuildInfo
 
@@ -71,10 +72,18 @@ class Source:
     suite: str
     components: list[str]
 
-    def deb_line(self, host: str = "snapshot.debian.org") -> str:
+    def deb_line(self) -> str:
+        if self.timestamp:
+            return (
+                "deb [check-valid-until=no]"
+                f" http://snapshot.debian.org/archive/{self.archive}/{self.timestamp}/"
+                f" {self.suite} {' '.join(self.components)}\n"
+            )
+
         return (
-            f"deb [check-valid-until=no] http://{host}/archive/{self.archive}"
-            f"/{self.timestamp}/ {self.suite} {' '.join(self.components)}\n"
+            "deb [signed-by=/usr/share/keyrings/debian-archive-keyring.gpg]"
+            f" http://deb.debian.org/{self.archive}"
+            f" {self.suite} {' '.join(self.components)}\n"
         )
 
 
@@ -225,6 +234,32 @@ found in the file `./chroot.tar`.
     return parser
 
 
+def query_apt_repo(pkgs, nativearch, repo, sources: list[Source]):
+    missing = []
+    found_packages = False
+
+    with tempfile.TemporaryDirectory() as tmpdirname:
+        apt.apt_pkg.config.set("Apt::Architecture", nativearch)
+        cache = apt.Cache(rootdir=tmpdirname)
+        apt_sources = pathlib.Path(f"{tmpdirname}/etc/apt/sources.list")
+        apt_sources.write_text(repo.deb_line(), encoding="utf8")
+        cache.open()  # needed for new apt sources
+        cache.update()
+        cache.open()  # needed after apt update
+
+        for name, arch, version in pkgs:
+            qual_name = f"{name}:{arch}"
+            if qual_name in cache and version in cache[qual_name].versions:
+                found_packages = True
+            else:
+                missing.append((name, arch, version))
+
+    if found_packages:
+        sources.append(repo)
+
+    return missing
+
+
 def query_metasnap(pkgsleft, archive, nativearch):
     handled_pkgs = set(pkgsleft)
     r = requests.post(
@@ -278,8 +313,7 @@ def comp_ts(ranges):
     return res
 
 
-def compute_sources(pkgs, nativearch, ignore_notfound) -> list[Source]:
-    sources = []
+def compute_sources(pkgs, nativearch, ignore_notfound, sources: list[Source]):
     pkgsleft = set(pkgs)
     for archive in [
         "debian",
@@ -324,8 +358,6 @@ def compute_sources(pkgs, nativearch, ignore_notfound) -> list[Source]:
         )
         if not ignore_notfound:
             sys.exit(1)
-
-    return sources
 
 
 def create_install_hook(tmpdirname, deb_files):
@@ -486,6 +518,8 @@ def download_packages(
         # f.write("Acquire::http::Dl-Limit \"1000\";\n")
         # f.write("Acquire::https::Dl-Limit \"1000\";\n")
         f.write('Acquire::Retries "5";\n')
+        # work around proxy.py only supports one connection at a time
+        f.write('Acquire::Queue-Mode "access";\n')
         # ignore expired signatures
         f.write('Apt::Key::gpgvcommand "/usr/libexec/mmdebstrap/gpgvnoexpkeysig";\n')
 
@@ -499,7 +533,7 @@ def download_packages(
 
     with open(tmpdirname + "/etc/apt/sources.list", "w", encoding="utf8") as f:
         for source in sources:
-            f.write(source.deb_line("snapshot.debian.org"))
+            f.write(source.deb_line())
     subprocess.check_call(["apt-get", "update", "--error-on=any"], env=apt_env)
 
     deb_files = []
@@ -587,7 +621,13 @@ def main(arguments: list[str]) -> None:
             print(f"{tool} is required but not installed", file=sys.stderr)
             sys.exit(1)
 
-    sources = compute_sources(pkgs, nativearch, args.ignore_notfound)
+    sources = []
+    pkgs_notfound = pkgs
+
+    unstable = Source("debian", None, "unstable", ["main"])
+    pkgs_notfound = query_apt_repo(pkgs_notfound, nativearch, unstable, sources)
+
+    compute_sources(pkgs_notfound, nativearch, args.ignore_notfound, sources)
 
     if args.sources_list_only:
         for source in sources:
