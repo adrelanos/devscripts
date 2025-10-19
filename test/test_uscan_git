@@ -85,10 +85,7 @@ spawnGitRepo() {
     chronic_sh git commit -a -m 'Init'
     for version in 1.0-rc-1 1.0 2.0; do
         echo "# Version $version" >> file.c
-        cat >> changelog <<END
-Version $version
-
-END
+        echo -e "Version $version\n" >> changelog
         chronic_sh git commit -a -m "Releasing $version"
         chronic_sh git tag -s -u 72543FAF -m "Version $version" "v$version"
     done)
@@ -443,10 +440,7 @@ testGitWithSubmodulesInit() {
     spawnGitSubmodule ${MODULE2}
     cd "${TEMP_SRV_DIR}/${PKG}" || exit 1
     local version="3.0"
-    cat >> changelog <<END
-Version $version
-
-END
+    echo -e "Version $version\n" >> changelog
     chronic_sh git commit -a -m "Releasing $version"
     chronic_sh git tag -s -u 72543FAF -m "Version $version" "v$version"
     cd - > /dev/null || exit 1
