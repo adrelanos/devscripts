@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-09-15 19:04+0200\n"
+"POT-Creation-Date: 2025-10-19 14:37+0000\n"
 "PO-Revision-Date: 2025-07-25 15:40+0200\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -36,7 +36,7 @@ msgstr "ANNOTATE-OUTPUT"
 #: ../scripts/mergechanges.1:1 ../scripts/nmudiff.1:1
 #: ../scripts/plotchangelog.1:1 ../scripts/pts-subscribe.1:1
 #: ../scripts/rc-alert.1:1 ../doc/suspicious-source.1:15 ../scripts/uupdate.1:1
-#: ../doc/what-patch.1:1 ../scripts/whodepends.1:1 ../scripts/who-uploads.1:1
+#: ../scripts/whodepends.1:1 ../scripts/who-uploads.1:1
 #: ../scripts/wnpp-alert.1:1 ../scripts/wnpp-check.1:1
 #: ../doc/wrap-and-sort.1:15 ../doc/devscripts.conf.5:1
 #, no-wrap
@@ -58,7 +58,7 @@ msgstr "Debian-Hilfswerkzeuge"
 #: ../scripts/mergechanges.1:1 ../scripts/nmudiff.1:1
 #: ../scripts/plotchangelog.1:1 ../scripts/pts-subscribe.1:1
 #: ../scripts/rc-alert.1:1 ../doc/suspicious-source.1:15 ../scripts/uupdate.1:1
-#: ../doc/what-patch.1:1 ../scripts/whodepends.1:1 ../scripts/who-uploads.1:1
+#: ../scripts/whodepends.1:1 ../scripts/who-uploads.1:1
 #: ../scripts/wnpp-alert.1:1 ../scripts/wnpp-check.1:1
 #: ../doc/wrap-and-sort.1:15 ../doc/devscripts.conf.5:1
 #, no-wrap
@@ -92,11 +92,10 @@ msgstr "DEBIAN"
 #: ../scripts/rc-alert.1:2 ../scripts/rmadison.pl:261 ../scripts/sadt.pod:17
 #: ../scripts/salsa.pl:3 ../doc/suspicious-source.1:17 ../scripts/svnpath.pl:3
 #: ../scripts/tagpending.pl:80 ../scripts/transition-check.pl:23
-#: ../scripts/uscan.pl:34 ../scripts/uupdate.1:2 ../doc/what-patch.1:2
-#: ../scripts/whodepends.1:2 ../scripts/who-uploads.1:2
-#: ../scripts/who-permits-upload.pl:48 ../scripts/wnpp-alert.1:2
-#: ../scripts/wnpp-check.1:2 ../doc/wrap-and-sort.1:16
-#: ../doc/devscripts.conf.5:2
+#: ../scripts/uscan.pl:34 ../scripts/uupdate.1:2 ../scripts/whodepends.1:2
+#: ../scripts/who-uploads.1:2 ../scripts/who-permits-upload.pl:48
+#: ../scripts/wnpp-alert.1:2 ../scripts/wnpp-check.1:2
+#: ../doc/wrap-and-sort.1:16 ../doc/devscripts.conf.5:2
 #, no-wrap
 msgid "NAME"
 msgstr "BEZEICHNUNG"
@@ -131,10 +130,10 @@ msgstr "annotate-output - versieht Programmausgaben mit Zeit und Datenstrom"
 #: ../scripts/rmadison.pl:265 ../scripts/sadt.pod:21 ../scripts/salsa.pl:7
 #: ../doc/suspicious-source.1:21 ../scripts/svnpath.pl:7
 #: ../scripts/tagpending.pl:84 ../scripts/transition-check.pl:27
-#: ../scripts/uscan.pl:38 ../scripts/uupdate.1:4 ../doc/what-patch.1:5
-#: ../scripts/whodepends.1:4 ../scripts/who-uploads.1:4
-#: ../scripts/who-permits-upload.pl:52 ../scripts/wnpp-alert.1:4
-#: ../scripts/wnpp-check.1:4 ../doc/wrap-and-sort.1:18
+#: ../scripts/uscan.pl:38 ../scripts/uupdate.1:4 ../scripts/whodepends.1:4
+#: ../scripts/who-uploads.1:4 ../scripts/who-permits-upload.pl:52
+#: ../scripts/wnpp-alert.1:4 ../scripts/wnpp-check.1:4
+#: ../doc/wrap-and-sort.1:18
 #, no-wrap
 msgid "SYNOPSIS"
 msgstr "ÜBERSICHT"
@@ -173,10 +172,10 @@ msgstr "B<annotate-output> [I<Optionen> …] I<Programm> [I<Argumente> …]"
 #: ../scripts/salsa.pl:31 ../doc/suspicious-source.1:24
 #: ../scripts/svnpath.pl:17 ../scripts/tagpending.pl:88
 #: ../scripts/transition-check.pl:33 ../scripts/uscan.pl:42
-#: ../scripts/uupdate.1:10 ../doc/what-patch.1:8 ../scripts/whodepends.1:6
-#: ../scripts/who-uploads.1:6 ../scripts/who-permits-upload.pl:56
-#: ../scripts/wnpp-alert.1:8 ../scripts/wnpp-check.1:8
-#: ../doc/wrap-and-sort.1:22 ../doc/devscripts.conf.5:4
+#: ../scripts/uupdate.1:10 ../scripts/whodepends.1:6 ../scripts/who-uploads.1:6
+#: ../scripts/who-permits-upload.pl:56 ../scripts/wnpp-alert.1:8
+#: ../scripts/wnpp-check.1:8 ../doc/wrap-and-sort.1:22
+#: ../doc/devscripts.conf.5:4
 #, no-wrap
 msgid "DESCRIPTION"
 msgstr "BESCHREIBUNG"
@@ -228,7 +227,7 @@ msgstr ""
 #: ../scripts/rc-alert.1:17 ../scripts/rmadison.pl:282 ../scripts/sadt.pod:42
 #: ../scripts/salsa.pl:453 ../doc/suspicious-source.1:34
 #: ../scripts/tagpending.pl:94 ../scripts/transition-check.pl:42
-#: ../scripts/uupdate.1:54 ../doc/what-patch.1:15 ../scripts/whodepends.1:10
+#: ../scripts/uupdate.1:54 ../scripts/whodepends.1:10
 #: ../scripts/who-uploads.1:15 ../scripts/who-permits-upload.pl:62
 #: ../scripts/wnpp-alert.1:17 ../scripts/wnpp-check.1:16
 #: ../doc/wrap-and-sort.1:35
@@ -301,7 +300,7 @@ msgstr ""
 #: ../scripts/dep-14-convert-git-branch-names.1:42 ../scripts/dget.pl:690
 #: ../scripts/dpkg-depcheck.1:96 ../scripts/getbuildlog.1:25
 #: ../scripts/mk-build-deps.pl:111 ../scripts/rmadison.pl:306
-#: ../scripts/sadt.pod:64 ../doc/suspicious-source.1:35 ../doc/what-patch.1:17
+#: ../scripts/sadt.pod:64 ../doc/suspicious-source.1:35
 #: ../doc/wrap-and-sort.1:36
 #, no-wrap
 msgid "B<-h>, B<--help>"
@@ -537,9 +536,9 @@ msgstr ""
 #: ../scripts/pts-subscribe.1:51 ../scripts/rc-alert.1:121
 #: ../scripts/rmadison.pl:406 ../scripts/sadt.pod:74 ../scripts/salsa.pl:1115
 #: ../scripts/tagpending.pl:149 ../scripts/uscan.pl:829
-#: ../scripts/uupdate.1:189 ../doc/what-patch.1:35
-#: ../scripts/who-permits-upload.pl:167 ../scripts/wnpp-alert.1:29
-#: ../scripts/wnpp-check.1:26 ../doc/devscripts.conf.5:54
+#: ../scripts/uupdate.1:189 ../scripts/who-permits-upload.pl:167
+#: ../scripts/wnpp-alert.1:29 ../scripts/wnpp-check.1:26
+#: ../doc/devscripts.conf.5:54
 #, no-wrap
 msgid "SEE ALSO"
 msgstr "SIEHE AUCH"
@@ -589,7 +588,7 @@ msgstr ""
 #: ../scripts/plotchangelog.1:126 ../scripts/pts-subscribe.1:56
 #: ../scripts/rc-alert.1:125 ../scripts/rmadison.pl:410
 #: ../scripts/salsa.pl:1119 ../scripts/svnpath.pl:96
-#: ../scripts/transition-check.pl:81 ../scripts/uscan.pl:833
+#: ../scripts/transition-check.pl:81 ../scripts/uscan.pl:834
 #: ../scripts/uupdate.1:196 ../scripts/whodepends.1:19
 #: ../scripts/who-uploads.1:73 ../scripts/who-permits-upload.pl:162
 #: ../scripts/wnpp-alert.1:31 ../scripts/wnpp-check.1:36
@@ -6347,7 +6346,7 @@ msgstr ""
 #: ../scripts/deb2apptainer.1:133 ../scripts/deb2apptainer.1:140
 #: ../scripts/deb2docker.1:103 ../scripts/deb2docker.1:110
 #: ../scripts/debdiff-apply.1:105 ../scripts/debsnap.1:143
-#: ../doc/edit-patch.1:37 ../doc/suspicious-source.1:51 ../doc/what-patch.1:27
+#: ../doc/edit-patch.1:37 ../doc/suspicious-source.1:51
 #: ../doc/wrap-and-sort.1:92
 #, no-wrap
 msgid "AUTHORS"
@@ -6631,6 +6630,19 @@ msgstr "prüft den Verzeichnisnamen immer."
 #. type: Plain text
 #: ../scripts/debc.1:64 ../scripts/debclean.1:63 ../scripts/debi.1:64
 #: ../scripts/debrelease.1:56
+#, fuzzy
+#| msgid ""
+#| "The directory name is checked by testing whether the current directory "
+#| "name (as determined by B<pwd>(1)) matches the regex given by the "
+#| "configuration file option B<DEVSCRIPTS_CHECK_DIRNAME_REGEX> or by the "
+#| "command line option B<--check-dirname-regex> I<regex>.  Here I<regex> is "
+#| "a Perl regex (see B<perlre>(3perl)), which will be anchored at the "
+#| "beginning and the end.  If I<regex> contains a '/', then it must match "
+#| "the full directory path.  If not, then it must match the full directory "
+#| "name.  If I<regex> contains the string \\'PACKAGE', this will be replaced "
+#| "by the source package name, as determined from the changelog.  The "
+#| "default value for the regex is: \\'PACKAGE(-.+)?', thus matching "
+#| "directory names such as PACKAGE and PACKAGE-version."
 msgid ""
 "The directory name is checked by testing whether the current directory name "
 "(as determined by B<pwd>(1)) matches the regex given by the configuration "
@@ -6639,9 +6651,9 @@ msgid ""
 "B<perlre>(3perl)), which will be anchored at the beginning and the end.  If "
 "I<regex> contains a '/', then it must match the full directory path.  If "
 "not, then it must match the full directory name.  If I<regex> contains the "
-"string \\'PACKAGE', this will be replaced by the source package name, as "
-"determined from the changelog.  The default value for the regex is: "
-"\\'PACKAGE(-.+)?', thus matching directory names such as PACKAGE and PACKAGE-"
+"string \\(aqPACKAGE', this will be replaced by the source package name, as "
+"determined from the changelog.  The default value for the regex is: \\"
+"(aqPACKAGE(-.+)?', thus matching directory names such as PACKAGE and PACKAGE-"
 "version."
 msgstr ""
 "Der Verzeichnisname wird geprüft, indem getestet wird, ob der aktuelle "
@@ -7132,6 +7144,19 @@ msgstr ""
 
 #. type: Plain text
 #: ../scripts/debchange.1:145
+#, fuzzy
+#| msgid ""
+#| "The directory name is checked by testing whether the current directory "
+#| "name (as determined by B<pwd>(1)) matches the regex given by the "
+#| "configuration file option B<DEVSCRIPTS_CHECK_DIRNAME_REGEX> or by the "
+#| "command line option B<--check-dirname-regex> I<regex>.  Here I<regex> is "
+#| "a Perl regex (see B<perlre>(3perl)), which will be anchored at the "
+#| "beginning and the end.  If I<regex> contains a 'B</>', then it must match "
+#| "the full directory path.  If not, then it must match the full directory "
+#| "name.  If I<regex> contains the string \\'B<PACKAGE>', this will be "
+#| "replaced by the source package name, as determined from the changelog.  "
+#| "The default value for the regex is: \\'B<PACKAGE(-.+)?>', thus matching "
+#| "directory names such as B<PACKAGE> and B<PACKAGE->I<version>."
 msgid ""
 "The directory name is checked by testing whether the current directory name "
 "(as determined by B<pwd>(1)) matches the regex given by the configuration "
@@ -7140,9 +7165,9 @@ msgid ""
 "B<perlre>(3perl)), which will be anchored at the beginning and the end.  If "
 "I<regex> contains a 'B</>', then it must match the full directory path.  If "
 "not, then it must match the full directory name.  If I<regex> contains the "
-"string \\'B<PACKAGE>', this will be replaced by the source package name, as "
-"determined from the changelog.  The default value for the regex is: "
-"\\'B<PACKAGE(-.+)?>', thus matching directory names such as B<PACKAGE> and "
+"string \\(aqB<PACKAGE>', this will be replaced by the source package name, "
+"as determined from the changelog.  The default value for the regex is: \\"
+"(aqB<PACKAGE(-.+)?>', thus matching directory names such as B<PACKAGE> and "
 "B<PACKAGE->I<version>."
 msgstr ""
 "Der Verzeichnisname wird geprüft, indem getestet wird, ob der aktuelle "
@@ -10405,7 +10430,7 @@ msgstr ""
 "E<lt>infinity0@debian.orgE<gt> geschrieben."
 
 #. type: Plain text
-#: ../scripts/debdiff-apply.1:110 ../doc/what-patch.1:34
+#: ../scripts/debdiff-apply.1:110
 msgid ""
 "Both are released under the GNU General Public License, version 3 or later."
 msgstr ""
@@ -10643,7 +10668,7 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:5
-msgid "debian/watch version 5 - Format specification for debian/watch."
+msgid "debian/watch - Format specification for version 5"
 msgstr ""
 
 #. type: textblock
@@ -10653,8 +10678,7 @@ msgstr ""
 #| "The current version 4 format of F<debian/watch> can be summarized as "
 #| "follows:"
 msgid ""
-"This document describe current version format of F<debian/watch> I<(version "
-"5)>."
+"This document describes the version format of F<debian/watch> I<(version 5)>."
 msgstr ""
 "Das derzeitig Format der Version 4 von F<debian/watch> kann wie folgt "
 "zusammengefasst werden"
@@ -10679,18 +10703,18 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/debian-watch.pod:17
-msgid "* File is written using rfc822-style, like other debian files."
+msgid "* File is written using rfc822-style, like other Debian files."
 msgstr ""
 
 #. type: =item
 #: ../scripts/debian-watch.pod:19
-msgid "* Key names are case-insensitive"
+msgid "* Key names are case-insensitive."
 msgstr ""
 
 #. type: =item
 #: ../scripts/debian-watch.pod:21
 msgid ""
-"* Key names hyphens are ignored. Then B<Matching-Pattern> is equivalent to "
+"* Hyphens in key names are ignored. B<Matching-Pattern> is equivalent to "
 "B<Matchingpattern>"
 msgstr ""
 
@@ -10842,8 +10866,8 @@ msgstr ""
 #. type: textblock
 #: ../scripts/debian-watch.pod:88
 msgid ""
-"This is subsituted with the component name of the component name that uscan "
-"is currently handling. Value is empty if used in main paragraph."
+"This is substituted with the component name that uscan is currently "
+"handling.  Value is empty if used in main paragraph."
 msgstr ""
 
 #. type: =item
@@ -10900,7 +10924,7 @@ msgstr ""
 #. type: textblock
 #: ../scripts/debian-watch.pod:103
 msgid ""
-"This permits to accept \"semantic versions\" I<(ie \"C<((MAJOR.MINOR.PATCH)(-"
+"This captures \"semantic versions\" I<(i.e. \"C<((MAJOR.MINOR.PATCH)(-"
 "PRERELEASE)?(+BUILD)?)>\")>.  For example:"
 msgstr ""
 
@@ -14126,9 +14150,9 @@ msgid "Here, B<%> is used as the separator instead of the standard B</>."
 msgstr "B<%> wird hier als Trenner anstelle des vorgegebenen B</> benutzt."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1222 ../scripts/debian-watch-4.pod:1121
-msgid "github.com"
-msgstr "github.com"
+#: ../scripts/debian-watch.pod:1222
+msgid "GitHub"
+msgstr ""
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:1224 ../scripts/debian-watch-4.pod:1123
@@ -14142,7 +14166,7 @@ msgstr ""
 #: ../scripts/debian-watch.pod:1230
 #, no-wrap
 msgid ""
-"  Template: Github\n"
+"  Template: GitHub\n"
 "  Owner: <user>\n"
 "  Project: <project>\n"
 "\n"
@@ -14473,10 +14497,15 @@ msgid "code.google.com"
 msgstr "code.google.com"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1355 ../scripts/debian-watch-4.pod:1235
+#: ../scripts/debian-watch.pod:1355
+#, fuzzy
+#| msgid ""
+#| "Sites which used to be hosted on the Google Code service should have "
+#| "migrated to elsewhere (github?).  Please look for the newer upstream site "
+#| "if available."
 msgid ""
 "Sites which used to be hosted on the Google Code service should have "
-"migrated to elsewhere (github?).  Please look for the newer upstream site if "
+"migrated to elsewhere (GitHub?).  Please look for the newer upstream site if "
 "available."
 msgstr ""
 "Sites, die vom Google-Code-Dienst beherbergt wurden, sollten zu einer "
@@ -15000,13 +15029,13 @@ msgstr ""
 
 #. type: =head2
 #: ../scripts/debian-watch.pod:1558
-msgid "Gitlab"
+msgid "GitLab"
 msgstr ""
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:1560
 msgid ""
-"Gitlab uses a specific way to expose archive corresponding to tags. Uscan "
+"GitLab uses a specific way to expose archive corresponding to tags. Uscan "
 "embeds a B<Mode: gitlab> to be able to download such archives. Examples:"
 msgstr ""
 
@@ -15022,7 +15051,7 @@ msgstr "B<date>"
 #, fuzzy, no-wrap
 #| msgid "GitLab API. Default: L<https://salsa.debian.org/api/v4>."
 msgid ""
-"  Template: Gitlab\n"
+"  Template: GitLab\n"
 "  Dist: https://salsa.debian.org/debian/devscripts\n"
 "\n"
 msgstr "GitLab-API. Standardwert: L<https://salsa.debian.org/api/v4>."
@@ -15055,7 +15084,7 @@ msgstr "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:1591 ../scripts/debian-watch-4.pod:1415
-#: ../scripts/uscan.pl:835
+#: ../scripts/uscan.pl:836
 msgid ""
 "The original version of uscan was written by Christoph Lameter "
 "<clameter@debian.org>. Significant improvements, changes and bugfixes were "
@@ -15072,7 +15101,7 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/debian-watch-4.pod:5
-msgid "debian/watch version 4 - Format specification for old format, version 4"
+msgid "debian/watch - Format specification for version 4"
 msgstr ""
 
 #. type: textblock
@@ -15081,7 +15110,7 @@ msgstr ""
 #| msgid ""
 #| "The current version 4 format of F<debian/watch> can be summarized as "
 #| "follows:"
-msgid "This document describe old version 4 format of F<debian/watch>."
+msgid "This document describes the version 4 format of F<debian/watch>."
 msgstr ""
 "Das derzeitig Format der Version 4 von F<debian/watch> kann wie folgt "
 "zusammengefasst werden"
@@ -16924,6 +16953,11 @@ msgstr ""
 "\t(?:.*)audacity-minsrc-([\\d\\.]+)\\.tar\\.xz/download debian uupdate\n"
 "\n"
 
+#. type: =head2
+#: ../scripts/debian-watch-4.pod:1121
+msgid "github.com"
+msgstr "github.com"
+
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1127
 #, fuzzy, no-wrap
@@ -17192,6 +17226,17 @@ msgstr ""
 "      https://pypi.python.org/packages/.*/.*/.*/\\\n"
 "      cfn-sphere-([\\d\\.]+).tar.gz#.* debian uupdate\n"
 "\n"
+
+#. type: textblock
+#: ../scripts/debian-watch-4.pod:1235
+msgid ""
+"Sites which used to be hosted on the Google Code service should have "
+"migrated to elsewhere (github?).  Please look for the newer upstream site if "
+"available."
+msgstr ""
+"Sites, die vom Google-Code-Dienst beherbergt wurden, sollten zu einer "
+"anderen Stelle (Github?) migriert worden sein. Bitte halten Sie Ausschau "
+"nach einer neueren Site der Ursprungsautoren, falls verfügbar."
 
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1242
@@ -19693,6 +19738,19 @@ msgstr ""
 
 #. type: Plain text
 #: ../scripts/debuild.1:88
+#, fuzzy
+#| msgid ""
+#| "The directory name is checked by testing whether the current directory "
+#| "name (as determined by B<pwd>(1)) matches the regex given by the "
+#| "configuration file option B<DEVSCRIPTS_CHECK_DIRNAME_REGEX> or by the "
+#| "command line option B<--check-dirname-regex> I<regex>.  Here I<regex> is "
+#| "a Perl regex (see B<perlre>(3perl)), which will be anchored at the "
+#| "beginning and the end.  If I<regex> contains a '/', then it must match "
+#| "the full directory path.  If not, then it must match the full directory "
+#| "name.  If I<regex> contains the string \\'PACKAGE', this will be replaced "
+#| "by the source package name, as determined from the I<changelog>.  The "
+#| "default value for the regex is: \\'PACKAGE(-.+)?', thus matching "
+#| "directory names such as PACKAGE and PACKAGE-version."
 msgid ""
 "The directory name is checked by testing whether the current directory name "
 "(as determined by B<pwd>(1)) matches the regex given by the configuration "
@@ -19701,9 +19759,9 @@ msgid ""
 "B<perlre>(3perl)), which will be anchored at the beginning and the end.  If "
 "I<regex> contains a '/', then it must match the full directory path.  If "
 "not, then it must match the full directory name.  If I<regex> contains the "
-"string \\'PACKAGE', this will be replaced by the source package name, as "
-"determined from the I<changelog>.  The default value for the regex is: "
-"\\'PACKAGE(-.+)?', thus matching directory names such as PACKAGE and PACKAGE-"
+"string \\(aqPACKAGE', this will be replaced by the source package name, as "
+"determined from the I<changelog>.  The default value for the regex is: \\"
+"(aqPACKAGE(-.+)?', thus matching directory names such as PACKAGE and PACKAGE-"
 "version."
 msgstr ""
 "Der Verzeichnisname wird geprüft, indem getestet wird, ob der aktuelle "
@@ -22114,36 +22172,22 @@ msgstr ""
 #. type: IP
 #: ../doc/devscripts.7:165
 #, no-wrap
-msgid "I<what-patch>(1)"
-msgstr "I<what-patch>(1)"
-
-#. type: Plain text
-#: ../doc/devscripts.7:167
-msgid ""
-"determine what patch system, if any, a source package is using. [patchutils]"
-msgstr ""
-"bestimmt, welches Patch-System ein Quellpaket verwendet, falls es dies tut. "
-"[patchutils]"
-
-#. type: IP
-#: ../doc/devscripts.7:167
-#, no-wrap
 msgid "I<whodepends>(1)"
 msgstr "I<whodepends>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:169
+#: ../doc/devscripts.7:167
 msgid "check which maintainers' packages depend on a package."
 msgstr "prüft die Pakete welches Betreuers von einem Paket abhängen."
 
 #. type: IP
-#: ../doc/devscripts.7:169
+#: ../doc/devscripts.7:167
 #, no-wrap
 msgid "I<who-permits-upload>(1)"
 msgstr "I<who-permits-upload>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:171
+#: ../doc/devscripts.7:169
 #, fuzzy
 #| msgid ""
 #| "Retrieve information about Debian Maintainer access control lists. [gnupg "
@@ -22156,13 +22200,13 @@ msgstr ""
 "libencode-locale-perl, libwww-perl, debian-keyring]"
 
 #. type: IP
-#: ../doc/devscripts.7:171
+#: ../doc/devscripts.7:169
 #, no-wrap
 msgid "I<who-uploads>(1)"
 msgstr "I<who-uploads>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:173
+#: ../doc/devscripts.7:171
 #, fuzzy
 #| msgid ""
 #| "determine the most recent uploaders of a package to the Debian archive. "
@@ -22175,13 +22219,13 @@ msgstr ""
 "haben. [gnupg | gnupg2, debian-keyring, debian-maintainers, wget]"
 
 #. type: IP
-#: ../doc/devscripts.7:173
+#: ../doc/devscripts.7:171
 #, no-wrap
 msgid "I<wnpp-alert>(1)"
 msgstr "I<wnpp-alert>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:175
+#: ../doc/devscripts.7:173
 msgid ""
 "list installed packages which are orphaned or up for adoption. [wget | curl]"
 msgstr ""
@@ -22189,13 +22233,13 @@ msgstr ""
 "sind. [wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.7:175
+#: ../doc/devscripts.7:173
 #, no-wrap
 msgid "I<wnpp-check>(1)"
 msgstr "I<wnpp-check>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:177
+#: ../doc/devscripts.7:175
 msgid ""
 "check whether there is an open request for packaging or intention to package "
 "bug for a package. [wget | curl]"
@@ -22204,13 +22248,13 @@ msgstr ""
 "über die Absicht zum Packen für ein Paket gibt. [wget | curl]"
 
 #. type: IP
-#: ../doc/devscripts.7:177
+#: ../doc/devscripts.7:175
 #, no-wrap
 msgid "I<wrap-and-sort>(1)"
 msgstr "I<wrap-and-sort>(1)"
 
 #. type: Plain text
-#: ../doc/devscripts.7:178
+#: ../doc/devscripts.7:176
 msgid "wrap long lines and sort items in packaging files. [python3-debian]"
 msgstr ""
 "bricht lange Zeilen um und sortiert Elemente in Paketierungsdateien. "
@@ -32982,7 +33026,11 @@ msgstr ""
 
 #. type: textblock
 #: ../scripts/uscan.pl:831
-msgid "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
+#, fuzzy
+#| msgid "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
+msgid ""
+"dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5), debian-"
+"watch(5), debian-watch-4(5)"
 msgstr "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
 
 #. type: TH
@@ -33477,91 +33525,6 @@ msgstr ""
 "Die Originalversion von B<uupdate> wurde von Christoph Lameter "
 "E<lt>clameter@debian.orgE<gt> geschrieben. Mehrere Änderungen und "
 "Verbesserungen stammen von Julian Gilbey E<lt>jdg@debian.orgE<gt>."
-
-#. type: TH
-#: ../doc/what-patch.1:1
-#, no-wrap
-msgid "WHAT-PATCH"
-msgstr "WHAT-PATCH"
-
-#. type: Plain text
-#: ../doc/what-patch.1:4
-msgid "what-patch - detect which patch system a Debian package uses"
-msgstr "what-patch - ermittelt, welches Patch-System ein Debian-Paket nutzt"
-
-#. type: Plain text
-#: ../doc/what-patch.1:7
-msgid "B<what-patch> [I<options>]"
-msgstr "B<what-patch> [I<Optionen>]"
-
-#. type: Plain text
-#: ../doc/what-patch.1:11
-msgid ""
-"B<what-patch> examines the I<debian/rules> file to determine which patch "
-"system the Debian package is using."
-msgstr ""
-"B<what-patch> untersucht die Datei I<debian/rules>, um zu bestimmen, welches "
-"Patch-System ein Debian-Paket verwendet."
-
-#. type: Plain text
-#: ../doc/what-patch.1:14
-msgid ""
-"B<what-patch> should be run from the root directory of the Debian source "
-"package."
-msgstr ""
-"B<what-patch> sollte aus dem Wurzelverzeichnis des Debian-Quellpakets "
-"ausgeführt werden."
-
-#. type: Plain text
-#: ../doc/what-patch.1:17
-msgid "Listed below are the command line options for B<what-patch>:"
-msgstr ""
-"Nachfolgend sind die Befehlszeilenoptionen für B<what-patch> aufgeführt:"
-
-#. type: Plain text
-#: ../doc/what-patch.1:20
-msgid "Display a help message and exit."
-msgstr "zeigt eine Hilfenachricht und beendet sich."
-
-#. type: TP
-#: ../doc/what-patch.1:20
-#, no-wrap
-msgid "B<-v>"
-msgstr "B<-v>"
-
-#. type: Plain text
-#: ../doc/what-patch.1:26
-msgid ""
-"Enable verbose mode.  This will include the listing of any files modified "
-"outside or the I<debian/> directory and report any additional details about "
-"the patch system if available."
-msgstr ""
-"aktiviert den Modus mit detailreicher Ausgabe. Dies wird die Auflistung "
-"aller außerhalb des I<debian/>-Verzeichnisses geänderter Dateien umfassen "
-"und alle zusätzlichen Einzelheiten über das Patch-System melden, falls "
-"verfügbar."
-
-#. type: Plain text
-#: ../doc/what-patch.1:32
-msgid ""
-"B<what-patch> was written by Kees Cook E<lt>kees@ubuntu.comE<gt>, Siegfried-"
-"A. Gevatter E<lt>rainct@ubuntu.comE<gt>, and Daniel Hahler "
-"E<lt>ubuntu@thequod.deE<gt>, among others.  This manual page was written by "
-"Jonathan Patrick Davies E<lt>jpds@ubuntu.comE<gt>."
-msgstr ""
-"B<what-patch> wurde unter anderem von Kees Cook E<lt>kees@ubuntu.comE<gt>, "
-"Siegfried-A. Gevatter E<lt>rainct@ubuntu.comE<gt> und Daniel Hahler "
-"E<lt>ubuntu@thequod.deE<gt> geschrieben. Diese Handbuchseite wurde von "
-"Jonathan Patrick Davies E<lt>jpds@ubuntu.comE<gt> verfasst."
-
-#. type: Plain text
-#: ../doc/what-patch.1:37
-msgid ""
-"The Ubuntu MOTU team has some documentation about patch systems at the "
-"Ubuntu wiki: I<https://wiki.ubuntu.com/PackagingGuide/PatchSystems>"
-msgstr ""
-"Das Ubuntu-MOTU-Team hat einige Dokumentation über Patch-System im Ubuntu-"
-"Wiki: I<https://wiki.ubuntu.com/PackagingGuide/PatchSystems>"
 
 #. type: TH
 #: ../scripts/whodepends.1:1
@@ -34623,6 +34586,81 @@ msgid ""
 msgstr ""
 "Diese Handbuchseite wurde für das Paket B<devscripts> durch den "
 "Paketbetreuer Julian Gilbey E<lt>jdg@debian.orgE<gt> geschrieben."
+
+#, no-wrap
+#~ msgid "I<what-patch>(1)"
+#~ msgstr "I<what-patch>(1)"
+
+#~ msgid ""
+#~ "determine what patch system, if any, a source package is using. "
+#~ "[patchutils]"
+#~ msgstr ""
+#~ "bestimmt, welches Patch-System ein Quellpaket verwendet, falls es dies "
+#~ "tut. [patchutils]"
+
+#, no-wrap
+#~ msgid "WHAT-PATCH"
+#~ msgstr "WHAT-PATCH"
+
+#~ msgid "what-patch - detect which patch system a Debian package uses"
+#~ msgstr "what-patch - ermittelt, welches Patch-System ein Debian-Paket nutzt"
+
+#~ msgid "B<what-patch> [I<options>]"
+#~ msgstr "B<what-patch> [I<Optionen>]"
+
+#~ msgid ""
+#~ "B<what-patch> examines the I<debian/rules> file to determine which patch "
+#~ "system the Debian package is using."
+#~ msgstr ""
+#~ "B<what-patch> untersucht die Datei I<debian/rules>, um zu bestimmen, "
+#~ "welches Patch-System ein Debian-Paket verwendet."
+
+#~ msgid ""
+#~ "B<what-patch> should be run from the root directory of the Debian source "
+#~ "package."
+#~ msgstr ""
+#~ "B<what-patch> sollte aus dem Wurzelverzeichnis des Debian-Quellpakets "
+#~ "ausgeführt werden."
+
+#~ msgid "Listed below are the command line options for B<what-patch>:"
+#~ msgstr ""
+#~ "Nachfolgend sind die Befehlszeilenoptionen für B<what-patch> aufgeführt:"
+
+#~ msgid "Display a help message and exit."
+#~ msgstr "zeigt eine Hilfenachricht und beendet sich."
+
+#, no-wrap
+#~ msgid "B<-v>"
+#~ msgstr "B<-v>"
+
+#~ msgid ""
+#~ "Enable verbose mode.  This will include the listing of any files modified "
+#~ "outside or the I<debian/> directory and report any additional details "
+#~ "about the patch system if available."
+#~ msgstr ""
+#~ "aktiviert den Modus mit detailreicher Ausgabe. Dies wird die Auflistung "
+#~ "aller außerhalb des I<debian/>-Verzeichnisses geänderter Dateien umfassen "
+#~ "und alle zusätzlichen Einzelheiten über das Patch-System melden, falls "
+#~ "verfügbar."
+
+#~ msgid ""
+#~ "B<what-patch> was written by Kees Cook E<lt>kees@ubuntu.comE<gt>, "
+#~ "Siegfried-A. Gevatter E<lt>rainct@ubuntu.comE<gt>, and Daniel Hahler "
+#~ "E<lt>ubuntu@thequod.deE<gt>, among others.  This manual page was written "
+#~ "by Jonathan Patrick Davies E<lt>jpds@ubuntu.comE<gt>."
+#~ msgstr ""
+#~ "B<what-patch> wurde unter anderem von Kees Cook "
+#~ "E<lt>kees@ubuntu.comE<gt>, Siegfried-A. Gevatter "
+#~ "E<lt>rainct@ubuntu.comE<gt> und Daniel Hahler E<lt>ubuntu@thequod.deE<gt> "
+#~ "geschrieben. Diese Handbuchseite wurde von Jonathan Patrick Davies "
+#~ "E<lt>jpds@ubuntu.comE<gt> verfasst."
+
+#~ msgid ""
+#~ "The Ubuntu MOTU team has some documentation about patch systems at the "
+#~ "Ubuntu wiki: I<https://wiki.ubuntu.com/PackagingGuide/PatchSystems>"
+#~ msgstr ""
+#~ "Das Ubuntu-MOTU-Team hat einige Dokumentation über Patch-System im Ubuntu-"
+#~ "Wiki: I<https://wiki.ubuntu.com/PackagingGuide/PatchSystems>"
 
 #, no-wrap
 #~ msgid "I<git-deborig>(1)"
