@@ -175,13 +175,21 @@ testGit() {
     makeDebianDir
     writeDebianWatch
     runTest
-    local pristine=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue 'tarfile not present' \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue 'pristine tarball not created' \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -191,12 +199,19 @@ testGitHead() {
     runTest
     local pristine=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
     local upstream=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
-    assertTrue 'downloaded tarfile not present' \
+    local version=$(echo "${upstream#*-}" | cut -d '.' -f -3)
+    assertTrue 'tarfile not present' \
         "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue 'pristine tarball not created' \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should be a symlink' \
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -204,13 +219,21 @@ testGitHeadPrettyDescribe() {
     makeDebianDir
     writeDebianWatch "Git-Pretty: describe, Filename-Mangle: s/^(@PACKAGE@-)v/\$1/" "HEAD"
     runTest
-    local pristine=${PKG}_2.0.orig.tar.xz
-    assertTrue "downloaded tarfile not present" \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
     assertTrue "pristine tarball not created" \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue "pristine tarball should be a symlink" \
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -218,8 +241,19 @@ testGitIgnoreExclusions() {
     makeDebianDir
     writeDebianWatch "Git-Export: all"
     runTest
-    assertTrue 'downloaded tarball is incomplete' \
-        "tar tf '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' '${PKG}-2.0/extra.c'"
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue "pristine tarball not created" \
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "pristine tarball should be a symlink" \
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -227,13 +261,21 @@ testGitSignedTag() {
     makeDebianDir
     writeDebianWatch "Pgp-Mode: gittag"
     runTest
-    local pristine=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' \
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue "pristine tarball not created" \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
-    assertTrue 'pristine tarball should be a symlink' \
+    assertTrue "pristine tarball should be a symlink" \
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -243,13 +285,21 @@ testGitSignedTagWithDestDir() {
     local destdir=$TEMP_PKG_DIR/destdir
     mkdir -p $destdir
     runTest "--destdir $destdir"
-    local pristine=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' \
-        "[ -f '$destdir/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' \
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$destdir/$upstream' ]"
+    assertTrue "pristine tarball not created" \
         "[ -f '$destdir/$pristine' ]"
-    assertTrue 'pristine tarball should be a symlink' \
+    assertTrue "pristine tarball should be a symlink" \
         "[ -L '$destdir/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$destdir/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$destdir/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -257,13 +307,21 @@ testGitUncompressed() {
     makeDebianDir
     writeDebianWatch
     runTest "--vcs-export-uncompressed"
-    local pristine=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar' ]"
-    assertTrue 'pristine tarball not created' \
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue "pristine tarball not created" \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
     assertTrue 'pristine tarball should not be a symlink' \
         "[ ! -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -271,13 +329,21 @@ testGitVersionMangle() {
     makeDebianDir
     writeDebianWatch "Version-Mangle: s/-rc-/~rc/"
     runTest "--download-version 1.0-rc-1"
-    local pristine=${PKG}_1.0\~rc1.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-1.0~rc1.tar.xz' ]"
-    assertTrue 'pristine tarball not created' \
+    local version="1.0~rc1"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue "pristine tarball not created" \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
-    assertTrue 'pristine tarball should be a symlink' \
+    assertTrue "pristine tarball should be a symlink" \
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -285,13 +351,21 @@ testGitVersionMangleDeb() {
     makeDebianDir
     writeDebianWatch "Version-Mangle: s/-rc-/~rc/"
     runTest "--download-debversion 1.0~rc1-1"
-    local pristine=${PKG}_1.0\~rc1.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-1.0~rc1.tar.xz' ]"
-    assertTrue 'pristine tarball not created' \
+    local version="1.0~rc1"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue "pristine tarball not created" \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
-    assertTrue 'pristine tarball should be a symlink' \
+    assertTrue "pristine tarball should be a symlink" \
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -300,13 +374,21 @@ testGitUpstream() {
     writeDebianWatch
     spawnGitUpstreamRemote
     runTest
-    local pristine=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' \
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue "pristine tarball not created" \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
-    assertTrue 'pristine tarball should be a symlink' \
+    assertTrue "pristine tarball should be a symlink" \
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -315,13 +397,21 @@ testGitUpstreamSignedTag() {
     writeDebianWatch "Pgp-Mode: gittag"
     spawnGitUpstreamRemote
     runTest
-    local pristine=${PKG}_2.0.orig.tar.xz
-    assertTrue 'downloaded tarfile not present' \
-        "[ -f '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' ]"
-    assertTrue 'pristine tarball not created' \
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue "pristine tarball not created" \
         "[ -f '$TEMP_PKG_DIR/$pristine' ]"
-    assertTrue 'pristine tarball should be a symlink' \
+    assertTrue "pristine tarball should be a symlink" \
         "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c'"
+    assertFalse "unexpected file in tarball" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
@@ -330,8 +420,19 @@ testGitUpstreamIgnoreExclusions() {
     writeDebianWatch "Git-Export: all"
     spawnGitUpstreamRemote
     runTest
-    assertTrue 'downloaded tarball is incomplete' \
-        "tar tf '$TEMP_PKG_DIR/${PKG}-2.0.tar.xz' '${PKG}-2.0/extra.c'"
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue "pristine tarball not created" \
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "pristine tarball should be a symlink" \
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c' \
+        '${PKG}-${version}/extra.c'"
     cleanup
 }
 
