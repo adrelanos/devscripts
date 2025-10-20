@@ -83,7 +83,7 @@ spawnGitRepo() {
     echo 'extra.c export-ignore' >.gitattributes
     chronic_sh git add changelog file.c extra.c .gitattributes
     chronic_sh git commit -a -m 'Init'
-    for version in 1.0-rc-1 1.0 2.0; do
+    for version in 1.0-rc-1 1.0; do
         echo "# Version $version" >> file.c
         echo -e "Version $version\n" >> changelog
         chronic_sh git commit -a -m "Releasing $version"
@@ -166,6 +166,15 @@ testGitSetup() {
     fi
 
     spawnGitRepo
+    spawnGitDaemon
+    spawnGitSubmodule ${MODULE1}
+    spawnGitSubmodule ${MODULE2}
+    cd "${TEMP_SRV_DIR}/${PKG}" || exit 1
+    local version="2.0"
+    echo -e "Version $version\n" >> changelog
+    chronic_sh git commit -a -m "Releasing $version"
+    chronic_sh git tag -s -u 72543FAF -m "Version $version" "v$version"
+    cd - > /dev/null || exit 1
 }
 
 testGit() {
@@ -435,15 +444,6 @@ testGitUpstreamIgnoreExclusions() {
 
 testGitWithSubmodulesInit() {
     makeDebianDir
-    spawnGitDaemon
-    spawnGitSubmodule ${MODULE1}
-    spawnGitSubmodule ${MODULE2}
-    cd "${TEMP_SRV_DIR}/${PKG}" || exit 1
-    local version="3.0"
-    echo -e "Version $version\n" >> changelog
-    chronic_sh git commit -a -m "Releasing $version"
-    chronic_sh git tag -s -u 72543FAF -m "Version $version" "v$version"
-    cd - > /dev/null || exit 1
 }
 
 testGitHeadWithSubmodules() {
@@ -583,7 +583,7 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
 testGitHeadWithSubmodulesPrettyDescribe() {
     writeDebianWatch "Git-Modules: all, Git-Mode: full, Git-Pretty: describe, Filename-Mangle: s/^(@PACKAGE@-)v/\$1/" "HEAD"
     runTest
-    local version="3.0"
+    local version="2.0"
     local pristine="${PKG}_${version}.orig.tar.xz"
     local upstream="${PKG}-${version}.tar.xz"
     assertTrue "Test 1: tarfile not present" \
@@ -651,7 +651,7 @@ testGitHeadWithSubmodulesPrettyDescribe() {
 testGitHeadWithSubmodulesPrettyDescribeIgnoreExclusions() {
     writeDebianWatch "Git-Export: all, Git-Mode: full, Git-Modules: all, Git-Pretty: describe, Filename-Mangle: s/^(@PACKAGE@-)v/\$1/" "HEAD"
     runTest
-    local version="3.0"
+    local version="2.0"
     local pristine="${PKG}_${version}.orig.tar.xz"
     local upstream="${PKG}-${version}.tar.xz"
     assertTrue "Test 1: tarfile not present" \
@@ -716,7 +716,7 @@ testGitHeadWithSubmodulesPrettyDescribeIgnoreExclusions() {
 
 testGitTagWithSubmodules() {
     writeDebianWatch "Git-Modules: all"
-    local version="3.0"
+    local version="2.0"
     local pristine="${PKG}_${version}.orig.tar.xz"
     local upstream="${PKG}-${version}.tar.xz"
     runTest
@@ -785,7 +785,7 @@ testGitTagWithSubmodules() {
 testGitTagWithSubmodulesIgnoreExclusions() {
     writeDebianWatch "Git-Export: all, Git-Modules: all"
     runTest
-    local version="3.0"
+    local version="2.0"
     local pristine="${PKG}_${version}.orig.tar.xz"
     local upstream="${PKG}-${version}.tar.xz"
     assertTrue "Test 1: tarfile not present" \
@@ -859,7 +859,7 @@ testGitUpstreamWithSubmodulesInit() {
 testGitUpstreamWithSubmodules() {
     writeDebianWatch "Git-Modules: all"
     runTest
-    local version="3.0"
+    local version="2.0"
     local pristine="${PKG}_${version}.orig.tar.xz"
     local upstream="${PKG}-${version}.tar.xz"
     assertTrue "Test 1: tarfile not present" \
@@ -927,7 +927,7 @@ testGitUpstreamWithSubmodules() {
 testGitUpstreamWithSubmodulesIgnoreExclusions() {
     writeDebianWatch "Git-Export: all, Git-Modules: all"
     runTest
-    local version="3.0"
+    local version="2.0"
     local pristine="${PKG}_${version}.orig.tar.xz"
     local upstream="${PKG}-${version}.tar.xz"
     assertTrue "Test 1: tarfile not present" \
