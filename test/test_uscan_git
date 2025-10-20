@@ -73,9 +73,8 @@ killGitDaemon() {
 }
 
 spawnGitRepo() {
-    local repo=${1:-${PKG}}
-    mkdir -p "${TEMP_SRV_DIR}/$repo"
-    (cd "$TEMP_SRV_DIR/$repo" || exit 1
+    mkdir -p "${TEMP_SRV_DIR}/${1}"
+    (cd "$TEMP_SRV_DIR/${1}" || exit 1
     chronic_sh git init
     git config user.name "Joe Developer"
     git config user.email "none@debian.org"
@@ -165,7 +164,7 @@ testGitSetup() {
         exit 1
     fi
 
-    spawnGitRepo
+    spawnGitRepo ${PKG}
     spawnGitDaemon
     spawnGitSubmodule ${MODULE1}
     spawnGitSubmodule ${MODULE2}
