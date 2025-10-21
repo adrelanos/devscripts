@@ -242,7 +242,6 @@ testGitTagWithSubmodules() {
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE1}"
@@ -263,7 +262,6 @@ testGitTagWithSubmodules() {
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE2}"
@@ -284,7 +282,6 @@ testGitTagWithSubmodules() {
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
@@ -308,7 +305,6 @@ testGitTagWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}"
@@ -329,7 +325,6 @@ testGitTagWithSubmodulesIgnoreExclusions() {
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/${PKG}-${version}.tar.xz"
 
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}"
@@ -350,7 +345,6 @@ testGitTagWithSubmodulesIgnoreExclusions() {
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
@@ -504,7 +498,6 @@ testGitHeadWithSubmodules() {
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE1}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
@@ -525,7 +518,6 @@ testGitHeadWithSubmodules() {
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE2}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
@@ -546,7 +538,6 @@ testGitHeadWithSubmodules() {
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
@@ -570,7 +561,6 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
@@ -591,7 +581,6 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}, Git-Pretty: 0.0+git%cd.%h" "HEAD"
@@ -612,7 +601,6 @@ testGitHeadWithSubmodulesIgnoreExclusions() {
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
@@ -659,7 +647,6 @@ testGitHeadPrettyDescribeWithSubmodules() {
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Mode: full, Git-Modules: ${MODULE1}, Git-Pretty: describe, Filename-Mangle: s/^(@PACKAGE@-)v/\$1/" "HEAD"
@@ -680,7 +667,6 @@ testGitHeadPrettyDescribeWithSubmodules() {
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Mode: full, Git-Modules: ${MODULE2}, Git-Pretty: describe, Filename-Mangle: s/^(@PACKAGE@-)v/\$1/" "HEAD"
@@ -701,7 +687,6 @@ testGitHeadPrettyDescribeWithSubmodules() {
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
@@ -725,7 +710,6 @@ testGitHeadPrettyDescribeWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Export: all, Git-Mode: full, Git-Modules: ${MODULE1}, Git-Pretty: describe, Filename-Mangle: s/^(@PACKAGE@-)v/\$1/" "HEAD"
@@ -746,7 +730,6 @@ testGitHeadPrettyDescribeWithSubmodulesIgnoreExclusions() {
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Export: all, Git-Mode: full, Git-Modules: ${MODULE2}, Git-Pretty: describe, Filename-Mangle: s/^(@PACKAGE@-)v/\$1/" "HEAD"
@@ -767,7 +750,6 @@ testGitHeadPrettyDescribeWithSubmodulesIgnoreExclusions() {
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
@@ -841,7 +823,6 @@ testGitUpstreamTagWithSubmodules() {
         '${PKG}-${version}/extra.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE1}"
@@ -862,7 +843,6 @@ testGitUpstreamTagWithSubmodules() {
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     writeDebianWatch "Git-Modules: ${MODULE2}"
@@ -883,7 +863,6 @@ testGitUpstreamTagWithSubmodules() {
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
@@ -907,7 +886,6 @@ testGitUpstreamTagWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/${MODULE1}/extra.c' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     cd "$TEMP_PKG_DIR/$PKG" || exit 1
@@ -932,7 +910,6 @@ testGitUpstreamTagWithSubmodulesIgnoreExclusions() {
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
     cd "$TEMP_PKG_DIR/$PKG" || exit 1
@@ -958,7 +935,6 @@ testGitUpstreamTagWithSubmodulesIgnoreExclusions() {
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
         '${PKG}-${version}/${MODULE1}/file.c' \
         '${PKG}-${version}/${MODULE1}/extra.c'"
-    # cleanup() omitted intentionally
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
