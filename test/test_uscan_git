@@ -476,6 +476,25 @@ testGitHead() {
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
 
+testGitHeadIgnoreExclusions() {
+    writeDebianWatch "Git-Export: all, Git-Pretty: 0.0+git%cd.%h" "HEAD"
+    runTest
+    local pristine=$(find "$TEMP_PKG_DIR" -type l -name "$PKG*" -exec basename {} \;)
+    local upstream=$(find "$TEMP_PKG_DIR" -type f -name "$PKG*" -exec basename {} \;)
+    local version=$(echo "${upstream#*-}" | cut -d '.' -f -3)
+    assertTrue 'tarfile not present' \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue 'pristine tarball not created' \
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue 'pristine tarball should be a symlink' \
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c' \
+        '${PKG}-${version}/extra.c'"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
+}
+
 testGitHeadWithSubmodules() {
     writeDebianWatch "Git-Modules: all, Git-Pretty: 0.0+git%cd.%h" "HEAD"
     runTest
@@ -621,6 +640,25 @@ testGitHeadPrettyDescribe() {
         '${PKG}-${version}/file.c'"
     assertFalse "unexpected file in tarball" \
         "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/extra.c'"
+    rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
+}
+
+testGitHeadPrettyDescribeIgnoreExclusions() {
+    writeDebianWatch "Git-Mode: full, Git-Export: all, Git-Pretty: describe, Filename-Mangle: s/^(@PACKAGE@-)v/\$1/" "HEAD"
+    runTest
+    local version="2.0"
+    local pristine="${PKG}_${version}.orig.tar.xz"
+    local upstream="${PKG}-${version}.tar.xz"
+    assertTrue "tarfile not present" \
+        "[ -f '$TEMP_PKG_DIR/$upstream' ]"
+    assertTrue "pristine tarball not created" \
+        "[ -f '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "pristine tarball should be a symlink" \
+        "[ -L '$TEMP_PKG_DIR/$pristine' ]"
+    assertTrue "tarball is incomplete" \
+        "tar -tf '$TEMP_PKG_DIR/$upstream' \
+        '${PKG}-${version}/file.c' \
         '${PKG}-${version}/extra.c'"
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 }
