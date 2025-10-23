@@ -44,7 +44,7 @@ class Proxy(http.server.SimpleHTTPRequestHandler):
             logging.error("don't know how to handle this request: %s", self.path)
             self.send_error(HTTPStatus.BAD_REQUEST, f"Bad request path ({self.path})")
             return
-        if ["archive", "debian"] != [chunk1, chunk2]:
+        if chunk1 != "archive" or not chunk2.startswith("debian"):
             logging.error("don't know how to handle this request: %s", self.path)
             self.send_error(HTTPStatus.BAD_REQUEST, f"Bad request path ({self.path})")
             return
