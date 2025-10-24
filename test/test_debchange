@@ -162,6 +162,10 @@ testUbuntuIncrement() {
     checkUbuntuVersion "-i" "0.45-2ubuntu3" "0.45-2ubuntu4"
     checkUbuntuVersion "-i" "0.45-2ubuntu3.1" "0.45-2ubuntu3.2"
     checkUbuntuVersion "-i" "0.45-2ubuntu3.1.0" "0.45-2ubuntu3.1.1"
+    checkUbuntuVersion "-i" "1ubuntu" "2ubuntu"
+    checkUbuntuVersion "-i" "1.2ubuntu" "1.3ubuntu"
+    checkUbuntuVersion "-i" "3.1.2ubuntubuild10" "3.1.3ubuntu"
+    checkUbuntuVersion "-i" "3.1.2ubuntu.build10" "3.1.3ubuntu"
 }
 
 testUbuntuRebuild() {
@@ -173,6 +177,8 @@ testUbuntuRebuild() {
     checkUbuntuVersion "-R" "2.0-4" "2.0-4build1"
     checkUbuntuVersion "-R" "1.42-4ubuntu5" "1.42-4ubuntu6"
     checkUbuntuVersion "-R" "0.1-2build3" "0.1-2build4"
+    checkUbuntuVersion "-R" "0.1ubuntu" "0.1ubuntu.build1"
+    checkUbuntuVersion "-R" "0.2ubuntu.build1" "0.2ubuntu.build2"
 }
 
 verifyMaintainer() {

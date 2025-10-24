@@ -14,6 +14,8 @@ use constant {
     DEB_EXT => '(?:[\+~](debian|dfsg|ds|deb)(\.)?(\d+)?$)',
 
     ALIASES => {
+        date           => 'gitdate',
+        pretty         => 'gitpretty',
         versionregex   => 'matchingpattern',
         versionpattern => 'matchingpattern',
     },
@@ -47,7 +49,10 @@ sub transformWatchSource {
             $templates->{current} = $watchSource->{template};
             eval "require $pkg";
             if ($@) {
-                uscan_die qq'Unknown template "$watchSource->{template}": $@';
+                uscan_die qq'Template "$watchSource->{template}" is unknown,'
+                  . "maybe you should upgrade devscripts:\n"
+                  . $@;
+                return;
             }
             my $transform = eval "$pkg->can('transform')";
             if (!$transform) {
@@ -55,6 +60,15 @@ sub transformWatchSource {
 qq'Template "$watchSource->{template}" has no transform function';
                 return;
             }
+
+          # Templates can use Version-Type to define type of versions to accept
+            $watchSource->{versiontype} ||= 'ANY_VERSION';
+            unless ($watchSource->{versiontype} =~ /^[A-Z_]+$/
+                and __PACKAGE__->can($watchSource->{versiontype})) {
+                uscan_die 'Bad Version-Type';
+                return;
+            }
+            $watchSource->{versiontype} = "\@$watchSource->{versiontype}\@";
             my $tmp = eval { $transform->($watchSource) };
             if ($@) {
                 uscan_die "$pkg failed: $@";

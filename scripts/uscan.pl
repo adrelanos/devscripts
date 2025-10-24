@@ -135,6 +135,12 @@ This also changes the default to B<--no-download> and B<--skip-signature>.
 The current debian/watch format is described in L<debian-watch(5)> manpage.
 Old formats I<(version 1 to 4)> are described in L<debian-watch-4(5)> manpage.
 
+To convert a version E<lt>= 4 file into the last version, simply use:
+
+  uscan --update-watchfile
+
+and then check the result.
+
 =head1 COPYRIGHT FILE EXAMPLES
 
 Here is an example for the F<debian/copyright> file which initiates automatic
@@ -822,7 +828,8 @@ it is activated.
 
 =head1 SEE ALSO
 
-dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)
+dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5),
+debian-watch(5), debian-watch-4(5)
 
 =head1 AUTHOR
 

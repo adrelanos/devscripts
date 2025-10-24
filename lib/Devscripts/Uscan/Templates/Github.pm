@@ -11,13 +11,19 @@ sub transform {
     die 'Missing project' unless $project;
 
     $watchSource->{source}
-      ||= "https://api.github.com/repos/$owner/$project/git/matching-refs/tags/";
+      ||= "https://api.github.com/repos/$owner/$project/git/matching-refs/"
+      . ($watchSource->{releaseonly} ? 'release/' : 'tags/');
     $watchSource->{matchingpattern}
-      ||= 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\-)?@ANY_VERSION@';
+      ||= 'https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/(?:[^/]+\-)?'
+      . $watchSource->{versiontype}
+      . '(?:(?=")|$)';
     $watchSource->{downloadurlmangle}
       ||= 's%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g';
-    $watchSource->{filenamemangle}
-      ||= 's%.*/(?:[^/]+\-)?@ANY_VERSION@%@PACKAGE@-$1.tar.gz%';
+    $watchSource->{filenamemangle} ||= (
+        $watchSource->{component}
+        ? 's%.*/(?:[^/]+\-)?@ANY_VERSION@%@PACKAGE@-@COMPONENT@-$1.tar.gz%'
+        : 's%.*/(?:[^/]+\-)?@ANY_VERSION@%@PACKAGE@-$1.tar.gz%'
+    );
     $watchSource->{searchmode} ||= 'plain';
     $watchSource->{pgpmode}    ||= 'none';
     return $watchSource;

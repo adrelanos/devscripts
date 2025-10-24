@@ -1,18 +1,202 @@
+devscripts (2.25.21) unstable; urgency=medium
+
+  [ Manuel Guerra ]
+  * uscan: Add Pypi template.
+
+  [ Yadd ]
+  * Add test to prevent CVE-2025-8454 - see #1109251.
+
+  [ Hugh McMaster ]
+  * test/test_uscan_git:
+    - Unify package version creation in testGitHead*() tests.
+    - Group module-wide variables.
+    - Move shunit2-helper-functions.sh block.
+    - Update error message in makeDebianDir().
+    - Append package name to TEMP_PKG_DIR.
+    - Remove subshell from spawnGitDaemon().
+    - Spawn git repositories in TEMP_SRV_DIR.
+    - Use ${PKG} as the main git repository name.
+    - Use a common git repository.
+    - Check file presence in every test.
+    - Replace 'cat' with 'echo -e'.
+    - Spawn git modules before tagging as v2.0.
+    - Pass main repository name to spawnGitRepo().
+    - Format subshell code block in spawnGitRepo().
+    - Group tests and update some test names.
+    - Use a common Debian directory.
+    - Remove un-needed comments from tests.
+    - Add more IgnoreExclusions tests.
+
+  [ Jonas Jelten ]
+  * debchange: ubuntu native packages version increment support.
+
+  [ Benjamin Drung ]
+  * Lower git-debpush from Recommends to Suggests on Ubuntu.
+
+  [ Bastian Triller ]
+  * Fix typos in README and Uscan/WatchSource manpage.
+
+  [ Holger Levsen ]
+  * Drop Rules-Requires-Root: no (now the default).
+  * Add "Closes: #1112388" for 2.25.20 changelog entry for !MR564/8b2652c87.
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Fri, 24 Oct 2025 10:12:05 +0200
+
+devscripts (2.25.20) unstable; urgency=medium
+
+  [ Yadd ]
+  * Update uscan doc.
+  * uscan: document --update-watchfile.
+  * Add "Version-Type" parameter in templates to be able to replace
+    ANY_VERSION by another macro.
+  * uscan: update missing-template message to suggest an upgrade.
+  * uscan: reject "version=5" in favor of "Version: 5" and report
+    corresponding error.
+  * Clean test files.
+
+  [ Ben Hutchings ]
+  * uscan:
+    - fix parsing of v4 watch file with @PACKAGE@ in URL. Closes: #1112065.
+    - add regression test for bug #1112065.
+    - add test cases for v4 watch files.
+
+  [ Jochen Sprickerhof ]
+  * debrebuild: workaround #806984 and #807168 when rebuilding
+    debian-installer(-netboot-images).
+  * uscan: add references to new watch man pages.
+
+  [ Xiyue Deng ]
+  * Use canonical field name in debian-watch manpage.
+
+  [ Hugh McMaster ]
+  * uscan:
+    - Call 'git fetch' with  '--recurse-submodules' in submodules mode
+    - Pass @args to 'git fetch' when updating upstream repositories
+    - Fix regression preventing use of "safe.bareRepository = explicit"
+      Closes: #1114902
+  * uscan/Git.pm: Fix cloning from branches with 'heads/<branch>' syntax
+    Closes: #1114750
+  * uscan/Downloader.pm: Support git upstream repositories with submodules
+  * uscan/WatchSource.pm: Fix logic error when cloning selected git submodules
+    Closes: #1114540
+  * debian-watch.pod: Minor updates
+  * debian-watch-4.pod: Update Description and correct a grammatical error
+  * test/test_uscan_git:
+    - Separate writeDebianWatch() from makeDebianDir()
+    - Test git upstream repositories with submodules
+    - Stop 'git-daemon' if the process exists
+    - Simplify 'git submodule' tests
+    - Add second submodule to unit tests
+    - Test individual git submodules
+    - Separate git upstream submodules setup from initial test
+    - Add more git upstream submodule tests
+    - Rewrite writeDebianWatch() to use an associative array
+    - Set "Pgp-Mode: none" as a default in debian/watch
+    - Uniformity updates
+    - Unify use of 'pristine' and 'upstream' tarball variables
+    - Avoid use of perl in unit tests
+    - Add tests for 'Git-Pretty: describe' mode
+  * Fix several issues pointed out by Lintian:
+    - debian-watch.pod: Fix spelling issues
+    - debian/copyright: Add missing License field
+    - scripts/deb*.1: Print a straight quote instead of an acute accent
+    - scripts/*.pod: start manual page NAME section with one word
+    - README.md: Wrap script description lines at 80 characters
+
+  [ Alexandre Detiste ]
+  * Remove obsolete what-patch script.
+
+  [ Jeremy Bícha ]
+  * uscan: capitalize GitHub and GitLab correctly in manpages.
+
+  [ Simon Richter ]
+  * uscan: add support for recursive submodules.
+
+  [ Bastian Blank ]
+  * Use properly mangled version in vcs download again. Closes: #1112388.
+
+  [ Serge Schneider ]
+  * uscan/Downloader.pm: Escape $pkg variable in $fname regex.
+    Closes: #995857, #1110911.
+
+  [ Jérémy Lal ]
+  * grep-excuses.1: fix --autopkgtests msgstr. Closes:#1117931.
+
+  [ Holger Levsen ]
+  * Update Portuguese translation. Thanks to Américo Monteiro.
+    Closes: #1110411.
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Sun, 19 Oct 2025 16:36:30 +0200
+
+devscripts (2.25.19) unstable; urgency=medium
+
+  [ Yadd ]
+  * Fix autopkgtest
+  * Indicates that debian/watch version 5 breaks dh-nodejs <= 0.16.0~
+  * Update French translation
+  * Dependencies:
+    * Move libio-string-perl from recommended dependencies to required ones
+    * Move libmetacpan-client-perl from suggested dependencies to recommended
+      ones
+    * Suggests libgitlab-api-v4-perl (needed by salsa)
+  * uscan:
+    - add "Untrackable" field to disable uscan + allow one paragraph
+    - in version=5, rename Pretty and Date into Git-Pretty and Git-Date
+    - set a default value for Matching-Pattern
+    - better error message when libmetacpan-client-perl is missing (Metacpan
+      template)
+    - group some duplicated code
+    - move "modes" into dedicated folder
+    - use debian/upstream/metadata if debian/watch is missing and a
+      corresponding template exists (Closes: #1111114)
+    - Templates:
+      * add template for npmjs.com registry
+      * add Gitlab template and mode
+      * fix component filenames in Github template
+      * update Github examples
+      * add "Release-Only" parameter for Github and Gitlab templates
+
+  [ Julien Plissonneau Duquène ]
+  * Update and fix french translations
+
+  [ наб ]
+  * uscan: mode=git: don't choke on signed commits
+
+ -- Yadd <yadd@debian.org>  Sat, 23 Aug 2025 01:47:47 +0200
+
 devscripts (2.25.18) unstable; urgency=medium
 
   [ Yadd ]
   * uscan:
     - When --update-watchfile, try to use templates
     - Add libmetacpan-client-perl into suggested packages
+    - Add metacpan autopkgtest (with restriction needs-internet)
   * Update French translation
 
   [ Sean Whitton ]
-  * Delete git-deborig.
-    Script is moving to the git-debpush package.  See #1105759.
+  * Delete git-deborig that is moving to the git-debpush package
+    (Related: #1105759)
     - Drop deps and recs on libgit-wrapper-perl, liblist-compare-perl,
-      libtry-tiny-perl.
-  * Add Recommends on git-debpush.
-  * README.md: debrebuild requires libstring-shellquote-perl.
+      libtry-tiny-perl
+  * Add Recommends on git-debpush
+  * README.md: debrebuild requires libstring-shellquote-perl
+
+  [ Hugh McMaster ]
+  * uscan:
+    - test/test_uscan_git: Convert tests to watch file Version 5 and refactor2
+    - uscan/WatchSource.pm: Remove boolean 'gitmodules' option
+    - uscan: Better handle Git-Modules: 'yes' and 'all' values
+    - uscan/Downloader.pm: Pass '--quiet' to git if not in verbose or debug mode
+    - uscan/git.pm: Pass '--quiet' to git if not in verbose or debug mode
+    - uscan/WatchSource.pm: Avoid leading whitespace in raw watch file output
+
+  [ Otto Kekäläinen ]
+  * dep-14-convert: Use 'upstream' as fallback if no merges found (Closes: #1110088)
+
+  [ Alexandre Detiste ]
+  * what-patch: Remove dead code testing for former removed patch systems
 
   [ Bas Couwenberg ]
   * debchange: trixie is now stable, forky is testing.
@@ -23,6 +207,9 @@ devscripts (2.25.18) unstable; urgency=medium
       git mode.
     - Match unmangled versions against --download-version (Closes: #1100020)
     - Add NEWS entry about d/watch breaking changes
+
+  [ Dorle Osterode ]
+  * (de) po4a/po/de.po: Update translation
 
  -- Sean Whitton <spwhitton@spwhitton.name>  Fri, 15 Aug 2025 22:48:48 +0100
 

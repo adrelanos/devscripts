@@ -13,8 +13,11 @@ my %order = (
     'Matching-Pattern' => 4,
 );
 
-# Prepare attributs name changes between version 4 and version 5
-our %RENAMED = ();
+# Prepare attributes name changes between version 4 and version 5
+our %RENAMED = (
+    date   => 'Git-Date',
+    pretty => 'Git-Pretty',
+);
 
 # Template transformers
 my @templates = (
@@ -44,6 +47,17 @@ qr#https:\/\/(?:fastapi.metacpan.org\/v1\/release|metacpan.org\/(?:release|dist)
             delete $res->{$_}
               foreach (
                 qw(Source Matching-Pattern Downloadurlmangle Filenamemangle));
+            return $res;
+        }
+    ],
+    # Npm registry
+    [
+        qr#https://registry.npmjs.org/([\@\w\-/]+)# => sub {
+            my ($res) = @_;
+            $res->{Template} = 'Npmregistry', $res->{Dist} = $1;
+            delete $res->{$_}
+              foreach (
+                qw(Source Matching-Pattern Filenamemangle Pgpmode Searchmode));
             return $res;
         }
     ],
@@ -199,7 +213,8 @@ EOF
                 }
             }
             ($base, $filepattern, $lastversion, $action) = split /\s+/, $_, 4;
-            if ($base =~ s%/([^/]*(?:\@.*\@|\([^/]*\))[^/]*)$%/%) {
+            if ($base
+                =~ s%/([^/]*(?:\@(?!PACKAGE)[^@/]*\@|\([^/]*\))[^/]*)$%/%) {
 
                # Last component of $base has a pair of parentheses, so no
                # separate filepattern field; we remove the filepattern from the

@@ -49,7 +49,7 @@ L<Devscripts::Uscan::WatchFile> code to see required keys.
 =item B<downloader>: L<Devscripts::Uscan::Downloader> object
 
 =item B<watchSource>: hash containing whatch sources options (built by
-L<Devscripts::Uscan::WatchFile> using L<Descripts::Uscan::WatchSource::Parser>
+L<Devscripts::Uscan::WatchFile> using L<Devscripts::Uscan::WatchSource::Parser>
 and L<Devscripts::Uscan::WatchSource::Transform>
 
 =item B<pkg>: Debian package name
@@ -117,7 +117,7 @@ foreach (qw(
     component ctype hrefdecode repacksuffix unzipopt searchmode
     dirversionmangle downloadurlmangle dversionmangle filenamemangle pagemangle
     oversionmangle oversionmanglepagemangle pgpsigurlmangle uversionmangle
-    versionmangle
+    versionmangle versiontype
     )
 ) {
     has $_ => (
@@ -156,12 +156,12 @@ foreach (qw(sites basedirs patterns)) {
 foreach (qw(parse_result search_result)) {
     has $_ => (is => 'rw', default => sub { {} });
 }
-foreach (qw(force_repack type upstream_url newfile_base)) {
+foreach (qw(force_repack type upstream_url newfile_base releaseonly)) {
     has $_ => (is => 'rw');
 }
 
 # 3.1 - Attributes initialized with default value, modified by watch source options
-has date => (
+has gitdate => (
     is      => 'rw',
     default => sub { '%Y%m%d' },
 );
@@ -187,7 +187,7 @@ has pgpmode => (
     is      => 'rw',
     default => sub { 'default' },
 );
-has pretty => (
+has gitpretty => (
     is      => 'rw',
     default => sub { '0.0~git%cd.%h' },
 );
@@ -372,7 +372,7 @@ sub parse {
           if $optName
           =~ /(?:source|version|versionschema|matchingpattern|_raw|updatescript)$/;
         my $optVal = $opts->{$optName};
-        uscan_verbose "Parsing $optName=$optVal";
+        uscan_verbose "Parsing $optName: $optVal";
         if ($optName =~ /^(?:nopas(?:sive|v)|pas(?:sive|v)|active)$/) {
             uscan_warn
               "Option $optName is deprecated, only passive mode is available";
@@ -393,8 +393,9 @@ sub parse {
         # $ regexp-assemble <<EOF
         # decompress
         # repack
+        # releaseonly
         # EOF
-        elsif ($optName =~ /^(?:decompress|repack)$/) {
+        elsif ($optName =~ /^(?:re(?:leaseonly|pack)|decompress)$/) {
             $self->setBooleanValue($optName, $optVal);
         }
 
@@ -403,26 +404,24 @@ sub parse {
         # $ regexp-assemble <<EOF
         # component
         # ctype
-        # date
-        # gitexport
-        # gitmode
-        # gitmodules
+        # gitdate
+        # gitpretty
         # hrefdecode
         # mode
         # pgpmode
-        # pretty
         # repacksuffix
         # searchmode
+        # versiontype
         # unzipopt
         # EOF
         elsif ($optName
-            =~ /^((?:(?:(?:(?:search)?m|hrefdec)od|dat)e|c(?:omponent|type)|p(?:gpmode|retty)|repacksuffix|unzipopt))$/
+            =~ /^(?:(?:(?:(?:search|pgp)?m|hrefdec)od|versiontyp)e|c(?:omponent|type)|git(?:pretty|date)|repacksuffix|unzipopt)$/
         ) {
             $self->$optName($optVal);
         } elsif ($optName =~ /^git(export|mode)$/) {
             $self->git->{$1} = $optVal;
         } elsif ($optName eq 'gitmodules') {
-            if ($optVal eq 'all' or 'yes') {
+            if ($optVal eq 'all' or $optVal eq 'yes') {
                 $self->git->{modules} = ['.'];
             } else {
                 $self->git->{modules} = [split /;/, $optVal];
@@ -451,7 +450,7 @@ sub parse {
             $self->$optName([split /;/, $optVal]);
         } elsif ($optName eq 'versionschema') {
             $self->versionmode($optVal);
-        } else {
+        } elsif ($optName ne 'versionconstraint') {
             uscan_warn "unrecognized option $optName: $optVal";
         }
     }
@@ -501,6 +500,15 @@ sub parse {
         # set $lastversion = $previous_newversion later
     }
 
+    # Check for Matching-Pattern
+    unless ($filepattern) {
+        uscan_warn
+          'No Matching-Pattern found, using .*?@ANY_VERSION@@ARCHIVE_EXT@';
+        $filepattern
+          = '.*?'
+          . &Devscripts::Uscan::WatchSource::Transform::ANY_VERSION
+          . &Devscripts::Uscan::WatchSource::Transform::ARCHIVE_EXT;
+    }
     # Check $filepattern has ( ...)
     if ($filepattern !~ /\([^?].*\)/) {
         if (($self->mode eq 'git' or $self->mode eq 'svn')
@@ -859,10 +867,10 @@ Search new file link and new version on the remote site using either:
 
 =over
 
-=item L<Devscripts::Uscan::http>::http_search()
-=item L<Devscripts::Uscan::ftp>::ftp_search()
-=item L<Devscripts::Uscan::git>::git_search()
-=item L<Devscripts::Uscan::svn>::svn_search()
+=item L<Devscripts::Uscan::Modes::Http>::http_search()
+=item L<Devscripts::Uscan::Modes::Ftp>::ftp_search()
+=item L<Devscripts::Uscan::Modes::Git>::git_search()
+=item L<Devscripts::Uscan::Modes::Svn>::svn_search()
 
 =back
 
@@ -931,10 +939,10 @@ Transform newfile/newversion into upstream url using either:
 
 =over
 
-=item L<Devscripts::Uscan::http>::http_upstream_url()
-=item L<Devscripts::Uscan::ftp>::ftp_upstream_url()
-=item L<Devscripts::Uscan::git>::git_upstream_url()
-=item L<Devscripts::Uscan::svn>::svn_upstream_url()
+=item L<Devscripts::Uscan::Modes:Http>::http_upstream_url()
+=item L<Devscripts::Uscan::Modes:Ftp>::ftp_upstream_url()
+=item L<Devscripts::Uscan::Modes:Git>::git_upstream_url()
+=item L<Devscripts::Uscan::Modes:Svn>::svn_upstream_url()
 
 =back
 
@@ -967,10 +975,10 @@ Calculates the filename (filenamemangled) for downloaded file using either:
 
 =over
 
-=item L<Devscripts::Uscan::http>::http_newfile_base()
-=item L<Devscripts::Uscan::ftp>::ftp_newfile_base()
-=item L<Devscripts::Uscan::git>::git_newfile_base()
-=item L<Devscripts::Uscan::svn>::svn_newfile_base()
+=item L<Devscripts::Uscan::Modes:Http>::http_newfile_base()
+=item L<Devscripts::Uscan::Modes:Ftp>::ftp_newfile_base()
+=item L<Devscripts::Uscan::Modes:Git>::git_newfile_base()
+=item L<Devscripts::Uscan::Modes:Svn>::svn_newfile_base()
 
 =back
 
@@ -1708,10 +1716,10 @@ Clean temporary files using either:
 
 =over
 
-=item L<Devscripts::Uscan::http>::http_clean()
-=item L<Devscripts::Uscan::ftp>::ftp_clean()
-=item L<Devscripts::Uscan::git>::git_clean()
-=item L<Devscripts::Uscan::svn>::svn_clean()
+=item L<Devscripts::Uscan::Modes:Http>::http_clean()
+=item L<Devscripts::Uscan::Modes:Ftp>::ftp_clean()
+=item L<Devscripts::Uscan::Modes:Git>::git_clean()
+=item L<Devscripts::Uscan::Modes:Svn>::svn_clean()
 
 =back
 
@@ -1728,7 +1736,8 @@ sub _do {
     my $mode = $self->mode;
     $mode =~ s/git-dumb/git/;
     $sub = $mode . "_$sub";
-    with("Devscripts::Uscan::$mode") unless ($self->can($sub));
+    with('Devscripts::Uscan::Modes::' . ucfirst(lc $mode))
+      unless ($self->can($sub));
     if ($@) {
         uscan_warn "Unknown '$mode' mode set in $self->{watchfile} ($@)";
         $self->status(1);

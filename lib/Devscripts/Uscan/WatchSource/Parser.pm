@@ -14,7 +14,12 @@ sub parseWatchFile {
             foreach my $line (@lines) {
                 # Skip comments and blank lines
                 next if $line =~ /^\s*(?:#.*)$/;
-                unless ($line =~ /^([\w\-]+)\s*:\s*(.*?)\s*$/) {
+                # Distinct rejection message for bad "version" line
+                if ($line =~ /^version\s*=\s*(.*?)\s*$/i and $1 >= 5) {
+                    uscan_die
+"Malformed version line: $line, only 'Version: X' is allowed when using version >= 5";
+                    # Valid rfc822 field
+                } elsif ($line !~ /^([\w\-]+)\s*:\s*(.*?)\s*$/) {
                     die "Unable to parse line '$line', skipping";
                 }
                 my ($k, $v) = (lc($1), $2);
@@ -45,8 +50,14 @@ sub parseWatchFile {
           . '), skipping this file';
     }
     $self->watch_version($self->commonOpts->{version});
+    if ($self->commonOpts->{untrackable}) {
+        uscan_warn "Untrackable project: " . $self->commonOpts->{untrackable};
+        return;
+    }
     my $line;
+    my $found;
     while (defined($line = $watchFileHandle->getline)) {
+        $found++;
         my $watchOptions = $map->($line);
         unless ($watchOptions->{source} || $watchOptions->{template}) {
             uscan_warn
@@ -60,6 +71,13 @@ sub parseWatchFile {
         }
 
         push @{ $self->watchOptions }, $watchOptions;
+    }
+    if (!$found
+        and ($self->commonOpts->{source} or $self->commonOpts->{template})) {
+        push @{ $self->watchOptions },
+          {
+            map  { ($_ => $self->commonOpts->{$_}) }
+            grep { $_ ne 'version' } keys %{ $self->commonOpts } };
     }
 }
 

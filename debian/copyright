@@ -25,14 +25,6 @@ Files: doc/edit-patch.1 scripts/edit-patch.sh
 Copyright: 2009-2011, Canonical Ltd.
 License: GPL-3
 
-Files: doc/what-patch.1 scripts/what-patch.sh
-Copyright: 2009,      Jonathan Patrick Davies <jpds@ubuntu.com>
-           2006-2008, Kees Cook <kees@ubuntu.com>
-           2007-2008, Siegfried-Angel Gevatter Pujals <rainct@ubuntu.com>
-           2013,      Rafael Laboissiere <rafael@laboissiere.net>
-           2017       Chris Lamb <lamby@debian.org>
-License: GPL-3+
-
 Files: doc/suspicious-source.1
        doc/wrap-and-sort.1
        scripts/devscripts/*
@@ -187,6 +179,7 @@ License: GPL-3+
 Files: scripts/deb-check-file-conflicts
 Copyright: 2016 Maximiliano Curia <maxy@gnuservers.com.ar>,
   2025 Otto Kekäläinen <otto@debian.org>
+License: GPL-2+
 
 Files: scripts/deb-janitor
 Copyright: 2020-2021 Jelmer Vernooĳ <jelmer@debian.org>

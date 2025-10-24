@@ -635,6 +635,14 @@ if ($builder eq "none") {
     print $fh "\$apt_get = '/bin/true';\n";
     print $fh "\$apt_cache = '/bin/true';\n";
     print $fh "\$build_as_root_when_needed = 1;\n";
+# pass snapshot date to Debian installer so it can receive the right packages itself
+# can be dropped once #806984 is fixed
+    if ($srcpkgname eq "debian-installer") {
+        my $build_date = Time::Piece->strptime($cdata->{"Build-Date"},
+            '%a, %d %b %Y %T %z');
+        print $fh "\$build_environment = {'SNAPSHOT_TS' => '"
+          . $build_date->strftime('%Y%m%dT%H%M%SZ') . "'};\n";
+    }
     close $fh;
     my @cmd = (
         'env', "--chdir=$outdir", @environment, "SBUILD_CONFIG=$sbuildrc",
@@ -698,6 +706,14 @@ if ($builder eq "none") {
         push @cmd, "--build-path=$build_path";
         push @cmd, "--dsc-dir=$dirs[-1]";
     }
+# Can be dropped once fixed in the packages: #806984 #807168
+# also done on the buildd see:
+# https://salsa.debian.org/dsa-team/mirror/dsa-puppet/-/blob/production/modules/buildd/files/sbuild-wrapper
+    if (   $srcpkgname eq "debian-installer"
+        || $srcpkgname eq "debian-installer-netboot-images") {
+        push @cmd, "--enable-network";
+    }
+
     push @cmd, (File::Spec->rel2abs($dsc_fname));
     print((join " ", @cmd) . "\n");
     0 == system @cmd or die "sbuild failed\n";

@@ -2,11 +2,11 @@
 
 =head1 NAME
 
-debian/watch version 4 - Format specification for old format, version 4
+debian/watch - Format specification for version 4
 
 =head1 DESCRIPTION
 
-This document describe old version 4 format of F<debian/watch>.
+This document describes the version 4 format of F<debian/watch>.
 
 =head1 FORMAT OF THE WATCH FILE, VERSION 4
 
