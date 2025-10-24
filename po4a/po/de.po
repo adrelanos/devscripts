@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-10-19 14:37+0000\n"
+"POT-Creation-Date: 2025-10-24 08:14+0000\n"
 "PO-Revision-Date: 2025-07-25 15:40+0200\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -21650,7 +21650,7 @@ msgstr "erzeugt einen Changelog-Eintrag aus Patch-Kopfzeilen im DEP3-Stil."
 #. type: IP
 #: ../doc/devscripts.7:99
 #, no-wrap
-msgid "I<dep-14-convert-git-branch-name>(1)"
+msgid "I<dep-14-convert-git-branch-names>(1)"
 msgstr ""
 
 #. type: Plain text
