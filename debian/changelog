@@ -76,7 +76,7 @@ devscripts (2.25.20) unstable; urgency=medium
   * uscan: add support for recursive submodules.
 
   [ Bastian Blank ]
-  * Use properly mangled version in vcs download again.
+  * Use properly mangled version in vcs download again. Closes: #1112388.
 
   [ Serge Schneider ]
   * uscan/Downloader.pm: Escape $pkg variable in $fname regex.
