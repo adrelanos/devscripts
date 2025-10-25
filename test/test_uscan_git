@@ -926,10 +926,6 @@ testGitUpstreamTagWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/${MODULE2}/extra.c'"
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
 
-    cd "$TEMP_PKG_DIR/$PKG" || exit 1
-    chronic_sh git submodule deinit -- ${MODULE2}
-    cd - > /dev/null || exit 1
-
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE1}"
     runTest
     assertTrue "Test 2: tarfile not present" \
@@ -949,11 +945,6 @@ testGitUpstreamTagWithSubmodulesIgnoreExclusions() {
         '${PKG}-${version}/${MODULE2}/file.c' \
         '${PKG}-${version}/${MODULE2}/extra.c'"
     rm -f "$TEMP_PKG_DIR/$pristine" "$TEMP_PKG_DIR/$upstream"
-
-    cd "$TEMP_PKG_DIR/$PKG" || exit 1
-    chronic_sh git submodule deinit -- ${MODULE1}
-    chronic_sh git submodule update --init -- ${MODULE2}
-    cd - > /dev/null || exit 1
 
     writeDebianWatch "Git-Export: all, Git-Modules: ${MODULE2}"
     runTest
