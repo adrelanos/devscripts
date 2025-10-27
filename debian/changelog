@@ -1,9 +1,10 @@
-devscripts (2.25.22) UNRELEASED; urgency=medium
+devscripts (2.25.22) unstable; urgency=medium
 
-  * Start 2.25.22 development. d/changelog entries will be written on
-    release using the git commit messages.
+  * Team upload.
+  * scripts/devscripts/proxy.py: support all archive areas
+  * debootsnap: query the unstable Debian archive
 
- -- Holger Levsen <holger@debian.org>  Fri, 24 Oct 2025 10:28:29 +0200
+ -- Jochen Sprickerhof <jspricke@debian.org>  Mon, 27 Oct 2025 08:31:03 +0100
 
 devscripts (2.25.21) unstable; urgency=medium
 
