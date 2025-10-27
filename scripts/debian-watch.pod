@@ -188,6 +188,18 @@ I<(just after "Version")>, else it will be ignored.
 
 =back
 
+=item * B<Update-Script:> I<< <custom-script> >>:
+
+This optional line in F<debian/watch> means to execute
+I<custom-script> with appropriate arguments provided by B<uscan>.
+Default script is L<uupdate> and custom scripts, if created,
+should behave as if L<uupdate>.
+See L<uscan/"Custom script"> for more details on custom scripts and
+L<uscan/"HISTORY AND UPGRADING"> for how B<uscan> invokes the custom
+I<script> (or L<uupdate>).
+
+=back
+
 =head2 Component options
 
 =over
