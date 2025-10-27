@@ -1,3 +1,10 @@
+devscripts (2.25.23) UNRELEASED; urgency=medium
+
+  * Start 2.25.23 development. d/changelog entries will be written on
+    release using the git commit messages.
+
+ -- Jochen Sprickerhof <jspricke@debian.org>  Mon, 27 Oct 2025 08:34:54 +0100
+
 devscripts (2.25.22) unstable; urgency=medium
 
   * Team upload.
