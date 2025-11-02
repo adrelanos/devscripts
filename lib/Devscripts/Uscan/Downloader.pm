@@ -269,14 +269,46 @@ sub download ($$$$$$$$) {
 
             # archive submodules, append to main tarball, clean up
             if ($optref->git->{modules}) {
+                my @sm_deinit;
+
+                if (    $self->git_upstream
+                    and $optref->git->{modules}->[0] ne '.') {
+                    my @cmd = (
+                        'git', 'submodule', '--quiet', 'foreach',
+                        'echo $name'
+                    );
+                    my $tmp;
+                    uscan_debug join(' ', @cmd);
+                    spawn(
+                        exec       => [@cmd],
+                        to_string  => \$tmp,
+                        wait_child => 1,
+                        nocheck    => 1,
+                    );
+                    chomp $tmp;
+                    my @sm_active = (split '\n', $tmp);
+                    my %sm_wanted;
+                    @sm_wanted{ @{ $optref->git->{modules} } } = 1;
+                    @sm_deinit = grep { !exists $sm_wanted{$_} } @sm_active;
+                    uscan_exec_no_fail('git', 'submodule', '--quiet',
+                        'deinit', '--', @sm_deinit);
+                }
+
                 my $cmd = join ' ',
                   "git archive --format=tar --prefix=$pkg-$ver/\$displaypath/",
                   "--output=$abs_dst/\$sha1.tar HEAD",
                   "&& tar -Af $abs_dst/$pkg-$ver.tar $abs_dst/\$sha1.tar",
                   "&& rm $abs_dst/\$sha1.tar";
+
                 uscan_exec_no_fail('git', 'submodule', 'foreach',
                     '--recursive', $cmd) == 0
                   or $clean_and_die->("git archive (submodules) failed");
+
+                if (    $self->git_upstream
+                    and $optref->git->{modules}->[0] ne '.') {
+                    uscan_exec_no_fail('git', 'submodule', '--quiet',
+                        'update', '--init', '--', @sm_deinit);
+                }
             }
 
             if ($self->git_upstream and $self->git_export_all) {
