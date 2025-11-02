@@ -1,9 +1,24 @@
-devscripts (2.25.23) UNRELEASED; urgency=medium
+devscripts (2.25.23) unstable; urgency=medium
 
-  * Start 2.25.23 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Hugh McMaster ]
+  * uscan/Git.pm: Support archiving in upstream mode .Closes: #1111962
+  * uscan/Downloader.pm: Handle user-specified git submodules in upstream mode.
+  * scripts/debian-watch.pod: Remove erroneous =back instruction.
+  * test/test_uscan_git:
+    - don't init or deinit submodules in upstream tests.
+    - add and use verifyTarFiles() in all tests.
+    - add testGitUpstreamHead* tests.
 
- -- Jochen Sprickerhof <jspricke@debian.org>  Mon, 27 Oct 2025 08:34:54 +0100
+  [ Agustin Martin Domingo ]
+  * scripts/debian-watch.pod: Document Update-Script: option for custom
+    scripts. Closes: #1119152
+  * scripts/debian-watch-4.pod: Minor change suggested in custom scripts
+    section.
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Sun, 02 Nov 2025 10:51:30 +0100
 
 devscripts (2.25.22) unstable; urgency=medium
 
