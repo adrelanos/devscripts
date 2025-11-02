@@ -10,7 +10,7 @@ sub transform {
     die "Bad dist: $url" unless $url =~ m#^https?://#;
     $url =~ s#/+$##;
     $watchSource->{source}          ||= $url;
-    $watchSource->{matchingpattern} ||= ".*$watchSource->{versiontype}";
+    $watchSource->{matchingpattern} ||= ".*?$watchSource->{versiontype}";
     $watchSource->{filenamemangle}  ||= (
         $watchSource->{component}
         ? "s%.*?$watchSource->{versiontype}\$%\@PACKAGE\@-\@COMPONENT\@-\$1.tar.gz%"
