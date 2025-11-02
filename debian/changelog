@@ -8,7 +8,7 @@ devscripts (2.25.24) UNRELEASED; urgency=medium
 devscripts (2.25.23) unstable; urgency=medium
 
   [ Hugh McMaster ]
-  * uscan/Git.pm: Support archiving in upstream mode .Closes: #1111962
+  * uscan/Git.pm: Support archiving in upstream mode. Closes: #1111962
   * uscan/Downloader.pm: Handle user-specified git submodules in upstream mode.
   * scripts/debian-watch.pod: Remove erroneous =back instruction.
   * test/test_uscan_git:
