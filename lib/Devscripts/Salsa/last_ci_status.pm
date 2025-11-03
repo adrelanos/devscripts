@@ -64,7 +64,12 @@ sub last_ci_status {
                       . join(', ', @{ $jres{$k} }) . "\n";
                 }
                 print STDERR "\n  See: " . $pipelines->[0]->{web_url} . "\n\n";
+
                 if ($status eq FAILED) {
+                    if ($self->config->retry_failed_pipelines) {
+                        $self->api->retry_pipeline_jobs($id,
+                            $pipelines->[0]->{id});
+                    }
                     $ret++;
                     unless ($self->config->no_fail) {
                         ds_verbose "Use --no-fail to continue";

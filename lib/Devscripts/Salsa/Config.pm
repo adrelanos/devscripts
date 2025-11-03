@@ -35,7 +35,7 @@ foreach (qw(
     mr_allow_squash mr_desc mr_dst_branch mr_dst_project
     mr_remove_source_branch mr_src_branch mr_src_project mr_title
     api_url git_server_url irker_server_url kgb_server_url
-    tagpending_server_url
+    tagpending_server_url retry_failed_pipelines
     )
 ) {
     has $_ => (is => 'rw');
@@ -343,6 +343,9 @@ use constant keys => [
               ->enable($_[1], 'enable_remove_branch', 'disable_remove_branch');
         }
     ],
+
+    # Last-CI options
+    ['retry-failed-pipelines', 'SALSA_RETRY_FAILED_PIPELINES', 'bool', 0],
 
     # Merge requests
     ['mr-allow-squash!', 'SALSA_MR_ALLOW_SQUASH', 'bool', 1],
