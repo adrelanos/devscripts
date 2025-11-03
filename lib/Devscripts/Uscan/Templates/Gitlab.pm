@@ -16,9 +16,9 @@ sub transform {
         ? "s%.*?$watchSource->{versiontype}\$%\@PACKAGE\@-\@COMPONENT\@-\$1.tar.gz%"
         : "s%.*?$watchSource->{versiontype}\$%\@PACKAGE\@-\$1.tar.gz%"
     );
-    $watchSource->{uversionmangle} = 'auto';
-    $watchSource->{pgpmode} ||= 'none';
-    $watchSource->{mode}    ||= 'gitlab';
+    $watchSource->{uversionmangle} ||= 'auto';
+    $watchSource->{pgpmode}        ||= 'none';
+    $watchSource->{mode}           ||= 'gitlab';
     return $watchSource;
 }
 
