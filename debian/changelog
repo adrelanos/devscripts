@@ -1,9 +1,26 @@
-devscripts (2.25.24) UNRELEASED; urgency=medium
+devscripts (2.25.24) unstable; urgency=medium
 
-  * Start 2.25.24 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Yadd ]
+  * salsa: add --retry-failed-pipelines option.
+  * uscan:
+    - fix Gitlab template when version starts with "v". Closes: #1113795
+    - fix GitHub template when version contains a "-". Closes: #1111268
+    - add test for Gitlab with Uversion-Mangle.
+  * Drop unnecessary greater-than versioned dependencies and dependencies on
+    essential packages.
+  * Update French translations.
 
- -- Holger Levsen <holger@debian.org>  Sun, 02 Nov 2025 12:04:58 +0100
+  [ Vincent Danjean ]
+  * uscan:
+    - allow to specify Uversion-Mangle with Gitlab template.
+    - allow to specify the upstream version in Gitlab mode.
+    - use non-greedy catch-all regexp in default matching pattern.
+    - fix test: no v prefix in upstream versions anymore.
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Wed, 05 Nov 2025 11:02:52 +0100
 
 devscripts (2.25.23) unstable; urgency=medium
 
