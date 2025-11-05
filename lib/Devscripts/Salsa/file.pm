@@ -11,7 +11,8 @@ sub file {
     my ($self, $command, $project_name, $file_path, @args) = @_;
 
     unless ($project_name && $file_path) {
-        ds_die "Usage: salsa file <get|create|edit|delete|create_or_edit> <project_name> <file_path> [options]";
+        ds_die
+"Usage: salsa file <get|create|edit|delete|create_or_edit> <project_name> <file_path> [options]";
     }
 
     my @repos = $self->get_repo(0, $project_name);
@@ -43,7 +44,8 @@ sub file {
     my @content_required = qw(create edit create_or_edit);
     if (grep { $_ eq $command } @content_required) {
         unless (defined $content) {
-            ds_die "Content is required for '$command' command. Use --content-from-file.";
+            ds_die
+"Content is required for '$command' command. Use --content-from-file.";
         }
     }
 
@@ -62,7 +64,8 @@ sub file {
         return $self->_create_or_edit($id, $encoded_file_path, $content,
             $branch, $commit_message);
     } else {
-        ds_die "Unknown subcommand: $command. Use get, create, edit, delete, or create_or_edit.";
+        ds_die
+"Unknown subcommand: $command. Use get, create, edit, delete, or create_or_edit.";
     }
 }
 
@@ -90,7 +93,8 @@ sub _file_action {
         );
         my $past_tense_action = $past_tense{$action} || $action;
 
-        ds_msg "File '$file_path' $past_tense_action successfully on branch '$branch'.\n";
+        ds_msg
+"File '$file_path' $past_tense_action successfully on branch '$branch'.\n";
     };
     if ($@) {
         ds_warn "Failed to $action file: $@";

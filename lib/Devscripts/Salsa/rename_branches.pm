@@ -226,7 +226,8 @@ sub rename_branches {
 
     # --- Verification ---
     if (not $no_wait and keys %renamed_branches) {
-        ds_verbose "Now polling Salsa to check if the changes are correctly reflected when listing branches...";
+        ds_verbose
+"Now polling Salsa to check if the changes are correctly reflected when listing branches...";
 
         my $all_verified = 0;
         my $retries      = 30;

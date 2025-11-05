@@ -83,7 +83,8 @@ sub update_gbp_conf {
         $file_content = decode_base64($file->{content}) if $file;
     };
     if ($@) {
-        ds_warn "Failed to fetch $gbp_conf_path from $default_branch branch, assuming it does not exist: $@\n";
+        ds_warn
+"Failed to fetch $gbp_conf_path from $default_branch branch, assuming it does not exist: $@\n";
     }
 
     my $cfg;
