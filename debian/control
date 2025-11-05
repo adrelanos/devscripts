@@ -71,6 +71,7 @@ Package: devscripts
 Architecture: all
 Multi-Arch: foreign
 Depends:
+ dpkg-dev,
  file,
  gpg,
  gpg-agent,
