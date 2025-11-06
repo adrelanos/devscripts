@@ -24,7 +24,6 @@ LWP::Protocol::PSGI->register(\&http_server);
 
 opendir my $dir, 't/uscan';
 foreach my $test_dir (sort readdir $dir) {
-    next unless $test_dir =~ /gitlab/i;
     next unless $test_dir =~ /^[\w-]+$/;
     next unless -d "t/uscan/$test_dir";
     next if -e "t/uscan/$test_dir/internet" and !$ENV{TEST_INTERNET};
