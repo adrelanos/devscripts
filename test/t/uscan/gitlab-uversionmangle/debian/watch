@@ -1,0 +1,5 @@
+Version: 5
+
+Template: Gitlab
+Dist: https://salsa.debian.org/debian/devscripts
+Uversion-Mangle: s/$/a1/
