@@ -56,6 +56,7 @@ _salsa_completion () {
     opts+=" --mr-title"
     # CI
     opts+=" --build-timeout --ci-config-path"
+    opts+=" --retry-failed-pipelines"
     # Pipeline schedules
     opts+=" --schedule-desc --schedule-ref --schedule-cron --schedule-tz"
     opts+=" --schedule-enable --no-schedule-enable --schedule-disable"

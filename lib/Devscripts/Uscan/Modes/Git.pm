@@ -9,17 +9,42 @@ use Dpkg::IPC;
 use File::Path 'remove_tree';
 use Moo::Role;
 
-######################################################
-# search $newfile $newversion (git mode/versionless)
-######################################################
 sub git_search {
     my ($self) = @_;
     my ($newfile, $newversion, $mangled_newversion);
-    if ($self->versionless) {
-        $newfile = $self->parse_result->{filepattern}; # HEAD or heads/<branch>
-        my @args   = ();
-        my $curdir = cwd();
 
+    # Try to use local upstream branch if available
+    if (-d '.git') {
+        my $out;
+        eval {
+            spawn(
+                exec       => ['git', 'remote', '--verbose', 'show'],
+                wait_child => 1,
+                to_string  => \$out
+            );
+        };
+        # Check if git repo found in debian/watch exists in
+        # `git remote show` output
+        if ($out and $out =~ /^(\S+)\s+\Q$self->{parse_result}->{base}\E/m) {
+            my @args = ('fetch');
+            push(@args, '--recurse-submodules') if $self->git->{modules};
+            $self->downloader->git_upstream($1);
+            uscan_warn
+              "Using $self->{downloader}->{git_upstream} remote origin";
+            # Found, run `git fetch` to update the repository
+            spawn(
+                exec       => ['git', @args, $self->downloader->git_upstream],
+                wait_child => 1
+            );
+        }
+    }
+
+    my @args   = ();
+    my $curdir = cwd();
+    $newfile = $self->parse_result->{filepattern};    # HEAD or heads/<branch>
+
+    # Clone git repository (HEAD or heads/<branch> only)
+    if ($self->versionless and not $self->downloader->git_upstream) {
         push(@args, '--quiet') if not $verbose;
         push(@args, '--bare')  if not $self->git->{modules};
 
@@ -39,7 +64,7 @@ sub git_search {
             push(@args, '-b', "$newfile");
         }
 
-        # clone main repository
+        # Clone main repository
         uscan_exec(
             'git', 'clone', @args,
             $self->parse_result->{base},
@@ -47,9 +72,13 @@ sub git_search {
         );
 
         chdir "$self->{downloader}->{destdir}/$self->{gitrepo_dir}";
+    }
 
+    # Generate filename for pristine tarball
+    if ($self->versionless) {
         my @git = ('git');
-        push(@git, '--git-dir=.') if not $self->git->{modules};
+        push(@git, '--git-dir=.')
+          if not $self->git->{modules} and not $self->downloader->git_upstream;
 
         if ($self->gitpretty eq 'describe') {
             # git describe
@@ -94,39 +123,12 @@ sub git_search {
             $mangled_newversion = $newversion;
         }
         chdir "$curdir";
-    }
-    ################################################
-    # search $newfile $newversion (git mode w/tag)
-    ################################################
-    elsif ($self->mode eq 'git') {
-        my @args = ('ls-remote', $self->parse_result->{base});
-        # Try to use local upstream branch if available
-        if (-d '.git') {
-            my $out;
-            eval {
-                spawn(
-                    exec       => ['git', 'remote', '--verbose', 'show'],
-                    wait_child => 1,
-                    to_string  => \$out
-                );
-            };
-            # Check if git repo found in debian/watch exists in
-            # `git remote show` output
-            if ($out and $out =~ /^(\S+)\s+\Q$self->{parse_result}->{base}\E/m)
-            {
-                @args = ('fetch');
-                push(@args, '--recurse-submodules') if $self->git->{modules};
-                $self->downloader->git_upstream($1);
-                uscan_warn
-                  "Using $self->{downloader}->{git_upstream} remote origin";
-                # Found, launch a "fetch" to be up to date
-                spawn(
-                    exec => ['git', @args, $self->downloader->git_upstream],
-                    wait_child => 1
-                );
-                @args = ('show-ref');
-            }
-        }
+    } else {    # not $self->versionless
+        @args
+          = $self->downloader->git_upstream
+          ? ('show-ref')
+          : ('ls-remote', $self->parse_result->{base});
+        # Generate filename for pristine tarball using git tags
         ($mangled_newversion, $newversion, $newfile)
           = get_refs($self, ['git', @args], qr/^\S+\s+([^\^\{\}]+)$/, 'git');
         return undef if !defined $newversion;
