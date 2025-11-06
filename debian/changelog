@@ -1,9 +1,16 @@
-devscripts (2.25.25) UNRELEASED; urgency=medium
+devscripts (2.25.25) unstable; urgency=medium
 
-  * Start 2.25.25 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Colin Watson ]
+  * Restore dependency on dpkg-dev.
 
- -- Holger Levsen <holger@debian.org>  Wed, 05 Nov 2025 11:09:14 +0100
+  [ Jochen Sprickerhof ]
+  * Recover build dependency on apt.
+
+  [ Yadd ]
+  * uscan: drop old Gitlab hook. Closes: #1120116.
+  * test/t/uscan.t: revert temporary hook.
+
+ -- Holger Levsen <holger@debian.org>  Thu, 06 Nov 2025 08:42:30 +0100
 
 devscripts (2.25.24) unstable; urgency=medium
 
