@@ -9,6 +9,7 @@ Uploaders:
 Build-Depends:
  debhelper-compat (= 13),
  dh-sequence-python3,
+ apt <!nocheck>,
  autodep8 <!nocheck>,
  bash-completion,
  black <!nocheck>,
