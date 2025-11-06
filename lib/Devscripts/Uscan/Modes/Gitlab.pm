@@ -58,7 +58,6 @@ sub gitlab_search {
 
     # Get versions that match
     my @tags = map {
-        $_->{name} =~ s/^v//;
         (         $_->{name}
               and $_->{name} =~ /^$self->{parse_result}->{filepattern}$/
               and (!$self->releaseonly or $_->{release}))
