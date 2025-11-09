@@ -224,8 +224,7 @@ if ($cdata->get_option('is_pgp_signed')) {
 }
 
 my @architectures = split /\s+/, $cdata->{"Architecture"};
-my $build_source  = (scalar(grep /^source$/, @architectures)) == 1;
-my $build_archall = (scalar(grep /^all$/,    @architectures)) == 1;
+my $build_archall = (scalar(grep /^all$/, @architectures)) == 1;
 @architectures = grep { !/^source$/ && !/^all$/ } @architectures;
 if (scalar @architectures > 1) {
     die "more than one architecture in Architecture field\n";
@@ -651,11 +650,6 @@ if ($builder eq "none") {
     push @cmd, "--build=$build_arch";
     push @cmd, "--host=$host_arch";
 
-    if ($build_source) {
-        push @cmd, '--source';
-    } else {
-        push @cmd, '--no-source';
-    }
     if ($build_archany) {
         push @cmd, '--arch-any';
     } else {
@@ -678,6 +672,9 @@ if ($builder eq "none") {
     push @cmd, "--no-apt-update";
     push @cmd, "--no-apt-upgrade";
     push @cmd, "--no-apt-distupgrade";
+# Do not build a .dsc as we can't reproduce it.
+# Also see comment at the end of this script when comparing the buildinfo files.
+    push @cmd, "--no-source";
     # Buildinfo files do not indicate whether fakeroot was installed,
     # so it is not included in the recreated chroot.
     # Since most packages build without issues,
