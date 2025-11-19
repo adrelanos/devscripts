@@ -1,9 +1,18 @@
-devscripts (2.25.26) UNRELEASED; urgency=medium
+devscripts (2.25.26) unstable; urgency=medium
 
-  * Start 2.25.26 development. d/changelog entries will be written on
-    release using the git commit messages.
+  * Team upload.
 
- -- Holger Levsen <holger@debian.org>  Thu, 06 Nov 2025 08:47:18 +0100
+  [ Yadd ]
+  * Update French translation
+
+  [ Jochen Sprickerhof ]
+  * debrebuild: always build with --no-source because we cannot reproduce the
+    signature on the .dsc anyway.
+
+  [ John Chittum ]
+  * d/rules&control: libmetacpan-client-perl suggest on Ubuntu
+
+ -- Jochen Sprickerhof <jspricke@debian.org>  Wed, 19 Nov 2025 15:13:45 +0100
 
 devscripts (2.25.25) unstable; urgency=medium
 
