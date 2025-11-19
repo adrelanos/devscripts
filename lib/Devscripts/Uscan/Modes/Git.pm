@@ -16,13 +16,11 @@ sub git_search {
     # Try to use local upstream branch if available
     if (-d '.git') {
         my $out;
-        eval {
-            spawn(
-                exec       => ['git', 'remote', '--verbose', 'show'],
-                wait_child => 1,
-                to_string  => \$out
-            );
-        };
+        spawn(
+            exec       => ['git', 'remote', '--verbose', 'show'],
+            wait_child => 1,
+            to_string  => \$out
+        );
         # Check if git repo found in debian/watch exists in
         # `git remote show` output
         if ($out and $out =~ /^(\S+)\s+\Q$self->{parse_result}->{base}\E/m) {
