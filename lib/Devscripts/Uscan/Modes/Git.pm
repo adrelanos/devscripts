@@ -21,17 +21,25 @@ sub git_search {
             wait_child => 1,
             to_string  => \$out
         );
-        # Check if git repo found in debian/watch exists in
-        # `git remote show` output
+        uscan_debug "'git remote --verbose show' output:\n"
+          . "========\n"
+          . $out
+          . "========\n";
+
+        # Check whether any remote repository URLs match debian/watch Source
         if ($out and $out =~ /^(\S+)\s+\Q$self->{parse_result}->{base}\E/m) {
+            my $remote = $1;
+            $self->downloader->git_upstream($remote);
+            uscan_verbose join ' ',
+              "'$self->{parse_result}->{base}' matches debian/watch;",
+              "using remote '$remote'";
+
+            # Run `git fetch` to update the repository
             my @args = ('fetch');
             push(@args, '--recurse-submodules') if $self->git->{modules};
-            $self->downloader->git_upstream($1);
-            uscan_warn
-              "Using $self->{downloader}->{git_upstream} remote origin";
-            # Found, run `git fetch` to update the repository
+            uscan_debug join(' ', 'git', @args, $remote);
             spawn(
-                exec       => ['git', @args, $self->downloader->git_upstream],
+                exec       => ['git', @args, $remote],
                 wait_child => 1
             );
         }
