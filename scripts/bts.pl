@@ -3112,14 +3112,15 @@ sub download {
     my $bug_total    = shift;    # total things to download if caching
     my $timestamp    = 0;
     my $versionstamp = '';
-    my $url;
+    my ($url, $urltype);
 
     my $oldcwd = getcwd;
 
     # What URL are we to download?
     if ($thgopts ne '') {
         # have to be intelligent here :/
-        $url = thing_to_url($thing) . $thgopts;
+        ($url, undef) = thing_to_url($thing);
+        $url = $url . $thgopts;
     } else {
         # let the BTS be intelligent
         $url = "$btsurl$thing";
@@ -3341,15 +3342,14 @@ m%<a(?: class=\".*?\")? href="(?:/cgi(?:-bin)?/)?((bugreport\.cgi[^\"]+)"(?: .*?
     return \%bug2filename;
 }
 
-# Download the mailbox for a given bug, return mbox ($fh, filename) on success,
-# die on failure
+# Download the mailbox for a given bug thing. Appends to $outfile on
+# success, dies on failure.
 sub download_mbox {
-    my $thing    = shift;
-    my $temp     = shift;  # do we wish to store it in cache or in a temp file?
-    my $mboxfile = mboxfile($thing);
+    my $thing   = shift;
+    my $outfile = shift;
 
     die "$progname: trying to download mbox for illegal bug number $thing.\n"
-      unless $mboxfile;
+      unless mboxfile($thing);
 
     if (!have_lwp()) {
         die "$progname: couldn't run bts --mbox: $lwp_broken\n";
@@ -3366,26 +3366,10 @@ sub download_mbox {
             die "$progname: failed to download mbox (length 0).\n";
         }
 
-        my ($fh, $filename);
-        if ($temp) {
-            ($fh, $filename) = tempfile(
-                "btsXXXXXX",
-                SUFFIX => ".mbox",
-                DIR    => File::Spec->tmpdir,
-                UNLINK => 1
-            );
-            # Use filehandle for security
-            open(OUT_MBOX, ">&", $fh)
-              or die "$progname: writing to temporary file: $!\n";
-        } else {
-            $filename = $mboxfile;
-            open(OUT_MBOX, ">$mboxfile")
-              or die "$progname: writing to mbox file $mboxfile: $!\n";
-        }
+        open(OUT_MBOX, ">>$outfile")
+          or die "$progname: writing to mbox file $outfile: $!\n";
         print OUT_MBOX $response->content;
         close OUT_MBOX;
-
-        return ($fh, $filename);
     } else {
         my $status = $response->status_line;
         die "$progname: failed to download mbox ($status).\n";
@@ -3577,29 +3561,38 @@ sub thing_to_url {
     # have to be intelligent here :/
     if ($thing =~ /^\d+$/) {
         $thingurl = $btscgibugurl . "?bug=" . $thing;
+        return ($thingurl, "bug");
     } elsif ($thing =~ /^from:/) {
         ($thingurl = $thing) =~ s/^from:/submitter=/;
         $thingurl = $btscgipkgurl . '?' . $thingurl;
+        return ($thingurl, "submitter");
     } elsif ($thing =~ /^src:/) {
         ($thingurl = $thing) =~ s/^src:/src=/;
         $thingurl = $btscgipkgurl . '?' . $thingurl;
+        return ($thingurl, "src");
     } elsif ($thing =~ /^tag:/) {
         ($thingurl = $thing) =~ s/^tag:/tag=/;
         $thingurl = $btscgipkgurl . '?' . $thingurl;
+        return ($thingurl, "tag");
     } elsif ($thing =~ /^usertag:/) {
         ($thingurl = $thing) =~ s/^usertag:/tag=/;
         $thingurl = $btscgipkgurl . '?' . $thingurl;
+        return ($thingurl, "usertag");
     } elsif ($thing =~ m%^release-critical(\.html|/(index\.html)?)?$%) {
         $thingurl = $btsurl . 'release-critical/index.html';
+        return ($thingurl, "RC");
     } elsif ($thing =~ m%^release-critical/%) {
         $thingurl = $btsurl . $thing;
+        return ($thingurl, "RC");
     } elsif ($thing =~ /\@/) {    # so presume it's a maint request
         $thingurl = $btscgipkgurl . '?maint=' . $thing;
+        return ($thingurl, "maint");
     } else {                      # it's a package, or had better be...
         $thingurl = $btscgipkgurl . '?pkg=' . $thing;
+        return ($thingurl, "package");
     }
 
-    return $thingurl;
+    die "$progname: thing_to_url() fell through";
 }
 
 # Given a thing, reads all links to bugs from the corresponding cache file
@@ -3738,6 +3731,53 @@ sub href_to_filename {
     return ($msg, $filename);
 }
 
+# Select bugs referred to by thing, download mboxes and launch mailreader.
+sub read_many_bugs {
+    my $thing     = shift;
+    my $thgopts   = shift;
+    my $thingtype = shift;
+
+    my (undef, $tempfile) = tempfile(
+        "btsXXXXXX",
+        SUFFIX => ".mbox",
+        DIR    => File::Spec->tmpdir,
+        UNLINK => 1
+    );
+
+    my @bugs = ();
+
+    if ($thingtype eq 'bug') {
+        push @bugs, $thing;
+    } else {
+        my @select_args = split(/;/, $thgopts);
+        if ($thingtype eq 'package') {
+            unshift(@select_args, ('package:' . $thing));
+        } elsif ($thingtype eq 'maint') {
+            unshift(@select_args, ('maint:' . $thing));
+        } else {
+            unshift(@select_args, $thing);
+        }
+
+        # TODO: Could support using cache with bugs_from_thing()
+
+        my $result = Devscripts::Debbugs::select(@select_args);
+        if (not defined $result) {
+            die "$progname: Error while retrieving bugs list from SOAP server";
+        }
+
+        push @bugs, @{$result};
+        my $count = scalar(@bugs);
+        say "Downloading $count bugs ... ";
+    }
+
+    foreach my $bug (@bugs) {
+        warn "bts debug: downloading bug mbox $bug\n"
+          if $debug;
+        download_mbox($bug, $tempfile);
+    }
+    runmailreader($tempfile);
+}
+
 # Browses a given thing, with preprocessed list of URL options such as
 # ";opt1=val1;opt2=val2" with possible caching if there are no options
 sub browse {
@@ -3754,13 +3794,6 @@ sub browse {
         return;
     }
 
-    my $cachefile = cachefile($thing, $thgopts);
-    my $mboxfile  = mboxfile($thing);
-    if ($mboxmode and !$mboxfile) {
-        die
-"$progname: you can only request a mailbox for a single bug report.\n";
-    }
-
     # Check that if we're requesting a tag, that it's a valid tag
     if (($thing . $thgopts) =~ /(?:^|;)(?:tag|include|exclude)[:=]([^;]*)/) {
         unless (exists $valid_tags{$1}) {
@@ -3771,27 +3804,28 @@ sub browse {
     }
 
     if ($offlinemode) {
+        my $cachefile = cachefile($thing, $thgopts);
         if (!-d $cachedir) {
             die "\
 $progname: Sorry, you are in offline mode and have no cache.
 Run \"bts cache\" or \"bts show\" to create one.\n";
         } elsif ((!$mboxmode and !-r $cachefile)
-            or ($mboxmode and !-r $mboxfile)) {
+            or ($mboxmode and !-r mboxfile($thing))) {
             die "\
 $progname: Sorry, you are in offline mode and that is not cached.
 Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
         }
         if ($mboxmode) {
-            runmailreader($mboxfile);
+            runmailreader(mboxfile($thing));
         } else {
             runbrowser("file://$cachefile");
         }
     }
     # else we're in online mode
     elsif ($caching && have_lwp() && $thing ne '') {
+        my ($thingurl, $thingtype) = thing_to_url($thing);
         if (!$mboxmode) {
             if ($thgopts ne '') {
-                my $thingurl = thing_to_url($thing);
                 runbrowser($thingurl . $thgopts);
             } else {
                 # let the BTS be intelligent
@@ -3811,22 +3845,22 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
             # Now in background child
         }
 
+        my $tempmbox = $mboxmode && $thingtype ne 'bug';
+
         if (-d $cachedir || make_path($cachedir)) {
             download($thing, $thgopts, 0, $mboxmode);
-
-            if ($mboxmode) {
-                runmailreader($mboxfile);
-            }
         } else {
             warn "$progname: couldn't create cache $cachedir: $!\n";
+            warn "$progname: Falling back to mbox tempfile download\n"
+              if $debug;
+            $tempmbox = 1;
+        }
 
-            if ($mboxmode) {
-                warn "$progname: Falling back to mbox tempfile download\n"
-                  if $debug;
-                my ($fh, $tempmbox) = download_mbox($thing, 1);
-                runmailreader($tempmbox);
-                return;
-            }
+        if ($tempmbox) {
+            read_many_bugs($thing, $thgopts, $thingtype);
+        } elsif ($mboxmode) {
+            runmailreader(mboxfile($thing));
+            return;
         }
     }
 }
