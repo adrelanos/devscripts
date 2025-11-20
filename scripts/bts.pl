@@ -284,7 +284,7 @@ Default is B<min>.
 =item B<--cache-delay=>I<seconds>
 
 Time in seconds to delay between each download, to avoid hammering the BTS
-web server. Default is 5 seconds.
+web server. Default is 0 seconds.
 
 =item B<--mbox>
 
@@ -590,7 +590,7 @@ if (exists $ENV{'BUGSOFFLINE'}) {
 my ($opt_help,      $opt_version,    $opt_noconf);
 my ($opt_cachemode, $opt_mailreader, $opt_sendmail, $opt_smtphost);
 my ($opt_smtpuser,  $opt_smtppass,   $opt_smtphelo);
-my $opt_cachedelay = 5;
+my $opt_cachedelay = 0;
 my $opt_mutt;
 my $opt_soap_timeout;
 my $mboxmode       = 0;
