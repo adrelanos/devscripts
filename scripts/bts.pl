@@ -3780,9 +3780,7 @@ sub browse {
         }
     }
 
-    my $livedownload = 1;
     if ($offlinemode) {
-        $livedownload = 0;
         if (!$hascache) {
             die
 "$progname: Sorry, you are in offline mode and have no cache.\nRun \"bts cache\" or \"bts show\" to create one.\n";
@@ -3799,68 +3797,43 @@ sub browse {
     }
     # else we're in online mode
     elsif ($caching && have_lwp() && $thing ne '') {
-        if (!$hascache) {
-            if (!-d dirname($cachedir)) {
-                unless (make_path(dirname($cachedir))) {
-                    warn "$progname: couldn't mkdir "
-                      . dirname($cachedir)
-                      . ": $!\n";
-                    goto LIVE;
-                }
-            }
-            unless (make_path($cachedir)) {
-                warn "$progname: couldn't mkdir $cachedir: $!\n";
-                goto LIVE;
-            }
-        }
-
-        $livedownload = 0;
-        my $live = download($thing, $thgopts, 0, $mboxmode);
-
-        if ($mboxmode) {
-            runmailreader($mboxfile);
-        } else {
-            if (length($live)) {
-                my ($fh, $livefile) = tempfile(
-                    "btsXXXXXX",
-                    SUFFIX => ".html",
-                    DIR    => File::Spec->tmpdir,
-                    UNLINK => 1
-                );
-
-                # Use filehandle for security
-                open(OUT_LIVE, ">&", $fh)
-                  or die "$progname: writing to temporary file: $!\n";
-                # Correct relative urls to point to the bts.
-                $live
-                  =~ s%\shref="(?:/cgi(?:-bin)?/)?(\w+\.cgi)% href="$btscgiurl$1%g;
-                print OUT_LIVE $live;
-                # Some browsers don't like unseekable filehandles,
-                # so use filename
-                runbrowser("file://$livefile");
-            } else {
-                runbrowser("file://$cachefile");
-            }
-        }
-    }
-
-  LIVE:    # we are not caching; just show it live
-    if ($livedownload) {
-        if ($mboxmode) {
-            # we appear not to be caching; OK, we'll download to a
-            # temporary file
-            warn
-"bts debug: downloading ${btscgiurl}bugreport.cgi?bug=$thing;mbox=yes\n"
-              if $debug;
-            my ($fh, $fn) = download_mbox($thing, 1);
-            runmailreader($fn);
-        } else {
+        if (!$mboxmode) {
             if ($thgopts ne '') {
                 my $thingurl = thing_to_url($thing);
                 runbrowser($thingurl . $thgopts);
             } else {
                 # let the BTS be intelligent
                 runbrowser($btsurl . $thing);
+            }
+
+            # Download cache in background since runbrowser() may or may not
+            # block (www-browser vs x-www-browser).
+            my $pid = fork();
+            if ($pid) {    # Parnet
+                waitpid($pid, 0);
+                warn "bts debug: child $pid exited $?"
+                  if $debug;
+                return;
+            }
+            warn "bts debug: child $$: Doing background download()" if $debug;
+            # Now in background child
+        }
+
+        if (-d $cachedir || make_path($cachedir)) {
+            download($thing, $thgopts, 0, $mboxmode);
+
+            if ($mboxmode) {
+                runmailreader($mboxfile);
+            }
+        } else {
+            warn "$progname: couldn't create cache $cachedir: $!\n";
+
+            if ($mboxmode) {
+                warn "$progname: Falling back to mbox tempfile download\n"
+                  if $debug;
+                my ($fh, $tempmbox) = download_mbox($thing, 1);
+                runmailreader($tempmbox);
+                return;
             }
         }
     }
