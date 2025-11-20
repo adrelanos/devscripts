@@ -13,6 +13,8 @@ sub git_search {
     my ($self) = @_;
     my ($newfile, $newversion, $mangled_newversion);
 
+    $newfile = $self->parse_result->{filepattern};
+
     # Try to use local upstream branch if available
     if (-d '.git') {
         my $out;
@@ -42,12 +44,13 @@ sub git_search {
                 exec       => ['git', @args, $remote],
                 wait_child => 1
             );
+
+            $newfile = "$remote/HEAD" if $self->versionless;
         }
     }
 
     my @args   = ();
     my $curdir = cwd();
-    $newfile = $self->parse_result->{filepattern};    # HEAD or heads/<branch>
 
     # Clone git repository (HEAD or heads/<branch> only)
     if ($self->versionless and not $self->downloader->git_upstream) {
@@ -90,7 +93,10 @@ sub git_search {
             # git describe
             # use unannotated tags to be on safe side
             @args = qw/describe --tags/;
+            push(@args, $newfile);
+
             uscan_debug join(' ', @git, @args);
+
             spawn(
                 exec       => [@git, @args],
                 wait_child => 1,
@@ -99,6 +105,7 @@ sub git_search {
             $newversion =~ s/-/./g;
             chomp($newversion);
             $mangled_newversion = $newversion;
+
             if (
                 mangle(
                     $self->watchfile,            'uversionmangle:',
@@ -112,10 +119,10 @@ sub git_search {
             my $tmp = $ENV{TZ};
             $ENV{TZ} = 'UTC';
             @args = qw/log -1/;
-            push(@args, '-b', $newfile) if ($newfile ne 'HEAD');
             push(@args, "--date=format-local:$self->{gitdate}");
             push(@args, "--no-show-signature");
             push(@args, "--pretty=$self->{gitpretty}");
+            push(@args, $newfile);
 
             uscan_debug join(' ', @git, @args);
 
