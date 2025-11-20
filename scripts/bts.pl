@@ -3763,7 +3763,6 @@ sub browse {
         return;
     }
 
-    my $hascache  = -d $cachedir;
     my $cachefile = cachefile($thing, $thgopts);
     my $mboxfile  = mboxfile($thing);
     if ($mboxmode and !$mboxfile) {
@@ -3781,13 +3780,15 @@ sub browse {
     }
 
     if ($offlinemode) {
-        if (!$hascache) {
-            die
-"$progname: Sorry, you are in offline mode and have no cache.\nRun \"bts cache\" or \"bts show\" to create one.\n";
+        if (!-d $cachedir) {
+            die "\
+$progname: Sorry, you are in offline mode and have no cache.
+Run \"bts cache\" or \"bts show\" to create one.\n";
         } elsif ((!$mboxmode and !-r $cachefile)
             or ($mboxmode and !-r $mboxfile)) {
-            die
-"$progname: Sorry, you are in offline mode and that is not cached.\nUse \"bts [--cache-mode=...] cache\" to update the cache.\n";
+            die "\
+$progname: Sorry, you are in offline mode and that is not cached.
+Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
         }
         if ($mboxmode) {
             runmailreader($mboxfile);
