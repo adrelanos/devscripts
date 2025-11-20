@@ -3102,9 +3102,7 @@ sub fold_from_header {
 
 ##########  Browsing and caching subroutines
 
-# Mirrors a given thing; if the online version is no newer than our
-# cached version, then returns an empty string, otherwise returns the
-# live thing as a (non-empty) string
+# Mirrors a given thing
 sub download {
     my $thing   = shift;
     my $thgopts = shift || '';
@@ -3188,7 +3186,6 @@ sub download {
             print "\n";
         }
         chdir $oldcwd or die "$progname: chdir $oldcwd failed: $!\n";
-        return "";
     } elsif ($ret == MIRROR_DOWNLOADED) {
         # Note the current timestamp, but don't record it until
         # we've successfully stashed the data away
@@ -3210,9 +3207,10 @@ sub download {
         open(OUT_CACHE, ">$cachefile")
           or die "$progname: open $cachefile: $!\n";
 
-        $data = mangle_cache_file($data, $thing, $bug2filename, $timestamp,
+        $livepage
+          = mangle_cache_file($livepage, $thing, $bug2filename, $timestamp,
             $charset ? $contenttype : '');
-        print OUT_CACHE $data;
+        print OUT_CACHE $livepage;
         close OUT_CACHE
           or die "$progname: problems writing to $cachefile: $!\n";
 
@@ -3230,14 +3228,7 @@ sub download {
             # do nothing
         }
 
-        # Add a <base> tag to the live page content, so that relative urls
-        # in it work when it's passed to the web browser.
-        my $base = $url;
-        $base     =~ s%/[^/]*$%%;
-        $livepage =~ s%<head>%<head><base href="$base">%i;
-
         chdir $oldcwd or die "$progname: chdir $oldcwd failed: $!\n";
-        return $livepage;
     } else {
         die "$progname: couldn't download $url:\n$msg\n";
     }
