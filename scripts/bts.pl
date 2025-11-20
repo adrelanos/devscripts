@@ -842,15 +842,18 @@ sub bts_show {
 
 =item B<bugs> [B<release-critical> | B<release-critical/>... | B<RC>]
 
-Display the page listing the requested bugs in a web browser using
-sensible-browser(1).
+Display selected bugs in a web browser (default or B<--web>) or in a mail
+reader when B<--mbox> is given.
 
-Options may be specified after the B<bugs> command in addition to or
-instead of options at the start of the command line: recognised
-options at this point are: B<-o>/B<--offline>/B<--online>, B<-m>/B<--mbox>, B<--mailreader>
-and B<-->[B<no->]B<cache>.  These are described earlier in this manpage.  If
+Options that may be specified after the B<bugs> sub-command in addition to
+or instead of options at the start of the command line are:
+B<-o>/B<--offline>/B<--online>, B<-m>/B<--mbox>, B<--mailreader> and
+B<-->[B<no->]B<cache>.  These are described earlier in this manpage.  If
 either the B<-o> or B<--offline> option is used, or there is already an
 up-to-date copy in the local cache, the cached version will be used.
+
+When using B<--mbox> reading more than one bug report's mails at once using
+the argument syntax described below is possible.
 
 The meanings of the possible arguments are as follows:
 
