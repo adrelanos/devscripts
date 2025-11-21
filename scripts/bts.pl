@@ -2589,7 +2589,7 @@ sub checkbug {
     my $bug   = $_[0] or return "";
     my $quiet = $_[1] || 0;    # used when we don't want warnings from checkbug
 
-    if ($bug eq 'it') {
+    if ($bug eq 'it' or $bug eq '-1') {
         if (not defined $it) {
             die
 "$progname: You specified 'it', but no previous bug number referenced!\n";
