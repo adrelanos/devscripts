@@ -247,9 +247,9 @@ consideration.
 
 =head1 OPTIONS
 
-B<bts> examines the B<devscripts> configuration files as described
-below.  Command line options override the configuration file settings,
-though.
+B<bts> examines the B<devscripts> configuration files as described below.
+Command-line options override the configuration file settings as you'd
+expect.
 
 =over 4
 
@@ -846,7 +846,7 @@ Display selected bugs in a web browser (default or B<--web>) or in a mail
 reader when B<--mbox> is given.
 
 Options that may be specified after the B<bugs> sub-command in addition to
-or instead of options at the start of the command line are:
+or instead of options at the start of the command-line are:
 B<-o>/B<--offline>/B<--online>, B<-m>/B<--mbox>, B<--mailreader> and
 B<-->[B<no->]B<cache>.  These are described earlier in this manpage.  If
 either the B<-o> or B<--offline> option is used, or there is already an
@@ -929,7 +929,7 @@ files' access times; a cached bug will then be subject to auto-cleaning
 30 days after its initial download, even if it has been accessed in the
 meantime.
 
-Any other B<bts> commands following this on the command line will be
+Any other B<bts> commands following this on the command-line will be
 executed after the browser has been exited.
 
 The desired browser can be specified and configured by setting the
@@ -2210,7 +2210,7 @@ reports marked as resolved should be downloaded during caching.
 
 Each of these is configurable from the configuration
 file, as described below.  They may also be specified after the
-B<cache> command as well as at the start of the command line.
+B<cache> command as well as at the start of the command-line.
 
 Finally, B<-q> or B<--quiet> will suppress messages about caches being
 up-to-date, and giving the option twice will suppress all cache
@@ -4237,7 +4237,7 @@ options.  See the description above.
 
 The two configuration files F</etc/devscripts.conf> and
 F<~/.devscripts> are sourced by a shell in that order to set
-configuration variables.  Command line options can be used to override
+configuration variables.  Command-line options can be used to override
 configuration file settings.  Environment variable settings are
 ignored for this purpose.  The currently recognised variables are:
 
@@ -4261,37 +4261,37 @@ for more information.
 
 How much of the BTS should we mirror when we are asked to cache something?
 Just the minimum, or also the mbox or the whole thing?  The default is
-B<min>, and it has the same meaning as the B<--cache-mode> command line
+B<min>, and it has the same meaning as the B<--cache-mode> command-line
 parameter.  Only has an effect on the cache.  See the B<cache> command for more
 information.
 
 =item B<BTS_FORCE_REFRESH>
 
 If this is set to B<yes>, then it is the same as the B<--force-refresh>
-command line parameter being used.  Only has an effect on the B<cache>
+command-line parameter being used.  Only has an effect on the B<cache>
 command.  The default is B<no>.  See the B<cache> command for more
 information.
 
 =item B<BTS_MAIL_READER>
 
 If this is set, specifies a mail reader to use instead of B<mutt>.  Same as
-the B<--mailreader> command line option.
+the B<--mailreader> command-line option.
 
 =item B<BTS_SENDMAIL_COMMAND>
 
 If this is set, specifies a B<sendmail> command to use instead of
-F</usr/sbin/sendmail>.  Same as the B<--sendmail> command line option.
+F</usr/sbin/sendmail>.  Same as the B<--sendmail> command-line option.
 
 =item B<BTS_ONLY_NEW>
 
 Download only new bugs when caching. Do not check for updates in
 bugs we already have.  The default is B<no>.  Same as the B<--only-new>
-command line option.
+command-line option.
 
 =item B<BTS_SMTP_HOST>
 
 If this is set, specifies an SMTP host to use for sending mail rather
-than using the B<sendmail> command.  Same as the B<--smtp-host> command line
+than using the B<sendmail> command.  Same as the B<--smtp-host> command-line
 option.
 
 Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both are
@@ -4304,12 +4304,12 @@ B<--smtp-password> options being used.
 
 =item B<BTS_SMTP_HELO>
 
-Same as the B<--smtp-helo> command line option.
+Same as the B<--smtp-helo> command-line option.
 
 =item B<BTS_INCLUDE_RESOLVED>
 
 If this is set to B<no>, then it is the same as the B<--no-include-resolved>
-command line parameter being used.  Only has an effect on the B<cache>
+command-line parameter being used.  Only has an effect on the B<cache>
 command.  The default is B<yes>.  See the B<cache> command for more
 information.
 
@@ -4321,7 +4321,7 @@ line parameter being used.  The default is B<no>.
 =item B<BTS_INTERACTIVE>
 
 If this is set to B<yes> or B<force>, then it is the same as the
-B<--interactive> or B<--force-interactive> command line parameter being used.
+B<--interactive> or B<--force-interactive> command-line parameter being used.
 The default is B<no>.
 
 =item B<BTS_DEFAULT_CC>
