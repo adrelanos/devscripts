@@ -201,6 +201,61 @@ my %reply = (to => {}, cc => {});
 
 B<bts> [I<options>] I<command> [I<args>] [B<#>I<comment>] [B<.>|B<,> I<command> [I<args>] [B<#>I<comment>]] ...
 
+=head1 EXAMPLE
+
+=head2 Change bugs
+
+ $ bts severity 69042 normal
+ $ bts merge 69042 43233
+ $ bts retitle 69042 This is a better bug description
+
+
+=head2 Many canges at once (new implicit bug syntax)
+
+ $ bts severity 69042 normal , merge with 43233 , retitle Another title
+
+
+=head2 Many canges at once (classic syntax)
+
+ $ bts severity 69042 normal , merge it 43233 , retitle it Another title
+ $ bts severity 69042 normal , merge -1 43233 , retitle -1 Another title
+
+
+=head2 Read complete bug report discussion
+
+ $ bts show 69042         # in a browser
+ $ bts show --mbox 69042  # in a mailreader - all messages
+
+
+=head2 List bugs
+
+ $ bts show wget          # all bugs in a package
+ $ bts show from:$EMAIL   # reported by you
+
+
+=head2 Read all mails for several bugs
+
+ $ bts show --mbox             # in packages maintained by you
+ $ bts show --mbox deb@e.mail  # .. or someone else's
+
+ $ bts show --mbox src:wget    # in a source package
+
+
+
+
+=head2 Subscribe $EMAIL to a bug:
+
+ $ bts subscribe 69042
+
+
+=head2 List selected bugs - for scripting:
+
+ $ bugs=$(bts select src:libc6)
+ $ for bug in $bugs; do echo $bug needs fixing; done
+
+
+
+
 =head1 DESCRIPTION
 
 This is a command line interface to the Debian Bug Tracking System
