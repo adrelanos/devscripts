@@ -1007,15 +1007,7 @@ sub bts_bugs {
     if ($url =~ /^.*\s<(.*)>\s*$/) { $url = $1; }
     $url =~ s/^:$//;
 
-    # Are there any options?
-    my $urlopts = '';
-    if (@_) {
-        $urlopts = join(";", '', @_);    # so it'll be ";opt1=val1;opt2=val2"
-        $urlopts =~ s/:/=/g;
-        $urlopts =~ s/;tag=/;include=/;
-    }
-
-    browse($url, $urlopts);
+    browse($url, @_);
 
     # revert options
     if (defined $sub_offlinemode) {
@@ -3737,7 +3729,7 @@ sub href_to_filename {
 # Select bugs referred to by thing, download mboxes and launch mailreader.
 sub read_many_bugs {
     my $thing     = shift;
-    my $thgopts   = shift;
+    my @opts      = shift || ();
     my $thingtype = shift;
 
     my (undef, $tempfile) = tempfile(
@@ -3752,18 +3744,18 @@ sub read_many_bugs {
     if ($thingtype eq 'bug') {
         push @bugs, $thing;
     } else {
-        my @select_args = split(/;/, $thgopts);
+        s/=/:/g for @opts;
         if ($thingtype eq 'package') {
-            unshift(@select_args, ('package:' . $thing));
+            unshift(@opts, ('package:' . $thing));
         } elsif ($thingtype eq 'maint') {
-            unshift(@select_args, ('maint:' . $thing));
+            unshift(@opts, ('maint:' . $thing));
         } else {
-            unshift(@select_args, $thing);
+            unshift(@opts, $thing);
         }
 
-        # TODO: Could support using cache with bugs_from_thing()
+        # TODO: Could and should support caching with bugs_from_thing()
 
-        my $result = Devscripts::Debbugs::select(@select_args);
+        my $result = Devscripts::Debbugs::select(@opts);
         if (not defined $result) {
             die "$progname: Error while retrieving bugs list from SOAP server";
         }
@@ -3785,8 +3777,16 @@ sub read_many_bugs {
 # ";opt1=val1;opt2=val2" with possible caching if there are no options
 sub browse {
     prunecache();
-    my $thing   = shift;
-    my $thgopts = shift || '';
+    my $thing = shift;
+    my @opts  = shift;
+
+    # Are there any options?
+    my $thgopts = '';
+    if (@opts) {
+        $thgopts = join(";", '', @_);    # so it'll be ";opt1=val1;opt2=val2"
+        $thgopts =~ s/:/=/g;
+        $thgopts =~ s/;tag=/;include=/;
+    }
 
     if ($thing eq '') {
         if ($thgopts ne '') {
@@ -3867,7 +3867,7 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
         if (defined $pid) {    # Exit if background child
             exit(0);
         } elsif ($tempmbox) {
-            read_many_bugs($thing, $thgopts, $thingtype);
+            read_many_bugs($thing, @opts, $thingtype);
         } elsif ($mboxmode) {
             runmailreader(mboxfile($thing));
         }
