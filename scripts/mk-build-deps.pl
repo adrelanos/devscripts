@@ -358,7 +358,10 @@ while ($control = shift) {
             if (-f $changelog) {
                 require Dpkg::Changelog::Parse;
                 my $log = Dpkg::Changelog::Parse::changelog_parse(
-                    file => $changelog);
+                    filename => $changelog,
+                    # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+                    file => $changelog,
+                );
                 if ($ctrl->{$name} eq $log->{$name}) {
                     $ctrl->{Version} = $log->{Version};
                     push(@versions, $log->{Version});

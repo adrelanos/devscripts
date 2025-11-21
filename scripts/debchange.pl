@@ -701,7 +701,11 @@ my $CL_URGENCY = '';
 
 if (!$opt_create || ($opt_create && $opt_news)) {
     my $file = $opt_create ? 'debian/changelog' : $changelog_path;
-    $changelog = changelog_parse(file => $file);
+    $changelog = changelog_parse(
+        filename => $file,
+        # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+        file => $file,
+    );
 
     # Now we've read the changelog, set some variables and then
     # let's check the directory name is sensible
@@ -733,7 +737,11 @@ if (!$opt_create || ($opt_create && $opt_news)) {
     if ($opt_news) {
         my $found_version = 0;
         my $found_urgency = 0;
-        my $clog          = changelog_parse(file => $real_changelog_path);
+        my $clog          = changelog_parse(
+            filename => $real_changelog_path,
+            # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+            file => $real_changelog_path,
+        );
         $VERSION = $clog->{Version};
         $VERSION =~ s/~$//;
 
