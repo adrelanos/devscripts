@@ -1,9 +1,18 @@
-devscripts (2.25.27) UNRELEASED; urgency=medium
+devscripts (2.25.27) unstable; urgency=medium
 
-  * Start 2.25.27 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Daniel Gröber ]
+  * bts show: Fix handling of non-blocking browsers.
+  * bts: Default --cache-delay to zero.
+  * bts: Allow --mbox for more than single bugs.
 
- -- Jochen Sprickerhof <jspricke@debian.org>  Wed, 19 Nov 2025 15:21:05 +0100
+  [ Guillem Jover ]
+  * tagpending: Fix option --to handling to actually work.
+  * Pass also filename to Dpkg::Changelog::Parse::changelog_parse().
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Sat, 22 Nov 2025 19:03:04 +0100
 
 devscripts (2.25.26) unstable; urgency=medium
 
