@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-11-04 07:50+0000\n"
+"POT-Creation-Date: 2025-11-22 17:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -451,12 +451,12 @@ msgid ""
 msgstr ""
 
 #. type: SH
-#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4331
+#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4330
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:110
 #: ../scripts/deb2apptainer.1:136 ../scripts/deb2docker.1:106
 #: ../scripts/debc.1:125 ../scripts/debchange.1:486
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
-#: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:251
+#: ../scripts/debcommit.pl:976 ../scripts/debdiff.1:251
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
 #: ../scripts/debian-watch.pod:1594 ../scripts/debian-watch-4.pod:1414
 #: ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132
@@ -505,7 +505,7 @@ msgstr ""
 #: ../scripts/cowpoke.1:385 ../scripts/dcmd.1:113 ../scripts/dd-list.1:107
 #: ../scripts/debc.1:129 ../scripts/debchange.1:493
 #: ../scripts/debcheckout.pl:236 ../scripts/debclean.1:113
-#: ../scripts/debcommit.pl:968 ../scripts/debdiff.1:259 ../scripts/debi.1:133
+#: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:259 ../scripts/debi.1:133
 #: ../scripts/debian-watch.pod:1599 ../scripts/debian-watch-4.pod:1418
 #: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136
 #: ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70
@@ -829,7 +829,7 @@ msgstr ""
 #: ../scripts/bts.pl:286
 msgid ""
 "Time in seconds to delay between each download, to avoid hammering the BTS "
-"web server. Default is 5 seconds."
+"web server. Default is 0 seconds."
 msgstr ""
 
 #. type: =item
@@ -2463,19 +2463,19 @@ msgid ""
 msgstr ""
 
 #. type: SH
-#: ../scripts/bts.pl:4205 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
+#: ../scripts/bts.pl:4204 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
 #: ../scripts/pts-subscribe.1:34
 #, no-wrap
 msgid "ENVIRONMENT VARIABLES"
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4209
+#: ../scripts/bts.pl:4208
 msgid "B<DEBEMAIL>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4211
+#: ../scripts/bts.pl:4210
 msgid ""
 "If this is set, the From: line in the email will be set to use this email "
 "address instead of your normal email address (as would be determined by "
@@ -2483,12 +2483,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4215
+#: ../scripts/bts.pl:4214
 msgid "B<DEBFULLNAME>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4217
+#: ../scripts/bts.pl:4216
 msgid ""
 "If B<DEBEMAIL> is set, B<DEBFULLNAME> is examined to determine the full name "
 "to use; if this is not set, B<bts> attempts to determine a name from your "
@@ -2496,19 +2496,19 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4221
+#: ../scripts/bts.pl:4220
 msgid "B<BROWSER>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4223
+#: ../scripts/bts.pl:4222
 msgid ""
 "If set, it specifies the browser to use for the B<show> and B<bugs> "
 "options.  See the description above."
 msgstr ""
 
 #. type: SH
-#: ../scripts/bts.pl:4228 ../scripts/debc.1:102 ../scripts/debchange.1:409
+#: ../scripts/bts.pl:4227 ../scripts/debc.1:102 ../scripts/debchange.1:409
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
 #: ../scripts/debcommit.pl:108 ../scripts/debdiff.1:188 ../scripts/debi.1:108
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
@@ -2523,7 +2523,7 @@ msgid "CONFIGURATION VARIABLES"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4230 ../scripts/debcommit.pl:110
+#: ../scripts/bts.pl:4229 ../scripts/debcommit.pl:110
 #: ../scripts/mass-bug.pl:152
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
@@ -2534,12 +2534,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4238
+#: ../scripts/bts.pl:4237
 msgid "B<BTS_OFFLINE>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4240
+#: ../scripts/bts.pl:4239
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--offline> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bugs> "
@@ -2548,12 +2548,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4245
+#: ../scripts/bts.pl:4244
 msgid "B<BTS_CACHE>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4247
+#: ../scripts/bts.pl:4246
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-cache> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bug> "
@@ -2562,12 +2562,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4252
+#: ../scripts/bts.pl:4251
 msgid "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4254
+#: ../scripts/bts.pl:4253
 msgid ""
 "How much of the BTS should we mirror when we are asked to cache something? "
 "Just the minimum, or also the mbox or the whole thing? The default is "
@@ -2577,12 +2577,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4260
+#: ../scripts/bts.pl:4259
 msgid "B<BTS_FORCE_REFRESH>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4262
+#: ../scripts/bts.pl:4261
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--force-refresh> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -2591,37 +2591,37 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4267
+#: ../scripts/bts.pl:4266
 msgid "B<BTS_MAIL_READER>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4269
+#: ../scripts/bts.pl:4268
 msgid ""
 "If this is set, specifies a mail reader to use instead of B<mutt>.  Same as "
 "the B<--mailreader> command line option."
 msgstr ""
 
 #. type: TP
-#: ../scripts/bts.pl:4272 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
+#: ../scripts/bts.pl:4271 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4274 ../scripts/mass-bug.pl:162
+#: ../scripts/bts.pl:4273 ../scripts/mass-bug.pl:162
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of "
 "F</usr/sbin/sendmail>.  Same as the B<--sendmail> command line option."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4277
+#: ../scripts/bts.pl:4276
 msgid "B<BTS_ONLY_NEW>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4279
+#: ../scripts/bts.pl:4278
 msgid ""
 "Download only new bugs when caching. Do not check for updates in bugs we "
 "already have.  The default is B<no>.  Same as the B<--only-new> command line "
@@ -2629,12 +2629,12 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4283
+#: ../scripts/bts.pl:4282
 msgid "B<BTS_SMTP_HOST>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4285
+#: ../scripts/bts.pl:4284
 msgid ""
 "If this is set, specifies an SMTP host to use for sending mail rather than "
 "using the B<sendmail> command.  Same as the B<--smtp-host> command line "
@@ -2642,41 +2642,41 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4289
+#: ../scripts/bts.pl:4288
 msgid ""
 "Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both "
 "are set, unless the B<--sendmail> option is used."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4292
+#: ../scripts/bts.pl:4291
 msgid "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4294
+#: ../scripts/bts.pl:4293
 msgid ""
 "If these options are set, then it is the same as the B<--smtp-username> and "
 "B<--smtp-password> options being used."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4297
+#: ../scripts/bts.pl:4296
 msgid "B<BTS_SMTP_HELO>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4299
+#: ../scripts/bts.pl:4298
 msgid "Same as the B<--smtp-helo> command line option."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4301
+#: ../scripts/bts.pl:4300
 msgid "B<BTS_INCLUDE_RESOLVED>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4303
+#: ../scripts/bts.pl:4302
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-include-resolved> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -2685,24 +2685,24 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4308
+#: ../scripts/bts.pl:4307
 msgid "B<BTS_SUPPRESS_ACKS>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4310
+#: ../scripts/bts.pl:4309
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--no-ack> command "
 "line parameter being used.  The default is B<no>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4313
+#: ../scripts/bts.pl:4312
 msgid "B<BTS_INTERACTIVE>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4315
+#: ../scripts/bts.pl:4314
 msgid ""
 "If this is set to B<yes> or B<force>, then it is the same as the "
 "B<--interactive> or B<--force-interactive> command line parameter being "
@@ -2710,31 +2710,31 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4319
+#: ../scripts/bts.pl:4318
 msgid "B<BTS_DEFAULT_CC>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4321
+#: ../scripts/bts.pl:4320
 msgid ""
 "Specify a list of e-mail addresses to which a carbon copy of the generated "
 "e-mail to the control bot should automatically be sent."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:4324
+#: ../scripts/bts.pl:4323
 msgid "B<BTS_SERVER>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4326
+#: ../scripts/bts.pl:4325
 msgid ""
 "Specify the name of a debbugs server which should be used instead of "
 "https://bugs.debian.org."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4333
+#: ../scripts/bts.pl:4332
 msgid ""
 "Please see L<https://www.debian.org/Bugs/server-control> for more details on "
 "how to control the BTS using emails and L<https://www.debian.org/Bugs/> for "
@@ -2742,19 +2742,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4337
+#: ../scripts/bts.pl:4336
 msgid "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 msgstr ""
 
 #. type: =head1
-#: ../scripts/bts.pl:4339 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
+#: ../scripts/bts.pl:4338 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
 #: ../scripts/mass-bug.pl:589 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4341
+#: ../scripts/bts.pl:4340
 msgid ""
 "This program is Copyright (C) 2001-2003 by Joey Hess <joeyh@debian.org>.  "
 "Many modifications have been made, Copyright (C) 2002-2005 Julian Gilbey "
@@ -2763,7 +2763,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:4346 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
+#: ../scripts/bts.pl:4345 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -3051,7 +3051,7 @@ msgid "and run apt-get update afterwards or use the update option of this tool."
 msgstr ""
 
 #. type: =head1
-#: ../scripts/build-rdeps.pl:735 ../scripts/debcommit.pl:961
+#: ../scripts/build-rdeps.pl:735 ../scripts/debcommit.pl:965
 #: ../scripts/namecheck.pl:30 ../scripts/svnpath.pl:92
 #: ../scripts/transition-check.pl:72
 msgid "LICENSE"
@@ -7598,7 +7598,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debcommit.pl:963
+#: ../scripts/debcommit.pl:967
 msgid ""
 "This code is copyright by Joey Hess <joeyh@debian.org>, all rights "
 "reserved.  This program comes with ABSOLUTELY NO WARRANTY.  You are free to "
@@ -7607,12 +7607,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debcommit.pl:970 ../scripts/mass-bug.pl:598
+#: ../scripts/debcommit.pl:974 ../scripts/mass-bug.pl:598
 msgid "Joey Hess <joeyh@debian.org>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debcommit.pl:974
+#: ../scripts/debcommit.pl:978
 msgid "B<debchange>(1), B<svnpath>(1)"
 msgstr ""
 
