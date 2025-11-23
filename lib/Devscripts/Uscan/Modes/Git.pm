@@ -139,8 +139,8 @@ sub git_search {
     } else {    # not $self->versionless
         @args
           = $self->downloader->git_upstream
-          ? ('show-ref')
-          : ('ls-remote', $self->parse_result->{base});
+          ? ('show-ref', '--tags')
+          : ('ls-remote', '--tags', $self->parse_result->{base});
         # Generate filename for pristine tarball using git tags
         ($mangled_newversion, $newversion, $newfile)
           = get_refs($self, ['git', @args], qr/^\S+\s+([^\^\{\}]+)$/, 'git');
