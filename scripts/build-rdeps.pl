@@ -403,7 +403,13 @@ sub findreversebuilddeps {
             $ftbfs{$src} = 1;
         }
         close($debftbfs);
-        wait_child($debftbfs_pid, nocheck => 1, cmdline => "debftbfs");
+        wait_child(
+            $debftbfs_pid,
+            cmdline  => "debftbfs",
+            no_check => 1,
+            # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+            nocheck => 1,
+        );
     }
 
     my $source_file = $info->{$comp}->{sources};

@@ -325,7 +325,9 @@ sub localPath2projectPath {
         chdir      => $path,
         to_string  => \$out,
         wait_child => 1,
-        nocheck    => 0,
+        no_check   => 0,
+        # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+        nocheck => 0,
     );
     if ($@) {
         ds_verbose "git error: $@";

@@ -252,7 +252,13 @@ sub PackagesMatch ($) {
         undef $ctrl;
     }
 
-    wait_child($pid, cmdline => 'dpkg --status', nocheck => 1);
+    wait_child(
+        $pid,
+        cmdline  => 'dpkg --status',
+        no_check => 1,
+        # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+        nocheck => 1,
+    );
     return @matches;
 }
 
@@ -291,7 +297,13 @@ sub InstalledPackages ($) {
         undef $ctrl;
     }
 
-    wait_child($pid, cmdline => 'dpkg --status', nocheck => 1);
+    wait_child(
+        $pid,
+        cmdline  => 'dpkg --status',
+        no_check => 1,
+        # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+        nocheck => 1,
+    );
 
     return \%matches;
 }
