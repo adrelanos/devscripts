@@ -175,7 +175,8 @@ my $cachedir
   = $ENV{XDG_CACHE_HOME} || File::Spec->catdir($ENV{HOME}, '.cache');
 $cachedir = File::Spec->catdir($cachedir, 'devscripts', 'bts');
 
-my $EMAIL = $ENV{'DEBEMAIL'} || $ENV{'EMAIL'};
+my $EMAIL = checkemail($ENV{'DEBEMAIL'})
+  || checkemail($ENV{'EMAIL'});
 
 my $timestampdb = File::Spec->catfile($cachedir, 'bts_timestamps.db');
 my $prunestamp  = File::Spec->catfile($cachedir, 'bts_prune.timestamp');
