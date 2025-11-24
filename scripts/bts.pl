@@ -256,6 +256,12 @@ expect.
 
 =over 4
 
+=item Workflow Mode Options
+
+See also "Workflows" in B<DESCRIPTION>.
+
+=over 2
+
 =item B<-o>, B<--offline>
 
 Make B<bts> use cached bugs for the B<show> and B<bugs> commands, if a cache
@@ -266,6 +272,18 @@ information on setting up a cache.
 
 Opposite of B<--offline>; overrides any configuration file directive to work
 offline.
+
+=item B<-m>|B<--mail>|B<--mbox>
+
+Use command-line e-mail workflow for reading bugs. When asked to display bugs
+use a mail reader (B<--mailreader>).
+
+=item B<-w>|B<--web>
+
+Use web workflow for reading bugs. Opposite of B<--mail>. When asked to
+display bugs use a web-browser (I<$BROWSER> or sensible-browser(1)).
+
+=back
 
 =item B<-n>, B<--no-action>
 
@@ -288,11 +306,6 @@ Default is B<min>.
 
 Time in seconds to delay between each download, to avoid hammering the BTS
 web server. Default is 0 seconds.
-
-=item B<--mbox>
-
-Open a mail reader to read the mbox corresponding to a given bug number
-for B<show> and B<bugs> commands.
 
 =item B<--mailreader=>I<READER>
 
@@ -465,6 +478,7 @@ my $cachemode    = 'min';
 my $cachemode_re = '^(full|mbox|min)$';
 my $refreshmode  = 0;
 my $updatemode   = 0;
+my $mboxmode     = 0;
 my $mailreader   = 'mutt -f %s';
 my $muttcmd      = 'mutt -H %s';
 my $sendmailcmd  = '/usr/sbin/sendmail';
@@ -499,6 +513,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
         'BTS_CACHE_MODE'         => 'min',
         'BTS_FORCE_REFRESH'      => 'no',
         'BTS_ONLY_NEW'           => 'no',
+        'BTS_WORKFLOW'           => 'web',
         'BTS_MAIL_READER'        => 'mutt -f %s',
         'BTS_SENDMAIL_COMMAND'   => '/usr/sbin/sendmail',
         'BTS_INCLUDE_RESOLVED'   => 'yes',
@@ -536,6 +551,8 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
       or $config_vars{'BTS_FORCE_REFRESH'} = 'no';
     $config_vars{'BTS_ONLY_NEW'} =~ /^(yes|no)$/
       or $config_vars{'BTS_ONLY_NEW'} = 'no';
+    $config_vars{'BTS_WORKFLOW'} =~ /^(web|mail)$/
+      or $config_vars{'BTS_WORKFLOW'} = 'web';
     $config_vars{'BTS_MAIL_READER'} =~ /\%s/
       or $config_vars{'BTS_MAIL_READER'} = 'mutt -f %s';
     $config_vars{'BTS_SENDMAIL_COMMAND'} =~ /./
@@ -572,6 +589,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $cachemode       = $config_vars{'BTS_CACHE_MODE'};
     $refreshmode     = $config_vars{'BTS_FORCE_REFRESH'} eq 'yes' ? 1 : 0;
     $updatemode      = $config_vars{'BTS_ONLY_NEW'} eq 'yes'      ? 1 : 0;
+    $mboxmode        = $config_vars{'BTS_WORKFLOW'} eq 'mail'     ? 1 : 0;
     $mailreader      = $config_vars{'BTS_MAIL_READER'};
     $sendmailcmd     = $config_vars{'BTS_SENDMAIL_COMMAND'};
     $smtphost        = $config_vars{'BTS_SMTP_HOST'};
@@ -594,9 +612,9 @@ my ($opt_help,      $opt_version,    $opt_noconf);
 my ($opt_cachemode, $opt_mailreader, $opt_sendmail, $opt_smtphost);
 my ($opt_smtpuser,  $opt_smtppass,   $opt_smtphelo);
 my $opt_cachedelay = 0;
+my ($opt_web, $opt_mail);
 my $opt_mutt;
 my $opt_soap_timeout;
-my $mboxmode       = 0;
 my $quiet          = 0;
 my @opt_ccemails   = ();
 my $use_default_cc = 1;
@@ -612,7 +630,8 @@ GetOptions(
     "cache!"                    => \$caching,
     "cache-mode|cachemode=s"    => \$opt_cachemode,
     "cache-delay=i"             => \$opt_cachedelay,
-    "m|mbox"                    => \$mboxmode,
+    "m|mbox|mail"               => \$opt_mail,
+    "w|web"                     => \$opt_web,
     "mailreader|mail-reader=s"  => \$opt_mailreader,
     "cc-addr=s"                 => \@opt_ccemails,
     "sendmail=s"                => \$opt_sendmail,
@@ -653,6 +672,13 @@ if (!$use_default_cc) {
 if (@opt_ccemails) {
     push @ccemails, @opt_ccemails;
 }
+
+if ($opt_mail && $opt_web) {
+    die "$progname: --mail and --web are mutually exclusive!\n";
+}
+
+$mboxmode = 1 if $opt_mail  && !$opt_web;
+$mboxmode = 0 if !$opt_mail && $opt_web;
 
 if ($opt_mailreader) {
     if ($opt_mailreader =~ /\%s/) {
@@ -964,13 +990,14 @@ BROWSER='mozilla -raise -remote "openURL(%s,new-window)":links'
 
 sub bts_bugs {
     @ARGV = @_;    # needed for GetOptions
-    my ($sub_offlinemode, $sub_caching, $sub_mboxmode, $sub_mailreader);
+    my ($sub_offlinemode, $sub_caching, $sub_mail, $sub_mailreader);
     GetOptions(
         "o"                        => \$sub_offlinemode,
         "offline!"                 => \$sub_offlinemode,
         "online"                   => sub { $sub_offlinemode = 0; },
         "cache!"                   => \$sub_caching,
-        "m|mbox"                   => \$sub_mboxmode,
+        "m|mbox|mail"              => \$sub_mail,
+        "w|web"                    => sub { $sub_mail = 0; },
         "mailreader|mail-reader=s" => \$sub_mailreader,
     ) or die "$progname: unknown options for bugs command\n";
     @_ = @ARGV;    # whatever's left
@@ -981,8 +1008,8 @@ sub bts_bugs {
     if (defined $sub_caching) {
         ($caching, $sub_caching) = ($sub_caching, $caching);
     }
-    if (defined $sub_mboxmode) {
-        ($mboxmode, $sub_mboxmode) = ($sub_mboxmode, $mboxmode);
+    if (defined $sub_mail) {
+        ($mboxmode, $sub_mail) = ($sub_mail, $mboxmode);
     }
     if (defined $sub_mailreader) {
         if ($sub_mailreader =~ /\%s/) {
@@ -1012,8 +1039,8 @@ sub bts_bugs {
     if (defined $sub_caching) {
         $caching = $sub_caching;
     }
-    if (defined $sub_mboxmode) {
-        $mboxmode = $sub_mboxmode;
+    if (defined $sub_mail) {
+        $mboxmode = $sub_mail;
     }
     if (defined $sub_mailreader) {
         $mailreader = $sub_mailreader;
@@ -2477,8 +2504,9 @@ Valid options are:
                           bare minimum (default), the mbox as well, or
                           everything?
    --cache-delay=seconds  Time to sleep between each download when caching.
-   -m, --mbox             With show or bugs, open a mailreader to read the mbox
+   -m, --mail, --mbox     With show or bugs, open a mailreader to read the mbox
                           version instead
+   -w, --web              Opposite of --mail, open bugs in a web-browser.
    --mailreader=CMD       Run CMD to read an mbox; default is 'mutt -f %s'
                           (must contain %s, which is replaced by mbox name)
    --cc-addr=CC_EMAIL_ADDRESS
@@ -4265,6 +4293,12 @@ If this is set to B<yes>, then it is the same as the B<--force-refresh>
 command-line parameter being used.  Only has an effect on the B<cache>
 command.  The default is B<no>.  See the B<cache> command for more
 information.
+
+=item B<BTS_WORKFLOW>={B<mail>,B<web>}
+
+Set the default I<Workflow Mode>. Overidden by "Workflow Mode Options"
+B<--mail> and B<--web>, see B<OPTIONS>. See also "Workflows" in
+B<DESCRIPTION>.
 
 =item B<BTS_MAIL_READER>
 
