@@ -1639,6 +1639,11 @@ sub bts_tags {
         }
         if (!$curop) {
             $curop = '+';
+            if ($command[$index] eq 'tags') {
+                die
+"bts tags: Defaulted + not allowed for 'tags' command anymore (since Forky). Use 'tag' command or explicit '+' instead.\n";
+                # TODO Forky+1: Default to =.
+            }
         }
         if (!exists $valid_tags{$tag}) {
             # Try prefixes
@@ -1761,6 +1766,7 @@ sub bts_usertags {
         die "bts usertags: set what user tag?\n";
     }
     # Parse the rest of the command line.
+    # TODO: Common up with bts_tags() logic?
     my $command = "usertags $bug";
     my $flag    = "";
     if ($_[0] =~ /^[-+=]$/) {
@@ -1770,6 +1776,15 @@ sub bts_usertags {
     } elsif ($_[0] =~ s/^([-+=])//) {
         $flag = $1;
         $command .= " $flag";
+    }
+
+    if (!$flag) {
+        $flag = '=';
+        if ($command[$index] eq 'usertags') {
+            die
+"bts usertags: Defaulted + not allowed for 'usertags' command anymore (since Forky). Use 'usertag' command or explicit '+' instead .\n";
+            # TODO Forky+1: Default to =.
+        }
     }
 
     if ($flag ne '=' && !@_) {
