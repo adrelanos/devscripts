@@ -1642,22 +1642,6 @@ sub bts_tags {
         if (!$curop) {
             $curop = '+';
         }
-        if ($tag eq 'gift') {
-            my $gift_flag = $curop;
-            if ($gift_flag eq '=') {
-                $gift_flag = '+';
-            }
-            # Backward compatibility: do both gift usertagging and newcomer
-            # tagging. Gifting should be removed after a suitable migration
-            # time.  See https://wiki.debian.org/qa.debian.org/GiftTag header
-            # for more info.
-            mailbts("tagging $bug", "tags $bug + newcomer");
-            mailbts(
-                "gifting $bug",
-"user debian-qa\@lists.debian.org\nusertag $bug $gift_flag gift"
-            );
-            next;
-        }
         if (!exists $valid_tags{$tag}) {
             # Try prefixes
             my @matches = grep /^\Q$tag\E/, @valid_tags;
