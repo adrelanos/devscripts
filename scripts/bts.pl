@@ -175,6 +175,8 @@ my $cachedir
   = $ENV{XDG_CACHE_HOME} || File::Spec->catdir($ENV{HOME}, '.cache');
 $cachedir = File::Spec->catdir($cachedir, 'devscripts', 'bts');
 
+my $EMAIL = $ENV{'DEBEMAIL'} || $ENV{'EMAIL'};
+
 my $timestampdb = File::Spec->catfile($cachedir, 'bts_timestamps.db');
 my $prunestamp  = File::Spec->catfile($cachedir, 'bts_prune.timestamp');
 
@@ -993,16 +995,9 @@ sub bts_bugs {
 
     my $url = sanitizething(shift);
     if (!$url) {
-        if (defined $ENV{'DEBEMAIL'}) {
-            $url = $ENV{'DEBEMAIL'};
-        } else {
-            if (defined $ENV{'EMAIL'}) {
-                $url = $ENV{'EMAIL'};
-            } else {
-                die
+        $url = $EMAIL
+          or die
 "bts bugs: Please set DEBEMAIL or EMAIL to your Debian email address.\n";
-            }
-        }
     }
     if ($url =~ /^.*\s<(.*)>\s*$/) { $url = $1; }
     $url =~ s/^:$//;
@@ -1789,7 +1784,7 @@ or B<EMAIL> (checked in that order) is used.
 
 sub bts_claim {
     my $bug   = checkbug(shift) or die "bts claim: claim what bug?\n";
-    my $claim = checkemail(shift) || $ENV{'DEBEMAIL'} || $ENV{'EMAIL'} || "";
+    my $claim = checkemail(shift) || $EMAIL || "";
     if (!length $claim) {
         die "bts claim: use what claim token?\n";
     }
@@ -1809,7 +1804,7 @@ or B<EMAIL> (checked in that order) is used.
 
 sub bts_unclaim {
     my $bug   = checkbug(shift) or die "bts unclaim: unclaim what bug?\n";
-    my $claim = checkemail(shift) || $ENV{'DEBEMAIL'} || $ENV{'EMAIL'} || "";
+    my $claim = checkemail(shift) || $EMAIL || "";
     if (!length $claim) {
         die "bts unclaim: use what claim token?\n";
     }
@@ -2081,8 +2076,7 @@ sub bts_subscribe {
     $email = lc($email) if defined $email;
     if (defined $email and $email eq '!') { $email = undef; }
     else {
-        $email ||= $ENV{'DEBEMAIL'};
-        $email ||= $ENV{'EMAIL'};
+        $email ||= $EMAIL;
         $email = extractemail($email) if defined $email;
     }
     opts_done(@_);
@@ -2111,8 +2105,7 @@ sub bts_unsubscribe {
     $email = lc($email) if defined $email;
     if (defined $email and $email eq '!') { $email = undef; }
     else {
-        $email ||= $ENV{'DEBEMAIL'};
-        $email ||= $ENV{'EMAIL'};
+        $email ||= $EMAIL;
         $email = extractemail($email) if defined $email;
     }
     opts_done(@_);
@@ -2277,7 +2270,7 @@ sub bts_cache {
     else          { $tocache = ''; }
 
     if (!length $tocache) {
-        $tocache = $ENV{'DEBEMAIL'} || $ENV{'EMAIL'} || '';
+        $tocache = $EMAIL || '';
         if ($tocache =~ /^.*\s<(.*)>\s*$/) { $tocache = $1; }
     }
     if (!length $tocache) {
