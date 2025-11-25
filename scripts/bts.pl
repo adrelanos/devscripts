@@ -3860,11 +3860,12 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
             $tempmbox = 1;
         }
 
-        if ($tempmbox) {
+        if(defined $pid) { # Exit if background child
+            exit(0);
+        } elsif ($tempmbox) {
             read_many_bugs($thing, $thgopts, $thingtype);
         } elsif ($mboxmode) {
             runmailreader(mboxfile($thing));
-            return;
         }
     }
 }
