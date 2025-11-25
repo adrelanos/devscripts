@@ -3822,7 +3822,7 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
         }
     }
     # else we're in online mode
-    elsif ($caching && have_lwp() && $thing ne '') {
+    elsif (have_lwp() && $thing ne '') {
         my ($thingurl, $thingtype) = thing_to_url($thing);
         if (!$mboxmode) {
             if ($thgopts ne '') {
@@ -3847,10 +3847,11 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
 
         my $tempmbox = $mboxmode && $thingtype ne 'bug';
 
-        if (-d $cachedir || make_path($cachedir)) {
+        if ($caching && (-d $cachedir || make_path($cachedir))) {
             download($thing, $thgopts, 0, $mboxmode);
         } else {
-            warn "$progname: couldn't create cache $cachedir: $!\n";
+            $caching &&
+              warn "$progname: couldn't create cache $cachedir: $!\n";
             warn "$progname: Falling back to mbox tempfile download\n"
               if $debug;
             $tempmbox = 1;
