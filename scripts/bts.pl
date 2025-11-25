@@ -2128,10 +2128,14 @@ sub bts_unsubscribe {
 
 =item B<reportspam> I<bug> ...
 
+=item B<spamreport> I<bug> ...
+
 The B<reportspam> command allows you to report a I<bug> report as containing spam.
 It saves one from having to go to the bug web page to do so.
 
 =cut
+
+sub bts_spamreport { goto &bts_reportspam; }
 
 sub bts_reportspam {
     my @bugs;
@@ -2163,16 +2167,6 @@ sub bts_reportspam {
             }
         }
     }
-}
-
-=item B<spamreport> I<bug> ...
-
-B<spamreport> is a synonym for B<reportspam>.
-
-=cut
-
-sub bts_spamreport {
-    goto &bts_reportspam;
 }
 
 =item B<cache> [I<options>] [I<maint_email> | I<pkg> | B<src:>I<pkg> | B<from:>I<submitter>]
