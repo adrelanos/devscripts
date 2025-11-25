@@ -2054,9 +2054,13 @@ sub bts_owner {
 
 =item B<noowner> I<bug>
 
+=item B<disown> I<bug>
+
 Mark a bug as having no "owner".
 
 =cut
+
+sub bts_disown { goto &bts_noowner }
 
 sub bts_noowner {
     my $bug = checkbug(shift) or die "bts noowner: what bug?\n";
