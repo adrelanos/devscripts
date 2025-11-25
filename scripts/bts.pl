@@ -168,8 +168,6 @@ our (@gTags, @valid_tags, %valid_tags);
 my @valid_severities = qw(wishlist minor normal important
   serious grave critical);
 
-my $browser;    # Will set if necessary
-
 $ENV{HOME} = File::HomeDir->my_home;
 my $cachedir
   = $ENV{XDG_CACHE_HOME} || File::Spec->catdir($ENV{HOME}, '.cache');
