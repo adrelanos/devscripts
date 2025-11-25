@@ -3176,7 +3176,6 @@ sub download {
 
     print "Downloading $url ... "
       if !$quiet
-      and $manual
       and $thing ne "css/bugs.css";
     IO::Handle::flush(\*STDOUT);
     my ($ret, $msg, $livepage, $contenttype)
@@ -3195,7 +3194,7 @@ sub download {
                 $versionstamp);
         }
 
-        if (!$quiet and $manual and $thing ne "css/bugs.css") {
+        if (!$quiet and $thing ne "css/bugs.css") {
             print "(cache already up-to-date) ";
             print "$bug_current/$bug_total" if $bug_total;
             print "\n";
@@ -3233,7 +3232,7 @@ sub download {
             $manual ? make_manual($timestamp) : make_automatic($timestamp),
             $version);
 
-        if (!$quiet and $manual and $thing ne "css/bugs.css") {
+        if (!$quiet and $thing ne "css/bugs.css") {
             print "(cached new version) ";
             print "$bug_current/$bug_total" if $bug_total;
             print "\n";
