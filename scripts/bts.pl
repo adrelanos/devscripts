@@ -3794,13 +3794,8 @@ sub browse {
         $thgopts =~ s/;tag=/;include=/;
     }
 
-    if ($thing eq '') {
-        if ($thgopts ne '') {
-            die
-"$progname: you can only give options for a BTS page if you specify a bug/maint/... .\n";
-        }
-        runbrowser($btsurl);
-        return;
+    if ($thing eq '' && $thgopts ne '') {
+        die "$progname: browse: empty \$thing";
     }
 
     # Check that if we're requesting a tag, that it's a valid tag
