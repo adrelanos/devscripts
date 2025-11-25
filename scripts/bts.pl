@@ -3346,11 +3346,7 @@ m%<a(?: class=\".*?\")? href="(?:/cgi(?:-bin)?/)?((bugreport\.cgi[^\"]+)"(?: .*?
 # Download the mailbox for a given bug thing. Appends to $outfile on
 # success, dies on failure.
 sub download_mbox {
-    my $thing   = shift;
-    my $outfile = shift;
-
-    die "$progname: trying to download mbox for illegal bug number $thing.\n"
-      unless mboxfile($thing);
+    my $thing = shift;
 
     if (!have_lwp()) {
         die "$progname: couldn't run bts --mbox: $lwp_broken\n";
@@ -3367,10 +3363,7 @@ sub download_mbox {
             die "$progname: failed to download mbox (length 0).\n";
         }
 
-        open(OUT_MBOX, ">>$outfile")
-          or die "$progname: writing to mbox file $outfile: $!\n";
-        print OUT_MBOX $response->content;
-        close OUT_MBOX;
+        return $response->content;
     } else {
         my $status = $response->status_line;
         die "$progname: failed to download mbox ($status).\n";
@@ -3738,8 +3731,8 @@ sub read_many_bugs {
     my @opts      = shift || ();
     my $thingtype = shift;
 
-    my (undef, $tempfile) = tempfile(
-        "btsXXXXXX",
+    my ($temp_handle, $tempfile) = tempfile(
+        "bts-bugsXXXXXX",
         SUFFIX => ".mbox",
         DIR    => File::Spec->tmpdir,
         UNLINK => 1
@@ -3774,8 +3767,13 @@ sub read_many_bugs {
     foreach my $bug (@bugs) {
         warn "bts debug: downloading bug mbox $bug\n"
           if $debug;
-        download_mbox($bug, $tempfile);
+
+        my $mbox = download_mbox($bug);
+        print $temp_handle $mbox;
     }
+    close $temp_handle
+      or die "$progname: writing to mbox file $tempfile failed: $!\n";
+
     runmailreader($tempfile);
 }
 
