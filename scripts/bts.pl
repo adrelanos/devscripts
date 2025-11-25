@@ -2777,6 +2777,47 @@ sub generate_packages_cc {
     return @ccs;
 }
 
+sub get_from_header {
+    if (!$ENV{'DEBEMAIL'} && !$ENV{'EMAIL'}) {
+        return;
+    }
+
+    my ($email, $name);
+    if (exists $ENV{'DEBFULLNAME'}) { $name = $ENV{'DEBFULLNAME'}; }
+    if (exists $ENV{'DEBEMAIL'}) {
+        $email = $ENV{'DEBEMAIL'};
+        if ($email =~ /^(.*?)\s+<(.*)>\s*$/) {
+            $name ||= $1;
+            $email = $2;
+        }
+    }
+    if (exists $ENV{'EMAIL'}) {
+        if ($ENV{'EMAIL'} =~ /^(.*?)\s+<(.*)>\s*$/) {
+            $name  ||= $1;
+            $email ||= $2;
+        } else {
+            $email ||= $ENV{'EMAIL'};
+        }
+    }
+    if (!$name) {
+        # Perhaps not ideal, but it will have to do
+        $name = (getpwuid($<))[6];
+        $name =~ s/,.*//;
+    }
+
+    return $name ? "$name <$email>" : $email;
+}
+
+sub get_ccemails {
+    if ($interactive eq 'force' || $use_mutt) {
+        push @ccemails, generate_packages_cc();
+    }
+    if ($ccsecurity) {
+        push @ccemails, $ccsecurity;
+    }
+    return join(', ', @ccemails);
+}
+
 # Sends all cached mail to the bts (duh).
 sub mailbtsall {
     my $subject = shift;
@@ -2787,42 +2828,11 @@ sub mailbtsall {
     $charset =~ s/^ANSI_X3\.4-19(68|86)$/US-ASCII/;
     $subject = MIME_encode_mimewords($subject, 'Charset' => $charset);
 
-    if ($interactive eq 'force' || $use_mutt) {
-        push @ccemails, generate_packages_cc();
-    }
-    if ($ccsecurity) {
-        push @ccemails, $ccsecurity;
-    }
-    my $ccemail = join(', ', @ccemails);
-    if ($ENV{'DEBEMAIL'} || $ENV{'EMAIL'}) {
-        # We need to fake the From: line
-        my ($email, $name);
-        if (exists $ENV{'DEBFULLNAME'}) { $name = $ENV{'DEBFULLNAME'}; }
-        if (exists $ENV{'DEBEMAIL'}) {
-            $email = $ENV{'DEBEMAIL'};
-            if ($email =~ /^(.*?)\s+<(.*)>\s*$/) {
-                $name ||= $1;
-                $email = $2;
-            }
-        }
-        if (exists $ENV{'EMAIL'}) {
-            if ($ENV{'EMAIL'} =~ /^(.*?)\s+<(.*)>\s*$/) {
-                $name  ||= $1;
-                $email ||= $2;
-            } else {
-                $email ||= $ENV{'EMAIL'};
-            }
-        }
-        if (!$name) {
-            # Perhaps not ideal, but it will have to do
-            $name = (getpwuid($<))[6];
-            $name =~ s/,.*//;
-        }
-        my $from = $name ? "$name <$email>" : $email;
+    my $ccemail = get_ccemails();
+    if (my $from = get_from_header()) {
         $from = MIME_encode_mimewords($from, 'Charset' => $charset);
-
         send_mail($from, $btsemail, $ccemail, $subject, $body);
-    } else {    # No DEBEMAIL
+    } else {    # No From header. Need to fake it.
         my $header = "";
 
         $header = "To: $btsemail\n";
