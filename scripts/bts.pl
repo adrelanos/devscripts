@@ -3824,18 +3824,20 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
     # else we're in online mode
     elsif (have_lwp() && $thing ne '') {
         my ($thingurl, $thingtype) = thing_to_url($thing);
+        my $pid;
         if (!$mboxmode) {
-            if ($thgopts ne '') {
-                runbrowser($thingurl . $thgopts);
-            } else {
-                # let the BTS be intelligent
-                runbrowser($btsurl . $thing);
-            }
-
             # Download cache in background since runbrowser() may or may not
             # block (www-browser vs x-www-browser).
-            my $pid = fork();
-            if ($pid) {    # Parnet
+            $pid = fork() // die "$progname: fork()ing into background failed!";
+            if ($pid) {
+                # Foreground (parent) process
+                if ($thgopts ne '') {
+                    runbrowser($thingurl . $thgopts);
+                } else {
+                    # let the BTS be intelligent
+                    runbrowser($btsurl . $thing);
+                }
+
                 waitpid($pid, 0);
                 warn "bts debug: child $pid exited $?"
                   if $debug;
@@ -3844,6 +3846,7 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
             warn "bts debug: child $$: Doing background download()" if $debug;
             # Now in background child
         }
+        # May be in background child
 
         my $tempmbox = $mboxmode && $thingtype ne 'bug';
 
