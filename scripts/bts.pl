@@ -1251,36 +1251,18 @@ sub common_close {
     return $bug;
 }
 
-# Do not include this in the manpage - it's deprecated
-#
-# =item B<close> I<bug> I<version>
-#
-# Close a I<bug>. Remember that using this to close a bug is often bad manners,
-# sending an informative mail to nnnnn-done@bugs.debian.org is much better.
-# You should specify which I<version> of the package closed the I<bug>, if
-# possible.
-#
-# =cut
-
-sub bts_close {
-    my ($bug) = common_close(@_);
-    warn <<"EOT";
-$progname: Closing $bug as you requested.
-Please note that the "$progname close" command is deprecated!
-It is usually better to email nnnnnn-done\@$btsserver with
-an informative mail.
-Please remember to email $bug-submitter\@$btsserver with
-an explanation of why you have closed this bug.  Thank you!
-EOT
-}
 
 =item B<done> I<bug> [I<version>]
+
+=item B<close> I<bug> [I<version>]
 
 Mark a I<bug> as Done. This forces interactive mode since done messages should
 include an explanation why the bug is being closed.  You should specify which
 I<version> of the package closed the bug, if possible.
 
 =cut
+
+sub bts_close { goto &bts_done; }
 
 sub bts_done {
     my ($bug) = common_close(@_);
