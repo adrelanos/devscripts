@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-11-22 17:14+0000\n"
+"POT-Creation-Date: 2025-11-26 07:44+0100\n"
 "PO-Revision-Date: 2025-07-25 15:40+0200\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -514,12 +514,12 @@ msgstr ""
 "werden."
 
 #. type: SH
-#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4330
+#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4335
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:110
 #: ../scripts/deb2apptainer.1:136 ../scripts/deb2docker.1:106
 #: ../scripts/debc.1:125 ../scripts/debchange.1:486
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
-#: ../scripts/debcommit.pl:976 ../scripts/debdiff.1:251
+#: ../scripts/debcommit.pl:976 ../scripts/debdiff.1:269
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
 #: ../scripts/debian-watch.pod:1594 ../scripts/debian-watch-4.pod:1414
 #: ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132
@@ -567,11 +567,11 @@ msgstr ""
 
 #. type: SH
 #: ../scripts/annotate-output.1:115 ../scripts/archpath.1:54
-#: ../scripts/build-rdeps.pl:743 ../scripts/checkbashisms.1:74
+#: ../scripts/build-rdeps.pl:749 ../scripts/checkbashisms.1:74
 #: ../scripts/cowpoke.1:385 ../scripts/dcmd.1:113 ../scripts/dd-list.1:107
 #: ../scripts/debc.1:129 ../scripts/debchange.1:493
 #: ../scripts/debcheckout.pl:236 ../scripts/debclean.1:113
-#: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:259 ../scripts/debi.1:133
+#: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:277 ../scripts/debi.1:133
 #: ../scripts/debian-watch.pod:1599 ../scripts/debian-watch-4.pod:1418
 #: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136
 #: ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70
@@ -1441,7 +1441,7 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/bts.pl:448 ../scripts/debc.1:95 ../scripts/debchange.1:390
-#: ../scripts/debclean.1:80 ../scripts/debdiff.1:166 ../scripts/debi.1:101
+#: ../scripts/debclean.1:80 ../scripts/debdiff.1:177 ../scripts/debi.1:101
 #: ../scripts/debrelease.1:95 ../scripts/debsign.1:95 ../scripts/debuild.1:258
 #: ../scripts/dpkg-depcheck.1:92 ../scripts/dscverify.1:25
 #: ../scripts/grep-excuses.1:15 ../scripts/mass-bug.pl:125
@@ -1453,7 +1453,7 @@ msgstr "B<--no-conf>, B<--noconf>"
 
 #. type: Plain text
 #: ../scripts/bts.pl:450 ../scripts/debc.1:99 ../scripts/debchange.1:394
-#: ../scripts/debclean.1:84 ../scripts/debdiff.1:170 ../scripts/debi.1:105
+#: ../scripts/debclean.1:84 ../scripts/debdiff.1:181 ../scripts/debi.1:105
 #: ../scripts/debrelease.1:99 ../scripts/debsign.1:99 ../scripts/debuild.1:262
 #: ../scripts/dpkg-depcheck.1:96 ../scripts/dscverify.1:29
 #: ../scripts/grep-excuses.1:19 ../scripts/mass-bug.pl:127
@@ -3022,19 +3022,19 @@ msgstr ""
 "dieser Handbuchseite."
 
 #. type: SH
-#: ../scripts/bts.pl:4204 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
+#: ../scripts/bts.pl:4209 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
 #: ../scripts/pts-subscribe.1:34
 #, no-wrap
 msgid "ENVIRONMENT VARIABLES"
 msgstr "UMGEBUNGSVARIABLEN"
 
 #. type: =item
-#: ../scripts/bts.pl:4208
+#: ../scripts/bts.pl:4213
 msgid "B<DEBEMAIL>"
 msgstr "B<DEBEMAIL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4210
+#: ../scripts/bts.pl:4215
 msgid ""
 "If this is set, the From: line in the email will be set to use this email "
 "address instead of your normal email address (as would be determined by "
@@ -3045,12 +3045,12 @@ msgstr ""
 "sie durch B<mail> festgelegt)."
 
 #. type: =item
-#: ../scripts/bts.pl:4214
+#: ../scripts/bts.pl:4219
 msgid "B<DEBFULLNAME>"
 msgstr "B<DEBFULLNAME>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4216
+#: ../scripts/bts.pl:4221
 msgid ""
 "If B<DEBEMAIL> is set, B<DEBFULLNAME> is examined to determine the full name "
 "to use; if this is not set, B<bts> attempts to determine a name from your "
@@ -3062,12 +3062,12 @@ msgstr ""
 "bestimmen."
 
 #. type: =item
-#: ../scripts/bts.pl:4220
+#: ../scripts/bts.pl:4225
 msgid "B<BROWSER>"
 msgstr "B<BROWSER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4222
+#: ../scripts/bts.pl:4227
 msgid ""
 "If set, it specifies the browser to use for the B<show> and B<bugs> "
 "options.  See the description above."
@@ -3076,9 +3076,9 @@ msgstr ""
 "B<bugs> verwendet wird. Lesen Sie die vorhergehende Beschreibung."
 
 #. type: SH
-#: ../scripts/bts.pl:4227 ../scripts/debc.1:102 ../scripts/debchange.1:409
+#: ../scripts/bts.pl:4232 ../scripts/debc.1:102 ../scripts/debchange.1:409
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
-#: ../scripts/debcommit.pl:108 ../scripts/debdiff.1:188 ../scripts/debi.1:108
+#: ../scripts/debcommit.pl:108 ../scripts/debdiff.1:199 ../scripts/debi.1:108
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
 #: ../scripts/debsign.1:105 ../scripts/debuild.1:327 ../scripts/dget.pl:700
 #: ../scripts/dpkg-depcheck.1:102 ../scripts/dscverify.1:44
@@ -3091,7 +3091,7 @@ msgid "CONFIGURATION VARIABLES"
 msgstr "KONFIGURATIONSVARIABLEN"
 
 #. type: textblock
-#: ../scripts/bts.pl:4229 ../scripts/debcommit.pl:110
+#: ../scripts/bts.pl:4234 ../scripts/debcommit.pl:110
 #: ../scripts/mass-bug.pl:152
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
@@ -3108,12 +3108,12 @@ msgstr ""
 "derzeit bekannten Variablen sind:"
 
 #. type: =item
-#: ../scripts/bts.pl:4237
+#: ../scripts/bts.pl:4242
 msgid "B<BTS_OFFLINE>"
 msgstr "B<BTS_OFFLINE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4239
+#: ../scripts/bts.pl:4244
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--offline> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bugs> "
@@ -3127,12 +3127,12 @@ msgstr ""
 "B<show>."
 
 #. type: =item
-#: ../scripts/bts.pl:4244
+#: ../scripts/bts.pl:4249
 msgid "B<BTS_CACHE>"
 msgstr "B<BTS_CACHE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4246
+#: ../scripts/bts.pl:4251
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-cache> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bug> "
@@ -3145,12 +3145,12 @@ msgstr ""
 "Informationen finden Sie wieder beim Befehl B<show> weiter oben."
 
 #. type: =item
-#: ../scripts/bts.pl:4251
+#: ../scripts/bts.pl:4256
 msgid "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 msgstr "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 
 #. type: textblock
-#: ../scripts/bts.pl:4253
+#: ../scripts/bts.pl:4258
 msgid ""
 "How much of the BTS should we mirror when we are asked to cache something? "
 "Just the minimum, or also the mbox or the whole thing? The default is "
@@ -3165,12 +3165,12 @@ msgstr ""
 "Zwischenspeicher. Weitere Informationen finden Sie beim Befehl B<cache>."
 
 #. type: =item
-#: ../scripts/bts.pl:4259
+#: ../scripts/bts.pl:4264
 msgid "B<BTS_FORCE_REFRESH>"
 msgstr "B<BTS_FORCE_REFRESH>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4261
+#: ../scripts/bts.pl:4266
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--force-refresh> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3183,12 +3183,12 @@ msgstr ""
 "Informationen finden Sie beim Befehl B<cache>."
 
 #. type: =item
-#: ../scripts/bts.pl:4266
+#: ../scripts/bts.pl:4271
 msgid "B<BTS_MAIL_READER>"
 msgstr "B<BTS_MAIL_READER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4268
+#: ../scripts/bts.pl:4273
 msgid ""
 "If this is set, specifies a mail reader to use instead of B<mutt>.  Same as "
 "the B<--mailreader> command line option."
@@ -3197,13 +3197,13 @@ msgstr ""
 "B<mutt> benutzt wird. Entspricht der Befehlszeilenoption B<--mailreader>."
 
 #. type: TP
-#: ../scripts/bts.pl:4271 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
+#: ../scripts/bts.pl:4276 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4273 ../scripts/mass-bug.pl:162
+#: ../scripts/bts.pl:4278 ../scripts/mass-bug.pl:162
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of F</usr/"
 "sbin/sendmail>.  Same as the B<--sendmail> command line option."
@@ -3213,12 +3213,12 @@ msgstr ""
 "B<--sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4276
+#: ../scripts/bts.pl:4281
 msgid "B<BTS_ONLY_NEW>"
 msgstr "B<BTS_ONLY_NEW>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4278
+#: ../scripts/bts.pl:4283
 msgid ""
 "Download only new bugs when caching. Do not check for updates in bugs we "
 "already have.  The default is B<no>.  Same as the B<--only-new> command line "
@@ -3229,12 +3229,12 @@ msgstr ""
 "Entspricht der Befehlszeilenoption B<--only-new>."
 
 #. type: =item
-#: ../scripts/bts.pl:4282
+#: ../scripts/bts.pl:4287
 msgid "B<BTS_SMTP_HOST>"
 msgstr "B<BTS_SMTP_HOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4284
+#: ../scripts/bts.pl:4289
 msgid ""
 "If this is set, specifies an SMTP host to use for sending mail rather than "
 "using the B<sendmail> command.  Same as the B<--smtp-host> command line "
@@ -3245,7 +3245,7 @@ msgstr ""
 "Befehlszeilenoption B<--smtp-host>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4288
+#: ../scripts/bts.pl:4293
 msgid ""
 "Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both "
 "are set, unless the B<--sendmail> option is used."
@@ -3255,12 +3255,12 @@ msgstr ""
 "sendmail> verwendet wird."
 
 #. type: =item
-#: ../scripts/bts.pl:4291
+#: ../scripts/bts.pl:4296
 msgid "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 msgstr "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4293
+#: ../scripts/bts.pl:4298
 msgid ""
 "If these options are set, then it is the same as the B<--smtp-username> and "
 "B<--smtp-password> options being used."
@@ -3269,22 +3269,22 @@ msgstr ""
 "username> und B<--smtp-password> benutzt würden."
 
 #. type: =item
-#: ../scripts/bts.pl:4296
+#: ../scripts/bts.pl:4301
 msgid "B<BTS_SMTP_HELO>"
 msgstr "B<BTS_SMTP_HELO>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4298
+#: ../scripts/bts.pl:4303
 msgid "Same as the B<--smtp-helo> command line option."
 msgstr "entspricht der Befehlszeilenoption B<--smtp-helo>."
 
 #. type: =item
-#: ../scripts/bts.pl:4300
+#: ../scripts/bts.pl:4305
 msgid "B<BTS_INCLUDE_RESOLVED>"
 msgstr "B<BTS_INCLUDE_RESOLVED>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4302
+#: ../scripts/bts.pl:4307
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-include-resolved> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3297,12 +3297,12 @@ msgstr ""
 "Befehl B<cache>."
 
 #. type: =item
-#: ../scripts/bts.pl:4307
+#: ../scripts/bts.pl:4312
 msgid "B<BTS_SUPPRESS_ACKS>"
 msgstr "B<BTS_SUPPRESS_ACKS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4309
+#: ../scripts/bts.pl:4314
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--no-ack> command "
 "line parameter being used.  The default is B<no>."
@@ -3311,12 +3311,12 @@ msgstr ""
 "Befehlszeilenparameter B<--no-ack> benutzt würde. Vorgabe ist B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4312
+#: ../scripts/bts.pl:4317
 msgid "B<BTS_INTERACTIVE>"
 msgstr "B<BTS_INTERACTIVE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4314
+#: ../scripts/bts.pl:4319
 msgid ""
 "If this is set to B<yes> or B<force>, then it is the same as the B<--"
 "interactive> or B<--force-interactive> command line parameter being used.  "
@@ -3327,12 +3327,12 @@ msgstr ""
 "würden. Vorgabe ist B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4318
+#: ../scripts/bts.pl:4323
 msgid "B<BTS_DEFAULT_CC>"
 msgstr "B<BTS_DEFAULT_CC>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4320
+#: ../scripts/bts.pl:4325
 msgid ""
 "Specify a list of e-mail addresses to which a carbon copy of the generated e-"
 "mail to the control bot should automatically be sent."
@@ -3341,12 +3341,12 @@ msgstr ""
 "Mail an den Steuer-Bot automatisch gesandt werden sollte."
 
 #. type: =item
-#: ../scripts/bts.pl:4323
+#: ../scripts/bts.pl:4328
 msgid "B<BTS_SERVER>"
 msgstr "B<BTS_SERVER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4325
+#: ../scripts/bts.pl:4330
 msgid ""
 "Specify the name of a debbugs server which should be used instead of https://"
 "bugs.debian.org."
@@ -3355,7 +3355,7 @@ msgstr ""
 "bugs.debian.org benutzt werden soll."
 
 #. type: textblock
-#: ../scripts/bts.pl:4332
+#: ../scripts/bts.pl:4337
 msgid ""
 "Please see L<https://www.debian.org/Bugs/server-control> for more details on "
 "how to control the BTS using emails and L<https://www.debian.org/Bugs/> for "
@@ -3368,19 +3368,19 @@ msgstr ""
 
 # FIXME wrong order
 #. type: textblock
-#: ../scripts/bts.pl:4336
+#: ../scripts/bts.pl:4341
 msgid "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 msgstr "pts-subscribe(1), querybts(1), reportbug(1), devscripts.conf(5)"
 
 #. type: =head1
-#: ../scripts/bts.pl:4338 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
+#: ../scripts/bts.pl:4343 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
 #: ../scripts/mass-bug.pl:589 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "COPYRIGHT"
 
 #. type: textblock
-#: ../scripts/bts.pl:4340
+#: ../scripts/bts.pl:4345
 msgid ""
 "This program is Copyright (C) 2001-2003 by Joey Hess <joeyh@debian.org>.  "
 "Many modifications have been made, Copyright (C) 2002-2005 Julian Gilbey "
@@ -3392,7 +3392,7 @@ msgstr ""
 "(C) 2007 von Josh Triplett <josh@freedesktop.org>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4345 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
+#: ../scripts/bts.pl:4350 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -3733,14 +3733,14 @@ msgstr ""
 "Option »update« für dieses Werkzeug nötig ist."
 
 #. type: =head1
-#: ../scripts/build-rdeps.pl:735 ../scripts/debcommit.pl:965
+#: ../scripts/build-rdeps.pl:741 ../scripts/debcommit.pl:965
 #: ../scripts/namecheck.pl:30 ../scripts/svnpath.pl:92
 #: ../scripts/transition-check.pl:72
 msgid "LICENSE"
 msgstr "LIZENZ"
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:737
+#: ../scripts/build-rdeps.pl:743
 msgid ""
 "This code is copyright by Patrick Schoenfeld <schoenfeld@debian.org>, all "
 "rights reserved.  This program comes with ABSOLUTELEY NO WARRANTY.  You are "
@@ -3754,7 +3754,7 @@ msgstr ""
 "weiterzugeben."
 
 #. type: textblock
-#: ../scripts/build-rdeps.pl:745
+#: ../scripts/build-rdeps.pl:751
 msgid "Patrick Schoenfeld <schoenfeld@debian.org>"
 msgstr "Patrick Schoenfeld <schoenfeld@debian.org>"
 
@@ -4105,7 +4105,7 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/checkbashisms.1:24 ../scripts/debchange.1:403
-#: ../scripts/debdiff.1:176 ../scripts/debrelease.1:99 ../scripts/debsign.1:99
+#: ../scripts/debdiff.1:187 ../scripts/debrelease.1:99 ../scripts/debsign.1:99
 #: ../scripts/dep3changelog.1:16 ../scripts/dscverify.1:38
 #: ../scripts/pts-subscribe.1:28 ../scripts/rc-alert.1:21
 #: ../scripts/uupdate.1:101 ../scripts/whodepends.1:11
@@ -4116,7 +4116,7 @@ msgid "B<--help>, B<-h>"
 msgstr "B<--help>, B<-h>"
 
 #. type: Plain text
-#: ../scripts/checkbashisms.1:27 ../scripts/debdiff.1:179
+#: ../scripts/checkbashisms.1:27 ../scripts/debdiff.1:190
 #: ../scripts/manpage-alert.1:16 ../scripts/mk-build-deps.pl:113
 #: ../scripts/rc-alert.1:24 ../scripts/wnpp-alert.1:26
 #: ../scripts/wnpp-check.1:23
@@ -4220,7 +4220,7 @@ msgid "Exit right after a first error is seen."
 msgstr ""
 
 #. type: TP
-#: ../scripts/checkbashisms.1:55 ../scripts/debdiff.1:179
+#: ../scripts/checkbashisms.1:55 ../scripts/debdiff.1:190
 #: ../scripts/rc-alert.1:24 ../scripts/whodepends.1:14
 #: ../scripts/wnpp-alert.1:26 ../scripts/wnpp-check.1:23
 #, no-wrap
@@ -4228,7 +4228,7 @@ msgid "B<--version>, B<-v>"
 msgstr "B<--version>, B<-v>"
 
 #. type: Plain text
-#: ../scripts/checkbashisms.1:58 ../scripts/debdiff.1:182
+#: ../scripts/checkbashisms.1:58 ../scripts/debdiff.1:193
 #: ../scripts/getbuildlog.1:31 ../scripts/grep-excuses.1:29
 #: ../scripts/manpage-alert.1:19 ../scripts/mk-build-deps.pl:117
 #: ../scripts/rc-alert.1:27 ../scripts/whodepends.1:17
@@ -4237,7 +4237,7 @@ msgid "Show version and copyright information."
 msgstr "zeigt die Version und Copyright-Informationen."
 
 #. type: SH
-#: ../scripts/checkbashisms.1:58 ../scripts/debdiff.1:247
+#: ../scripts/checkbashisms.1:58 ../scripts/debdiff.1:265
 #, no-wrap
 msgid "EXIT VALUES"
 msgstr "RÜCKGABEWERTE"
@@ -6696,7 +6696,7 @@ msgstr ""
 "der Name der I<.changes>-Datei festgestellt wird."
 
 #. type: TP
-#: ../scripts/debc.1:71 ../scripts/debdiff.1:170 ../scripts/debi.1:71
+#: ../scripts/debc.1:71 ../scripts/debdiff.1:181 ../scripts/debi.1:71
 #: ../scripts/debrelease.1:81
 #, no-wrap
 msgid "B<--debs-dir> I<directory>"
@@ -6808,7 +6808,7 @@ msgstr ""
 "bekannten Variablen sind:"
 
 #. type: TP
-#: ../scripts/debc.1:108 ../scripts/debdiff.1:237 ../scripts/debi.1:114
+#: ../scripts/debc.1:108 ../scripts/debdiff.1:255 ../scripts/debi.1:114
 #: ../scripts/debrelease.1:116 ../scripts/debsign.1:123
 #, no-wrap
 msgid "B<DEBRELEASE_DEBS_DIR>"
@@ -9773,7 +9773,7 @@ msgid "B<--noshow-moved>"
 msgstr "B<--noshow-moved>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:120 ../scripts/debdiff.1:141
+#: ../scripts/debdiff.1:120 ../scripts/debdiff.1:152
 msgid ""
 "The default behaviour; can be used to override a configuration file setting."
 msgstr ""
@@ -9817,42 +9817,65 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/debdiff.1:134
+#, fuzzy, no-wrap
+#| msgid "B<--no-tgz-check>"
+msgid "B<--no-check>"
+msgstr "B<--no-tgz-check>"
+
+#. type: Plain text
+#: ../scripts/debdiff.1:143
+msgid ""
+"Do no check signatures and checksums before unpacking the source archives.  "
+"This is intended to be used when the caller has guaranteed the provenance of "
+"the source package, for example when a package manager downloads the source "
+"package from a repository with metadata indices that contain signatures and "
+"checksums that get rotated and updated so that it is guaranteed to be "
+"already validated before we extract the source package."
+msgstr ""
+
+#. type: Plain text
+#: ../scripts/debdiff.1:145 ../scripts/debdiff.1:234
+msgid "Supported since 2.25.27."
+msgstr ""
+
+#. type: TP
+#: ../scripts/debdiff.1:145
 #, no-wrap
 msgid "B<--diffstat>"
 msgstr "B<--diffstat>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:137
+#: ../scripts/debdiff.1:148
 msgid "Include the result of B<diffstat> before the generated diff."
 msgstr "beinhaltet das Ergebnis von B<diffstat> vor dem erzeugten Diff"
 
 #. type: TP
-#: ../scripts/debdiff.1:137
+#: ../scripts/debdiff.1:148
 #, no-wrap
 msgid "B<--no-diffstat>"
 msgstr "B<--no-diffstat>"
 
 #. type: TP
-#: ../scripts/debdiff.1:141
+#: ../scripts/debdiff.1:152
 #, no-wrap
 msgid "B<--auto-ver-sort>"
 msgstr "B<--auto-ver-sort>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:144
+#: ../scripts/debdiff.1:155
 msgid "When comparing source packages, do so in version order."
 msgstr ""
 "Wenn Quellpakete verglichen werden, soll dies in der Reihenfolge ihrer "
 "Versionen getan werden."
 
 #. type: TP
-#: ../scripts/debdiff.1:144
+#: ../scripts/debdiff.1:155
 #, no-wrap
 msgid "B<--no-auto-ver-sort>"
 msgstr "B<--no-auto-ver-sort>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:150
+#: ../scripts/debdiff.1:161
 msgid ""
 "Compare source packages in the order they were passed on the command-line, "
 "even if that means comparing a package with a higher version against one "
@@ -9864,13 +9887,13 @@ msgstr ""
 "verglichen wird. Dies ist das Standardverhalten."
 
 #. type: TP
-#: ../scripts/debdiff.1:150
+#: ../scripts/debdiff.1:161
 #, no-wrap
 msgid "B<--unpack-tarballs>"
 msgstr "B<--unpack-tarballs>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:155
+#: ../scripts/debdiff.1:166
 msgid ""
 "When comparing source packages, also unpack tarballs found in the top level "
 "source directory to compare their contents along with the other files.  This "
@@ -9882,44 +9905,44 @@ msgstr ""
 "Standardverhalten."
 
 #. type: TP
-#: ../scripts/debdiff.1:155
+#: ../scripts/debdiff.1:166
 #, no-wrap
 msgid "B<--no-unpack-tarballs>"
 msgstr "B<--no-unpack-tarballs>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:158
+#: ../scripts/debdiff.1:169
 msgid "Do not unpack tarballs inside source packages."
 msgstr "entpackt keine Tarbälle innerhalb von Quellpaketen."
 
 #. type: TP
-#: ../scripts/debdiff.1:158
+#: ../scripts/debdiff.1:169
 #, no-wrap
 msgid "B<--apply-patches>"
 msgstr "B<--apply-patches>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:162
+#: ../scripts/debdiff.1:173
 msgid ""
 "If the old and/or new package is in 3.0 (quilt) format, apply the quilt "
 "patches (and remove B<.pc/>) before comparison."
 msgstr ""
 
 #. type: TP
-#: ../scripts/debdiff.1:162
+#: ../scripts/debdiff.1:173
 #, no-wrap
 msgid "B<--no-apply-patches, --noapply-patches>"
 msgstr "B<--no-apply-patches, --noapply-patches>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:166
+#: ../scripts/debdiff.1:177
 msgid ""
 "If the old and/or new package is in 3.0 (quilt) format, do not apply the "
 "quilt patches before comparison. This is the default behaviour."
 msgstr ""
 
 #. type: Plain text
-#: ../scripts/debdiff.1:176
+#: ../scripts/debdiff.1:187
 msgid ""
 "Look for the I<.dsc> files in I<directory> instead of the parent of the "
 "source directory.  This should either be an absolute path or relative to the "
@@ -9930,29 +9953,29 @@ msgstr ""
 "oder relativ zur Wurzel des Quellverzeichnisses sein."
 
 #. type: =item
-#: ../scripts/debdiff.1:182 ../scripts/hardening-check.pl:645
+#: ../scripts/debdiff.1:193 ../scripts/hardening-check.pl:645
 #, no-wrap
 msgid "B<--quiet>, B<-q>"
 msgstr "B<--quiet>, B<-q>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:185
+#: ../scripts/debdiff.1:196
 msgid "Be quiet if no differences were found."
 msgstr "ist still, wenn keine Unterschiede gefunden wurden."
 
 #. type: TP
-#: ../scripts/debdiff.1:185
+#: ../scripts/debdiff.1:196
 #, no-wrap
 msgid "B<--ignore-space>, B<-w>"
 msgstr "B<--ignore-space>, B<-w>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:188
+#: ../scripts/debdiff.1:199
 msgid "Ignore whitespace in diffs."
 msgstr "ignoriert Leerräume in Diffs."
 
 #. type: Plain text
-#: ../scripts/debdiff.1:194
+#: ../scripts/debdiff.1:205
 msgid ""
 "The two configuration files I</etc/devscripts.conf> and I<~/.devscripts> are "
 "sourced by a shell in that order to set configuration variables.  Command "
@@ -9968,13 +9991,13 @@ msgstr ""
 "derzeit bekannten Variablen sind:"
 
 #. type: TP
-#: ../scripts/debdiff.1:194
+#: ../scripts/debdiff.1:205
 #, no-wrap
 msgid "B<DEBDIFF_DIRS>"
 msgstr "B<DEBDIFF_DIRS>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:198
+#: ../scripts/debdiff.1:209
 msgid ""
 "If this is set to I<yes>, then it is the same as the B<--dirs> command line "
 "parameter being used."
@@ -9983,13 +10006,13 @@ msgstr ""
 "Befehlszeilenparameter B<--dirs> benutzt würde."
 
 #. type: TP
-#: ../scripts/debdiff.1:198
+#: ../scripts/debdiff.1:209
 #, no-wrap
 msgid "B<DEBDIFF_CONTROL>"
 msgstr "B<DEBDIFF_CONTROL>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:203
+#: ../scripts/debdiff.1:214
 msgid ""
 "If this is set to I<no>, then it is the same as the B<--nocontrol> command "
 "line parameter being used.  The default is I<yes>."
@@ -9998,13 +10021,13 @@ msgstr ""
 "Befehlszeilenparameter B<--nocontrol> benutzt würde. Die Vorgabe ist I<yes>."
 
 #. type: TP
-#: ../scripts/debdiff.1:203
+#: ../scripts/debdiff.1:214
 #, no-wrap
 msgid "B<DEBDIFF_CONTROLFILES>"
 msgstr "B<DEBDIFF_CONTROLFILES>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:208
+#: ../scripts/debdiff.1:219
 msgid ""
 "Which control files to compare, corresponding to the B<--controlfiles> "
 "command line option.  The default is I<control>."
@@ -10013,13 +10036,13 @@ msgstr ""
 "B<--controlfiles>. Die Vorgabe ist I<control>."
 
 #. type: TP
-#: ../scripts/debdiff.1:208
+#: ../scripts/debdiff.1:219
 #, no-wrap
 msgid "B<DEBDIFF_SHOW_MOVED>"
 msgstr "B<DEBDIFF_SHOW_MOVED>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:212
+#: ../scripts/debdiff.1:223
 msgid ""
 "If this is set to I<yes>, then it is the same as the B<--show-moved> command "
 "line parameter being used."
@@ -10028,13 +10051,13 @@ msgstr ""
 "Befehlszeilenparameter B<--show-moved> benutzt würde."
 
 #. type: TP
-#: ../scripts/debdiff.1:212
+#: ../scripts/debdiff.1:223
 #, no-wrap
 msgid "B<DEBDIFF_WDIFF_OPT>"
 msgstr "B<DEBDIFF_WDIFF_OPT>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:216
+#: ../scripts/debdiff.1:227
 msgid ""
 "This option will be passed to B<wdiff>; it should be one of B<-p>, B<-l> or "
 "B<-t>."
@@ -10043,13 +10066,33 @@ msgstr ""
 "oder B<-t> sein."
 
 #. type: TP
-#: ../scripts/debdiff.1:216
+#: ../scripts/debdiff.1:227
+#, fuzzy, no-wrap
+#| msgid "B<DEBCHECKOUT_SOURCE>"
+msgid "B<DEBDIFF_CHECK_SOURCE>"
+msgstr "B<DEBCHECKOUT_SOURCE>"
+
+#. type: Plain text
+#: ../scripts/debdiff.1:232
+#, fuzzy
+#| msgid ""
+#| "If this is set to I<no>, then it is the same as the B<--noquery> command "
+#| "line parameter being used."
+msgid ""
+"If this is set to I<no>, then it is the same as the B<--no-check> command "
+"line parameter being used."
+msgstr ""
+"Falls dieser Parameter auf I<no> gesetzt ist, ist das dasselbe, als wenn der "
+"Befehlszeilenparameter B<--noquery> benutzt würde."
+
+#. type: TP
+#: ../scripts/debdiff.1:234
 #, no-wrap
 msgid "B<DEBDIFF_SHOW_DIFFSTAT>"
 msgstr "B<DEBDIFF_SHOW_DIFFSTAT>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:220
+#: ../scripts/debdiff.1:238
 msgid ""
 "If this is set to I<yes>, then it is the same as the B<--diffstat> command "
 "line parameter being used."
@@ -10058,13 +10101,13 @@ msgstr ""
 "Befehlszeilenparameter B<--diffstat> benutzt würde."
 
 #. type: TP
-#: ../scripts/debdiff.1:220
+#: ../scripts/debdiff.1:238
 #, no-wrap
 msgid "B<DEBDIFF_WDIFF_SOURCE_CONTROL>"
 msgstr "B<DEBDIFF_WDIFF_SOURCE_CONTROL>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:224
+#: ../scripts/debdiff.1:242
 msgid ""
 "If this is set to I<yes>, then it is the same as the B<--wdiff-source-"
 "control> command line parameter being used."
@@ -10073,13 +10116,13 @@ msgstr ""
 "Befehlszeilenparameter B<--wdiff-source-control> benutzt würde."
 
 #. type: TP
-#: ../scripts/debdiff.1:224
+#: ../scripts/debdiff.1:242
 #, no-wrap
 msgid "B<DEBDIFF_AUTO_VER_SORT>"
 msgstr "B<DEBDIFF_AUTO_VER_SORT>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:228
+#: ../scripts/debdiff.1:246
 msgid ""
 "If this is set to I<yes>, then it is the same as the B<--auto-ver-sort> "
 "command line parameter being used."
@@ -10088,13 +10131,13 @@ msgstr ""
 "Befehlszeilenparameter B<--auto-ver-sort> benutzt würde."
 
 #. type: TP
-#: ../scripts/debdiff.1:228
+#: ../scripts/debdiff.1:246
 #, no-wrap
 msgid "B<DEBDIFF_UNPACK_TARBALLS>"
 msgstr "B<DEBDIFF_UNPACK_TARBALLS>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:232
+#: ../scripts/debdiff.1:250
 msgid ""
 "If this is set to I<no>, then it is the same as the B<--no-unpack-tarballs> "
 "command line parameter being used."
@@ -10103,13 +10146,13 @@ msgstr ""
 "Befehlszeilenparameter B<--no-unpack-tarballs> benutzt würde."
 
 #. type: TP
-#: ../scripts/debdiff.1:232
+#: ../scripts/debdiff.1:250
 #, no-wrap
 msgid "B<DEBDIFF_APPLY_PATCHES>"
 msgstr "B<DEBDIFF_APPLY_PATCHES>"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:237
+#: ../scripts/debdiff.1:255
 #, fuzzy
 #| msgid ""
 #| "If this is set to I<yes>, then it is the same as the B<--sign-tags> "
@@ -10122,7 +10165,7 @@ msgstr ""
 "Befehlszeilenparameter B<--sign-tags> benutzt würde. Die Vorgabe ist I<no>."
 
 #. type: Plain text
-#: ../scripts/debdiff.1:247
+#: ../scripts/debdiff.1:265
 msgid ""
 "This specifies the directory in which to look for the I<.dsc> and files, and "
 "is either an absolute path or relative to the top of the source tree.  This "
@@ -10140,7 +10183,7 @@ msgstr ""
 "beeinflusst, daher der merkwürdige Name der Option."
 
 #. type: Plain text
-#: ../scripts/debdiff.1:251
+#: ../scripts/debdiff.1:269
 msgid ""
 "Normally the exit value will be 0 if no differences are reported and 1 if "
 "any are reported.  If there is some fatal error, the exit code will be 255."
@@ -10151,7 +10194,7 @@ msgstr ""
 
 # FIXME wrong order
 #. type: Plain text
-#: ../scripts/debdiff.1:259
+#: ../scripts/debdiff.1:277
 msgid ""
 "B<debdiff-apply>(1), B<diffstat>(1), B<dpkg-deb>(1), B<interdiff>(1), "
 "B<wdiff>(1), B<devscripts.conf>(5), B<diffoscope>(1)"
@@ -10160,7 +10203,7 @@ msgstr ""
 "B<interdiff>(1), B<wdiff>(1), B<devscripts.conf>(5)"
 
 #. type: Plain text
-#: ../scripts/debdiff.1:264
+#: ../scripts/debdiff.1:282
 msgid ""
 "B<debdiff> was originally written as a shell script by Yann Dirson "
 "E<lt>dirson@debian.orgE<gt> and rewritten in Perl with many more features by "
