@@ -3828,7 +3828,8 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
         if (!$mboxmode) {
             # Download cache in background since runbrowser() may or may not
             # block (www-browser vs x-www-browser).
-            $pid = fork() // die "$progname: fork()ing into background failed!";
+            $pid = fork()
+              // die "$progname: fork()ing into background failed!";
             if ($pid) {
                 # Foreground (parent) process
                 if ($thgopts ne '') {
@@ -3853,14 +3854,14 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
         if ($caching && (-d $cachedir || make_path($cachedir))) {
             download($thing, $thgopts, 0, $mboxmode);
         } else {
-            $caching &&
-              warn "$progname: couldn't create cache $cachedir: $!\n";
+            $caching
+              && warn "$progname: couldn't create cache $cachedir: $!\n";
             warn "$progname: Falling back to mbox tempfile download\n"
               if $debug;
             $tempmbox = 1;
         }
 
-        if(defined $pid) { # Exit if background child
+        if (defined $pid) {    # Exit if background child
             exit(0);
         } elsif ($tempmbox) {
             read_many_bugs($thing, $thgopts, $thingtype);
