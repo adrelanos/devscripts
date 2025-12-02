@@ -186,13 +186,12 @@ component versions when B<Version-Schema> is set to "group" or "checksum".
 The default value is "B<+~>". This parameter must be in the first paragraph
 I<(just after "Version")>, else it will be ignored.
 
-=item * B<Update-Script:> I<< <custom-script> >>:
+=item * B<Update-Script:> I<< <script> >>:
 
 This optional line in F<debian/watch> means to execute
-I<custom-script> with appropriate arguments provided by B<uscan>.
-Default script is L<uupdate> and custom scripts, if created,
-should behave as if L<uupdate>.
-See L<uscan/"Custom script"> for more details on custom scripts and
+I<script> with appropriate arguments provided by B<uscan>
+I<(default: no action)>.
+See L<uscan/"Custom script"> for more details on these scripts and
 L<uscan/"HISTORY AND UPGRADING"> for how B<uscan> invokes the custom
 I<script> (or L<uupdate>).
 

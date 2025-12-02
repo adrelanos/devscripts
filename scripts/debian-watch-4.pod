@@ -121,11 +121,9 @@ At least the main upstream source has to be declared as "group".
 
 =back
 
-=item * I<script> is executed at the end of B<uscan> execution with
-appropriate arguments provided by B<uscan>.
-Default script is L<uupdate> and custom scripts, if created,
-should behave as if L<uupdate>.
-See L<uscan/"Custom script"> for more details on custom scripts and
+=item * If set, I<script> is executed at the end of B<uscan> execution
+with appropriate arguments provided by B<uscan> I<(default: no action)>.
+See L<uscan/"Custom script"> for more details on these scripts and
 L<uscan/"HISTORY AND UPGRADING"> for how B<uscan> invokes the custom
 I<script> (or L<uupdate>).
 
