@@ -1233,7 +1233,8 @@ duplicated bugs.  A new report is generated for each new ID.
 =cut
 
 sub bts_clone {
-    my $bug = checkbug(shift) or die "bts clone: clone what bug?\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^to$')
+      or die "bts clone: clone what bug?\n";
     @_ or die "bts clone: must specify at least one new ID\n";
     foreach (@_) {
         $_ =~ /^-\d+$/ or die "bts clone: new IDs must be negative numbers\n";
@@ -1243,9 +1244,9 @@ sub bts_clone {
 }
 
 sub common_close {
-    my $bug = checkbug(shift) or die "bts $command[$index]: close what bug?\n";
-    my $version = shift;
-    $version = "" unless defined $version;
+    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$')
+      or die "bts $command[$index]: close what bug?\n";
+    my $version = shift // '';
     opts_done(@_);
     mailbts("closing $bug", "close $bug $version");
     return $bug;
@@ -1283,7 +1284,7 @@ Reopen a I<bug>, with optional I<submitter>.
 =cut
 
 sub bts_reopen {
-    my $bug       = checkbug(shift) or die "bts reopen: reopen what bug?\n";
+    my $bug       = bugargs(\@_, 1) or die "bts reopen: reopen what bug?\n";
     my $submitter = shift || '';    # optional
     opts_done(@_);
     mailbts("reopening $bug", "reopen $bug $submitter");
@@ -1298,7 +1299,7 @@ exception of those that are time-based.
 =cut
 
 sub bts_archive {
-    my $bug = checkbug(shift) or die "bts archive: archive what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts archive: archive what bug?\n";
     opts_done(@_);
     mailbts("archiving $bug", "archive $bug");
 }
@@ -1310,7 +1311,7 @@ Unarchive a I<bug> that is currently archived.
 =cut
 
 sub bts_unarchive {
-    my $bug = checkbug(shift) or die "bts unarchive: unarchive what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts unarchive: unarchive what bug?\n";
     opts_done(@_);
     mailbts("unarchiving $bug", "unarchive $bug");
 }
@@ -1322,7 +1323,7 @@ Change the I<title> of the I<bug>.
 =cut
 
 sub bts_retitle {
-    my $bug   = checkbug(shift) or die "bts retitle: retitle what bug?\n";
+    my $bug   = bugargs(\@_, 1) or die "bts retitle: retitle what bug?\n";
     my $title = join(" ", @_);
     if (!length $title) {
         die "bts retitle: set title of $bug to what?\n";
@@ -1340,7 +1341,7 @@ If no message number is given, the summary is cleared.
 =cut
 
 sub bts_summary {
-    my $bug = checkbug(shift)
+    my $bug = bugargs(\@_, 1)
       or die "bts summary: change summary of what bug?\n";
     my $msg = shift || '';
     mailbts("summary $bug $msg", "summary $bug $msg");
@@ -1359,10 +1360,12 @@ sub bts_submitter {
     if (!defined $submitter) {
         die "bts submitter: change submitter to what?\n";
     }
-    foreach (@_) {
-        my $bug = checkbug($_)
-          or die "bts submitter: $_ is not a bug number\n";
-        mailbts("submitter $bug", "submitter $bug $submitter");
+    my @bugs = bugargs(\@_, 0)
+      or die "bts submitter: invalid bug number\n";
+    @bugs >= 1
+      or die "bts submitter: need at least one bug number\n";
+    foreach (@bugs) {
+        mailbts("submitter $_", "submitter $_ $submitter");
     }
 }
 
@@ -1375,21 +1378,17 @@ L<https://www.debian.org/Bugs/server-control>.
 =cut
 
 sub bts_reassign {
-    my ($bug, @bugs);
-    while ($_ = shift) {
-        $bug = checkbug($_, 1) or last;
-        push @bugs, $bug;
-    }
-    @bugs or die "bts reassign: reassign what bug(s)?\n";
-    my $package = $_ or die "bts reassign: reassign bug(s) to what package?\n";
-    my $version = shift;
-    $version = "" unless defined $version;
+    my @bugs = bugargs(\@_, 0, '^to$', 'otherargs')
+      or die "bts reassign: reassign what bug(s)?\n";
+    my $package = shift
+      or die "bts reassign: reassign bug(s) to what package?\n";
+    my $version = shift // '';
     if (length $version and $version !~ /\d/) {
         die "bts reassign: version number $version contains no digits!\n";
     }
     opts_done(@_);
 
-    foreach $bug (@bugs) {
+    foreach my $bug (@bugs) {
         mailbts("reassign $bug to $package",
             "reassign $bug $package $version");
     }
@@ -1409,7 +1408,8 @@ reopened.
 =cut
 
 sub bts_found {
-    my $bug     = checkbug(shift) or die "bts found: found what bug?\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^in$', 'otherargs')
+      or die "bts found: found what bug?\n";
     my $version = shift;
     if (!defined $version) {
         warn
@@ -1428,7 +1428,7 @@ package to which it is assigned.
 =cut
 
 sub bts_notfound {
-    my $bug     = checkbug(shift) or die "bts notfound: what bug?\n";
+    my $bug     = bugargs(\@_, 1) or die "bts notfound: what bug?\n";
     my $version = shift
       or die "bts notfound: remove record \#$bug from which version?\n";
     opts_done(@_);
@@ -1443,8 +1443,9 @@ affecting the I<bug>'s open/closed status.
 =cut
 
 sub bts_fixed {
-    my $bug     = checkbug(shift) or die "bts fixed: what bug?\n";
-    my $version = shift or die "bts fixed: \#$bug fixed in which version?\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$', 'otherargs')
+      or die "bts fixed: what bug?\n";
+    my $version = shift or die "bts fixed: Bug#$bug fixed in which version?\n";
     opts_done(@_);
     mailbts("fixed $bug in $version", "fixed $bug $version");
 }
@@ -1460,7 +1461,7 @@ This is equivalent to the sequence of commands "B<found> I<bug> I<version>",
 =cut
 
 sub bts_notfixed {
-    my $bug     = checkbug(shift) or die "bts notfixed: what bug?\n";
+    my $bug     = bugargs(\@_, 1) or die "bts notfixed: what bug?\n";
     my $version = shift
       or die "bts notfixed: remove record \#$bug from which version?\n";
     opts_done(@_);
@@ -1473,19 +1474,13 @@ Note that a I<bug> is blocked from being fixed by a set of other bugs.
 
 =cut
 
-sub bts_block {
-    my $bug  = checkbug(shift) or die "bts block: what bug is blocked?\n";
-    my $word = shift;
-    if (defined $word && $word ne 'by' && $word ne 'with') {
-        unshift @_, $word;
-    }
-    @_ or die "bts block: need to specify at least two bug numbers\n";
-    my @blockers;
-    foreach (@_) {
-        my $blocker = checkbug($_)
-          or die "bts block: some blocking bug number(s) not valid\n";
-        push @blockers, $blocker;
-    }
+sub bts_blocked {
+    my ($bug, undef) = bugargs(\@_, 1, '^(with|by)$')
+      or die "bts block: what bug is blocked?\n";
+    my @blockers = bugargs(\@_, 0, undef, undef, 'after with/by')
+      or die "bts block: $bug is blocking which other bug?\n";
+    @blockers >= 1
+      or die "bts block: need at least one blocker\n";
     mailbts("block $bug with @blockers", "block $bug with @blockers");
 }
 
@@ -1496,18 +1491,11 @@ Note that a I<bug> is no longer blocked from being fixed by a set of other bugs.
 =cut
 
 sub bts_unblock {
-    my $bug  = checkbug(shift) or die "bts unblock: what bug is blocked?\n";
-    my $word = shift;
-    if (defined $word && $word ne 'by' && $word ne 'with') {
-        unshift @_, $word;
-    }
-    @_ or die "bts unblock: need to specify at least two bug numbers\n";
-    my @blockers;
-    foreach (@_) {
-        my $blocker = checkbug($_)
-          or die "bts unblock: some blocking bug number(s) not valid\n";
-        push @blockers, $blocker;
-    }
+    my ($bug, undef) = bugargs(\@_, 1, '^(from|with|by)$')
+      or die "bts unblock: what bug is blocked?\n";
+    my @blockers = bugargs(\@_, 0, undef, undef, 'after from/with/by');
+    @blockers >= 1
+      or die "bts unblock: need at least one blocker\n";
     mailbts("unblock $bug with @blockers", "unblock $bug with @blockers");
 }
 
@@ -1518,15 +1506,13 @@ Merge a set of bugs together.
 =cut
 
 sub bts_merge {
-    my @bugs;
-    foreach (@_) {
-        my $bug = checkbug($_)
-          or die "bts merge: some bug number(s) not valid\n";
-        push @bugs, $bug;
-    }
-    @bugs > 1
-      or die
-      "bts merge: at least two bug numbers to be merged must be specified\n";
+    @_ >= 1 or die "bts merge: need at least one argument\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^with$')
+      or die "bts merge: which bug(s)?";
+    my @bugs = ($bug);
+    # Note: Disallow implicit expansion after 'with'
+    push @bugs, bugargs(\@_, 0, undef, undef, "after 'with'");
+    @bugs >= 2 or die "bts merge: need at least two bugs\n";
     mailbts("merging @bugs", "merge @bugs");
 }
 
@@ -1539,15 +1525,11 @@ the bugs listed next.
 =cut
 
 sub bts_forcemerge {
-    my @bugs;
-    foreach (@_) {
-        my $bug = checkbug($_)
-          or die "bts forcemerge: some bug number(s) not valid\n";
-        push @bugs, $bug;
-    }
-    @bugs > 1
-      or die
-"bts forcemerge: at least two bug numbers to be merged must be specified\n";
+    @_ >= 1 or die "bts forcemerge: need at least one argument\n";
+    my (@bugs, undef) = bugargs(\@_, 1, '^with$');
+    # Note: Disallow implicit expansion after 'with'
+    push @bugs, bugargs(\@_, 0, undef, undef, "after 'with' (or first bug)");
+    @bugs >= 2 or die "bts forcemerge: need at least two bugs\n";
     mailbts("forcibly merging @bugs", "forcemerge @bugs");
 }
 
@@ -1558,7 +1540,7 @@ Unmerge a I<bug>.
 =cut
 
 sub bts_unmerge {
-    my $bug = checkbug(shift) or die "bts unmerge: unmerge what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts unmerge: unmerge what bug?\n";
     opts_done(@_);
     mailbts("unmerging $bug", "unmerge $bug");
 }
@@ -1598,7 +1580,9 @@ date source.
 # note that the tag list is also in the @gtag variable, look for
 # "potato" above.
 sub bts_tags {
-    my $bug = checkbug(shift) or die "bts tags: tag what bug?\n";
+    my ($bug, $sep) = bugargs(\@_, 1, '^(\+|-|=)$', 'otherargs')
+      or die "bts tags: tag what bug?\n";
+    $sep && unshift(@_, $sep);
     if (!@_) {
         die "bts tags: set what tag?\n";
     }
@@ -1678,12 +1662,13 @@ will remove all indications that I<bug> affects other packages.
 =cut
 
 sub bts_affects {
-    my $bug = checkbug(shift)
+    my ($bug, $sep) = bugargs(\@_, 1, '^(\+|-|=)$', 'otherargs')
       or die "bts affects: mark what bug as affecting another package?\n";
-
     if (!@_) {
         die "bts affects: mark which package as affected?\n";
     }
+    $sep && unshift(@_, $sep);
+
     # Parse the rest of the command line.
     my $command = "affects $bug";
     my $flag    = "";
@@ -1743,7 +1728,9 @@ will remove all user tags from the specified I<bug>.
 =cut
 
 sub bts_usertags {
-    my $bug = checkbug(shift) or die "bts usertags: tag what bug?\n";
+    my ($bug, $sep) = bugargs(\@_, 1, '^(\+|-|=)$', 'otherargs')
+      or die "bts usertags: tag what bug?\n";
+    $sep && unshift(@_, $sep);
     if (!@_) {
         die "bts usertags: set what user tag?\n";
     }
@@ -1790,11 +1777,17 @@ or B<EMAIL> (checked in that order) is used.
 =cut
 
 sub bts_claim {
-    my $bug   = checkbug(shift) or die "bts claim: claim what bug?\n";
-    my $claim = checkemail(shift) || $EMAIL || "";
-    if (!length $claim) {
+    my ($bug, $sep) = bugargs(\@_, 1, '^for$')
+      or die "bts claim: claim what bug?\n";
+    $sep && $sep ne 'for' && unshift(@_, $sep);
+    my $claim = shift || $EMAIL || "";
+    checkemail($claim)
+      or die "bts claim: claim '$claim' must be a valid email address!\n";
+    if (!length($claim)) {
         die "bts claim: use what claim token?\n";
     }
+    opts_done(@_);
+
     $claim = extractemail($claim);
     bts_user("bugsquash\@qa.debian.org");
     bts_usertags("$bug", "+$claim");
@@ -1810,11 +1803,17 @@ or B<EMAIL> (checked in that order) is used.
 =cut
 
 sub bts_unclaim {
-    my $bug   = checkbug(shift) or die "bts unclaim: unclaim what bug?\n";
-    my $claim = checkemail(shift) || $EMAIL || "";
+    my ($bug, $sep) = bugargs(\@_, 1, '^for$')
+      or die "bts unclaim: unclaim what bug?\n";
+    $sep && $sep ne 'for' && unshift(@_, $sep);
+    my $claim = shift || $EMAIL || "";
+    checkemail($claim)
+      or die "bts claim: claim '$claim' must be a valid email address!\n";
     if (!length $claim) {
         die "bts unclaim: use what claim token?\n";
     }
+    opts_done(@_);
+
     $claim = extractemail($claim);
     bts_user("bugsquash\@qa.debian.org");
     bts_usertags("$bug", "-$claim");
@@ -1829,7 +1828,7 @@ unique substring.
 =cut
 
 sub bts_severity {
-    my $bug = checkbug(shift)
+    my $bug = bugargs(\@_, 1)
       or die "bts severity: change the severity of what bug?\n";
     my $severity = lc(shift // '')
       or die "bts severity: set \#$bug\'s severity to what?\n";
@@ -1850,7 +1849,7 @@ a URL for an upstream bug tracker).
 =cut
 
 sub bts_forwarded {
-    my $bug = checkbug(shift)
+    my $bug = bugargs(\@_, 1)
       or die "bts forwarded: mark what bug as forwarded?\n";
     my $email = join(' ', @_);
     if ($email =~ /$btsserver/) {
@@ -1871,7 +1870,7 @@ Mark a I<bug> as not forwarded.
 =cut
 
 sub bts_notforwarded {
-    my $bug = checkbug(shift) or die "bts notforwarded: what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts notforwarded: what bug?\n";
     opts_done(@_);
     mailbts("bug $bug is not forwarded", "notforwarded $bug");
 }
@@ -2045,7 +2044,7 @@ The owner of a bug accepts responsibility for dealing with it.
 =cut
 
 sub bts_owner {
-    my $bug = checkbug(shift) or die "bts owner: change owner of what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts owner: change owner of what bug?\n";
     my $owner = checkemail(shift, 1)
       or die "bts owner: change owner to what?\n";
     opts_done(@_);
@@ -2063,7 +2062,7 @@ Mark a bug as having no "owner".
 sub bts_disown { goto &bts_noowner }
 
 sub bts_noowner {
-    my $bug = checkbug(shift) or die "bts noowner: what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts noowner: what bug?\n";
     opts_done(@_);
     mailbts("bug $bug has no owner", "noowner $bug");
 }
@@ -2082,7 +2081,7 @@ relevant emails and notifications.  Use the unsubscribe command to unsubscribe.
 =cut
 
 sub bts_subscribe {
-    my $bug = checkbug(shift) or die "bts subscribe: subscribe to what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts subscribe: subscribe to what bug?\n";
     my $email = checkemail(shift, 1);
     $email = lc($email) if defined $email;
     if (defined $email and $email eq '!') { $email = undef; }
@@ -2110,7 +2109,7 @@ to which you have to reply. Use the B<subscribe> command to, well, subscribe.
 =cut
 
 sub bts_unsubscribe {
-    my $bug = checkbug(shift)
+    my $bug = bugargs(\@_, 1)
       or die "bts unsubscribe: unsubscribe from what bug?\n";
     my $email = checkemail(shift, 1);
     $email = lc($email) if defined $email;
@@ -2138,21 +2137,16 @@ It saves one from having to go to the bug web page to do so.
 sub bts_spamreport { goto &bts_reportspam; }
 
 sub bts_reportspam {
-    my @bugs;
+    my @bugs = bugargs(\@_, 0)
+      or die "bts reportspam: invalid bug number\n";
+    @bugs >= 1
+      or die "bts reportspam: need at least one bug number\n";
 
     if (!have_lwp()) {
         die "$progname: Couldn't run bts reportspam: $lwp_broken\n";
     }
-
-    foreach (@_) {
-        my $bug = checkbug($_)
-          or die "bts reportspam: some bug number(s) not valid\n";
-        push @bugs, $bug;
-    }
-    @bugs >= 1
-      or die "bts reportspam: at least one bug number must be specified\n";
-
     init_agent() unless $ua;
+
     foreach my $bug (@bugs) {
         my $url = "$btscgispamurl?bug=$bug;ok=ok";
         if ($noaction) {
@@ -2574,30 +2568,157 @@ sub checkemail {
     return $email;
 }
 
-# Validate a bug number. Strips out extraneous leading junk, allowing
-# for things like "#74041" and "Bug#94921"
-sub checkbug {
-    my $bug   = $_[0] or return "";
-    my $quiet = $_[1] || 0;    # used when we don't want warnings from checkbug
+# bugargs($@args, $max_bugs, $sep_re, $quiet, $disallow_implicit_msg);
+# Remove up to $max_bugs arguments looking like bug numbers from $args
+# array reference, stopping at arg matching $sep_re.
+#
+# Implicit bug ($it):
+#
+#   Expansion happens if $@args are empty, $sep_re appears as first arg,
+#   '-1' or 'it' are given. If $disallow_implicit_msg is trueish die
+#   instead.
+#
+# Notes:
+#
+#   - Strips out extraneous leading junk, allowing for things like
+#     "#74041" and "Bug#94921"
+#
+#   - Leaves unconsumed arguments in passed array, so check or reject them
+#     with opts_done(@_)!
+#
+# Examples:
+#
+#  Consume zero or more bugs -- error on invalid bug-number:
+#
+#    Usage: [bug]...
+#    my @bugs = bugargs(\@_) or die 'no bugs!';
+#
+#  Consume at most one bug -- error on invalid bug-number:
+#
+#    Usage: [bug]...
+#    my $bug = bugargs(\@_, 1) or die 'no bugs!';
+#
+#  Consume at most one bug up to a separator or non-bugish arg:
+#
+#    Usage: [bug] [to] [other@non-bugish=args]...
+#    my ($bug, $sep) = bugargs(\@_, 1, '^to$', 'otherargs') or die 'no bugs!';
+#
+#  Consume at most one up to something non-bugish:
+#
+#    Usage: [bug] [some@email]...
+#    my $bug = bugargs(\@_, 1, undef, 'otherargs') or die 'no bugs!';
+#
+#
+# Note on bugargs() transition: The following tricky cases should work:
+#   done 123456 , clone it -1
+#   done 123456 , clone -1 -1
+#   done 123456 , clone to -2
+#
+#   done 123456 , clone to -1 , reassign it -1 to pkg
+#     ==> clone 123456 -1 , reassign 123456 pkg
+#   done 123456 , clone -1 -1 , reassign -1 -1 to pkg
+#     ==> clone 123456 -1 , reassign 123456 pkg
+#   # TODO: Should clone new IDs be assigned to $main::it? Aren't rn.
+#
+#   done 123456 , reassign it pkg
+#
+# These should error:
+#   done 123456 , clone -2
 
-    if ($bug eq 'it' or $bug eq '-1') {
-        if (not defined $it) {
-            die
-"$progname: You specified 'it', but no previous bug number referenced!\n";
-        }
-    } else {
-        $bug =~ s/^(?:(?:bug)?\#)?(-?\d+):?$/$1/i;
-        if (!exists $clonedbugs{$bug}
-            && (!length $bug || $bug !~ /^[0-9]+$/)) {
-            warn "\"$_[0]\" does not look like a bug number\n" unless $quiet;
-            return "";
-        }
+sub bugargs {
+    my $args     = shift;    # reference to caller's args array
+    my $max_bugs = shift;    # 0/undef means consume all valid bug numbers
+    my $sep_re   = shift;
+    my $otherargs             = (shift // '') eq 'otherargs';
+    my $disallow_implicit_msg = shift;
 
-        # Valid, now set $it to this so that we can refer to it by 'it' later
-        $it = $bug;
+    my $sep  = '';
+    my @bugs = ();
+
+    if (@$args == 0 && defined $main::it) {
+        goto out;
+    } elsif (@$args == 0 && $max_bugs > 0) {
+        die
+"$progname: need at least one bug number (implitic bug not defined)\n";
     }
 
-    return $it;
+    while (@$args) {
+        my $arg = @{$args}[0];
+
+        if ($sep_re && $arg =~ $sep_re) {
+            $sep = $arg;
+            shift @{$args};    # remove from args array
+            last;
+        }
+
+        if ($max_bugs && @bugs >= $max_bugs) {
+            last;
+        }
+
+        # Be careful since '-1' is ambigous if it's already been used as a
+        # 'clone' new ID.
+        my $italias
+          = $arg eq '-1' && defined $main::it && !exists $clonedbugs{-1};
+
+        if ($arg eq 'it' || $italias) {
+            if ($disallow_implicit_msg) {
+                die
+"$progname: The implict bug '$arg' is not allowed $disallow_implicit_msg!\n";
+            }
+            if (not defined $main::it) {
+                die
+"$progname: You provided the implict bug '$arg' without context!\n";
+            }
+            $arg = $main::it;
+            # only allow using $it once
+            $disallow_implicit_msg = 'again';
+            goto valid;
+        }
+
+        # Remove cruft around the raw number
+        $arg =~ s/^(?:(?:bug)?\#)?(-?\d+):?$/$1/i;
+
+        say "bugargs: valid bug? $arg" if $debug;
+
+        if ($arg !~ /^[0-9]+$/ && !exists $clonedbugs{$arg}) {
+            if ($otherargs) {
+                last;
+            } else {
+                my $clones = '';
+                if (%clonedbugs && $arg =~ '^-') {
+                    $clones
+                      = "\nMaybe you meant one of the available clones:\n"
+                      . "    "
+                      . join(", ", keys %clonedbugs) . "?\n";
+                }
+                die "$progname: '$arg' is not a valid bug number!\n$clones";
+            }
+        }
+
+        # Got a valid bug number.
+        $main::it = $arg;    # allow user to refer back to 'it' later
+      valid:
+        shift @{$args};      # remove from caller's args array
+        push @bugs, $arg;
+    }
+
+  out:
+    if (@bugs == 0) {
+        if (defined $main::it) {
+            push @bugs, $main::it if !$disallow_implicit_msg;
+        } else {
+            die "$progname: Implict bug used without context!\n";
+        }
+    }
+
+    say "bugargs: bugs=(@bugs), sep='$sep', args=(@$args)" if $debug;
+    if ($max_bugs == 1 && $sep_re) {
+        return $bugs[0] ? ($bugs[0], $sep) : undef;
+    } elsif ($max_bugs == 1) {
+        return $bugs[0];
+    }
+
+    return @bugs;
 }
 
 # Stores up some extra information for a mail to the bts.
