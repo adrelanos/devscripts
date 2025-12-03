@@ -2360,19 +2360,19 @@ sub bts_tags {
         }
     }
 
-    my $command = '';
+    my $cmd = '';
     foreach my $cmd (@$commands) {
         if ($cmd->{op} ne '=' && !@{ $cmd->{tags} }) {
             die "bts tags: set what tag?\n";
         }
-        $command .= " $cmd->{op} " . join(' ', @{ $cmd->{tags} });
+        $cmd .= " $cmd->{op} " . join(' ', @{ $cmd->{tags} });
     }
-    if (!$command && $curop eq '=') {
-        $command = " $curop";
+    if (!$cmd && $curop eq '=') {
+        $cmd = " $curop";
     }
 
-    if ($command) {
-        mailbts("tagging $bug", $base_command . $command);
+    if ($cmd) {
+        mailbts("tagging $bug", $base_command . $cmd);
     }
 }
 
@@ -2401,15 +2401,15 @@ sub bts_affects {
     $sep && unshift(@_, $sep);
 
     # Parse the rest of the command line.
-    my $command = "affects $bug";
-    my $flag    = "";
+    my $cmd  = "affects $bug";
+    my $flag = "";
     if ($_[0] =~ /^[-+=]$/) {
         $flag = $_[0];
-        $command .= " $flag";
+        $cmd .= " $flag";
         shift;
     } elsif ($_[0] =~ s/^([-+=])//) {
         $flag = $1;
-        $command .= " $flag";
+        $cmd .= " $flag";
     }
 
     if ($flag ne '=' && !@_) {
@@ -2417,10 +2417,10 @@ sub bts_affects {
     }
 
     foreach my $package (@_) {
-        $command .= " $package";
+        $cmd .= " $package";
     }
 
-    mailbts("affects $bug", $command);
+    mailbts("affects $bug", $cmd);
 }
 
 =item B<user> I<email>
@@ -2467,15 +2467,15 @@ sub bts_usertags {
     }
     # Parse the rest of the command line.
     # TODO: Common up with bts_tags() logic?
-    my $command = "usertags $bug";
-    my $flag    = "";
+    my $cmd  = "usertags $bug";
+    my $flag = "";
     if ($_[0] =~ /^[-+=]$/) {
         $flag = $_[0];
-        $command .= " $flag";
+        $cmd .= " $flag";
         shift;
     } elsif ($_[0] =~ s/^([-+=])//) {
         $flag = $1;
-        $command .= " $flag";
+        $cmd .= " $flag";
     }
 
     if (!$flag) {
@@ -2491,9 +2491,9 @@ sub bts_usertags {
         die "bts usertags: set what user tag?\n";
     }
 
-    $command .= sprintf(' %s', join(' ', @_));
+    $cmd .= sprintf(' %s', join(' ', @_));
 
-    mailbts("usertagging $bug", $command);
+    mailbts("usertagging $bug", $cmd);
 }
 
 =item B<claim> [I<bug>] [for] [I<claim>]
