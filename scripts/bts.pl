@@ -1808,17 +1808,6 @@ sub bts_clone {
     mailbts("cloning $bug", "clone $bug " . join(" ", @_));
 }
 
-sub common_close {
-    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$')
-      or die "bts $command[$index]: close what bug?\n";
-    my $version = shift // '';
-    opts_done(@_);
-    mailbts("closing $bug", "close $bug $version");
-    $donebugs{$bug} = 1;    # for bts_fixed
-    return $bug;
-}
-
-
 =item B<done> [I<bug>] [B<in>|B<by>|B<since>] [I<version>]
 
 =item B<close> [I<bug>] [B<in>|B<by>|B<since>] [I<version>]
@@ -1849,7 +1838,13 @@ Closed, but non-archived bugs can be reopened with the B<found> command.
 sub bts_close { goto &bts_done; }
 
 sub bts_done {
-    my ($bug) = common_close(@_);
+    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$')
+      or die "bts $shortcmd[$index]: close what bug?\n";
+    my $version = shift // '';
+    opts_done(@_);
+    mailbts("closing $bug", "close $bug $version");
+    $donebugs{$bug} = 1;    # for bts_fixed
+
     # Force interactive mode since done mails shouldn't be sent without an
     # explanation
     if (not $use_mutt) {
