@@ -562,11 +562,11 @@ web server. Default is 0 seconds.
 
 =item B<--mailreader=>I<READER>
 
-Specify the command to read the mbox.  Must contain a "B<%s>" string
-(unquoted!), which will be replaced by the name of the mbox file.  The
-command will be split on white space and will not be passed to a
-shell.  Default is 'B<mutt -f %s>'.  (Also, B<%%> will be substituted by a
-single B<%> if this is needed.)
+Specify the command to read bug mailboxes.  Must contain a "B<%s>" string
+(unquoted!), which will be replaced by the name of an mbox file.  The
+command will be split on white space and will not be passed to a shell.
+Default is 'B<mutt -f %s>'.  (Also, B<%%> will be substituted by a single
+B<%> if this is needed.)
 
 =item B<--cc-addr=>I<CC_EMAIL_ADDRESS>
 
@@ -1784,11 +1784,13 @@ sub bts_reply {
 
 =item B<clone> [I<bug>] [B<to>] I<new_ID> [I<new_ID> ...]
 
-The B<clone> control command allows you to duplicate a I<bug> report. It is useful
-in the case where a single report actually indicates that multiple distinct
-bugs have occurred. "New IDs" are negative numbers, separated by spaces,
-which may be used in subsequent control commands to refer to the newly
-duplicated bugs.  A new report is generated for each new ID.
+The B<clone> command duplicates a I<bug> report.
+
+It is useful in the case where a single report actually indicates that
+multiple distinct bugs have occurred. "New IDs" are negative numbers,
+separated by spaces, which may be used in subsequent control commands to
+refer to the newly duplicated bugs.  A new report is generated for each new
+ID.
 
 =cut
 
@@ -1821,10 +1823,26 @@ sub common_close {
 
 =item B<close> [I<bug>] [B<in>|B<by>|B<since>] [I<version>]
 
+Indicate no further action is expected on I<bug>.
 
-Mark a I<bug> as Done. This forces interactive mode since done messages should
-include an explanation why the bug is being closed.  You should specify which
-I<version> of the package closed the bug, if possible.
+Changes I<bug>'s completion state to "done", closing it for now. Optionally
+add a version tracking record that it was B<fixed> in I<version>.
+
+The BTS will record who completed a I<bug>. You can see this in the bug
+status 'done' field:
+
+    $ bts status 123456 fields:done
+
+The B<done> command always asks you to compose a mail interactively. Please
+document why the bug is being closed in your message.
+
+While you should specify which I<version> of the package fixed the bug if
+possible you can also do this later with the B<fixed> command.
+
+Bugs which remain closed for about a month without email activity are
+archived (made read-only). Use B<unarchive> to undo this.
+
+Closed, but non-archived bugs can be reopened with the B<found> command.
 
 =cut
 
@@ -1939,9 +1957,26 @@ sub bts_submitter {
 
 =item B<reassign> [I<bug> ...] [B<to>] I<package>[B<,>I<package> ...] [I<version>]
 
-Reassign a I<bug> or a number of bugs to a different I<package>.
-The I<version> field is optional; see the explanation at
-L<https://www.debian.org/Bugs/server-control>.
+Change the assigned I<package> set for all I<bug>s given. This indicates
+all the specified bugs are presumed to need fixing in one of these
+packages.
+
+Clears all existing version tracking records (B<found> and B<fixed>) for
+I<bug>. If the optional I<version> is given a 'found' record for the new
+packages is added. If the affected version is is not yet known use the
+B<found> command once an analysis is avalable.
+
+If other packages are merely receiving unactionable reports use the
+B<affects> command to make the I<bug> show up in their bug listings.
+
+If the bug is likeley to need individual fixes across several packages you
+should instead B<clone> the bug and B<reassign> the clone to the other
+package(s). For example:
+
+ $ bts clone 69042 to -1 , assign -1 to other-package
+
+The command adds the maintainers of the new package to CC if B<--mutt> or
+B<--force-interactive> are active.
 
 =cut
 
@@ -2054,8 +2089,15 @@ sub bts_found {
 
 =item B<notfound> [I<bug>] [I<source-package>B</>]I<version>
 
-Remove the record that I<bug> was encountered in the given I<version> of
-the package to which it is assigned or I<source-package> if given.
+Remove a mistaken record that I<bug> is present in the given I<version> of
+the binary package to which it is currently assigned or I<source-package>
+if given.
+
+Do not use this if changes were actively made in Debian to address
+I<bug>. Use B<done> or B<fixed> instead as appropriate.
+
+Version tracking records for a bug are cleared entirely by the B<reassign>
+command.
 
 =cut
 
@@ -2070,12 +2112,12 @@ sub bts_notfound {
 
 =item B<fixed> [I<bug>] [B<in>|B<by>|B<since>] [I<source-package>B</>]I<version>
 
-Add a version tracking record to indicate I<bug> was fixed in I<version> of
-the package I<bug> is currently assigned to or I<source-package> if
-given.
+Add a version tracking record to indicate a closed I<bug> was also fixed in
+I<version> of the binary package I<bug> is currently assigned to or
+I<source-package> if given.
 
-Indicate that a I<bug> was fixed in a particular package version, without
-affecting the I<bug>'s open/closed status.
+This does not affect I<bug>'s completion state. Use the B<done> command to
+indicate no further action is expected on a bug instead.
 
 =cut
 
@@ -2095,11 +2137,19 @@ sub bts_fixed {
 
 =item B<notfixed> [I<bug>] I<version>
 
-Remove a version tracking record that a I<bug> was fixed in the given
-I<version> of the package to which I<bug> is currently B<assign>ed.
+Remove an erroniosly added version tracking record for I<bug> being fixed
+in the given I<version> of the binary package to which it currently
+assigned or I<source-package> if given.
 
-This is equivalent to the sequence of commands "B<found> I<bug> I<version>",
-"B<notfound> I<bug> I<version>".
+This does not affect I<bug>'s completion state. Use the B<found> command to
+reopen a bug that was erroniously marked B<done> and B<fixed> in
+I<version>.
+
+If the bug is not assigned to the correct package use the B<reassign>
+command instead which also removes all version tracking records.
+
+Note: B<notfixed> is equivalent to the sequence of commands "B<found>
+I<bug> I<version>", "B<notfound> I<bug> I<version>".
 
 =cut
 
@@ -2116,7 +2166,9 @@ sub bts_notfixed {
 
 =item B<block> [I<bug>] [B<by>|B<with>] I<blocker-bug> [I<blocker-bug> ...]
 
-Note that a I<bug> is blocked from being fixed by a set of other bugs.
+=item B<blocked> [I<bug>] [B<by>|B<with>] I<blocker-bug> [I<blocker-bug> ...]
+
+Record that a I<bug> is blocked from being fixed by a set of other blocker-bugs.
 
 =cut
 
@@ -2132,7 +2184,7 @@ sub bts_blocked {
 
 =item B<unblock> [I<bug>] [B<from>|B<with>|B<by>] I<blocker-bug> [I<blocker-bug> ...]
 
-Note that a I<bug> is no longer blocked from being fixed by a set of other bugs.
+Remove records that I<bug> is blocked from being fixed by each of the blocker bugs.
 
 =cut
 
@@ -2164,9 +2216,9 @@ sub bts_merge {
 
 =item B<forcemerge> [I<bug>] [B<with>] I<bug> [I<bug> ...]
 
-Forcibly merge a set of bugs together. The first I<bug> listed is the master bug,
-and its settings (those which must be equal in a normal B<merge>) are assigned to
-the bugs listed next.
+Forcibly merge a set of bugs together. The first I<bug> listed is the
+master bug, and its settings (those which must be equal in a normal
+B<merge>) are assigned to the bugs listed next.
 
 =cut
 
@@ -2195,19 +2247,39 @@ sub bts_unmerge {
 
 =item B<tags> [I<bug>] [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
 
-Set or unset a I<tag> on a I<bug>. The tag may either be the exact tag name
-or it may be abbreviated to any unique tag substring. (So using
-B<fixed> will set the tag B<fixed>, not B<fixed-upstream>, for example,
-but B<fix> would not be acceptable.) Multiple tags may be specified as
-well. The two commands (tag and tags) are identical. At least one tag
-must be specified, unless the B<=> flag is used, where the command
+Add or remove a I<tag>s on a I<bug>. The tag must be from the predefined
+list of valid tags below or abbreviated to a unique substring of one.
 
-  bts tags <bug> =
+=over 2
 
-will remove all tags from the specified I<bug>.
+=item Abbreviations
 
-Adding/removing the B<security> tag will add "team@security.debian.org"
-to the Cc list of the control email.
+Using B<fixed> will set the tag B<fixed>, not B<fixed-upstream>. However
+B<fix> would not be acceptable.
+
+=item Multiple tags
+
+Operating on several tags in one command is possible. The B<+> or B<->
+operators define whether subsequent tags are added or removed.
+
+=item Adding and removing
+
+The B<tag> command defaults to adding tags (B<+>) while the B<tags> command
+will currently complain if none of B<+>/B<->/B<=> are specified. In a
+future release (Forky+1) the 'tags' deafult operation will change to
+overriding the tags set (B<=>).
+
+At least one tag must be specified, unless the B<=> flag is used. The
+command below will remove all tags from the specified I<bug>.
+
+ $ bts tags <bug> =
+
+=item CCs
+
+Adding or removing the B<security> tag will add "team@security.debian.org"
+to the CC list of the control email.
+
+=item Avaliable tags
 
 The list of valid tags and their significance is available at
 L<https://www.debian.org/Bugs/Developer#tags>. The current valid tags
@@ -2220,6 +2292,22 @@ a11y, ftbfs
 There is also a tag for each release of Debian since "potato". Note
 that this list may be out of date, see the website for the most up to
 date source.
+
+=item Examples
+
+ # Add moreinfo tag
+ $ bts tag 123456 moreinfo
+ $ bts tag 123456 +moreinfo
+ $ bts tag 123456 + moreinfo
+
+ # Add fixed, remove wontfix and unreproducible tags
+ $ bts tag 123456 +fixed -wontfix -unreproducible
+ $ bts tag 123456 +fixed -wontfix  unreproducible
+
+ # Clear tag list
+ $ bts tags 123456 =
+
+=back
 
 =cut
 
@@ -2295,13 +2383,15 @@ sub bts_tags {
 
 =item B<affects> [I<bug>] [B<+>|B<->|B<=>] I<package> [I<package> ...]
 
-Indicates that a I<bug> affects a I<package> other than that against which it is filed, causing
-the I<bug> to be listed by default in the I<package> list of the other I<package>.  This should
-generally be used where the I<bug> is severe enough to cause multiple reports from users to be
-assigned to the wrong package.  At least one I<package> must be specified, unless
-the B<=> flag is used, where the command
+Record that a I<bug> affects a I<package> other than the bug's assigned
+package.
 
-  bts affects <bug> =
+The given I<bug> will be listed in the affected I<package>'s bug list.
+This should generally be used where the I<bug> is severe enough to cause
+multiple reports from users to be assigned to the wrong package.  At least
+one I<package> must be specified, unless the B<=> flag is used. The command
+
+ $ bts affects <bug> =
 
 will remove all indications that I<bug> affects other packages.
 
@@ -2361,15 +2451,15 @@ sub bts_user {
 
 =item B<usertags> [I<bug>] [B<+>|B<->|B<=>] [I<freeform-tag> ...]
 
-Set or unset a user tag on a I<bug>. The I<tag> must be the exact tag name wanted;
-there are no defaults or checking of tag names.  Multiple tags may be
-specified as well. The two commands (B<usertag> and B<usertags>) are identical.
-At least one I<tag> must be specified, unless the B<=> flag is used, where the
-command
+Mirrors B<tags> command, but with freeform tags namespaced by preceeding
+B<user> command or $EMAIL/$DEBEMAIL (in that order) from the enviornment.
 
-  bts usertags <bug> =
+Add or remove freeform "usertags" on a I<bug>. The name of I<freeform-tag>s
+must be exact, there is no pre-defined list of valid tag names unlike with
+the B<tags> command.
 
-will remove all user tags from the specified I<bug>.
+See B<tags> command for detailed usage. TODO: check usage is exactly the
+same regarding '+moreinfo' vs '+ moreinfo'.
 
 =cut
 
@@ -2419,6 +2509,8 @@ to be identified; an e-mail address is often used.
 
 If no I<claim> is specified, the environment variable B<DEBEMAIL>
 or B<EMAIL> (checked in that order) is used.
+
+See L<https://lists.debian.org/msgid-search/20050908170731.GA20584@cyan.localnet>.
 
 =cut
 
@@ -2775,8 +2867,8 @@ sub bts_unsubscribe {
 
 =item B<reportspam> [I<bug>] ...
 
-The B<reportspam> command allows you to report a I<bug> report as containing spam.
-It saves one from having to go to the bug web page to do so.
+Record that I<bug> constains SPAM messages. A Debian contributor will
+review the bug log and remove the offending message(s).
 
 =cut
 
@@ -5048,8 +5140,8 @@ B<DESCRIPTION>.
 
 =item B<BTS_MAIL_READER>
 
-If this is set, specifies a mail reader to use instead of B<mutt>.  Same as
-the B<--mailreader> command-line option.
+If this is set, specifies a mail reader to use instead of B<mutt -f>.  Same
+as the B<--mailreader> command-line option.
 
 =item B<BTS_SENDMAIL_COMMAND>
 
