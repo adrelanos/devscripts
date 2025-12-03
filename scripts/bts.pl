@@ -1679,6 +1679,8 @@ sub bts_submitter {
     }
 }
 
+=item B<assign> [I<bug> ...] [B<to>] I<package>[B<,>I<package> ...] [I<version>]
+
 =item B<reassign> [I<bug> ...] [B<to>] I<package>[B<,>I<package> ...] [I<version>]
 
 Reassign a I<bug> or a number of bugs to a different I<package>.
@@ -1686,6 +1688,8 @@ The I<version> field is optional; see the explanation at
 L<https://www.debian.org/Bugs/server-control>.
 
 =cut
+
+sub bts_assign { goto &bts_reassign; }
 
 sub bts_reassign {
     my @bugs = bugargs(\@_, 0, '^to$', 'otherargs')
