@@ -1546,6 +1546,9 @@ sub bts_clone {
     @_ or die "bts clone: must specify at least one new ID\n";
     foreach (@_) {
         $_ =~ /^-\d+$/ or die "bts clone: new IDs must be negative numbers\n";
+        if (exists $clonedbugs{$_}) {
+            die "bts clone: new ID '$_' not unique!";
+        }
         $clonedbugs{$_} = 1;
     }
     mailbts("cloning $bug", "clone $bug " . join(" ", @_));
