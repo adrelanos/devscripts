@@ -127,9 +127,12 @@ sub MIRROR_DOWNLOADED { 1; }
 sub MIRROR_UP_TO_DATE { 2; }
 my $NONPRINT = "\\x00-\\x1F\\x7F-\\xFF";    # we need this later for MIME stuff
 
+our $onlinecheck_bypass_msg
+  = "\n  Use the --offline option to bypass this check at your own peril.";
+
 my $progname = basename($0);
 my $modified_conf_msg;
-my $debug = (exists $ENV{'DEBUG'} and $ENV{'DEBUG'}) ? 1 : 0;
+my $debug = exists $ENV{'DEBUG'} && $ENV{'DEBUG'};
 
 # Program version handling
 # The BTS changed its format :/  Pages downloaded using old versions
@@ -187,6 +190,7 @@ END {
 }
 
 my %clonedbugs   = ();
+my %donebugs     = ();
 my %ccpackages   = ();
 my %ccsubmitters = ();
 
@@ -1560,6 +1564,7 @@ sub common_close {
     my $version = shift // '';
     opts_done(@_);
     mailbts("closing $bug", "close $bug $version");
+    $donebugs{$bug} = 1;    # for bts_fixed
     return $bug;
 }
 
@@ -1716,6 +1721,65 @@ sub bts_reassign {
     }
 }
 
+sub check_versiontracking {
+    my $bug     = shift;
+    my $version = shift;
+    my $cmd     = shift;
+    my $verb    = $cmd =~ 'fixed' ? 'fixed' : 'found';
+
+    warn "bts debug: Checking bug status via SOAP ($bug, $version, $cmd)\n"
+      if $debug;
+    my $status     = Devscripts::Debbugs::status([bug => $bug]);
+    my $bug_status = $$status{$bug} or die 'no bug status returned';
+    if ($debug > 1) {
+        use Data::Dumper;
+        say Dumper($status);
+    }
+
+    my $done   = $$bug_status{done};
+    my $srcpkg = $$status{$bug}{'source'};
+    my $binpkg = $$status{$bug}{'package'};
+    my %fixed  = %{ $$bug_status{$verb} or {} };    # ugh! perl! :X
+        #^ Note: read %fixed as fixed or found depending on $verb.
+        #use Data::Dumper; say Dumper(\%fixed);
+
+    my $pkgmsg;
+    my $vermsg = $version;
+    if ($version) {
+        if ($version =~ /^src:/) {
+            die "bts $cmd: Invalid 'fixed' version record '$version'\n";
+        }
+        if ($version =~ /^([^\/]+)\/(.+)$/) {
+            $pkgmsg = "source package src:$1";
+            $vermsg = $2;
+        } else {
+            $pkgmsg = "binary package $binpkg";
+        }
+
+        my $is_fixed = exists $fixed{$version};
+
+        $verb =~ s/^not//;
+
+        my $msg       = "bts $cmd: Bug#$bug";
+        my $tail      = "in $pkgmsg.$onlinecheck_bypass_msg\n";
+        my $fixedvers = %fixed
+          && "\nMaybe you meant one of these '$verb' records:\n"
+          . join('', map { " - " . $_ . "\n" } keys %fixed);
+
+        $cmd !~ '^not'
+          && $is_fixed
+          && die
+"$msg is already recorded as being $verb at version '$vermsg' $tail\n";
+
+        $cmd =~ '^not'
+          && !$is_fixed
+          && die
+"$msg has no record of being $verb at version '$vermsg' $tail$fixedvers\n";
+    }
+
+    return $done;
+}
+
 =item B<found> [I<bug>] [in] [I<source-package>B</>][I<version>]
 
 Indicate that I<bug> was found to exist in the package to which it is
@@ -1736,6 +1800,7 @@ sub bts_found {
         $version = "";
     }
     opts_done(@_);
+    $offlinemode or check_versiontracking($bug, $version, 'found');
     mailbts("found $bug in $version", "found $bug $version");
 }
 
@@ -1751,6 +1816,7 @@ sub bts_notfound {
     my $version = shift
       or die "bts notfound: remove record \#$bug from which version?\n";
     opts_done(@_);
+    $offlinemode or check_versiontracking($bug, $version, 'notfound');
     mailbts("notfound $bug in $version", "notfound $bug $version");
 }
 
@@ -1770,6 +1836,12 @@ sub bts_fixed {
       or die "bts fixed: what bug?\n";
     my $version = shift or die "bts fixed: Bug#$bug fixed in which version?\n";
     opts_done(@_);
+
+    if (!$offlinemode && !check_versiontracking($bug, $version, 'fixed')) {
+        die
+"bts fixed: Bug#$bug not marked as Done yet. Use \"bts done $bug since $version\" to make it so.$onlinecheck_bypass_msg\n"
+          unless $donebugs{$bug};
+    }
     mailbts("fixed $bug in $version", "fixed $bug $version");
 }
 
@@ -1788,6 +1860,9 @@ sub bts_notfixed {
     my $version = shift
       or die "bts notfixed: remove record \#$bug from which version?\n";
     opts_done(@_);
+
+    $offlinemode or check_versiontracking($bug, $version, 'notfixed');
+
     mailbts("notfixed $bug in $version", "notfixed $bug $version");
 }
 
