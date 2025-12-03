@@ -235,6 +235,10 @@ B<bts> [I<options>] I<command> [B<#>I<comment>] [B<,> I<command> [B<#>I<comment>
 =back
 
 
+=head2 Compose Quoted Reply With In-Line Bug Changes
+
+B<bts> B<reply> I<bug-no>[B<#>I<msg-no>] , I<command> [B<#>I<comment>] [I<command> [B<#>I<comment>]]...
+
 =head2 Read Bugs (Web or E-Mail)
 
 B<bts> B<show>|B<bugs> I<bug-selection>...
@@ -316,6 +320,24 @@ B<bts> B<version>|B<help>
  $ bts show --mbox src:wget    # in a source package
 
 
+=head2 Reply to bug
+
+ $ bts reply 43233            # reply to bug no. 43233
+ $ bts reply 43233 , done     # .. and add pseudoheader to close
+ $ bts done 43233 , reply     # .. other way around also works
+
+ # Quote a message
+ $ bts reply 43233#15         # reply to bug no. 43233 quoting message 15
+ $ bts reply 43233#15 , done  # .. and add Control: pseudoheader to close
+
+
+=head2 Reply to bug on stdin, i.e. from command-line mailreader
+
+ $ bts reply -                  # reply and quote piped bug message
+ $ bts reply - , close          #.. and close bug
+ $ bts severity normal , close  #.. 'reply -' is implied when no TTY on stdin
+
+Hint: Run from (neo)mutt <B<pipe-entry>> command ("B<|>" key).
 
 
 =head2 Subscribe $EMAIL to a bug:
@@ -385,6 +407,12 @@ switches out of your terminal.
 The software running the Debian BTS, "Debbugs", has first-class support for
 these browsers being from the same era of computing.
 
+To make reading and changing bugs enjoyable a highly configurable
+command-line e-mail client (MUA) such as mutt(1), neomutt(1) or aerc(1) is
+recommended. By using B<bts reply> together with your MUA's pipe command
+you can make full use of B<bts> without so much as leaving your
+MUA. WARNING: Terminal mailing can be *highly* addictive.
+
 
 =head2 E-Mail Processing
 
@@ -435,6 +463,11 @@ comment character is escaped with a backslash as we've done above or quoted
 with single '' or double quotes "" as below.
 
  $ bts severity 30321 normal '# Still not all that severe'
+
+Generally speaking it's preferred to use the B<reply> command to include
+C<Control> pseudoheaders in your response to the bug report
+instead. However including comments can still be useful in that context to
+document what you want to achive to other contributors in complex cases.
 
 
 =head2 Multiple Commands
