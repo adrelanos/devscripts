@@ -782,7 +782,7 @@ if (@ARGV == 0) {
 }
 
 # Otherwise, parse the arguments
-my @command;
+my @shortcmd;
 my @args;
 our @comment = ('');
 my $ncommand  = 0;
@@ -795,7 +795,7 @@ while (@ARGV) {
         $iscommand = 1;
         $comment[$ncommand] = '';
     } elsif ($iscommand) {
-        push @command, $_;
+        push @shortcmd, $_;
         $iscommand = 0;
     } elsif ($comment[$ncommand]) {
         $comment[$ncommand] .= " $_";
@@ -810,25 +810,34 @@ $ncommand-- if $iscommand;
 # Grub through the symbol table to find matching commands.
 my $subject = '';
 my $body    = '';
+my @command;
 our $index;
+
+# First pass, expand (abbreviated) commands.
 for $index (0 .. $ncommand) {
-    no strict 'refs';
-    if (exists $::{"bts_$command[$index]"}) {
-        "bts_$command[$index]"->(@{ $args[$index] });
-    } elsif ($command[$index] =~ /^#/) {
-        mailbts('', $command[$index]);
+    my $cmd = $shortcmd[$index];
+    if (exists $::{"bts_$cmd"}) {
+        $command[$index] = "bts_$cmd";
     } else {
-        my @matches = grep /^bts_\Q$command[$index]\E/, keys %::;
+        my @matches = grep /^bts_\Q$cmd\E/, keys %::;
         if (@matches != 1) {
             die
-"$progname: Couldn't find a unique match for the command $command[$index]!\nRun $progname --help for a list of valid commands.\n";
+"$progname: Couldn't find a unique match for the command $cmd!\nRun $progname --help for a list of valid commands.\n";
         }
 
         # Replace the abbreviated command with its expanded equivalent
         $command[$index] = $matches[0];
-        $command[$index] =~ s/^bts_//;
+    }
 
-        $matches[0]->(@{ $args[$index] });
+}
+# Second pass, actually run commands.
+for $index (0 .. $ncommand) {
+    no strict 'refs';
+
+    if ($command[$index] =~ /^#/) {
+        mailbts('', $shortcmd[$index]);
+    } else {
+        $command[$index]->(@{ $args[$index] });
     }
 }
 
@@ -4299,7 +4308,7 @@ sub init_agent {
 
 sub opts_done {
     if (@_) {
-        die "$progname: unknown options to '$command[$index]': @_\n";
+        die "$progname: unknown options to '$shortcmd[$index]': @_\n";
     }
 }
 
