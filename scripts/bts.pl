@@ -66,7 +66,7 @@ use URI 1.37;
 use URI::QueryParam;
 
 use Scalar::Util qw(looks_like_number);
-use POSIX        qw(locale_h strftime);
+use POSIX        qw(locale_h strftime isatty);
 
 setlocale(LC_TIME, "C");    # so that strftime is locale independent
 
@@ -189,6 +189,9 @@ END {
 my %clonedbugs   = ();
 my %ccpackages   = ();
 my %ccsubmitters = ();
+
+# Global for commands generating replies
+my %reply = (to => {}, cc => {});
 
 =head1 SYNOPSIS
 
@@ -787,6 +790,9 @@ my @args;
 our @comment = ('');
 my $ncommand  = 0;
 my $iscommand = 1;
+
+my $implicit_reply = !isatty(\*STDIN);    # No tty on stdin implies reply.
+
 while (@ARGV) {
     $_ = shift @ARGV;
     if ($_ =~ /^[\.,]$/) {
@@ -829,7 +835,18 @@ for $index (0 .. $ncommand) {
         $command[$index] = $matches[0];
     }
 
+    if ($command[$index] eq 'bts_reply') {
+        $implicit_reply = 0;    # explicit reply command cancels implicit
+    }
 }
+
+if ($implicit_reply) {
+    unshift(@shortcmd, "reply");
+    unshift(@command,  "bts_reply");
+    unshift(@args,     ['-']);
+    $ncommand++;
+}
+
 # Second pass, actually run commands.
 for $index (0 .. $ncommand) {
     no strict 'refs';
@@ -1229,6 +1246,288 @@ sub bts_status {
             }
         }
     }
+}
+
+# Extract bug number, subject and (body) message from email stream
+# (optionally mbox).
+sub read_bugmail {
+    my $handle  = shift;
+    my $filemsg = shift;
+    my $msgid   = shift;
+
+    my $nomulti = 0;    # 0=Find last message
+
+    # Accumulate
+    my $hdr;
+    my %m;
+    my %last;
+
+    # State
+    use constant { Mbox => 1, Headers => 2, HeaderCont => 3, Body => 4, };
+    my $reading = Mbox;
+    my $empty   = 1;
+    my $msgidx  = 0;      # positive means this is a multi message mbox
+
+    while (my $line = readline($handle)) {
+        chomp($line);
+        $empty = 0;
+
+        if ($reading == Mbox || ($reading == Body && $msgidx)) {
+            # TODO: mutt doesn't escape /^From / lines properly on save wtf?
+            # BTS seems fine from code tho, but should actually test it.
+            if ($line =~ /^From (unknown |[^ @]*@)/) {    # mbox header?
+                $msgidx++;
+                say "read_bugmail: got MBOX header ($msgidx): $line"
+                  if $debug > 1;
+                $reading = Mbox;
+            }
+            if ($reading == Mbox) {    # Reset message state and read headers
+                $reading = Headers;
+                if ($m{bug} && $m{subject}) {
+                    %last = %m;
+                }
+                %m = ();
+                next;
+            }
+        } elsif ($reading == HeaderCont) {
+            if ($line =~ /^[ \t]/) {    # continuation line
+                $m{$hdr} .= $line;
+            } else {
+                $m{$hdr} =~ s/^\s+|\s+$//g;    # trim spaces
+                $m{$hdr} =~ s/\s+/ /g;         # squash spaces
+                $reading = Headers;
+            }
+        }
+
+        if ($reading == Body) {
+            $m{msg} .= "$line\n";
+        } elsif ($reading == Headers) {
+            if (
+                $line # Avoid automated messages: closed|they-closed|forwarded|ack|ack-info
+                =~ /^X-Debian-PR-Message: (?:report|followup) ([0-9]+)$/i
+            ) {
+                if (defined $m{bug} && $m{bug} ne $1 && $nomulti) {
+                    goto err_several;
+                }
+                $m{bug} = $1;
+            } elsif ($line =~ /^(Subject|Date|From|To|Cc):(.*)$/i) {
+                $hdr = lc($1);
+                $m{$hdr} = $2;
+                say "HeaderCont: $hdr: $m{$hdr}" if $debug > 1;
+                if ($m{$hdr} && $nomulti) {
+                    die
+"bts reply: Several '$1' mail headers found! Not supported yet.\n";
+                }
+                $reading = HeaderCont;    # read header continuation lines
+            } elsif ($line
+                =~ /^Content-Type: *text\/plain($|;|; *charset="?(us-ascii|utf-8)"?)/i
+            ) {
+                # ok.
+            } elsif ($line =~ /^(Content-Type:[^;]*)/i) {
+                # others not supported for now
+                say "bts reply: Skipping mail due to unsupported '$1'";
+                %m = ();
+                if ($msgidx) {
+                    $reading = Body;
+                } else {
+                    last;
+                }
+            } elsif ($line eq '') {
+                $reading = Body;
+            }
+        }
+    }
+    if ($!) {
+        die "bts reply: unexpected error while reading $filemsg: $!\n";
+    }
+    if ($empty) {
+        warn "bts reply: no input, skipping\n" if $debug;
+        return;
+    }
+    if (!$m{bug} && %last) {
+        %m = %last;
+    }
+
+    if ($debug) {
+        foreach my $key ('bug', 'subject', 'from', 'date') {
+            say "read_bugmail: found $key: $m{$key}" if exists $m{$key};
+        }
+    }
+
+    if ($m{subject} =~ /(?:Bug#([0-9]+):)/) {
+        if ($m{bug} && $m{bug} ne $1 && $nomulti) {
+            goto err_several;
+        }
+        $m{bug} = $1;
+        say "read_bugmail: bug number from Subject is $1" if $debug;
+    }
+
+    return %m;
+
+  err_several:
+    die "bts reply: Several bug numbers were found!
+  => $m{bug} and $2
+This is not yet supported.\n";
+}
+
+sub quote_message {
+    my $msg = shift;
+
+    if (length($msg)) {
+        $msg =~ s/^\s+//;
+        $msg =~ s/^/> /mg;
+    }
+
+    return $msg;
+}
+
+=item B<reply> [I<bug> | I<bug-number>B<#>I<message-no> | B<->]
+
+Compose a reply to a bug BTS including bug changes.
+
+A draft is prepared, quoting I<message-no> or the latest non-automated
+message taken from either 1) the I<bug-number>'s online mbox message
+archive or 2) the mbox or single raw email message written to standard
+input (B<->).
+
+All other bug change commands given are included in the mail as
+pseudoheader lines -- mostly 'B<Control:>' but more idiomatic headers
+B<bts> knows about may be used instead.
+
+=cut
+
+sub bts_reply {
+    my %m;
+    my $msgno = '';
+
+    if (@_ > 0 && $_[0] eq '-') {
+        say "bts reply: reading bug mail from stdin" if $debug;
+
+        our $reply_stdin_consumed;
+        if ($reply_stdin_consumed) {
+            die "bts reply: reading stdin is only possible once\n";
+        }
+        $reply_stdin_consumed = 1;
+
+        %m = read_bugmail(*STDIN, 'on stdin') or return;
+        $_[0] = delete $m{bug}
+          or die
+"bts reply: no X-Debian-PR-Message line or Bug# Subject found on stdin.\n";
+# TODO: Initial report doesn't have PR-Message line in mbox, but
+# mail delivered to Maintainer/subscribers does. Fix it on Debbugs
+# archival side or add special handling here?
+#
+# Test:
+#   $ curl 'https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=123456;msg=5;mboxmaint=yes' | grep -i X-Debian
+    } elsif (@_ > 0 && $_[0] =~ s/([0-9])#([0-9]+)$/$1/) {
+        $msgno = ";msg=$2";    # additional URL parameter
+    }
+
+    my $bug = bugargs(\@_, 1)
+      or die "bts reply: reply to which bug?\n";
+
+    @_ == 0 or die "bts reply: excess arguments: @_\n";
+
+    # Nothing other than deleted $m{bug} was found?
+    if (!%m && !$offlinemode) {    # Get message from mbox
+        my $mbox_handle;
+        my $filemsg;
+
+        if (!have_lwp()) {
+            die "$progname: Couldn't run bts reply: $lwp_broken\n";
+        }
+        init_agent();
+
+        if ($msgno eq '') {    # download whole bug mbox
+            warn "Downloading Bug#$bug mails ...\n" if $debug;
+            download(
+                $bug,
+                '',    # no urlparams
+                0,     #=manual
+                1,     #=mboxing
+            );
+            my $filemsg = mboxfile($bug);
+            open($mbox_handle, "<", $filemsg);
+        } else {    # download single message
+            warn "Downloading Bug#$bug message $msgno ...\n" if $debug;
+            ($mbox_handle, undef) = tempfile(
+                "bts-bug$bug-XXXXXX",
+                SUFFIX => ".eml",
+                DIR    => File::Spec->tmpdir,
+                UNLINK => 1
+            );
+
+            my $thing = "$bug$msgno";
+            $filemsg = "$thing mbox";
+            my $email = download_mbox($thing);
+            print($mbox_handle $email);
+            seek($mbox_handle, 0, SEEK_SET);
+        }
+
+        if ($mbox_handle) {
+            %m = read_bugmail($mbox_handle, "in $filemsg")
+              or die "bts reply: reading bug mbox failed\n";
+            close($mbox_handle);
+        }
+    }
+
+    # Query bug status if not working offline
+    my $bug_status;
+    if (!$offlinemode) {
+        warn "Querying BTS for Bug#$bug status ...\n";
+        $bug_status = Devscripts::Debbugs::status([bug => $bug]);
+        if ($bug_status->{$bug}->{archived}) {
+            warn
+              "bts reply: Bug#$bug is archived, adding unarchive command.\n";
+            mailbts('', "unarchive $bug");
+        }
+    }
+
+    # Deal with Subject
+    if (!$m{subject} && $bug_status) {
+        $m{subject} = $bug_status->{$bug}->{subject}
+          or die
+          "bts reply: Failed to extract bug subject from bug status object.";
+
+        $m{subject} = "Bug#$bug: $m{subject}";
+    }
+    if (length($m{subject})) {
+        # Keep first seen subject
+        $reply{subject} ||= "Re: $m{subject}";
+    } else {
+        die "bts reply: No bug Subject available.
+  Try --online mode to fetch it from BTS.\n";
+    }
+
+    exists $m{from} or die "bts reply: No From: header found!\n";
+
+    # Validation done, commit to sending
+
+    (my $eml_handle, undef) = tempfile(
+        "bts-reply-bug$bug-XXXXXX",
+        SUFFIX => ".eml",
+        DIR    => File::Spec->tmpdir,
+        UNLINK => 1
+    );
+    $eml_handle or die "bts reply: \$eml_handle is undef";
+
+    # Accumulate To: header
+    $reply{to}->{ $m{from} } = 1;
+
+    # TODO: Support nicer greetings for people in To in complex cases, eg
+    #
+    # Dear Submitter,  # just one, put it first. could fetch submitter name
+    # Hi $m{from},     # cumulative
+
+    # Accumulate CC: header
+    if ($m{cc}) {
+        $reply{cc}->{ $m{cc} } = 1;
+    }
+
+    $reply{greeting} = 1;
+    $reply{body} .= "On $m{date} " if exists $m{date};
+    $reply{body} .= "$m{from} wrote:\n";
+    $reply{body} .= quote_message($m{msg}) . "\n";
 }
 
 =item B<clone> I<bug> I<new_ID> [I<new_ID> ...]
@@ -3043,7 +3342,7 @@ sub confirmmail {
 sub addfooter() {
     my $body = shift;
 
-    $body .= "thanks\n";
+    $body .= "thanks\n" unless $reply{greeting};
     if ($interactive eq 'force') {
         if (-r $ENV{'HOME'} . "/.signature") {
             if (open SIG, "<", $ENV{'HOME'} . "/.signature") {
