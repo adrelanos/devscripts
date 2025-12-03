@@ -1530,7 +1530,7 @@ sub bts_reply {
     $reply{body} .= quote_message($m{msg}) . "\n";
 }
 
-=item B<clone> I<bug> I<new_ID> [I<new_ID> ...]
+=item B<clone> [I<bug>] [B<to>] I<new_ID> [I<new_ID> ...]
 
 The B<clone> control command allows you to duplicate a I<bug> report. It is useful
 in the case where a single report actually indicates that multiple distinct
@@ -1561,9 +1561,10 @@ sub common_close {
 }
 
 
-=item B<done> I<bug> [I<version>]
+=item B<done> [I<bug>] [B<in>|B<by>|B<since>] [I<version>]
 
-=item B<close> I<bug> [I<version>]
+=item B<close> [I<bug>] [B<in>|B<by>|B<since>] [I<version>]
+
 
 Mark a I<bug> as Done. This forces interactive mode since done messages should
 include an explanation why the bug is being closed.  You should specify which
@@ -1585,7 +1586,7 @@ sub bts_done {
     $ccsubmitters{"$bug-submitter"} = 1;
 }
 
-=item B<reopen> I<bug> [I<submitter>]
+=item B<reopen> [I<bug>] [I<submitter>]
 
 Reopen a I<bug>, with optional I<submitter>.
 
@@ -1598,7 +1599,7 @@ sub bts_reopen {
     mailbts("reopening $bug", "reopen $bug $submitter");
 }
 
-=item B<archive> I<bug>
+=item B<archive> [I<bug>]
 
 Archive a I<bug> that has previously been archived but is currently not.
 The I<bug> must fulfill all of the requirements for archiving with the
@@ -1612,7 +1613,7 @@ sub bts_archive {
     mailbts("archiving $bug", "archive $bug");
 }
 
-=item B<unarchive> I<bug>
+=item B<unarchive> [I<bug>]
 
 Unarchive a I<bug> that is currently archived.
 
@@ -1624,7 +1625,7 @@ sub bts_unarchive {
     mailbts("unarchiving $bug", "unarchive $bug");
 }
 
-=item B<retitle> I<bug> I<title>
+=item B<retitle> [I<bug>] I<title>
 
 Change the I<title> of the I<bug>.
 
@@ -1639,7 +1640,7 @@ sub bts_retitle {
     mailbts("retitle $bug to $title", "retitle $bug $title");
 }
 
-=item B<summary> I<bug> [I<messagenum>]
+=item B<summary> [I<bug>] [I<messagenum>]
 
 Select a message number that should be used as
 the summary of a I<bug>.
@@ -1655,10 +1656,11 @@ sub bts_summary {
     mailbts("summary $bug $msg", "summary $bug $msg");
 }
 
-=item B<submitter> I<bug> [I<bug> ...] I<submitter-email>
+=item B<submitter> [I<bug> ...] I<submitter-email>
 
-Change the submitter address of a I<bug> or a number of bugs, with B<!> meaning
-"use the address on the current email as the new submitter address".
+Change the submitter mail address of a I<bug> or a number of bugs, with
+B<!> meaning the BTS should use the mail address of the change request
+e-mail message.
 
 =cut
 
@@ -1677,7 +1679,7 @@ sub bts_submitter {
     }
 }
 
-=item B<reassign> I<bug> [I<bug> ...] I<package> [I<version>]
+=item B<reassign> [I<bug> ...] [B<to>] I<package>[B<,>I<package> ...] [I<version>]
 
 Reassign a I<bug> or a number of bugs to a different I<package>.
 The I<version> field is optional; see the explanation at
@@ -1707,9 +1709,11 @@ sub bts_reassign {
     }
 }
 
-=item B<found> I<bug> [I<version>]
+=item B<found> [I<bug>] [in] [I<source-package>B</>][I<version>]
 
-Indicate that a I<bug> was found to exist in a particular package version.
+Indicate that I<bug> was found to exist in the package to which it is
+assigned or or I<source-package> if given, particularly in I<version>.
+
 Without I<version>, the list of fixed versions is cleared and the bug is
 reopened.
 
@@ -1728,10 +1732,10 @@ sub bts_found {
     mailbts("found $bug in $version", "found $bug $version");
 }
 
-=item B<notfound> I<bug> I<version>
+=item B<notfound> [I<bug>] [I<source-package>B</>]I<version>
 
-Remove the record that I<bug> was encountered in the given version of the
-package to which it is assigned.
+Remove the record that I<bug> was encountered in the given I<version> of
+the package to which it is assigned or I<source-package> if given.
 
 =cut
 
@@ -1743,7 +1747,11 @@ sub bts_notfound {
     mailbts("notfound $bug in $version", "notfound $bug $version");
 }
 
-=item B<fixed> I<bug> I<version>
+=item B<fixed> [I<bug>] [B<in>|B<by>|B<since>] [I<source-package>B</>]I<version>
+
+Add a version tracking record to indicate I<bug> was fixed in I<version> of
+the package I<bug> is currently assigned to or I<source-package> if
+given.
 
 Indicate that a I<bug> was fixed in a particular package version, without
 affecting the I<bug>'s open/closed status.
@@ -1758,10 +1766,10 @@ sub bts_fixed {
     mailbts("fixed $bug in $version", "fixed $bug $version");
 }
 
-=item B<notfixed> I<bug> I<version>
+=item B<notfixed> [I<bug>] I<version>
 
-Remove the record that a I<bug> was fixed in the given version of the
-package to which it is assigned.
+Remove a version tracking record that a I<bug> was fixed in the given
+I<version> of the package to which I<bug> is currently B<assign>ed.
 
 This is equivalent to the sequence of commands "B<found> I<bug> I<version>",
 "B<notfound> I<bug> I<version>".
@@ -1776,7 +1784,7 @@ sub bts_notfixed {
     mailbts("notfixed $bug in $version", "notfixed $bug $version");
 }
 
-=item B<block> I<bug> B<by>|B<with> I<bug> [I<bug> ...]
+=item B<block> [I<bug>] [B<by>|B<with>] I<blocker-bug> [I<blocker-bug> ...]
 
 Note that a I<bug> is blocked from being fixed by a set of other bugs.
 
@@ -1792,7 +1800,7 @@ sub bts_blocked {
     mailbts("block $bug with @blockers", "block $bug with @blockers");
 }
 
-=item B<unblock> I<bug> B<by>|B<with> I<bug> [I<bug> ...]
+=item B<unblock> [I<bug>] [B<from>|B<with>|B<by>] I<blocker-bug> [I<blocker-bug> ...]
 
 Note that a I<bug> is no longer blocked from being fixed by a set of other bugs.
 
@@ -1807,7 +1815,7 @@ sub bts_unblock {
     mailbts("unblock $bug with @blockers", "unblock $bug with @blockers");
 }
 
-=item B<merge> I<bug> I<bug> [I<bug> ...]
+=item B<merge> I<bug> [B<with>] I<bug> [I<bug> ...]
 
 Merge a set of bugs together.
 
@@ -1824,7 +1832,7 @@ sub bts_merge {
     mailbts("merging @bugs", "merge @bugs");
 }
 
-=item B<forcemerge> I<bug> I<bug> [I<bug> ...]
+=item B<forcemerge> [I<bug>] [B<with>] I<bug> [I<bug> ...]
 
 Forcibly merge a set of bugs together. The first I<bug> listed is the master bug,
 and its settings (those which must be equal in a normal B<merge>) are assigned to
@@ -1841,7 +1849,7 @@ sub bts_forcemerge {
     mailbts("forcibly merging @bugs", "forcemerge @bugs");
 }
 
-=item B<unmerge> I<bug>
+=item B<unmerge> [I<bug>]
 
 Unmerge a I<bug>.
 
@@ -1853,9 +1861,9 @@ sub bts_unmerge {
     mailbts("unmerging $bug", "unmerge $bug");
 }
 
-=item B<tag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
+=item B<tag> [I<bug>] [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
 
-=item B<tags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
+=item B<tags> [I<bug>] [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
 
 Set or unset a I<tag> on a I<bug>. The tag may either be the exact tag name
 or it may be abbreviated to any unique tag substring. (So using
@@ -1955,7 +1963,7 @@ sub bts_tags {
     }
 }
 
-=item B<affects> I<bug> [B<+>|B<->|B<=>] I<package> [I<package> ...]
+=item B<affects> [I<bug>] [B<+>|B<->|B<=>] I<package> [I<package> ...]
 
 Indicates that a I<bug> affects a I<package> other than that against which it is filed, causing
 the I<bug> to be listed by default in the I<package> list of the other I<package>.  This should
@@ -2019,9 +2027,9 @@ sub bts_user {
     $last_user = $email;
 }
 
-=item B<usertag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
+=item B<usertag> [I<bug>] [B<+>|B<->|B<=>] [I<freeform-tag> ...]
 
-=item B<usertags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
+=item B<usertags> [I<bug>] [B<+>|B<->|B<=>] [I<freeform-tag> ...]
 
 Set or unset a user tag on a I<bug>. The I<tag> must be the exact tag name wanted;
 there are no defaults or checking of tag names.  Multiple tags may be
@@ -2073,7 +2081,7 @@ sub bts_usertags {
     mailbts("usertagging $bug", $command);
 }
 
-=item B<claim> I<bug> [I<claim>]
+=item B<claim> [I<bug>] [for] [I<claim>]
 
 Record that you have claimed a I<bug> (e.g. for a bug squashing party).
 I<claim> should be a unique token allowing the bugs you have claimed
@@ -2101,7 +2109,7 @@ sub bts_claim {
     bts_usertags("$bug", "+$claim");
 }
 
-=item B<unclaim> I<bug> [I<claim>]
+=item B<unclaim> [I<bug>] [B<for>] [I<claim>]
 
 Remove the record that you have claimed a bug.
 
@@ -2127,7 +2135,7 @@ sub bts_unclaim {
     bts_usertags("$bug", "-$claim");
 }
 
-=item B<severity> I<bug> I<severity>
+=item B<severity> [I<bug>] I<severity>
 
 Change the I<severity> of a I<bug>. Available severities are: B<wishlist>, B<minor>, B<normal>,
 B<important>, B<serious>, B<grave>, B<critical>. The severity may be abbreviated to any
@@ -2149,7 +2157,7 @@ sub bts_severity {
     mailbts("severity of $bug is $matches[0]", "severity $bug $matches[0]");
 }
 
-=item B<forwarded> I<bug> I<address>
+=item B<forwarded> [I<bug>] I<address>
 
 Mark the I<bug> as forwarded to the given I<address> (usually an email address or
 a URL for an upstream bug tracker).
@@ -2171,7 +2179,7 @@ sub bts_forwarded {
     mailbts("bug $bug is forwarded to $email", "forwarded $bug $email");
 }
 
-=item B<notforwarded> I<bug>
+=item B<notforwarded> [I<bug>]
 
 Mark a I<bug> as not forwarded.
 
@@ -2342,7 +2350,7 @@ sub bts_limit {
     }
 }
 
-=item B<owner> I<bug> I<owner-email>
+=item B<owner> [I<bug>] I<owner-email>
 
 Change the "owner" address of a I<bug>, with B<!> meaning
 "use the address on the current email as the new owner address".
@@ -2359,9 +2367,9 @@ sub bts_owner {
     mailbts("owner $bug", "owner $bug $owner");
 }
 
-=item B<noowner> I<bug>
+=item B<noowner> [I<bug>]
 
-=item B<disown> I<bug>
+=item B<disown> [I<bug>]
 
 Mark a bug as having no "owner".
 
@@ -2375,7 +2383,7 @@ sub bts_noowner {
     mailbts("bug $bug has no owner", "noowner $bug");
 }
 
-=item B<subscribe> I<bug> [I<email>]
+=item B<subscribe> [I<bug>] [I<email>]
 
 Subscribe the given I<email> address to the specified I<bug> report.  If no email
 address is specified, the environment variable B<DEBEMAIL> or B<EMAIL> (in that
@@ -2404,7 +2412,7 @@ sub bts_subscribe {
     );
 }
 
-=item B<unsubscribe> I<bug> [I<email>]
+=item B<unsubscribe> [I<bug>] [I<email>]
 
 Unsubscribe the given email address from the specified bug report.  As with
 subscribe above, if no email address is specified, the environment variables
@@ -2433,9 +2441,9 @@ sub bts_unsubscribe {
     );
 }
 
-=item B<reportspam> I<bug> ...
+=item B<spamreport> [I<bug>] ...
 
-=item B<spamreport> I<bug> ...
+=item B<reportspam> [I<bug>] ...
 
 The B<reportspam> command allows you to report a I<bug> report as containing spam.
 It saves one from having to go to the bug web page to do so.
