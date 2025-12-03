@@ -258,55 +258,173 @@ B<bts> [I<options>] I<command> [I<args>] [B<#>I<comment>] [B<.>|B<,> I<command> 
 
 =head1 DESCRIPTION
 
-This is a command line interface to the Debian Bug Tracking System
-(BTS), intended mainly
-for use by developers. It lets the BTS be manipulated using simple commands
-that can be run at the prompt or in a script, does various sanity checks on
-the input, and constructs and sends a mail to the BTS control address for
-you. A local cache of web pages and e-mails from the BTS may also be
-created and updated.
+B<bts> is the command-line interface for Debian's Bug Tracking System
+(BTS). It is intended for use by Debian contributors and if you're reading
+this that means I<*you*>.
 
-In general, the command line interface is the same as what you would write
-in a mail to control@bugs.debian.org, just prefixed with "bts". For
-example:
+B<bts> helps make the many common tasks involving bugs in Debian more
+convenien and enhances your workflow with offline capabilities through
+local caching.
 
- % bts severity 69042 normal
- % bts merge 69042 43233
- % bts retitle 69042 blah blah
 
-A few additional commands have been added for your convenience, and this
-program is less strict about what constitutes a valid bug number. For example,
-"severity Bug#85942 normal" is understood, as is "severity #85942 normal".
-(Of course, your shell may regard "#" as a comment character though, so you
-may need to quote it!)
+=head2 Contributing to Bugs
 
-Also, for your convenience, this program allows you to abbreviate commands
-to the shortest unique substring (similar to how cvs lets you abbreviate
-commands). So it understands things like "bts cl 85942".
+Debian invites I<everyone> to contribute by reporting, analyzing, replying
+to and triaging bugs -- without the need for permission or so much as an
+account.
 
-It is also possible to include a comment in the mail sent to the BTS. If
-your shell does not strip out the comment in a command like
-"bts severity 30321 normal #inflated severity", then this program is smart
-enough to figure out where the comment is, and include it in the email.
-Note that most shells do strip out such comments before they get to the
-program, unless the comment is quoted.  (Something like "bts
-severity #85942 normal" will not be treated as a comment!)
+A standard e-mail address (see I<$EMAIL>) and a willingness to learn and
+collaborate is all that's needed to participate.
 
-You can specify multiple commands by separating them with a single dot,
-rather like B<update-rc.d>; a single comma may also be used; all the
-commands will then be sent in a single mail. It is important the dot/comma is
-surrounded by whitespace so it is not mistaken for part of a command.  For
-example (quoting where necessary so that B<bts> sees the comment):
+That being said we ask you to use B<bts> and the BTS in general
+responsibly. Start by subscribing to packages (pts-subscribe(1)) or
+particular bugs of interest to you ("bts subscribe 69042"). Try to observe
+other Debian contributors' working conventions. The Debian Mentors
+community <https://wiki.debian.org/DebianMentors> is happy to help if you
+have questions.
 
- % bts severity 95672 normal , merge 95672 95673 \#they are the same!
+You can find more on how we work at <https://wiki.debian.org/BugTriage> and
+<https://wiki.debian.org/BugReport/WorkingOn>.
 
-The abbreviation "it" may be used to refer to the last mentioned bug
-number, so you could write:
+Mistakes happen, but consider that other busy volunteers may have to use
+time they could otherwise spend fixing bugs to help you clean them up.
 
- % bts severity 95672 wishlist , retitle it "bts: please add a --foo option"
+To learn from other people in an in-person setting you may find a Bug
+Squashing Party or more general Debian Event to attend near you:
+<https://wiki.debian.org/BSP>,
+<https://wiki.debian.org/DebianEvents>.
 
-Please use this program responsibly, and do take our users into
-consideration.
+
+=head2 Workflows
+
+B<bts> supports reading bugs in a web- or e-mail-based worflow, but to make
+changes B<bts> will always send e-mail to the BTS control e-mail service
+(I<control@bugs.debian.org>).
+
+The web-based workflow supports both graphical and command-line
+browsers. While graphical browsers such as firefox or chromium may be
+familiar, you should consider traditional command-line browsers such as
+w3m(1) or lynx(1) for allowing a more focused workflow without context
+switches out of your terminal.
+
+The software running the Debian BTS, "Debbugs", has first-class support for
+these browsers being from the same era of computing.
+
+
+=head2 E-Mail Processing
+
+Being E-Mail BTS change requests are asynchrounous and may take
+considerable time to get through anti-spam measures. You should expect up
+to half an hour of delay when making your first change.
+
+You will receive an acknowledgment mail from the BTS when the changes are
+accepted. You can file ACK messages into a folder for mail delivery
+troubleshooting purposes (check the B<X-Debian-PR-Message:> header for
+automated filtering) or suppress them using B<--no-ack> or
+B<BTS_SUPPRESS_ACKS>=yes.
+
+
+
+=head2 Control Commands
+
+The commands used by B<bts> mirror Debbugs control commands but with
+support for abbreviations, more relaxed syntax and helpful local validation
+and cross-checking of the current bug state on the BTS server.
+
+Debbugs control reference: <https://www.debian.org/Bugs/server-control>
+
+B<bts> is also less strict about what constitutes a valid bug number. For
+example the following are understood:
+
+ $ bts severity Bug#85942 normal
+ $ bts severity \#85942 normal
+
+In the latter command a POSIX shell will interpret the hash ("#") as
+starting a a comment since it's not in the middle of a shellword, so you
+need to quote or escape it it as we've done here.
+
+B<bts> allows you to abbreviate commands to the shortest unique
+substring. It understands "bts cl 85942" as an alias for the "close"
+command.
+
+
+=head2 Control Command Comments
+
+It is possible to add comments to BTS control commands to explain why the
+changes were made:
+
+ $ bts severity 30321 normal \#Not as severe as claimed
+
+Note that POSIX shells will remove these comments unless the hash "#"
+comment character is escaped with a backslash as we've done above or quoted
+with single '' or double quotes "" as below.
+
+ $ bts severity 30321 normal '# Still not all that severe'
+
+
+=head2 Multiple Commands
+
+You can send multiple commands in a single e-mail by separating them with a
+period or comma, like so:
+
+ $ bts severity 95672 normal , done 96642 0.38-7 \#Fixed by fix-it.patch
+
+It is important the commas are surrounded by whitespace so your shell
+passes them to B<bts> as distinct arguments.
+
+ $ bts severity 95672 normal , merge 95672 95673 \#they are the same!
+
+
+=head2 The Implicit Bug
+
+To refer to the last mentioned bug number minus one "-1" may be used. The
+deprecated alias "it" is also allowed. For example you could write:
+
+ $ bts severity 95672 wishlist , retitle -1 bts: please add a foo option
+
+Alternatively you can also omit the bug number entirely as long as the
+resulting usage is unambigous, i.e. the argument(s) don't look like
+bug-numbers.
+
+ $ bts done 95672 , fixed 0.1-3
+
+Every command allows at least one keyword of
+B<to>/B<by>/B<from>/B<with>/B<since>/B<+>/B<->/B<=> (see B<COMMANDS>) to
+disambiguate the meaning.
+
+Commands that take multiple bug numbers (B<assign>/B<merge>/B<blocked>)
+require the use of a keyword to omit the implicit bug argument, but it is
+optional for other commands.
+
+ $ bts reopen 95672 , merge with 123456   # is equivalent to:
+ $ bts reopen 95672 , merge -1 123456
+
+ $ bts reopen 95672 , blocked by 123456   # is equivalent to:
+ $ bts reopen 95672 , blocked -1 123456
+
+When the B<clone> command is involved the meaning of -1 can become
+confusing. Below we allocate -1 as a "new ID" instead of using it to refer
+to the previously mentioned bug number 95672. Consequently:
+
+ $ bts done 95672 , clone to -1 -2        # is equivalent to:
+ $ bts done 95672 , clone 95672 to -1 -2
+
+and similarly
+
+ $ bts done 95672 , clone -1 -1 -2        # expands to:
+ $ bts done 95672 , clone 95672 -1 -2
+
+Further, after the B<clone -1> command 'B<-1>' no longer refers to the
+implicit bug number, but rather the number newly allocated by the BTS
+server. You can use 'B<it>' or the keyword syntax to disambiguate.
+
+ $ bts clone 95672 to -1 -2 , done        # expands to:
+ $ bts clone 95672 to -1 -2 , done 95672
+
+whereas
+
+ $ bts clone 95672 to -1 -2 , done -1     # is already fully expanded.
+
 
 =head1 OPTIONS
 
@@ -1161,7 +1279,7 @@ Bug severity.
 
 =item B<status>
 
-Status of the bug.  One of B<open>, B<done>, or B<forwarded>.
+Completion status of the bug.  One of B<open>, B<done>, or B<forwarded>.
 
 =item B<tag>
 
