@@ -428,6 +428,8 @@ automated filtering) or suppress them using B<--no-ack> or
 B<BTS_SUPPRESS_ACKS>=yes.
 
 
+To get started with B<bts> right now use B<--smtp-reportbug> to send emails
+without having to worry about configuring SMTP or your system mailer.
 
 =head2 Control Commands
 
@@ -658,16 +660,18 @@ by the SMTP host.
 Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment in order
 to use direct SMTP connections to send emails.
 
-Note that when sending directly via an SMTP host, specifying addresses in
-B<--cc-addr> or B<BTS_DEFAULT_CC> that the SMTP host will not relay will cause the
-SMTP host to reject the entire mail.
+=item B<--smtp-reportbug>
 
-Note also that the use of the B<reassign> command may, when either B<--mutt>
-or B<--force-interactive> mode is enabled, lead to the automatic addition of a Cc
-to I<$newpackage>@packages.debian.org.  In these cases, the note above regarding
-relaying applies.  The submission interface (port 587) on reportbug.debian.org
-does not support relaying and, as such, should not be used as an SMTP server
-for B<bts> under the circumstances described in this paragraph.
+Use the the reportbug.debian.org SMTP server to send bug reports and change
+requests (no account registration or authentication needed).
+
+Equivalent to B<--smtp-host=reportbug.debian.org:587>.
+
+Note that reportbug.debian.org is rate limited to a small number of mails
+per hour and only email destined for bugs.debian.org is
+accepted. Consequently using B<--cc-addr>, B<BTS_DEFAULT_CC>, B<reply> or
+B<reassign> commands will likeley cause mails to be rejected while
+sending.
 
 =item B<--smtp-username=>I<USERNAME>, B<--smtp-password=>I<PASSWORD>
 
@@ -785,6 +789,7 @@ my $interactive     = 'no';
 my @ccemails        = ();
 my $toolname        = "";
 my $btsserver       = 'https://bugs.debian.org';
+my $btssmtp         = 'reportbug.debian.org:587';
 my $use_mutt        = 0;
 
 # Next, read read configuration files and then command line
@@ -805,6 +810,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
         'BTS_MAIL_READER'        => 'mutt -f %s',
         'BTS_SENDMAIL_COMMAND'   => '/usr/sbin/sendmail',
         'BTS_INCLUDE_RESOLVED'   => 'yes',
+        'BTS_SMTP_REPORTBUG'     => 'no',
         'BTS_SMTP_HOST'          => '',
         'BTS_SMTP_AUTH_USERNAME' => '',
         'BTS_SMTP_AUTH_PASSWORD' => '',
@@ -854,6 +860,8 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
       or $config_vars{'BTS_INTERACTIVE'} = 'no';
     $config_vars{'BTS_EXPERT'} =~ /^(yes|no)$/
       or $config_vars{'BTS_EXPERT'} = 'no';
+    $config_vars{'BTS_SMTP_REPORTBUG'} =~ /^(yes|no)$/
+      or die "$progname: BTS_SMTP_REPORTBUG=$1 must be 'yes' or 'no'!\n";
 
     if (!length $config_vars{'BTS_SMTP_HOST'}
         and $config_vars{'BTS_SENDMAIL_COMMAND'} ne '/usr/sbin/sendmail') {
@@ -884,6 +892,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $mailreader      = $config_vars{'BTS_MAIL_READER'};
     $sendmailcmd     = $config_vars{'BTS_SENDMAIL_COMMAND'};
     $smtphost        = $config_vars{'BTS_SMTP_HOST'};
+    $smtphost        = $btssmtp if $config_vars{'BTS_SMTP_REPORTBUG'} eq 'yes';
     $smtpuser        = $config_vars{'BTS_SMTP_AUTH_USERNAME'};
     $smtppass        = $config_vars{'BTS_SMTP_AUTH_PASSWORD'};
     $smtphelo        = $config_vars{'BTS_SMTP_HELO'};
@@ -928,6 +937,7 @@ GetOptions(
     "cc-addr=s"                 => \@opt_ccemails,
     "sendmail=s"                => \$opt_sendmail,
     "smtp-host|smtphost=s"      => \$opt_smtphost,
+    "smtp-reportbug"            => sub { $opt_smtphost = $btssmtp; },
     "smtp-user|smtp-username=s" => \$opt_smtpuser,
     "smtp-pass|smtp-password=s" => \$opt_smtppass,
     "smtp-helo=s"               => \$opt_smtphelo,
@@ -5261,6 +5271,16 @@ option.
 
 Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both are
 set, unless the B<--sendmail> option is used.
+
+=item B<BTS_SMTP_REPORTBUG>
+
+If set to B<yes> use Debian's open submission reportbug.debian.org SMTP
+server to send bug reports and change requests. No account registration or
+authentication is needed but submissions are rate-limited to a couple per
+hour.
+
+If B<yes> equivalent to B<BTS_SMTP_HOST>=reportbug.debian.org:587. Debian's
+open submission SMTP server for bug reports.
 
 =item B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>
 
