@@ -1902,7 +1902,16 @@ sub bts_done {
 
 =item B<reopen> [I<bug>] [I<submitter>]
 
-Reopen a I<bug>, with optional I<submitter>.
+(Deprecated) Record that a I<bug> previously marked B<done> should be acted
+upon again by the maintainer. Optionally change I<submitter> -- unclear why
+you'd want to do this here.
+
+Clears all B<fixed> version tracking records only if I<bug> is currently
+closed -- not very predictable behaviour and it is somewhat rude.
+
+Instead prefer the more predictable B<found> command (without arguments) if
+you really want to do this, but also consider the more respectful approach
+documented there.
 
 =cut
 
