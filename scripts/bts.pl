@@ -5266,8 +5266,10 @@ B<DESCRIPTION>.
 
 =item B<BTS_MAIL_READER>
 
-If this is set, specifies a mail reader to use instead of B<mutt -f>.  Same
-as the B<--mailreader> command-line option.
+Interactive command-line mail reader to use when B<--mutt> is
+active. Defaults to 'mutt -f %s'.
+
+Can be overridden by B<--mailreader> command-line option.
 
 =item B<BTS_MUTT_COMMAND>
 
