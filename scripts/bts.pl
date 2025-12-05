@@ -1902,6 +1902,9 @@ sub bts_done {
       or die "bts $shortcmd[$index]: close what bug?\n";
     my $version = shift // '';
     opts_done(@_);
+    $version !~ /\//
+      or die
+"bts $shortcmd[$index]: version '$version' must not contain a slash '/'!";
 
     mailbts("closing $bug", "close $bug $version");
     $donebugs{$bug} = 1;    # for bts_fixed
