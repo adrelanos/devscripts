@@ -3516,7 +3516,7 @@ sub bugargs {
 
         say "bugargs: valid bug? $arg" if $debug;
 
-        if ($arg !~ /^[0-9]+$/ && !exists $clonedbugs{$arg}) {
+        if ($arg !~ /^[0-9]{4,}$/ && !exists $clonedbugs{$arg}) {
             if ($otherargs) {
                 last;
             } else {
