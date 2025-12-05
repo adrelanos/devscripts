@@ -1076,7 +1076,14 @@ our @comment = ('');
 my $ncommand  = 0;
 my $iscommand = 1;
 
-my $implicit_reply = !isatty(\*STDIN);    # No tty on stdin implies reply.
+my $implicit_reply = 0;
+if (!isatty(\*STDIN)) {
+    $implicit_reply = 1;    # No tty on stdin implies reply.
+    open(TTY, "+</dev/tty") or die "Cannot open /dev/tty: $!";
+} else {
+    open(TTY, "<&STDIN") or die "Could not dup STDIN: $!";
+}
+# Note: To test /dev/tty failure case use $ setsid -w sh -c './bts.pl reply'
 
 while (@ARGV) {
     $_ = shift @ARGV;
@@ -3562,7 +3569,8 @@ sub send_mail {
         my $mailcmd = $muttcmd;
         $mailcmd =~ s/\%([%s])/$1 eq '%' ? '%' : $filename/eg;
 
-        exec($mailcmd) or die "$progname: unable to start mailclient: $!";
+        system("$mailcmd </dev/tty") == 0 or die
+"$progname: unable to start mailclient: $!";
     } elsif (length $smtphost) {
         my $smtp;
 
@@ -3768,7 +3776,7 @@ sub confirmmail {
         while (1) {
             print "\n", $header, "\n", $body, "\n---\n";
             print "OK to send? [Y/n/e] ";
-            $_ = <STDIN>;
+            $_ = <TTY> // die 'reading from TTY failed';
             if (/^n/i) {
                 $body = undef;
                 last;
@@ -3822,7 +3830,7 @@ sub getpass() {
     print "\a${smtpuser}";
     print "\@$smtphost" if $smtpuser !~ /\@/;
     print "'s SMTP password: ";
-    $_ = <STDIN>;
+    $_ = <TTY> // die 'reading from TTY failed';
     chomp;
     print "\n";
     system "stty echo -cbreak </dev/tty";
@@ -5081,7 +5089,7 @@ sub edit {
       or die "$progname: writing to temporary file: $!\n";
     print OUT_MAIL $message;
     close OUT_MAIL;
-    my $rc = system("sensible-editor $filename");
+    my $rc = system("sensible-editor $filename </dev/tty");
     undef $message;
 
     if ($rc == 0) {
