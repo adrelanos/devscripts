@@ -1971,6 +1971,7 @@ Unarchive a I<bug> that is currently archived.
 sub bts_unarchive {
     my $bug = bugargs(\@_, 1) or die "bts unarchive: unarchive what bug?\n";
     opts_done(@_);
+    # TODO: Check SOAP to seee is really archived.
     mailbts("unarchiving $bug", "unarchive $bug");
 }
 
@@ -2002,6 +2003,11 @@ sub bts_summary {
     my $bug = bugargs(\@_, 1)
       or die "bts summary: change summary of what bug?\n";
     my $msg = shift || '';
+    # TODO: Document messagenum=0, make it work nicely with bts_reply.
+    # TODO: Consider adding support for Message-ID on Debbugs side for mail
+    # workflow. Or figure out clientside way to synthesize msgnum also
+    # useful for 'bts reply -#123' to select a message from in an mbox
+    # while offline.
     mailbts("summary $bug $msg", "summary $bug $msg");
 }
 
@@ -2504,6 +2510,8 @@ one I<package> must be specified, unless the B<=> flag is used. The command
 will remove all indications that I<bug> affects other packages.
 
 =cut
+
+# TODO: Does Debbugs support "affects + foo - bar" like for "tags"?
 
 sub bts_affects {
     my ($bug, $sep) = bugargs(\@_, 1, '^(\+|-|=)$', 'otherargs')
