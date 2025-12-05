@@ -1905,6 +1905,8 @@ sub bts_done {
     $version !~ /\//
       or die
 "bts $shortcmd[$index]: version '$version' must not contain a slash '/'!";
+    $donebugs{$bug} && die
+"bts $shortcmd[$index]: Duplicate 'done' command for Bug#$bug!";
 
     mailbts("closing $bug", "close $bug $version");
     $donebugs{$bug} = 1;    # for bts_fixed
