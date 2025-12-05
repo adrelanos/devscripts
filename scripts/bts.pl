@@ -2167,7 +2167,7 @@ sub bts_found {
     mailbts("found $bug in $version", "found $bug $version");
 }
 
-=item B<notfound> [I<bug>] [I<source-package>B</>]I<version>
+=item B<notfound> [I<bug>] [B<in>] [I<source-package>B</>]I<version>
 
 Remove a mistaken record that I<bug> is present in the given I<version> of
 the binary package to which it is currently assigned or I<source-package>
@@ -2182,7 +2182,8 @@ command.
 =cut
 
 sub bts_notfound {
-    my $bug     = bugargs(\@_, 1) or die "bts notfound: what bug?\n";
+    my $bug = bugargs(\@_, 1, '^in$', 'otherargs')
+      or die "bts notfound: what bug?\n";
     my $version = shift
       or die "bts notfound: remove record \#$bug from which version?\n";
     opts_done(@_);
@@ -2215,7 +2216,7 @@ sub bts_fixed {
     mailbts("fixed $bug in $version", "fixed $bug $version");
 }
 
-=item B<notfixed> [I<bug>] I<version>
+=item B<notfixed> [I<bug>] [B<in>|B<by>|B<since>] [I<source-package>B</>]I<version>
 
 Remove an erroniosly added version tracking record for I<bug> being fixed
 in the given I<version> of the binary package to which it currently
@@ -2234,9 +2235,9 @@ I<bug> I<version>", "B<notfound> I<bug> I<version>".
 =cut
 
 sub bts_notfixed {
-    my $bug     = bugargs(\@_, 1) or die "bts notfixed: what bug?\n";
-    my $version = shift
-      or die "bts notfixed: remove record \#$bug from which version?\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$', 'otherargs')
+      or die "bts notfixed: what bug?\n";
+    my $version = shift or die "bts notfixed: which version?\n";
     opts_done(@_);
 
     $offlinemode or check_versiontracking($bug, $version, 'notfixed');
