@@ -836,7 +836,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     my $shell_out = `/bin/bash -c '$shell_cmd'`;
     @config_vars{ keys %config_vars } = split /\n/, $shell_out, -1;
 
-    # Check validity
+    # Check validity # TODO: Migrate rest of vars to die instead of default.
     $config_vars{'BTS_OFFLINE'} =~ /^(yes|no)$/
       or $config_vars{'BTS_OFFLINE'} = 'no';
     $config_vars{'BTS_CACHE'} =~ /^(yes|no)$/
@@ -848,11 +848,11 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $config_vars{'BTS_ONLY_NEW'} =~ /^(yes|no)$/
       or $config_vars{'BTS_ONLY_NEW'} = 'no';
     $config_vars{'BTS_WORKFLOW'} =~ /^(web|mail)$/
-      or $config_vars{'BTS_WORKFLOW'} = 'web';
+      or die "$progname: BTS_WORKFLOW must be 'web' or 'mail'\n";
     $config_vars{'BTS_MAIL_READER'} =~ /\%s/
-      or $config_vars{'BTS_MAIL_READER'} = 'mutt -f %s';
-    $config_vars{'BTS_MUTT_COMMAND'} =~ /\%s/ or die
-"$progname: BTS_MUTT_COMMAND must contain '%s'.";
+      or die "$progname: BTS_MAIL_READER must contain '%s'.\n";
+    $config_vars{'BTS_MUTT_COMMAND'} =~ /\%s/
+      or die "$progname: BTS_MUTT_COMMAND must contain '%s'.\n";
     $config_vars{'BTS_SENDMAIL_COMMAND'} =~ /./
       or $config_vars{'BTS_SENDMAIL_COMMAND'} = '/usr/sbin/sendmail';
     $config_vars{'BTS_INCLUDE_RESOLVED'} =~ /^(yes|no)$/
@@ -862,7 +862,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $config_vars{'BTS_INTERACTIVE'} =~ $interactive_re
       or $config_vars{'BTS_INTERACTIVE'} = 'no';
     $config_vars{'BTS_EXPERT'} =~ /^(yes|no)$/
-      or $config_vars{'BTS_EXPERT'} = 'no';
+      or die "$progname: BTS_EXPERT must be 'yes' or 'no'\n";
     $config_vars{'BTS_SMTP_REPORTBUG'} =~ /^(yes|no)$/
       or die "$progname: BTS_SMTP_REPORTBUG=$1 must be 'yes' or 'no'!\n";
 
