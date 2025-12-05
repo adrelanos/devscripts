@@ -1898,7 +1898,7 @@ Closed, but non-archived bugs can be reopened with the B<found> command.
 sub bts_close { goto &bts_done; }
 
 sub bts_done {
-    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$')
+    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$', 'otherargs')
       or die "bts $shortcmd[$index]: close what bug?\n";
     my $version = shift // '';
     opts_done(@_);
