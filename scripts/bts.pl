@@ -191,6 +191,7 @@ END {
 
 my %clonedbugs   = ();
 my %donebugs     = ();
+my %fixedbugs    = ();
 my %ccpackages   = ();
 my %ccsubmitters = ();
 
@@ -1887,8 +1888,13 @@ sub bts_done {
       or die "bts $shortcmd[$index]: close what bug?\n";
     my $version = shift // '';
     opts_done(@_);
+
     mailbts("closing $bug", "close $bug $version");
     $donebugs{$bug} = 1;    # for bts_fixed
+    if (length($version)) {
+        check_fixedbugs($bug);
+        $fixedbugs{$bug} = $version;
+    }
 
     # Force interactive mode since done mails shouldn't be sent without an
     # explanation
@@ -2208,12 +2214,22 @@ sub bts_fixed {
     my $version = shift or die "bts fixed: Bug#$bug fixed in which version?\n";
     opts_done(@_);
 
+    check_fixedbugs($bug);
+
     if (!$offlinemode && !check_versiontracking($bug, $version, 'fixed')) {
         die
 "bts fixed: Bug#$bug not marked as Done yet. Use \"bts done $bug since $version\" to make it so.$onlinecheck_bypass_msg\n"
           unless $donebugs{$bug};
     }
     mailbts("fixed $bug in $version", "fixed $bug $version");
+    $fixedbugs{$bug} = $version;
+}
+
+sub check_fixedbugs {
+    my $bug = shift;
+    !exists $fixedbugs{$bug}
+      or die
+"bts $shortcmd[$index]: Preceeding command already marked Bug#$bug as fixed in version '$fixedbugs{$bug}'!";
 }
 
 =item B<notfixed> [I<bug>] [B<in>|B<by>|B<since>] [I<source-package>B</>]I<version>
@@ -2240,6 +2256,7 @@ sub bts_notfixed {
     my $version = shift or die "bts notfixed: which version?\n";
     opts_done(@_);
 
+    check_fixedbugs($bug);
     $offlinemode or check_versiontracking($bug, $version, 'notfixed');
 
     mailbts("notfixed $bug in $version", "notfixed $bug $version");
