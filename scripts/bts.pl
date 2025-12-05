@@ -772,6 +772,7 @@ my $smtphost     = '';
 my $smtpuser     = '';
 my $smtppass     = '';
 my $smtphelo     = '';
+my $expertmode   = 0;
 my $noaction     = 0;
 
 # regexp for mailers which require a -t option
@@ -811,6 +812,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
         'BTS_INTERACTIVE'        => 'no',
         'BTS_DEFAULT_CC'         => '',
         'BTS_SERVER'             => $btsserver,
+        'BTS_EXPERT'             => 'no',
     );
     my %config_default = %config_vars;
 
@@ -849,6 +851,8 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
       or $config_vars{'BTS_SUPPRESS_ACKS'} = 'no';
     $config_vars{'BTS_INTERACTIVE'} =~ $interactive_re
       or $config_vars{'BTS_INTERACTIVE'} = 'no';
+    $config_vars{'BTS_EXPERT'} =~ /^(yes|no)$/
+      or $config_vars{'BTS_EXPERT'} = 'no';
 
     if (!length $config_vars{'BTS_SMTP_HOST'}
         and $config_vars{'BTS_SENDMAIL_COMMAND'} ne '/usr/sbin/sendmail') {
@@ -886,7 +890,8 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $requestack      = $config_vars{'BTS_SUPPRESS_ACKS'} eq 'no'     ? 1 : 0;
     $interactive     = $config_vars{'BTS_INTERACTIVE'};
     push @ccemails, $config_vars{'BTS_DEFAULT_CC'} || ();
-    $btsserver = $config_vars{'BTS_SERVER'};
+    $btsserver  = $config_vars{'BTS_SERVER'};
+    $expertmode = $config_vars{'BTS_EXPERT'} eq 'yes' ? 1 : 0;
 }
 
 if (exists $ENV{'BUGSOFFLINE'}) {
@@ -1905,6 +1910,16 @@ sub bts_reopen {
     my $bug       = bugargs(\@_, 1) or die "bts reopen: reopen what bug?\n";
     my $submitter = shift || '';    # optional
     opts_done(@_);
+    # TODO: Document = and !
+    # TODO: Add $submitter to CC.
+    # TODO: Add warning about cleared versiontracking records (from SOAP)
+    # TODO: SOAP Check if bug is actually marked 'done'
+    $expertmode
+      or die
+      "bts reopen: Deprecated (expert) command due to unpredictable behaviour.
+
+  Appeal to maintainer using 'reply' command or use more predictable 'found'
+  expert command instead.\n";
     mailbts("reopening $bug", "reopen $bug $submitter");
 }
 
@@ -2098,13 +2113,29 @@ sub check_versiontracking {
     return $done;
 }
 
-=item B<found> [I<bug>] [in] [I<source-package>B</>][I<version>]
+=item B<found> [I<bug>] [in] [I<source-package>B</>]I<version>
 
-Indicate that I<bug> was found to exist in the package to which it is
-assigned or or I<source-package> if given, particularly in I<version>.
+Add a version tracking record to indicate I<bug> was found to be present in
+the given I<version> of the binary package to which I<bug> is currently
+assigned or I<source-package> if given.
 
-Without I<version>, the list of fixed versions is cleared and the bug is
-reopened.
+This implicitly changes I<bug>'s completion state to not B<done> indicating
+it should be acted upon by the maintainer unless I<version> is less than
+the current highest fixed version on record, see:
+
+    $ bts status 123456 fields:fixed_versions
+
+=item B<found> [I<bug>]
+
+(Expert) Clear all B<fixed> version tracking records in I<bug> and change
+it's completion state to indicate that it is not B<done> and should be
+acted upon my the maintainer -- this is somewhat rude so you better be
+sure.
+
+To be respectful consider using the B<reply> command and appeal to the
+maintainer for why they should still act on the bug. You can simultaniously
+use additional B<found> commands to record which I<version>s you can
+demonstrate to be affected in the BTS.
 
 =cut
 
@@ -2113,8 +2144,13 @@ sub bts_found {
       or die "bts found: found what bug?\n";
     my $version = shift;
     if (!defined $version) {
+        $expertmode or die "bts found: what version?\n
+(Enable expert mode to allow clearing fixed_versions implicitly)\n";
+        # TODO: Introduce +-= for versiontracking to make CLI more
+        # consistent.
         warn
-"$progname: found has no version number, but sending to the BTS anyway\n";
+"bts found: no version given. This will clear 'fixed' version tracking records.
+  Sending to the BTS anyway as your expertly highness requested.\n";
         $version = "";
     }
     opts_done(@_);
