@@ -631,11 +631,11 @@ I<SENDMAILCMD>, for example: B<--sendmail="/usr/sbin/mymailer -t">.
 
 =item B<--mutt>
 
-Use B<mutt> for sending of mails. Default is not to use B<mutt>, except for some
-commands.
+Use interactive command line mail client (B<BTS_MUTT_COMMAND>) for sending
+of mails instead of SMTP (B<--smtp-host>) or system mailer (B<--sendmail>).
 
-Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment in order
-to use B<mutt> to send emails.
+Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment
+in order to use B<mutt> to send emails.
 
 =item B<--no-mutt>
 
@@ -808,6 +808,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
         'BTS_ONLY_NEW'           => 'no',
         'BTS_WORKFLOW'           => 'web',
         'BTS_MAIL_READER'        => 'mutt -f %s',
+        'BTS_MUTT_COMMAND'       => 'mutt -H %s',
         'BTS_SENDMAIL_COMMAND'   => '/usr/sbin/sendmail',
         'BTS_INCLUDE_RESOLVED'   => 'yes',
         'BTS_SMTP_REPORTBUG'     => 'no',
@@ -850,6 +851,8 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
       or $config_vars{'BTS_WORKFLOW'} = 'web';
     $config_vars{'BTS_MAIL_READER'} =~ /\%s/
       or $config_vars{'BTS_MAIL_READER'} = 'mutt -f %s';
+    $config_vars{'BTS_MUTT_COMMAND'} =~ /\%s/ or die
+"$progname: BTS_MUTT_COMMAND must contain '%s'.";
     $config_vars{'BTS_SENDMAIL_COMMAND'} =~ /./
       or $config_vars{'BTS_SENDMAIL_COMMAND'} = '/usr/sbin/sendmail';
     $config_vars{'BTS_INCLUDE_RESOLVED'} =~ /^(yes|no)$/
@@ -890,6 +893,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $updatemode      = $config_vars{'BTS_ONLY_NEW'} eq 'yes'      ? 1 : 0;
     $mboxmode        = $config_vars{'BTS_WORKFLOW'} eq 'mail'     ? 1 : 0;
     $mailreader      = $config_vars{'BTS_MAIL_READER'};
+    $muttcmd         = $config_vars{'BTS_MUTT_COMMAND'};
     $sendmailcmd     = $config_vars{'BTS_SENDMAIL_COMMAND'};
     $smtphost        = $config_vars{'BTS_SMTP_HOST'};
     $smtphost        = $btssmtp if $config_vars{'BTS_SMTP_REPORTBUG'} eq 'yes';
@@ -5259,6 +5263,14 @@ B<DESCRIPTION>.
 
 If this is set, specifies a mail reader to use instead of B<mutt -f>.  Same
 as the B<--mailreader> command-line option.
+
+=item B<BTS_MUTT_COMMAND>
+
+Interactive command-line mail sender to use when B<--mutt> is
+active. Defaults to 'mutt -H %s'.
+
+The '%s' is replaced by the filename of a raw draft email message
+including headers.
 
 =item B<BTS_SENDMAIL_COMMAND>
 
