@@ -15,7 +15,7 @@ salsa - tool to manipulate salsa projects, repositories and group members
   salsa update_user maintainer foobar --group js-team
   salsa whoami
   salsa checkout node-mongodb --group js-team
-  salsa fork salsa fork --group js-team user/node-foo
+  salsa fork --group js-team user/node-foo
   salsa last_ci_status js-team/nodejs
   salsa pipelines js-team/nodejs
   salsa mr debian/foo debian/latest
