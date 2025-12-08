@@ -1238,6 +1238,13 @@ search for the browser download URL (API key F<browser_download_url>):
   Version: 5
 
   Template: GitHub
+  Dist: <URL-to-the-project> 
+
+or:
+
+  Version: 5
+
+  Template: GitHub
   Owner: <user>
   Project: <project>
 

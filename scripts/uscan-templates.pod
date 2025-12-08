@@ -12,6 +12,13 @@ template to use and the specific arguments. Example:
   Version: 5
 
   Template: GitHub
+  Dist: https://github.com/guimard/llng-docker
+
+Or:
+
+  Version: 5
+
+  Template: GitHub
   Owner: guimard
   Project: llng-docker
 
@@ -50,9 +57,11 @@ This template uses GitHub API to find archives to download.
 
 =over
 
-=item * B<Owner> I<< <owner> >>
+=item * B<Dist>: URL to the project
 
-=item * B<Project> I<< <project> >>
+=item * B<Owner> I<< <owner> >> (ignored if "Dist" is used)
+
+=item * B<Project> I<< <project> >> (ignored if "Dist" is used)
 
 =item * B<Release-Only> I<< <yes> >>: when set, search only in "/release" instead of "/tags"
 
