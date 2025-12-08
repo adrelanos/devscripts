@@ -1920,12 +1920,6 @@ sub bts_done {
         $fixedbugs{$bug} = $version;
     }
 
-    # Force interactive mode since done mails shouldn't be sent without an
-    # explanation
-    if (not $use_mutt) {
-        $interactive = 'force';
-    }
-
     # Include the submitter in the email, so we act like a mail to -done
     $ccsubmitters{$bug} = 1;
 }
