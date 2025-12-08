@@ -1530,6 +1530,20 @@ checking is performed on any specified fields.
 
 =cut
 
+sub fetch_bugs_status {
+    my @bugs   = @_;
+    my $status = Devscripts::Debbugs::status(map { [bug => $_] } @bugs);
+    if ($debug > 1) {
+        use Data::Dumper;
+        say Dumper($status);
+    }
+    $status or die 'Failed to fetch bugs status via SOAP.\n';
+    foreach my $bug (@bugs) {
+        $$status{$bug} or die 'Failed to fetch Bug#$bug status via SOAP.\n';
+    }
+    return %$status;
+}
+
 sub bts_status {
     my @args = @_;
 
@@ -2169,21 +2183,21 @@ sub check_versiontracking {
     my $cmd     = shift;
     my $verb    = $cmd =~ 'fixed' ? 'fixed' : 'found';
 
-    warn "bts debug: Checking bug status via SOAP ($bug, $version, $cmd)\n"
+    warn "check_versiontracking: $bug, $version, $cmd, $verb\n"
       if $debug;
-    my $status     = Devscripts::Debbugs::status([bug => $bug]);
-    my $bug_status = $$status{$bug} or die 'no bug status returned';
+
+    my %status     = fetch_bugs_status($bug);
+    my %bug_status = %{ $status{$bug} };
+
+    my $done   = $bug_status{done};
+    my $srcpkg = $bug_status{source};
+    my $binpkg = $bug_status{package};
+    my %fixed  = %{ $bug_status{$verb} or {} };    # ugh! perl! :X
+        #^ Note: read %fixed as fixed or found depending on $verb.
     if ($debug > 1) {
         use Data::Dumper;
-        say Dumper($status);
+        say Dumper(\%fixed);
     }
-
-    my $done   = $$bug_status{done};
-    my $srcpkg = $$status{$bug}{'source'};
-    my $binpkg = $$status{$bug}{'package'};
-    my %fixed  = %{ $$bug_status{$verb} or {} };    # ugh! perl! :X
-        #^ Note: read %fixed as fixed or found depending on $verb.
-        #use Data::Dumper; say Dumper(\%fixed);
 
     my $pkgmsg;
     my $vermsg = $version;
