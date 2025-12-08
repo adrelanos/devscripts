@@ -1910,18 +1910,45 @@ sub bts_done {
     $version !~ /\//
       or die
 "bts $shortcmd[$index]: version '$version' must not contain a slash '/'!";
-    $donebugs{$bug} && die
-"bts $shortcmd[$index]: Duplicate 'done' command for Bug#$bug!";
+    !exists $donebugs{$bug}
+      or die "bts $shortcmd[$index]: Duplicate 'done' command for Bug#$bug!";
 
-    mailbts("closing $bug", "close $bug $version");
-    $donebugs{$bug} = 1;    # for bts_fixed
+    $donebugs{$bug} = $index;    # for bts_fixed, fixup_done_bugs
     if (length($version)) {
         check_fixedbugs($bug);
         $fixedbugs{$bug} = $version;
     }
 
-    # Include the submitter in the email, so we act like a mail to -done
-    $ccsubmitters{$bug} = 1;
+    # Note: Manipulation of globals for mailing happens in fixup_done_bugs.
+}
+
+sub fixup_done_bugs {
+    %donebugs or return;
+
+    # Done mails shouldn't be sent without an explanation. Forces
+    # interactive editing.
+    $reply{greeting} = 1;
+
+    if (not exists $reply{done}) {
+        $reply{done}
+          .= ">> bts: Explain why you're closing these bugs here:\n";
+        $reply{done} .= ">> Bug #" . join(", #", keys %donebugs) . " <<\n\n";
+    }
+
+    # One done bug can be reply to -done addess, multiple must go to
+    # control@ or Control: pseudoheader.
+    if (%donebugs == 1) {
+        my ($bug) = keys %donebugs;
+        $reply{to}->{ "$bug-done@" . $btsserver } = 1;
+        return;
+    }
+
+    foreach my $bug (keys %donebugs) {
+        $reply{to}->{ "$bug-submitter@" . $btsserver } = 1;
+        $index = $donebugs{$bug};    # very ugly global hack FIXME
+        my $version = $fixedbugs{$bug} // '';
+        mailbts("closing $bug", "close $bug $version");
+    }
 }
 
 =item B<reopen> [I<bug>] [I<submitter>]
@@ -2243,7 +2270,7 @@ sub bts_fixed {
     if (!$offlinemode && !check_versiontracking($bug, $version, 'fixed')) {
         die
 "bts fixed: Bug#$bug not marked as Done yet. Use \"bts done $bug since $version\" to make it so.$onlinecheck_bypass_msg\n"
-          unless $donebugs{$bug};
+          unless exists $donebugs{$bug};
     }
     mailbts("fixed $bug in $version", "fixed $bug $version");
     $fixedbugs{$bug} = $version;
@@ -3881,6 +3908,8 @@ sub main {
     my $subject;
     my $body;
 
+    fixup_done_bugs();
+
     # Decide on control@, submit@ or reply mail.
     if ($reply{greeting} || %submit) {
         # Force interactive editing for replies and new reports.
@@ -3913,6 +3942,7 @@ sub main {
         }
 
         $body = $reply{greeting} ? "Hi,\n\n" : '';
+        $body .= $reply{done} // '';    # Template from fixup_done_bugs
         $body .= $reply{body} // '';
         $body = make_pseudoheader(@phdrs) . $body;
     } elsif (@ctlcmds) {    # control@ mail
