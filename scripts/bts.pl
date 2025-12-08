@@ -658,11 +658,14 @@ list.
 
 =item B<--sendmail=>I<SENDMAILCMD>
 
-Specify the B<sendmail> command.  The command will be split on white
-space and will not be passed to a shell.  Default is
-F</usr/sbin/sendmail>.  The B<-t> option will be automatically added if
-the command is F</usr/sbin/sendmail> or F</usr/sbin/exim*>.  For other
-mailers, if they require a B<-t> option, this must be included in the
+Specify the B<sendmail> command.
+
+Takes precedence over B<--smtp-host>.
+
+The command will be split on white space and will not be passed to a shell.
+Default is F</usr/sbin/sendmail>.  The B<-t> option will be automatically
+added if the command is F</usr/sbin/sendmail> or F</usr/sbin/exim*>.  For
+other mailers, if they require a B<-t> option, this must be included in the
 I<SENDMAILCMD>, for example: B<--sendmail="/usr/sbin/mymailer -t">.
 
 =item B<--mutt>
@@ -718,9 +721,9 @@ sending.
 
 =item B<--smtp-username=>I<USERNAME>, B<--smtp-password=>I<PASSWORD>
 
-Specify the credentials to use when connecting to the SMTP server
-specified by B<--smtp-host>.  If the server does not require authentication
-then these options should not be used.
+Specify the credentials to use when connecting to the SMTP server specified
+by B<--smtp-host>.  If the server does not require authentication then
+these options should not be used.
 
 If a username is specified but not a password, B<bts> will prompt for
 the password before sending the mail.
