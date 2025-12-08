@@ -493,6 +493,31 @@ passes them to B<bts> as distinct arguments.
  $ bts severity 95672 normal , merge 95672 95673 \#they are the same!
 
 
+=head2 Consistency Checks
+
+Many commands support internal and online consistency checks. For example:
+
+=over 2
+
+=item * B<fixed>, B<found>: complain when the record that's being made
+already exists in the BTS,
+
+=item * B<notfixed>, B<notfound>: complain when the record being removed doesn't exist,
+
+=item * B<done>: checks whether the bug is alread marked 'done',
+
+=item * B<archive>, B<unarchive>: check whether the bug is already/not yet archived.
+
+=back
+
+When multiple commands all checks must succeed before any email is sent so
+you may fearlessly iterate on B<bts> commands.
+
+Many of checks involve fetching information from the BTS online. Use
+B<--offline> to disable these. Purely B<bts> internal consistency checks
+such as marking the same bug as B<done> twice cannot be bypassed this way.
+
+
 =head2 The Implicit Bug
 
 To refer to the last mentioned bug number minus one "-1" may be used. The
