@@ -603,13 +603,15 @@ Default is B<min>.
 Time in seconds to delay between each download, to avoid hammering the BTS
 web server. Default is 0 seconds.
 
-=item B<--mailreader=>I<READER>
+=item B<--mailreader=>I<COMMAND>
 
-Specify the command to read bug mailboxes.  Must contain a "B<%s>" string
-(unquoted!), which will be replaced by the name of an mbox file.  The
-command will be split on white space and will not be passed to a shell.
-Default is 'B<mutt -f %s>'.  (Also, B<%%> will be substituted by a single
-B<%> if this is needed.)
+A (shell) command invoked to read a bug mailbox.
+
+The I<COMMAND> must contain the replacement marker "B<%s>" which is
+expanded to path to an mbox file.
+
+Default depends on mailreaders avalable on the system. See
+B<BTS_MAIL_READER> config option.
 
 =item B<--cc-addr=>I<CC_EMAIL_ADDRESS>
 
@@ -777,8 +779,8 @@ my $cachemode_re = '^(full|mbox|min)$';
 my $refreshmode  = 0;
 my $updatemode   = 0;
 my $mboxmode     = 0;
-my $mailreader   = 'mutt -f %s';
-my $muttcmd      = 'mutt -H %s';
+my $mailreader   = '';
+my $muttcmd      = '';
 my $sendmailcmd  = '/usr/sbin/sendmail';
 my $smtphost     = '';
 my $smtpuser     = '';
@@ -993,6 +995,10 @@ if ($opt_mail && $opt_web) {
 $mboxmode = 1 if $opt_mail  && !$opt_web;
 $mboxmode = 0 if !$opt_mail && $opt_web;
 
+my $default_mua = 'mutt';
+$default_mua = 'aerc'    if find_command('aerc');
+$default_mua = 'neomutt' if find_command('neomutt');
+$default_mua = 'mutt'    if find_command('mutt');
 if ($opt_mailreader) {
     if ($opt_mailreader =~ /\%s/) {
         $mailreader = $opt_mailreader;
@@ -1000,6 +1006,18 @@ if ($opt_mailreader) {
         warn
 "$progname: ignoring invalid --mailreader option: invalid mail command following it.\n";
     }
+} elsif (!$mailreader) {
+    my $aerc_I = $inside_mua ? '-I' : '';
+    $mailreader = 'aerc $aerc_I mbox:%s' if $default_mua eq 'aerc';
+    $mailreader = 'neomutt -f %s'        if $default_mua eq 'neomutt';
+    $mailreader = 'mutt -f %s'           if $default_mua eq 'mutt';
+}
+
+if (!$muttcmd) {
+    # TODO: Integrate aerc, Bug#1122192.
+    # $muttcmd = 'aerc-muttwrapper -H %s' if $default_mua eq 'aerc';
+    $muttcmd = 'neomutt -H %s' if $default_mua eq 'neomutt';
+    $muttcmd = 'mutt -H %s'    if $default_mua eq 'mutt';
 }
 
 if ($opt_mutt) {
@@ -3378,7 +3396,7 @@ Valid options are:
    --no-use-default-cc    Do not do so
    --sendmail=cmd         Sendmail command to use (default /usr/sbin/sendmail)
    --mutt                 Use mutt for sending of mails.
-   --no-mutt              Do not do so (default)
+   --no-mutt              Do not use mutt for sending mail
    --smtp-host=host       SMTP host to use
    --smtp-username=user   } Credentials to use when connecting to an SMTP
    --smtp-password=pass   } server which requires authentication
