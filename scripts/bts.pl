@@ -205,6 +205,9 @@ my %submit;
 my @ctlcmds;
 my $ctlsubject = '';
 
+# Global for 'subscribe' and 'unsubscribe' commands
+my %scription;
+
 =head1 SYNOPSIS
 
 =head2 Send Bug Change Request
@@ -3083,17 +3086,9 @@ relevant emails and notifications.  Use the unsubscribe command to unsubscribe.
 sub bts_subscribe {
     my $bug = bugargs(\@_, 1) or die "bts subscribe: subscribe to what bug?\n";
     my $email = checkemail(shift, 1);
-    $email = lc($email) if defined $email;
-    if (defined $email and $email eq '!') { $email = undef; }
-    else {
-        $email ||= $EMAIL;
-        $email = extractemail($email) if defined $email;
-    }
     opts_done(@_);
-    mailto(
-        'subscription request for bug #' . $bug, '',
-        $bug . '-subscribe@' . $btsserver,       $email
-    );
+
+    $scription{$bug} = [ 'sub', $email ];
 }
 
 =item B<unsubscribe> [I<bug>] [I<email>]
@@ -3113,16 +3108,9 @@ sub bts_unsubscribe {
       or die "bts unsubscribe: unsubscribe from what bug?\n";
     my $email = checkemail(shift, 1);
     $email = lc($email) if defined $email;
-    if (defined $email and $email eq '!') { $email = undef; }
-    else {
-        $email ||= $EMAIL;
-        $email = extractemail($email) if defined $email;
-    }
     opts_done(@_);
-    mailto(
-        'unsubscription request for bug #' . $bug, '',
-        $bug . '-unsubscribe@' . $btsserver,       $email
-    );
+
+    $scription{$bug} = [ 'unsub', $email ];
 }
 
 =item B<spamreport> [I<bug>] ...
@@ -3998,6 +3986,28 @@ sub send_using_sendmail {
     }
 }
 
+sub send_scriptions {
+    # TODO: Archived bugs don't allow subscriptions. Somehow also do an
+    # unarchive (how without race?) or just complain.
+    foreach my $bug (keys %scription) {
+        my ($act, $email) = @{ $scription{$bug} };
+
+        if (defined $email and $email eq '!') {
+            $email = undef;
+        } else {
+            $email ||= $EMAIL;
+            $email = extractemail($email) if defined $email;
+        }
+
+        mailto(
+            "${act}scription request for bug #$bug",
+            '',       # empty body
+            $bug . '-subscribe@' . $btsserver,
+            $email    # From
+        );
+    }
+}
+
 sub main {
     my @hdrs = ();
     my %to   = ();
@@ -4051,6 +4061,8 @@ sub main {
         unshift(@hdrs, "To: " . join(', ', sort keys %to));
         send_mail(\@hdrs, [keys %to, keys %cc], $subject, $body);
     }
+
+    send_scriptions();
 }
 
 sub confirmmail {
