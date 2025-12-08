@@ -151,8 +151,10 @@ if [ -z "$DEBEMAIL" ]; then
 fi
 DEBEMAIL=$(echo $DEBEMAIL | sed -s 's/^.*[ 	]<\(.*\)>.*/\1/')
 
+PTS_CONTROL_EMAIL=control@tracker.debian.org
+
 if [ "$ACTION" = "unsubscribe" ]; then
-    echo "$ACTION $pkg $DEBEMAIL" | mail pts@qa.debian.org
+    echo "$ACTION $pkg $DEBEMAIL" | mail "$PTS_CONTROL_EMAIL"
 else
     # Check for an "at" command
     if [ "$PTS_UNTIL" != forever -a "$PTS_UNTIL" != 0 ]; then
@@ -165,12 +167,12 @@ else
 	cd /
 	TEMPFILE=$(mktemp --tmpdir pts-subscribe.tmp.XXXXXXXXXX) || { echo "$PROGNAME: Couldn't create tempfile!" >&2; exit 1; }
 	trap 'rm -f "$TEMPFILE"' EXIT
-	echo "echo 'unsubscribe $pkg $DEBEMAIL' | mail pts@qa.debian.org" | \
+	echo "echo 'unsubscribe $pkg $DEBEMAIL' | mail $PTS_CONTROL_EMAIL" | \
 	    at $PTS_UNTIL 2>$TEMPFILE
 	grep '^job ' $TEMPFILE | sed -e 's/^/Unsubscription will be sent by "at" as /'
     else
 	echo "No unsubscription request will be sent"
     fi
 
-    echo "$ACTION $pkg $DEBEMAIL" | mail pts@qa.debian.org
+    echo "$ACTION $pkg $DEBEMAIL" | mail "$PTS_CONTROL_EMAIL"
 fi
