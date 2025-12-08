@@ -4046,10 +4046,11 @@ sub main {
         $body             = join "", map { $_ . "\n" } @ctlcmds;
     }
 
-    %to or die "no To addressess!";
-    unshift(@hdrs, "Cc: " . join(', ', sort keys %cc)) if %cc;
-    unshift(@hdrs, "To: " . join(', ', sort keys %to));
-    send_mail(\@hdrs, [ keys %to, keys %cc ], $subject, $body);
+    if (%to) {
+        unshift(@hdrs, "Cc: " . join(', ', sort keys %cc)) if %cc;
+        unshift(@hdrs, "To: " . join(', ', sort keys %to));
+        send_mail(\@hdrs, [keys %to, keys %cc], $subject, $body);
+    }
 }
 
 sub confirmmail {
