@@ -2078,7 +2078,16 @@ Unarchive a I<bug> that is currently archived.
 sub bts_unarchive {
     my $bug = bugargs(\@_, 1) or die "bts unarchive: unarchive what bug?\n";
     opts_done(@_);
-    # TODO: Check SOAP to seee is really archived.
+
+    if (!$offlinemode) {
+        my %status     = fetch_bugs_status($bug);
+        my %bug_status = %{ $status{$bug} };
+
+        $bug_status{archived}
+          or die
+          "bts unarchive: Bug#$bug is not archived!$onlinecheck_bypass_msg\n";
+    }
+
     mailbts("unarchiving $bug", "unarchive $bug");
 }
 
