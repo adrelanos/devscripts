@@ -3796,8 +3796,6 @@ sub send_mail {
       . "User-Agent: devscripts bts/$version$toolname\n"
       . "Message-ID: <$msgid>\n" . "\n";
 
-    $body = addfooter($body);
-
     ($message, $body) = confirmmail($message, $body);
 
     return if not defined $body;
@@ -4054,11 +4052,14 @@ sub main {
         %cc               = get_mail_cc();
         $subject          = $ctlsubject;
         $body             = join "", map { $_ . "\n" } @ctlcmds;
+        $body .= "thanks\n";
     }
 
     if (%to) {
         unshift(@hdrs, "Cc: " . join(', ', sort keys %cc)) if %cc;
         unshift(@hdrs, "To: " . join(', ', sort keys %to));
+
+        $body = addfooter($body) if not $use_mutt;
         send_mail(\@hdrs, [keys %to, keys %cc], $subject, $body);
     }
 
@@ -4115,20 +4116,16 @@ sub confirmmail {
     return ($header, $body);
 }
 
-sub addfooter() {
+sub addfooter {
     my $body = shift;
 
-    $body .= "thanks\n" unless $reply{greeting} or %submit;
-
-    if ($interactive eq 'force') {
-        if (-r $ENV{'HOME'} . "/.signature") {
-            if (open SIG, "<", $ENV{'HOME'} . "/.signature") {
-                $body .= "-- \n";
-                while (<SIG>) {
-                    $body .= $_;
-                }
-                close SIG;
+    if (-r $ENV{'HOME'} . "/.signature") {
+        if (open SIG, "<", $ENV{'HOME'} . "/.signature") {
+            $body .= "-- \n";
+            while (<SIG>) {
+                $body .= $_;
             }
+            close SIG;
         }
     }
 
