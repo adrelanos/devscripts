@@ -343,7 +343,7 @@ B<bts> B<version>|B<help>
 
  $ bts reply -                  # reply and quote piped bug message
  $ bts reply - , close          #.. and close bug
- $ bts severity normal , close  #.. 'reply -' is implied when no TTY on stdin
+ $ bts severity normal , close  #.. 'reply -' is implied inside supported MUA
 
 Hint: Run from (neo)mutt <B<pipe-entry>> command ("B<|>" key).
 
@@ -571,8 +571,10 @@ offline.
 
 =item B<-m>|B<--mail>|B<--mbox>
 
-Use command-line e-mail workflow for reading bugs. When asked to display bugs
-use a mail reader (B<--mailreader>).
+Use command-line e-mail workflow for reading bugs and sending change
+request emails. When asked to display bugs invoke a mail reader
+(B<--mailreader>, B<BTS_MAIL_READER>). When sending emails default to
+composing in a command-line email client (B<--mutt>, B<BTS_MUTT_COMMAND>).
 
 =item B<-w>|B<--web>
 
@@ -646,9 +648,16 @@ of mails instead of SMTP (B<--smtp-host>) or system mailer (B<--sendmail>).
 Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment
 in order to use B<mutt> to send emails.
 
+If B<--mutt> is given B<--interactive> and B<--force-interactive> are
+ineffective.
+
+B<--mutt> is implied when B<bts> is invoked from inside a command-line mail
+client as determined by $_ (see B<BTS_MUTT_COMMAND> for detailed logic) and
+e-mail workflow is active (B<--mail>, B<BTS_WORKFLOW=mail>).
+
 =item B<--no-mutt>
 
-Don't use B<mutt> for sending of mails.
+Revert to sending with SMTP or system mailer instead of B<--mutt> command.
 
 =item B<--soap-timeout=>I<SECONDS>
 
@@ -999,6 +1008,13 @@ my $default_mua = 'mutt';
 $default_mua = 'aerc'    if find_command('aerc');
 $default_mua = 'neomutt' if find_command('neomutt');
 $default_mua = 'mutt'    if find_command('mutt');
+
+# Prefer to use MUA we're running inside of. Turns out $_ is funky magic
+# not only in perl but in the shell too o_O.
+# See https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-_005f
+my $inside_mua = $ENV{'_'} if $ENV{'_'} =~ /(^|\/)(aerc|neomutt|mutt)$/;
+$default_mua = $2 if $inside_mua;
+
 if ($opt_mailreader) {
     if ($opt_mailreader =~ /\%s/) {
         $mailreader = $opt_mailreader;
@@ -1020,7 +1036,12 @@ if (!$muttcmd) {
     $muttcmd = 'mutt -H %s'    if $default_mua eq 'mutt';
 }
 
-if ($opt_mutt) {
+if ($inside_mua) {    # use explicit path since we have it handy
+    $mailreader =~ s/^\S+/$inside_mua/;
+    $muttcmd    =~ s/^\S+/$inside_mua/;
+}
+
+if ($opt_mutt || ($mboxmode && $inside_mua)) {
     $use_mutt = 1;
 }
 
@@ -1728,6 +1749,10 @@ input (B<->).
 All other bug change commands given are included in the mail as
 pseudoheader lines -- mostly 'B<Control:>' but more idiomatic headers
 B<bts> knows about may be used instead.
+
+The B<reply> command is implied when B<bts> is invoked from a supported MUA
+(see B<--mutt>). The implicit command is cancelled when an explicit
+B<reply> command is present.
 
 =cut
 
@@ -5385,19 +5410,55 @@ Set the default I<Workflow Mode>. Overidden by "Workflow Mode Options"
 B<--mail> and B<--web>, see B<OPTIONS>. See also "Workflows" in
 B<DESCRIPTION>.
 
+When set to B<mail> unlocks implicit enablement of B<--mutt>.
+
 =item B<BTS_MAIL_READER>
 
-Interactive command-line mail reader to use when B<--mutt> is
-active. Defaults to 'mutt -f %s'.
+Interactive command-line mail client (MUA) to use for reading mailbox files
+when using the mail workflow (B<--mail>, B<BTS_WORKFLOW=mail>).
+
+Default depends on mailreaders avalable on the system. The following are
+tried in order (first match wins):
+
+=over 2
+
+=item * A (supported) MUA B<bts> is running inside of as determined by
+examining $_, the 'underscore' environment variable).
+
+=item * 'B<mutt -f %s>' -- if mutt is installed,
+
+=item * 'B<neomutt -f %s>' -- if neomutt is installed,
+
+=item * 'B<aerc -I mbox:%s>' -- if B<bts> is invoked from inside B<aerc>,
+
+=item * 'B<aerc mbox:%s>' -- if aerc is installed otherwise.
+
+=back
 
 Can be overridden by B<--mailreader> command-line option.
 
+The 'B<%s>' is replaced by the path to an MBOX file.
+
 =item B<BTS_MUTT_COMMAND>
 
-Interactive command-line mail sender to use when B<--mutt> is
-active. Defaults to 'mutt -H %s'.
+Interactive command-line mail client (MUA) to use for interactively
+composing and sending mails when B<--mutt> is active or implied.
 
-The '%s' is replaced by the filename of a raw draft email message
+Default depends on mail clients avalable on the system. The following are
+tried in order:
+
+=over 2
+
+=item * A supported MUA B<bts> is running inside of as determined by
+examining $_, the 'underscore' environment variable).
+
+=item * 'B<mutt -H %s>' -- if mutt is installed,
+
+=item * 'B<neomutt -H %s>' -- if neomutt is installed,
+
+=back
+
+The 'B<%s>' is replaced by the path to a raw draft email message file
 including headers.
 
 =item B<BTS_SENDMAIL_COMMAND>
