@@ -1071,6 +1071,8 @@ if ($inside_mua) {    # use explicit path since we have it handy
 
 if ($opt_mutt || ($mboxmode && $inside_mua)) {
     $use_mutt = 1;
+    $use_mutt = 0 if $opt_sendmail;
+    $use_mutt = 0 if $opt_smtphost;
 }
 
 if ($opt_soap_timeout) {
@@ -1078,11 +1080,11 @@ if ($opt_soap_timeout) {
 }
 
 if ($opt_sendmail and $opt_smtphost) {
-    die "$progname: --sendmail and --smtp-host mutually exclusive\n";
-} elsif ($opt_mutt and $opt_sendmail) {
-    die "$progname: --sendmail and --mutt mutually exclusive\n";
-} elsif ($opt_mutt and $opt_smtphost) {
-    die "$progname: --smtp-host and --mutt mutually exclusive\n";
+    die "$progname: --sendmail and --smtp-host are mutually exclusive!\n";
+} elsif ($opt_sendmail and $opt_mutt) {
+    die "$progname: --sendmail and --mutt mutually exclusive!\n";
+} elsif ($opt_smtphost and $opt_mutt) {
+    die "$progname: --smtp-host and --mutt are mutually exclusive!\n";
 }
 
 $smtphost = $opt_smtphost if $opt_smtphost;
