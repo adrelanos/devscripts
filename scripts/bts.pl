@@ -4013,14 +4013,23 @@ sub confirmmail {
     if ($interactive ne 'no') {
         while (1) {
             print "\n", $header, "\n", $body, "\n---\n";
-            print "OK to send? [Y/n/e] ";
+
+            my $def = 'y';
+            if ($body =~ /^>> *bts:/m) {
+                warn
+"WARN: Mail contans template message '>> bts: ...' please replace it with your message\n";
+                $def = 'e';
+                print "Send despite warning? [yes/no/Edit] ";
+            } else {
+                print "OK to send? [Yes/no/edit] ";
+            }
             $_ = <TTY> // die 'reading from TTY failed';
             if (/^n/i) {
                 $body = undef;
                 last;
-            } elsif (/^(y|$)/i) {
+            } elsif (/^y/i || $def eq 'y') {
                 last;
-            } elsif (/^e/i) {
+            } elsif (/^e/i || $def eq 'e') {
                 # Since the user has chosen to edit the message, we go ahead
                 # and add the $ccpackages Ccs (if they haven't already been
                 # added due to interactive).
