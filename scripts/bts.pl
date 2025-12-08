@@ -3769,22 +3769,37 @@ sub extract_addresses {
     return @addresses;
 }
 
-# Send one full mail message using the smtphost or sendmail.
-sub send_mail {
-    my ($hdrs, $rcpts, $from, $subject, $body) = @_;
+sub pick_sender {
+    my $from = shift;
 
-    my @fromaddresses = extract_addresses($from);
-    unless (@fromaddresses) {
-        die "Something went wrong: no from address" unless $noaction;
-        @fromaddresses = ($from = '<undefined>');
-    }
-    my $fromaddress = $fromaddresses[0];
-    # Message-ID algorithm from git-send-email
+    return 'noaction' if $noaction;
+    return 'mua'      if $use_mutt and $from;    # TODO: really needs From?
+    return 'smtp'     if length $smtphost;
+    return 'sendmail';
+}
+
+# Send one full mail message.
+sub send_mail {
+    my ($hdrs, $rcpts, $subject, $body, $from) = @_;
+
+    @$hdrs  or die "no headers given";
+    @$rcpts or die "no rcpts given";
+
     my $msgid
-      = sprintf("%s-%s", time(), int(rand(4200))) . "-bts-$fromaddress";
+      = sprintf("%s-%s", time(), int(rand(1000000000))) . "-bts";
     my $date = strftime "%a, %d %b %Y %T %z", localtime;
 
-    my $message = fold_from_header("From: $from") . "\n";
+    my $charset = `locale charmap`;
+    chomp $charset;
+    $charset =~ s/^ANSI_X3\.4-19(68|86)$/US-ASCII/;
+    $subject = MIME_encode_mimewords($subject, 'Charset' => $charset);
+
+    $from = $from // get_from_header();
+    $from = MIME_encode_mimewords($from, 'Charset' => $charset) if $from;
+
+    # TODO: s/$message/$headers/
+    my $message = '';
+    $message .= fold_from_header("From: $from") . "\n" if $from;
     $message .= join("\n", @{$hdrs}) . "\n";
     $message .= "X-Debbugs-No-Ack: Yes\n" if not $requestack;
     $message .= "Subject: $subject\n"     if length $subject;
@@ -3801,104 +3816,17 @@ sub send_mail {
 
     $message .= "$body\n";
 
-    if ($noaction) {
+    my $sender = pick_sender($from);
+    if ($sender eq 'noaction') {
         print "$message\n";
-    } elsif ($use_mutt) {
-        my ($fh, $filename) = tempfile(
-            "btsXXXXXX",
-            SUFFIX => ".mail",
-            DIR    => File::Spec->tmpdir,
-            UNLINK => 1
-        );
-        open(MAILOUT, ">&", $fh)
-          or die "$progname: writing to temporary file: $!\n";
-
-        print MAILOUT $message;
-
-        my $mailcmd = $muttcmd;
-        $mailcmd =~ s/\%([%s])/$1 eq '%' ? '%' : $filename/eg;
-
-        system("$mailcmd </dev/tty") == 0 or die
-"$progname: unable to start mailclient: $!";
-    } elsif (length $smtphost) {
-        my $smtp;
-
-        my $smtps = $smtphost =~ m%^(?:(?:ssmtp|smtps)://)(.*)$%;
-        if ($smtps) {
-            my ($host, $port) = split(/:/, $1);
-            $port ||= '465';
-
-            $smtp = Net::SMTP->new(
-                $host,
-                Port  => $port,
-                Hello => $smtphelo,
-                SSL   => 1,
-              )
-              or die
-"$progname: failed to open SMTP connection with TLS to $smtphost\n($@)\n";
-        } else {
-            my ($host, $port) = split(/:/, $smtphost);
-            $port ||= '25';
-
-            $smtp = Net::SMTP->new(
-                $host,
-                Port  => $port,
-                Hello => $smtphelo,
-              )
-              or die
-              "$progname: failed to open SMTP connection to $smtphost\n($@)\n";
-        }
-        if ($smtpuser) {
-            if (have_authen_sasl) {
-                $smtppass = getpass() if not $smtppass;
-                # Enforce STARTTLS, unless we're using SMTPS; Net::SMTP will
-                # otherwise refuse auth() in the next step, and terminate the
-                # connection with FIN.
-                $smtp->starttls()
-                  or die "$progname: Could not upgrade with STARTTLS"
-                  unless $smtps;
-                $smtp->auth($smtpuser, $smtppass)
-                  or die
-                  "$progname: failed to authenticate to $smtphost\n($@)\n";
-            } else {
-                die
-"$progname: failed to authenticate to $smtphost: $authen_sasl_broken\n";
-            }
-        }
-        $smtp->mail($fromaddress)
-          or die
-          "$progname: failed to set SMTP from address $fromaddress\n($@)\n";
-        foreach my $rcpt (map { extract_addresses($_) } @{$rcpts}) {
-            $smtp->recipient($rcpt)
-              or die
-              "$progname: failed to set SMTP recipient $rcpt\n($@)\n";
-        }
-        $smtp->data($message)
-          or die "$progname: failed to send message as SMTP DATA\n($@)\n";
-        $smtp->quit
-          or die "$progname: failed to quit SMTP connection\n($@)\n";
+    } elsif ($sender eq 'mua') {
+        send_using_mua($message);
+    } elsif ($sender eq 'smtp') {
+        send_using_smtp($from, $rcpts, $message);
+    } elsif ($sender eq 'sendmail') {
+        send_using_sendmail($message);
     } else {
-        my $pid = open(MAIL, "|-");
-        if (!defined $pid) {
-            die "$progname: Couldn't fork: $!\n";
-        }
-        $SIG{'PIPE'} = sub { die "$progname: pipe for $sendmailcmd broke\n"; };
-        if ($pid) {
-            # parent
-            print MAIL $message;
-            close MAIL or die "$progname: $sendmailcmd error: $!\n";
-        } else {
-            # child
-            if ($debug) {
-                exec("/bin/cat")
-                  or die "$progname: error running cat: $!\n";
-            } else {
-                my @mailcmd = split ' ', $sendmailcmd;
-                push @mailcmd, "-t" if $sendmailcmd =~ /$sendmail_t/;
-                exec @mailcmd
-                  or die "$progname: error running $sendmailcmd: $!\n";
-            }
-        }
+        die 'unhandled $sender';
     }
 }
 
@@ -3955,61 +3883,117 @@ sub get_mail_cc {
     return %cc;
 }
 
-# Sends mail to the bts.
-sub mailbtsall {
-    my $hdrs    = shift;
-    my $rcpts   = shift;
-    my $subject = shift;
-    my $body    = shift;
+sub send_using_mua {
+    my $message = shift;
 
-    @$hdrs or die "no headers given";
-    @$rcpts or die "no rcpts given";
+    my ($fh, $filename) = tempfile(
+        "btsXXXXXX",
+        SUFFIX => ".eml",
+        DIR    => File::Spec->tmpdir,
+        UNLINK => 1
+    );
+    open(MAILOUT, ">&", $fh)
+      or die "$progname: writing to temporary file failed: $!\n";
 
-    my $charset = `locale charmap`;
-    chomp $charset;
-    $charset =~ s/^ANSI_X3\.4-19(68|86)$/US-ASCII/;
-    $subject = MIME_encode_mimewords($subject, 'Charset' => $charset);
+    print MAILOUT $message;
 
-    if (my $from = get_from_header()) {
-        $from = MIME_encode_mimewords($from, 'Charset' => $charset);
-        send_mail($hdrs, $rcpts, $from, $subject, $body);
-    } else {    # No From header. Need to fake it.
-        my $header = join("\n", @{$hdrs}) . "\n";
-        $header .= "X-Debbugs-No-Ack: Yes\n" if not $requestack;
-        $header .= "Subject: $subject\n"
-          . "User-Agent: devscripts bts/$version$toolname\n" . "\n";
+    my $mailcmd = $muttcmd;
+    $mailcmd =~ s/\%([%s])/$1 eq '%' ? '%' : $filename/eg;
 
-        $body = addfooter($body);
-        ($header, $body) = confirmmail($header, $body);
+    system("$mailcmd </dev/tty") == 0
+      or die "$progname: unable to start MUA '$mailcmd': $!";
+}
 
-        return if not defined $body;
+sub send_using_smtp {
+    my $from = shift
+      or die
+      "$progname: When sending with SMTP \$EMAIL or \$DEBEMAIL MUST be set to
+determine envelope sender (RCPT FROM).\n";
+    my $rcpts;
+    my $message = shift;
 
-        if ($noaction) {
-            print "$header$body\n";
-            return;
-        }
+    my @fromaddresses = extract_addresses($from);
+    @fromaddresses
+      or die "Something went wrong: Couldn't extract From address";
+    my $fromaddress = "$fromaddresses[0]";
 
-        my $pid = open(MAIL, "|-");
-        if (!defined $pid) {
-            die "$progname: Couldn't fork: $!\n";
-        }
-        $SIG{'PIPE'} = sub { die "$progname: pipe for $sendmailcmd broke\n"; };
-        if ($pid) {
-            # parent
-            print MAIL $header;
-            print MAIL $body;
-            close MAIL or die "$progname: $sendmailcmd: $!\n";
+    my $smtp;
+
+    my $smtps = $smtphost =~ m%^(?:(?:ssmtp|smtps)://)(.*)$%;
+    if ($smtps) {
+        my ($host, $port) = split(/:/, $1);
+        $port ||= '465';
+
+        $smtp = Net::SMTP->new(
+            $host,
+            Port  => $port,
+            Hello => $smtphelo,
+            SSL   => 1,
+          )
+          or die
+"$progname: failed to open SMTP connection with TLS to $smtphost\n($@)\n";
+    } else {
+        my ($host, $port) = split(/:/, $smtphost);
+        $port ||= '25';
+
+        $smtp = Net::SMTP->new(
+            $host,
+            Port  => $port,
+            Hello => $smtphelo,
+          )
+          or die
+          "$progname: failed to open SMTP connection to $smtphost\n($@)\n";
+    }
+    if ($smtpuser) {
+        if (have_authen_sasl) {
+            $smtppass = getpass() if not $smtppass;
+            # Enforce STARTTLS, unless we're using SMTPS; Net::SMTP will
+            # otherwise refuse auth() in the next step, and terminate the
+            # connection with FIN.
+            $smtp->starttls()
+              or die "$progname: Could not upgrade with STARTTLS"
+              unless $smtps;
+            $smtp->auth($smtpuser, $smtppass)
+              or die "$progname: failed to authenticate to $smtphost\n($@)\n";
         } else {
-            # child
-            if ($debug) {
-                exec("/bin/cat")
-                  or die "$progname: error running cat: $!\n";
-            } else {
-                my @mailcmd = split ' ', $sendmailcmd;
-                push @mailcmd, "-t" if $sendmailcmd =~ /$sendmail_t/;
-                exec @mailcmd
-                  or die "$progname: error running $sendmailcmd: $!\n";
-            }
+            die
+"$progname: failed to authenticate to $smtphost: $authen_sasl_broken\n";
+        }
+    }
+    $smtp->mail($fromaddress)
+      or die "$progname: failed to set SMTP from address $fromaddress\n($@)\n";
+    foreach my $rcpt (map { extract_addresses($_) } @{$rcpts}) {
+        $smtp->recipient($rcpt)
+          or die "$progname: failed to set SMTP recipient $rcpt\n($@)\n";
+    }
+    $smtp->data($message)
+      or die "$progname: failed to send message as SMTP DATA\n($@)\n";
+    $smtp->quit
+      or die "$progname: failed to quit SMTP connection\n($@)\n";
+}
+
+sub send_using_sendmail {
+    my $message = shift;
+
+    my $pid = open(MAIL, "|-");
+    if (!defined $pid) {
+        die "$progname: Couldn't fork: $!\n";
+    }
+    $SIG{'PIPE'} = sub { die "$progname: pipe for $sendmailcmd broke\n"; };
+    if ($pid) {
+        # parent
+        print MAIL $message;
+        close MAIL or die "$progname: $sendmailcmd error: $!\n";
+    } else {
+        # child
+        if ($debug) {
+            exec("/bin/cat")
+              or die "$progname: error running cat: $!\n";
+        } else {
+            my @mailcmd = split ' ', $sendmailcmd;
+            push @mailcmd, "-t" if $sendmailcmd =~ /$sendmail_t/;
+            exec @mailcmd
+              or die "$progname: error running $sendmailcmd: $!\n";
         }
     }
 }
@@ -4068,7 +4052,7 @@ sub main {
     %to or die "no To addressess!";
     unshift(@hdrs, "Cc: " . join(', ', sort keys %cc)) if %cc;
     unshift(@hdrs, "To: " . join(', ', sort keys %to));
-    mailbtsall(\@hdrs, [ keys %to, keys %cc ], $subject, $body);
+    send_mail(\@hdrs, [ keys %to, keys %cc ], $subject, $body);
 }
 
 sub confirmmail {
@@ -4167,34 +4151,7 @@ sub extractemail() {
 # a specified address using the specified email From: header
 sub mailto {
     my ($subject, $body, $to, $from) = @_;
-
-    if (defined($from) || $noaction) {
-        send_mail([ "To: $to" ], [ $to ], $from, $subject, $body);
-    } else {    # No $from
-        if (!find_command('mailx')) {
-            die
-"$progname: You need to either specify an email address (say using DEBEMAIL)\nor have the bsd-mailx package (or another package providing mailx) installed\nto send mail!\n";
-        }
-        my $pid = open(MAIL, "|-");
-        if (!defined $pid) {
-            die "$progname: Couldn't fork: $!\n";
-        }
-        $SIG{'PIPE'} = sub { die "$progname: pipe for mailx broke\n"; };
-        if ($pid) {
-            # parent
-            print MAIL $body;
-            close MAIL or die "$progname: mailx: $!\n";
-        } else {
-            # child
-            if ($debug) {
-                exec("/bin/cat")
-                  or die "$progname: error running cat: $!\n";
-            } else {
-                exec("mailx", "-s", $subject, $to)
-                  or die "$progname: error running mailx: $!\n";
-            }
-        }
-    }
+    send_mail(["To: $to"], [$to], $subject, $body, $from);
 }
 
 # The following routines are taken from a patched version of MIME::Words
