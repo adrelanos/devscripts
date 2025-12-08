@@ -1986,10 +1986,25 @@ sub fixup_done_bugs {
     # interactive editing.
     $reply{greeting} = 1;
 
+    my %status;
+    if (!$offlinemode) {
+        warn "bts done: Fetching Bug status from BTS ...\n";
+        %status = fetch_bugs_status(keys %donebugs);
+    }
+
     if (not exists $reply{done}) {
         $reply{done}
           .= ">> bts: Explain why you're closing these bugs here:\n";
-        $reply{done} .= ">> Bug #" . join(", #", keys %donebugs) . " <<\n\n";
+        if (%status == 0) {
+            $reply{done}
+              .= ">> Bug #" . join(", #", keys %donebugs) . " <<\n\n";
+        } else {
+            foreach my $bug (sort keys %donebugs) {
+                $reply{done}
+                  .= ">> - Bug #$bug: " . $status{$bug}->{subject} . "\n";
+            }
+            $reply{done} .= "\n\n";
+        }
     }
 
     # One done bug can be reply to -done addess, multiple must go to
