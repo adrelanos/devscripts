@@ -3726,11 +3726,13 @@ sub send_mail {
       . "Message-ID: <$msgid>\n" . "\n";
 
     $body = addfooter($body);
-    ($message, $body) = confirmmail($message, $body);
+
+    ($message, $body) = confirmmail($message, $body) if not $use_mutt;
 
     return if not defined $body;
 
     $message .= "$body\n";
+
     if ($noaction) {
         print "$message\n";
     } elsif ($use_mutt) {
