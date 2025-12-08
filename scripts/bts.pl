@@ -198,6 +198,9 @@ my %ccsubmitters = ();
 # Global for commands generating replies
 my %reply = (to => {}, cc => {});
 
+# Global for commands that want to submit@ new bugs.
+my %submit;
+
 # Globals for btsmail() # TODO: rename btsmail -> ctlmail.
 my @ctlcmds;
 my $ctlsubject = '';
@@ -400,8 +403,8 @@ Squashing Party or more general Debian Event to attend near you:
 =head2 Workflows
 
 B<bts> supports reading bugs in a web- or e-mail-based worflow, but to make
-changes B<bts> will always send e-mail to the BTS control e-mail service
-(I<control@bugs.debian.org>).
+changes B<bts> will always send e-mail to a BTS I<service> e-mail address
+(I<service>B<@bugs.debian.org>).
 
 The web-based workflow supports both graphical and command-line
 browsers. While graphical browsers such as firefox or chromium may be
@@ -1078,6 +1081,7 @@ if ($btsserver =~ /^debbugs\.gnu\.org/) {
 my $btscgipkgurl   = $btscgiurl . 'pkgreport.cgi';
 my $btscgibugurl   = $btscgiurl . 'bugreport.cgi';
 my $btscgispamurl  = $btscgiurl . 'bugspam.cgi';
+my $btssubmitemail = 'submit@' . $btsserver;
 my $btsctlemail    = 'control@' . $btsserver;
 my $packagesserver = '';
 if ($btsserver =~ /^bugs(-[\w-]+)?\.debian\.org/i) {
@@ -3883,19 +3887,36 @@ sub main {
     my $subject;
     my $body;
 
-    # Decide on control@ or reply mail.
-    if ($reply{greeting}) {
+    # Decide on control@, submit@ or reply mail.
+    if ($reply{greeting} || %submit) {
         # Force interactive editing for replies and new reports.
         $interactive = 'force' if not $use_mutt;
 
         %to = %{ $reply{to} };
         %cc = (get_mail_cc(), %{ $reply{cc} });
 
+        if (%submit) {
+            %cc = (%to, %cc);
+            %to = ($btssubmitemail => 1);
+        }
+
         $subject = $reply{subject} // $ctlsubject;
         # ctlsubject fallback for 'done' without 'reply'. See
         # fixup_done_bugs.
 
         my @phdrs = ();
+        if (%submit) {
+            $subject = $submit{subject};
+
+            (my $package = $submit{package}) =~ s/^/Package: /;
+            push(@phdrs, $package);
+
+            push(@hdrs, "X-Debbugs-CC: " . join(', ', sort keys %cc));
+            #^ Note: In hdrs because phdrs don't support continuation lines
+            # and CC lists tend to get rather long. Grep for 'my %pheader'
+            # in Debbugs.
+            %cc = ();
+        }
 
         $body = $reply{greeting} ? "Hi,\n\n" : '';
         $body .= $reply{body} // '';
@@ -3955,7 +3976,8 @@ sub confirmmail {
 sub addfooter() {
     my $body = shift;
 
-    $body .= "thanks\n" unless $reply{greeting};
+    $body .= "thanks\n" unless $reply{greeting} or %submit;
+
     if ($interactive eq 'force') {
         if (-r $ENV{'HOME'} . "/.signature") {
             if (open SIG, "<", $ENV{'HOME'} . "/.signature") {
