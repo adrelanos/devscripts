@@ -737,7 +737,7 @@ Conflicts with B<--mutt> and B<--sendmail>. Overidden by B<--smtp-reportbug>.
 Use the the reportbug.debian.org SMTP server to send bug reports and change
 requests (no account registration or authentication needed).
 
-Equivalent to B<--smtp-host=reportbug.debian.org:587>.
+Equivalent to B<--smtp-host=reportbug.debian.org:587 --interactive>.
 
 Note that reportbug.debian.org is rate limited to a small number of mails
 per hour and only email destined for bugs.debian.org is
@@ -999,21 +999,22 @@ my $ccsecurity     = "";
 
 Getopt::Long::Configure(qw(gnu_compat bundling require_order));
 GetOptions(
-    "help|h"                    => \$opt_help,
-    "version"                   => \$opt_version,
-    "o"                         => \$offlinemode,
-    "offline!"                  => \$offlinemode,
-    "online"                    => sub { $offlinemode = 0; },
-    "cache!"                    => \$caching,
-    "cache-mode|cachemode=s"    => \$opt_cachemode,
-    "cache-delay=i"             => \$opt_cachedelay,
-    "m|mbox|mail"               => \$opt_mail,
-    "w|web"                     => \$opt_web,
-    "mailreader|mail-reader=s"  => \$opt_mailreader,
-    "cc-addr=s"                 => \@opt_ccemails,
-    "sendmail=s"                => \$opt_sendmail,
-    "smtp-host|smtphost=s"      => \$opt_smtphost,
-    "smtp-reportbug"            => sub { $opt_smtphost = $btssmtp; },
+    "help|h"                   => \$opt_help,
+    "version"                  => \$opt_version,
+    "o"                        => \$offlinemode,
+    "offline!"                 => \$offlinemode,
+    "online"                   => sub { $offlinemode = 0; },
+    "cache!"                   => \$caching,
+    "cache-mode|cachemode=s"   => \$opt_cachemode,
+    "cache-delay=i"            => \$opt_cachedelay,
+    "m|mbox|mail"              => \$opt_mail,
+    "w|web"                    => \$opt_web,
+    "mailreader|mail-reader=s" => \$opt_mailreader,
+    "cc-addr=s"                => \@opt_ccemails,
+    "sendmail=s"               => \$opt_sendmail,
+    "smtp-host|smtphost=s"     => \$opt_smtphost,
+    "smtp-reportbug"           =>
+      sub { $opt_smtphost = $btssmtp; $interactive = 'yes'; },
     "smtp-user|smtp-username=s" => \$opt_smtpuser,
     "smtp-pass|smtp-password=s" => \$opt_smtppass,
     "smtp-helo=s"               => \$opt_smtphelo,
@@ -1095,11 +1096,9 @@ if ($inside_mua) {    # use explicit path since we have it handy
     $muttcmd    =~ s/^\S+/$inside_mua/;
 }
 
-if ($opt_mutt || ($mboxmode && $inside_mua)) {
-    $use_mutt = 1;
-    $use_mutt = 0 if $opt_sendmail;
-    $use_mutt = 0 if $opt_smtphost;
-}
+$use_mutt = 1         if $mboxmode && $inside_mua;   # TODO: Remember $sub_mail
+$use_mutt = $opt_mutt if defined $opt_mutt && $opt_mutt;
+$use_mutt = 0         if $opt_sendmail or $opt_smtphost;
 
 if ($opt_soap_timeout) {
     Devscripts::Debbugs::soap_timeout($opt_soap_timeout);
@@ -5557,8 +5556,8 @@ server to send bug reports and change requests. No account registration or
 authentication is needed but submissions are rate-limited to a couple per
 hour.
 
-If B<yes> equivalent to B<BTS_SMTP_HOST>=reportbug.debian.org:587. Debian's
-open submission SMTP server for bug reports.
+If set to B<yes> it is equivalent to setting both
+B<BTS_SMTP_HOST>=reportbug.debian.org:587 and B<BTS_INTERACTIVE>=yes.
 
 =item B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>
 
