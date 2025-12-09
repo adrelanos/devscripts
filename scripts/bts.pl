@@ -3831,13 +3831,17 @@ sub send_mail {
       . "User-Agent: devscripts bts/$version$toolname\n"
       . "Message-ID: <$msgid>\n" . "\n";
 
+    my $sender = pick_sender($from);
+    say
+"bts debug: Sending using '$sender'. (use_mutt=$use_mutt, interactive=$interactive, noaction=$noaction)"
+      if $debug;
+
     ($message, $body) = confirmmail($message, $body);
 
     return if not defined $body;
 
     $message .= "$body\n";
 
-    my $sender = pick_sender($from);
     if ($sender eq 'noaction') {
         print "$message\n";
     } elsif ($sender eq 'mua') {
