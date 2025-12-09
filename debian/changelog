@@ -1,9 +1,20 @@
-devscripts (2.25.30) UNRELEASED; urgency=medium
+devscripts (2.25.30) unstable; urgency=medium
 
-  * Start 2.25.30 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Arnaud Rebillout ]
+  * uscan:
+    - Fix "Dist" for GitHub template.
+    - Document Dist for GitHub.
+    - Add a test for GitHub "Dist" keyword.
 
- -- Holger Levsen <holger@debian.org>  Thu, 04 Dec 2025 11:01:08 +0100
+  [ Yadd ]
+  * Fix metacpan autopkgtest. Closes: #1121972.
+
+  [ Holger Levsen ]
+  * Update Portuguese translation, thanks to Américo Monteiro.
+    Closes: #1122190.
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Tue, 09 Dec 2025 19:02:06 +0100
 
 devscripts (2.25.29) unstable; urgency=medium
 
