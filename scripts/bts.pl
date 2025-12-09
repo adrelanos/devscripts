@@ -3094,14 +3094,17 @@ sub bts_noowner {
 
 =item B<subscribe> [I<bug>] [B<email>] [I<email>]
 
-Subscribe the given I<email> address to the specified I<bug> report.  If no email
-address is specified, the environment variable B<DEBEMAIL> or B<EMAIL> (in that
-order) is used.  If those are not set, or B<!> is given as email address,
-your default address will be used.
+Subscribe the given I<email> address to the specified I<bug> reports.
+
+If no email address is specified, the environment variable B<DEBEMAIL> or
+B<EMAIL> (in that order) is used.  If those are not set, or B<!> is given
+as email address, your mail system will determine the address used.
 
 After executing this command, you will be sent a subscription confirmation to
 which you have to reply.  When subscribed to a bug report, you receive all
-relevant emails and notifications.  Use the unsubscribe command to unsubscribe.
+relevant emails and notifications.
+
+Use the B<unsubscribe> command to undo the subscription.
 
 =cut
 
@@ -3116,13 +3119,20 @@ sub bts_subscribe {
 
 =item B<unsubscribe> [I<bug> ...] [B<email>] [I<email>]
 
-Unsubscribe the given email address from the specified bug report.  As with
-subscribe above, if no email address is specified, the environment variables
-B<DEBEMAIL> or B<EMAIL> (in that order) is used.  If those are not set, or B<!> is
-given as email address, your default address will be used.
+Unsubscribe the given email address from the specified I<bug> reports.
 
-After executing this command, you will be sent an unsubscription confirmation
-to which you have to reply. Use the B<subscribe> command to, well, subscribe.
+As with subscribe above, if no email address is specified, the environment
+variables B<DEBEMAIL> or B<EMAIL> (in that order) is used.  If those are
+not set, or B<!> is given as email address, your mail system will determine
+the address used.
+
+You will receive an unsubscription confirmation to which you need to reply
+for the unsubscription to be effectiv.
+
+Currently there is no self-service mechanism to list all your subscriptions
+or to unsubscribe from all bugs. Contact the Debian Listmaster Team
+<https://wiki.debian.org/Teams/ListMaster> who are responsible for the bug
+subscription infrastructure.
 
 =cut
 
