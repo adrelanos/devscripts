@@ -3539,9 +3539,6 @@ Valid options are:
    -h, --help             Display this message
    -v, --version          Display version and copyright info
 
-Default settings modified by devscripts configuration files:
-$modified_conf_msg
-
 Valid commands are:
 EOF
     seek DATA, 0, 0;
@@ -3562,6 +3559,10 @@ EOF
             $parser->parse_string_document($_);
         }
     }
+    print <<"EOF";
+Settings modified from defaults by devscripts configuration files:g
+$modified_conf_msg
+EOF
 }
 
 # Strips any leading # or Bug# and trailing : from a thing if what's left is
