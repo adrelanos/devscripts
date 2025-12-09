@@ -5460,6 +5460,8 @@ configuration variables.  Command-line options can be used to override
 configuration file settings.  Environment variable settings are
 ignored for this purpose.  The currently recognised variables are:
 
+=for comment TODO: Replace "Same as ..." with more explicit "Overidden by ..."
+
 =over 4
 
 =item B<BTS_OFFLINE>
