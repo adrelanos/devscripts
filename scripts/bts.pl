@@ -3921,7 +3921,7 @@ sub send_using_mua {
     my $mailcmd = $muttcmd;
     $mailcmd =~ s/\%([%s])/$1 eq '%' ? '%' : $filename/eg;
 
-    system("$mailcmd </dev/tty") == 0
+    system("$mailcmd </dev/tty") >> 8 == 0
       or die "$progname: unable to start MUA '$mailcmd': $!";
 }
 
@@ -5407,10 +5407,10 @@ sub edit {
       or die "$progname: writing to temporary file: $!\n";
     print OUT_MAIL $message;
     close OUT_MAIL;
-    my $rc = system("sensible-editor $filename </dev/tty");
+    my $rv = system("sensible-editor $filename </dev/tty") >> 8;
     undef $message;
 
-    if ($rc == 0) {
+    if ($rv == 0) {
         open(OUT_MAIL, "<$filename")
           or die "$progname: reading from temporary file: $!\n";
         while (<OUT_MAIL>) {
