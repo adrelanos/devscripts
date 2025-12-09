@@ -535,7 +535,7 @@ bug-numbers.
  $ bts done 95672 , fixed 0.1-3
 
 Every command allows at least one keyword of
-B<to>/B<by>/B<from>/B<with>/B<since>/B<+>/B<->/B<=> (see B<COMMANDS>) to
+B<to>/B<by>/B<from>/B<with>/B<since>/B<email>/B<+>/B<->/B<=> (see B<COMMANDS>) to
 disambiguate the meaning.
 
 Commands that take multiple bug numbers (B<assign>/B<merge>/B<blocked>)
@@ -3070,7 +3070,7 @@ sub bts_noowner {
     mailbts("bug $bug has no owner", "noowner $bug");
 }
 
-=item B<subscribe> [I<bug>] [I<email>]
+=item B<subscribe> [I<bug>] [B<email>] [I<email>]
 
 Subscribe the given I<email> address to the specified I<bug> report.  If no email
 address is specified, the environment variable B<DEBEMAIL> or B<EMAIL> (in that
@@ -3084,14 +3084,15 @@ relevant emails and notifications.  Use the unsubscribe command to unsubscribe.
 =cut
 
 sub bts_subscribe {
-    my $bug = bugargs(\@_, 1) or die "bts subscribe: subscribe to what bug?\n";
+    my @bugs = bugargs(\@_, 0, '^(email)$', 'otherargs')
+      or die "bts subscribe: subscribe to what bugs?\n";
     my $email = checkemail(shift, 1);
     opts_done(@_);
 
-    $scription{$bug} = [ 'sub', $email ];
+    $scription{$_} = ['sub', $email] foreach @bugs;
 }
 
-=item B<unsubscribe> [I<bug>] [I<email>]
+=item B<unsubscribe> [I<bug> ...] [B<email>] [I<email>]
 
 Unsubscribe the given email address from the specified bug report.  As with
 subscribe above, if no email address is specified, the environment variables
@@ -3104,13 +3105,13 @@ to which you have to reply. Use the B<subscribe> command to, well, subscribe.
 =cut
 
 sub bts_unsubscribe {
-    my $bug = bugargs(\@_, 1)
-      or die "bts unsubscribe: unsubscribe from what bug?\n";
+    my @bugs = bugargs(\@_, 0, '^(email)$', 'otherargs')
+      or die "bts unsubscribe: unsubscribe from what bugs?\n";
     my $email = checkemail(shift, 1);
     $email = lc($email) if defined $email;
     opts_done(@_);
 
-    $scription{$bug} = [ 'unsub', $email ];
+    $scription{$_} = ['unsub', $email] foreach @bugs;
 }
 
 =item B<spamreport> [I<bug>] ...
