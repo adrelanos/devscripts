@@ -437,9 +437,27 @@ troubleshooting purposes (check the B<X-Debian-PR-Message:> header for
 automated filtering) or suppress them using B<--no-ack> or
 B<BTS_SUPPRESS_ACKS>=yes.
 
+=head2 Sending E-Mail
 
 To get started with B<bts> right now use B<--smtp-reportbug> to send emails
-without having to worry about configuring SMTP or your system mailer.
+exclusively to BTS addressess without having to worry about configuration
+until you need more.
+
+Once you want to send mail directly to wider internet destinations outside
+BTS mail addresses (for CC'ing people) B<bts> supports the following:
+
+=over 2
+
+=item * interactive command-line E-Mail clients (MUAs): B<mutt>, B<neomutt> and B<aerc> using B<--mutt>,
+
+=item * connecting directly to an SMTP server using B<--smtp-host>,
+
+=item * system mailer (B<sendmail> compatible) (see B<--sendmail>)
+
+=for comment TIL history: mail is oldest, then came sendmail, then mailx.
+See https://heirloom.sourceforge.net/mailx_history.html
+
+=back
 
 =head2 Control Commands
 
@@ -661,15 +679,17 @@ list.
 
 =item B<--sendmail=>I<SENDMAILCMD>
 
-Specify the B<sendmail> command.
-
-Takes precedence over B<--smtp-host>.
+Specify the system mailer (B<sendmail> compatible) command to use for
+sending email.
 
 The command will be split on white space and will not be passed to a shell.
 Default is F</usr/sbin/sendmail>.  The B<-t> option will be automatically
 added if the command is F</usr/sbin/sendmail> or F</usr/sbin/exim*>.  For
 other mailers, if they require a B<-t> option, this must be included in the
 I<SENDMAILCMD>, for example: B<--sendmail="/usr/sbin/mymailer -t">.
+
+Conflicts with explicit B<--mutt>, B<--smtp-hots> and
+B<--smtp-reportbug>. Overrides implicit B<--mutt> and B<BTS_SMTP_HOST>.
 
 =item B<--mutt>
 
@@ -688,7 +708,8 @@ e-mail workflow is active (B<--mail>, B<BTS_WORKFLOW=mail>).
 
 =item B<--no-mutt>
 
-Revert to sending with SMTP or system mailer instead of B<--mutt> command.
+Cancel implicit or explicit B<--mutt> reverting to sending with SMTP or
+system mailer instead.
 
 =item B<--soap-timeout=>I<SECONDS>
 
@@ -706,8 +727,10 @@ order to use a port other than the default.  It may also begin with
 If SMTPS not specified, B<bts> will still try to use STARTTLS if it's advertised
 by the SMTP host.
 
-Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment in order
-to use direct SMTP connections to send emails.
+Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment
+in order to use direct SMTP connections to send emails.
+
+Conflicts with B<--mutt> and B<--sendmail>. Overidden by B<--smtp-reportbug>.
 
 =item B<--smtp-reportbug>
 
@@ -1109,7 +1132,7 @@ if ($opt_sendmail) {
 
 if ($opt_sendmail) {
     $sendmailcmd = $opt_sendmail;
-    $smtphost    = '';
+    $smtphost    = '';              # overrides BTS_SMTP_HOST
 } else {
     if (length $smtphost and !length $smtphelo) {
         if (-e "/etc/mailname") {
