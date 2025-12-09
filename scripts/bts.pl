@@ -3810,7 +3810,7 @@ sub send_mail {
 
     $body = addfooter($body);
 
-    ($message, $body) = confirmmail($message, $body) if not $use_mutt;
+    ($message, $body) = confirmmail($message, $body);
 
     return if not defined $body;
 
@@ -4009,9 +4009,6 @@ sub main {
 
     # Decide on control@, submit@ or reply mail.
     if ($reply{greeting} || %submit) {
-        # Force interactive editing for replies and new reports.
-        $interactive = 'force' if not $use_mutt;
-
         %to = %{ $reply{to} };
         %cc = (get_mail_cc(), %{ $reply{cc} });
 
@@ -4058,7 +4055,9 @@ sub main {
 sub confirmmail {
     my ($header, $body) = @_;
 
-    return ($header, $body) if $noaction;
+    return ($header, $body) if $noaction or $use_mutt;
+    # $use_mutt bypassess code below because it already has an interactive
+    # confirmation.
 
     $body = edit($body) if $interactive eq 'force';
     my $setHeader = 0;
