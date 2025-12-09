@@ -1198,9 +1198,10 @@ our @comment = ('');
 my $ncommand  = 0;
 my $iscommand = 1;
 
-my $implicit_reply = 0;
+# 'reply' command is implied for --mail workflow when launched from MUA
+my $implicit_reply = $mboxmode && $inside_mua;
+
 if (!isatty(\*STDIN)) {
-    $implicit_reply = 1;    # No tty on stdin implies reply.
     open(TTY, "+</dev/tty") or die "Cannot open /dev/tty: $!";
 } else {
     open(TTY, "<&STDIN") or die "Could not dup STDIN: $!";
