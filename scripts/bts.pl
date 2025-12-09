@@ -3541,6 +3541,7 @@ Valid options are:
 
 Valid commands are:
 EOF
+    my $pod = '';
     seek DATA, 0, 0;
     while (<DATA>) {
         $inlist = 1 if /^=over 4/;
@@ -3551,14 +3552,17 @@ EOF
             if ($1 eq 'help') {
                 last;
             }
-            # Strip POD markup before displaying and ensure we don't wrap
-            # longer lines
-            my $parser = Pod::BTS->new(width => 100);
-            $parser->no_whining(1);
-            $parser->output_fh(\*STDOUT);
-            $parser->parse_string_document($_);
+            $pod .= $_ . "\n";
         }
     }
+
+    # Strip POD markup before displaying and ensure we don't wrap
+    # longer lines
+    my $parser = Pod::BTS->new(width => 100);
+    $parser->no_whining(1);
+    $parser->output_fh(\*STDOUT);
+    $parser->parse_string_document($pod);
+
     print <<"EOF";
 Settings modified from defaults by devscripts configuration files:g
 $modified_conf_msg
