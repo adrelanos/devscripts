@@ -4008,12 +4008,14 @@ sub send_using_sendmail {
     } else {
         # child
         if ($debug) {
-            exec("/bin/cat")
+            say
+"bts debug: Using 'cat' instead of '$sendmailcmd' due to \$DEBUG\n";
+            system("/bin/cat") >> 8 == 0
               or die "$progname: error running cat: $!\n";
         } else {
             my @mailcmd = split ' ', $sendmailcmd;
             push @mailcmd, "-t" if $sendmailcmd =~ /$sendmail_t/;
-            exec @mailcmd
+            system(@mailcmd) >> 8 == 0
               or die "$progname: error running $sendmailcmd: $!\n";
         }
     }
