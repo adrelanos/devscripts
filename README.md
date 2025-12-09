@@ -28,10 +28,13 @@ And now, in alphabetical order, the scripts:
 - archpath: Prints arch (tla/Bazaar 1.x) package names. Also supports
   calculating the package names for other branches. [tla]
 
-- bts: A command-line tool for accessing the Debian Bug Tracking System,
-  both to send mails to control@bts.debian.org and to access the web pages
-  and SOAP interface of the BTS. [www-browser, libauthen-sasl-perl,
-  libsoap-lite-perl, liburi-perl, libwww-perl, bsd-mailx | mailx]
+- bts: Comprehensive CLI for the Debian Bug Tracking System (BTS).
+  Supports 1) reading and finding bugs in CLI email clients (MUAs) or
+  a web-browser, 2) changing bugs non-interactively, 3) submitting and
+  replying to bugs efficiently from your shell or MUA and finally 4) fetching
+  bug information directly from the BTS SOAP interface.
+  [www-browser, libauthen-sasl-perl, libsoap-lite-perl, liburi-perl,
+  libwww-perl, default-mta | mail-transport-agent]
 
 - build-rdeps: Searches for all packages that build-depend on a given
   package. [dctrl-tools, dose-extra, libdpkg-perl]

@@ -123,6 +123,7 @@ Suggests:
  autopkgtest,
  bls-standalone,
  bsd-mailx | mailx,
+ default-mta | mail-transport-agent,
  build-essential,
  check-all-the-things,
  diffoscope,
