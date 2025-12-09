@@ -4131,6 +4131,7 @@ sub confirmmail {
             }
             $_ = <TTY> // die 'reading from TTY failed';
             if (/^n/i) {
+                print "Not sending as requested.\n";
                 $body = undef;
                 last;
             } elsif (/^y/i || $def eq 'y') {
