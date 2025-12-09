@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.18.9\n"
 "Report-Msgid-Bugs-To: devscripts@packages.debian.org\n"
-"POT-Creation-Date: 2025-11-26 07:44+0100\n"
+"POT-Creation-Date: 2025-12-09 18:00+0000\n"
 "PO-Revision-Date: 2025-07-25 15:40+0200\n"
 "Last-Translator: Dorle Osterode <dorle.osterode@mailbox.org>\n"
 "Language-Team: de <debian-l10n-german@lists.debian.org>\n"
@@ -514,14 +514,14 @@ msgstr ""
 "werden."
 
 #. type: SH
-#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4335
+#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4336
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:110
 #: ../scripts/deb2apptainer.1:136 ../scripts/deb2docker.1:106
 #: ../scripts/debc.1:125 ../scripts/debchange.1:486
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
 #: ../scripts/debcommit.pl:976 ../scripts/debdiff.1:269
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
-#: ../scripts/debian-watch.pod:1594 ../scripts/debian-watch-4.pod:1414
+#: ../scripts/debian-watch.pod:1601 ../scripts/debian-watch-4.pod:1414
 #: ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132
 #: ../scripts/deb-reversion.dbk:247 ../scripts/deb-why-removed.pl:247
 #: ../scripts/debrsign.1:66 ../scripts/debsign.1:132 ../scripts/debsnap.1:138
@@ -572,7 +572,7 @@ msgstr ""
 #: ../scripts/debc.1:129 ../scripts/debchange.1:493
 #: ../scripts/debcheckout.pl:236 ../scripts/debclean.1:113
 #: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:277 ../scripts/debi.1:133
-#: ../scripts/debian-watch.pod:1599 ../scripts/debian-watch-4.pod:1418
+#: ../scripts/debian-watch.pod:1606 ../scripts/debian-watch-4.pod:1418
 #: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136
 #: ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70
 #: ../scripts/debsign.1:143 ../scripts/debuild.1:459
@@ -3022,19 +3022,19 @@ msgstr ""
 "dieser Handbuchseite."
 
 #. type: SH
-#: ../scripts/bts.pl:4209 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
+#: ../scripts/bts.pl:4210 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
 #: ../scripts/pts-subscribe.1:34
 #, no-wrap
 msgid "ENVIRONMENT VARIABLES"
 msgstr "UMGEBUNGSVARIABLEN"
 
 #. type: =item
-#: ../scripts/bts.pl:4213
+#: ../scripts/bts.pl:4214
 msgid "B<DEBEMAIL>"
 msgstr "B<DEBEMAIL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4215
+#: ../scripts/bts.pl:4216
 msgid ""
 "If this is set, the From: line in the email will be set to use this email "
 "address instead of your normal email address (as would be determined by "
@@ -3045,12 +3045,12 @@ msgstr ""
 "sie durch B<mail> festgelegt)."
 
 #. type: =item
-#: ../scripts/bts.pl:4219
+#: ../scripts/bts.pl:4220
 msgid "B<DEBFULLNAME>"
 msgstr "B<DEBFULLNAME>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4221
+#: ../scripts/bts.pl:4222
 msgid ""
 "If B<DEBEMAIL> is set, B<DEBFULLNAME> is examined to determine the full name "
 "to use; if this is not set, B<bts> attempts to determine a name from your "
@@ -3062,12 +3062,12 @@ msgstr ""
 "bestimmen."
 
 #. type: =item
-#: ../scripts/bts.pl:4225
+#: ../scripts/bts.pl:4226
 msgid "B<BROWSER>"
 msgstr "B<BROWSER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4227
+#: ../scripts/bts.pl:4228
 msgid ""
 "If set, it specifies the browser to use for the B<show> and B<bugs> "
 "options.  See the description above."
@@ -3076,7 +3076,7 @@ msgstr ""
 "B<bugs> verwendet wird. Lesen Sie die vorhergehende Beschreibung."
 
 #. type: SH
-#: ../scripts/bts.pl:4232 ../scripts/debc.1:102 ../scripts/debchange.1:409
+#: ../scripts/bts.pl:4233 ../scripts/debc.1:102 ../scripts/debchange.1:409
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
 #: ../scripts/debcommit.pl:108 ../scripts/debdiff.1:199 ../scripts/debi.1:108
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
@@ -3091,7 +3091,7 @@ msgid "CONFIGURATION VARIABLES"
 msgstr "KONFIGURATIONSVARIABLEN"
 
 #. type: textblock
-#: ../scripts/bts.pl:4234 ../scripts/debcommit.pl:110
+#: ../scripts/bts.pl:4235 ../scripts/debcommit.pl:110
 #: ../scripts/mass-bug.pl:152
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
@@ -3108,12 +3108,12 @@ msgstr ""
 "derzeit bekannten Variablen sind:"
 
 #. type: =item
-#: ../scripts/bts.pl:4242
+#: ../scripts/bts.pl:4243
 msgid "B<BTS_OFFLINE>"
 msgstr "B<BTS_OFFLINE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4244
+#: ../scripts/bts.pl:4245
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--offline> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bugs> "
@@ -3127,12 +3127,12 @@ msgstr ""
 "B<show>."
 
 #. type: =item
-#: ../scripts/bts.pl:4249
+#: ../scripts/bts.pl:4250
 msgid "B<BTS_CACHE>"
 msgstr "B<BTS_CACHE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4251
+#: ../scripts/bts.pl:4252
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-cache> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bug> "
@@ -3145,12 +3145,12 @@ msgstr ""
 "Informationen finden Sie wieder beim Befehl B<show> weiter oben."
 
 #. type: =item
-#: ../scripts/bts.pl:4256
+#: ../scripts/bts.pl:4257
 msgid "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 msgstr "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 
 #. type: textblock
-#: ../scripts/bts.pl:4258
+#: ../scripts/bts.pl:4259
 msgid ""
 "How much of the BTS should we mirror when we are asked to cache something? "
 "Just the minimum, or also the mbox or the whole thing? The default is "
@@ -3165,12 +3165,12 @@ msgstr ""
 "Zwischenspeicher. Weitere Informationen finden Sie beim Befehl B<cache>."
 
 #. type: =item
-#: ../scripts/bts.pl:4264
+#: ../scripts/bts.pl:4265
 msgid "B<BTS_FORCE_REFRESH>"
 msgstr "B<BTS_FORCE_REFRESH>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4266
+#: ../scripts/bts.pl:4267
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--force-refresh> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3183,12 +3183,12 @@ msgstr ""
 "Informationen finden Sie beim Befehl B<cache>."
 
 #. type: =item
-#: ../scripts/bts.pl:4271
+#: ../scripts/bts.pl:4272
 msgid "B<BTS_MAIL_READER>"
 msgstr "B<BTS_MAIL_READER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4273
+#: ../scripts/bts.pl:4274
 msgid ""
 "If this is set, specifies a mail reader to use instead of B<mutt>.  Same as "
 "the B<--mailreader> command line option."
@@ -3197,13 +3197,13 @@ msgstr ""
 "B<mutt> benutzt wird. Entspricht der Befehlszeilenoption B<--mailreader>."
 
 #. type: TP
-#: ../scripts/bts.pl:4276 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
+#: ../scripts/bts.pl:4277 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4278 ../scripts/mass-bug.pl:162
+#: ../scripts/bts.pl:4279 ../scripts/mass-bug.pl:162
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of F</usr/"
 "sbin/sendmail>.  Same as the B<--sendmail> command line option."
@@ -3213,12 +3213,12 @@ msgstr ""
 "B<--sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4281
+#: ../scripts/bts.pl:4282
 msgid "B<BTS_ONLY_NEW>"
 msgstr "B<BTS_ONLY_NEW>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4283
+#: ../scripts/bts.pl:4284
 msgid ""
 "Download only new bugs when caching. Do not check for updates in bugs we "
 "already have.  The default is B<no>.  Same as the B<--only-new> command line "
@@ -3229,12 +3229,12 @@ msgstr ""
 "Entspricht der Befehlszeilenoption B<--only-new>."
 
 #. type: =item
-#: ../scripts/bts.pl:4287
+#: ../scripts/bts.pl:4288
 msgid "B<BTS_SMTP_HOST>"
 msgstr "B<BTS_SMTP_HOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4289
+#: ../scripts/bts.pl:4290
 msgid ""
 "If this is set, specifies an SMTP host to use for sending mail rather than "
 "using the B<sendmail> command.  Same as the B<--smtp-host> command line "
@@ -3245,7 +3245,7 @@ msgstr ""
 "Befehlszeilenoption B<--smtp-host>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4293
+#: ../scripts/bts.pl:4294
 msgid ""
 "Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both "
 "are set, unless the B<--sendmail> option is used."
@@ -3255,12 +3255,12 @@ msgstr ""
 "sendmail> verwendet wird."
 
 #. type: =item
-#: ../scripts/bts.pl:4296
+#: ../scripts/bts.pl:4297
 msgid "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 msgstr "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4298
+#: ../scripts/bts.pl:4299
 msgid ""
 "If these options are set, then it is the same as the B<--smtp-username> and "
 "B<--smtp-password> options being used."
@@ -3269,22 +3269,22 @@ msgstr ""
 "username> und B<--smtp-password> benutzt würden."
 
 #. type: =item
-#: ../scripts/bts.pl:4301
+#: ../scripts/bts.pl:4302
 msgid "B<BTS_SMTP_HELO>"
 msgstr "B<BTS_SMTP_HELO>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4303
+#: ../scripts/bts.pl:4304
 msgid "Same as the B<--smtp-helo> command line option."
 msgstr "entspricht der Befehlszeilenoption B<--smtp-helo>."
 
 #. type: =item
-#: ../scripts/bts.pl:4305
+#: ../scripts/bts.pl:4306
 msgid "B<BTS_INCLUDE_RESOLVED>"
 msgstr "B<BTS_INCLUDE_RESOLVED>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4307
+#: ../scripts/bts.pl:4308
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-include-resolved> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3297,12 +3297,12 @@ msgstr ""
 "Befehl B<cache>."
 
 #. type: =item
-#: ../scripts/bts.pl:4312
+#: ../scripts/bts.pl:4313
 msgid "B<BTS_SUPPRESS_ACKS>"
 msgstr "B<BTS_SUPPRESS_ACKS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4314
+#: ../scripts/bts.pl:4315
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--no-ack> command "
 "line parameter being used.  The default is B<no>."
@@ -3311,12 +3311,12 @@ msgstr ""
 "Befehlszeilenparameter B<--no-ack> benutzt würde. Vorgabe ist B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4317
+#: ../scripts/bts.pl:4318
 msgid "B<BTS_INTERACTIVE>"
 msgstr "B<BTS_INTERACTIVE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4319
+#: ../scripts/bts.pl:4320
 msgid ""
 "If this is set to B<yes> or B<force>, then it is the same as the B<--"
 "interactive> or B<--force-interactive> command line parameter being used.  "
@@ -3327,12 +3327,12 @@ msgstr ""
 "würden. Vorgabe ist B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4323
+#: ../scripts/bts.pl:4324
 msgid "B<BTS_DEFAULT_CC>"
 msgstr "B<BTS_DEFAULT_CC>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4325
+#: ../scripts/bts.pl:4326
 msgid ""
 "Specify a list of e-mail addresses to which a carbon copy of the generated e-"
 "mail to the control bot should automatically be sent."
@@ -3341,12 +3341,12 @@ msgstr ""
 "Mail an den Steuer-Bot automatisch gesandt werden sollte."
 
 #. type: =item
-#: ../scripts/bts.pl:4328
+#: ../scripts/bts.pl:4329
 msgid "B<BTS_SERVER>"
 msgstr "B<BTS_SERVER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4330
+#: ../scripts/bts.pl:4331
 msgid ""
 "Specify the name of a debbugs server which should be used instead of https://"
 "bugs.debian.org."
@@ -3355,7 +3355,7 @@ msgstr ""
 "bugs.debian.org benutzt werden soll."
 
 #. type: textblock
-#: ../scripts/bts.pl:4337
+#: ../scripts/bts.pl:4338
 msgid ""
 "Please see L<https://www.debian.org/Bugs/server-control> for more details on "
 "how to control the BTS using emails and L<https://www.debian.org/Bugs/> for "
@@ -3368,19 +3368,19 @@ msgstr ""
 
 # FIXME wrong order
 #. type: textblock
-#: ../scripts/bts.pl:4341
+#: ../scripts/bts.pl:4342
 msgid "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 msgstr "pts-subscribe(1), querybts(1), reportbug(1), devscripts.conf(5)"
 
 #. type: =head1
-#: ../scripts/bts.pl:4343 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
+#: ../scripts/bts.pl:4344 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
 #: ../scripts/mass-bug.pl:589 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "COPYRIGHT"
 
 #. type: textblock
-#: ../scripts/bts.pl:4345
+#: ../scripts/bts.pl:4346
 msgid ""
 "This program is Copyright (C) 2001-2003 by Joey Hess <joeyh@debian.org>.  "
 "Many modifications have been made, Copyright (C) 2002-2005 Julian Gilbey "
@@ -3392,7 +3392,7 @@ msgstr ""
 "(C) 2007 von Josh Triplett <josh@freedesktop.org>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4350 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
+#: ../scripts/bts.pl:4351 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -12153,17 +12153,17 @@ msgstr ""
 #: ../scripts/debian-watch.pod:1172 ../scripts/debian-watch.pod:1179
 #: ../scripts/debian-watch.pod:1196 ../scripts/debian-watch.pod:1208
 #: ../scripts/debian-watch.pod:1215 ../scripts/debian-watch.pod:1223
-#: ../scripts/debian-watch.pod:1238 ../scripts/debian-watch.pod:1246
-#: ../scripts/debian-watch.pod:1260 ../scripts/debian-watch.pod:1270
-#: ../scripts/debian-watch.pod:1280 ../scripts/debian-watch.pod:1295
-#: ../scripts/debian-watch.pod:1311 ../scripts/debian-watch.pod:1319
-#: ../scripts/debian-watch.pod:1328 ../scripts/debian-watch.pod:1343
-#: ../scripts/debian-watch.pod:1350 ../scripts/debian-watch.pod:1358
-#: ../scripts/debian-watch.pod:1372 ../scripts/debian-watch.pod:1464
-#: ../scripts/debian-watch.pod:1486 ../scripts/debian-watch.pod:1509
-#: ../scripts/debian-watch.pod:1520 ../scripts/debian-watch.pod:1535
-#: ../scripts/debian-watch.pod:1560 ../scripts/debian-watch.pod:1577
-#: ../scripts/debian-watch.pod:1584
+#: ../scripts/debian-watch.pod:1238 ../scripts/debian-watch.pod:1245
+#: ../scripts/debian-watch.pod:1253 ../scripts/debian-watch.pod:1267
+#: ../scripts/debian-watch.pod:1277 ../scripts/debian-watch.pod:1287
+#: ../scripts/debian-watch.pod:1302 ../scripts/debian-watch.pod:1318
+#: ../scripts/debian-watch.pod:1326 ../scripts/debian-watch.pod:1335
+#: ../scripts/debian-watch.pod:1350 ../scripts/debian-watch.pod:1357
+#: ../scripts/debian-watch.pod:1365 ../scripts/debian-watch.pod:1379
+#: ../scripts/debian-watch.pod:1471 ../scripts/debian-watch.pod:1493
+#: ../scripts/debian-watch.pod:1516 ../scripts/debian-watch.pod:1527
+#: ../scripts/debian-watch.pod:1542 ../scripts/debian-watch.pod:1567
+#: ../scripts/debian-watch.pod:1584 ../scripts/debian-watch.pod:1591
 #, fuzzy, no-wrap
 #| msgid "B<version=4>"
 msgid ""
@@ -14188,7 +14188,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1220 ../scripts/debian-watch.pod:1355
+#: ../scripts/debian-watch.pod:1220 ../scripts/debian-watch.pod:1362
 #: ../scripts/debian-watch-4.pod:1114 ../scripts/debian-watch-4.pod:1229
 msgid ""
 "Please note, you can still use normal functionalities of B<uscan> to set up "
@@ -14232,18 +14232,32 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  Template: GitHub\n"
+"  Dist: <URL-to-the-project> \n"
+"\n"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/debian-watch.pod:1243
+msgid "or:"
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/debian-watch.pod:1247
+#, no-wrap
+msgid ""
+"  Template: GitHub\n"
 "  Owner: <user>\n"
 "  Project: <project>\n"
 "\n"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1244
+#: ../scripts/debian-watch.pod:1251
 msgid "which is equivalent to:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1248
+#: ../scripts/debian-watch.pod:1255
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14267,19 +14281,19 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1255 ../scripts/debian-watch.pod:1377
+#: ../scripts/debian-watch.pod:1262 ../scripts/debian-watch.pod:1384
 msgid "See L<uscan-templates(5)> for more."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1257 ../scripts/debian-watch-4.pod:1140
+#: ../scripts/debian-watch.pod:1264 ../scripts/debian-watch-4.pod:1140
 msgid ""
 "It is also possible to filter tags by prefix. For example to get only tags "
 "starting by C<v1>:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1262
+#: ../scripts/debian-watch.pod:1269
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14302,14 +14316,14 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1268 ../scripts/debian-watch-4.pod:1151
+#: ../scripts/debian-watch.pod:1275 ../scripts/debian-watch-4.pod:1151
 msgid ""
 "Alternatives with releases only (if upstream does not delete tag after "
 "release):"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1272
+#: ../scripts/debian-watch.pod:1279
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14332,12 +14346,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1278 ../scripts/debian-watch-4.pod:1161
+#: ../scripts/debian-watch.pod:1285 ../scripts/debian-watch-4.pod:1161
 msgid "In case of release that does not use tags or deleted tags:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1282
+#: ../scripts/debian-watch.pod:1289
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14359,7 +14373,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1287
+#: ../scripts/debian-watch.pod:1294
 msgid ""
 "If upstream releases alpha/beta tarballs, you will need to make use of the "
 "B<Uversion-Mangle> option: F<Uversion-Mangle: s/(a|alpha|b|beta|c|dev|pre|"
@@ -14367,7 +14381,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1290
+#: ../scripts/debian-watch.pod:1297
 msgid ""
 "If upstream forget to tag a release for instance here the C<1.2.3> version "
 "corresponding to commit C<0123456789abcdf01234567890abcef012345678>, you "
@@ -14376,7 +14390,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1297
+#: ../scripts/debian-watch.pod:1304
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14400,26 +14414,26 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1304 ../scripts/debian-watch-4.pod:1185
+#: ../scripts/debian-watch.pod:1311 ../scripts/debian-watch-4.pod:1185
 msgid ""
 "Remember, in this case, after B<gbp> B<import-orig> B<--uscan> to revert the "
 "F<debian/watch> file."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1307 ../scripts/debian-watch-4.pod:1188
+#: ../scripts/debian-watch.pod:1314 ../scripts/debian-watch-4.pod:1188
 msgid "Forgejo (Codeberg)"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1309 ../scripts/debian-watch-4.pod:1190
+#: ../scripts/debian-watch.pod:1316 ../scripts/debian-watch-4.pod:1190
 msgid ""
 "Releases with manually-attached tarballs "
 "(F<assets[...].browser_download_url>):"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1313
+#: ../scripts/debian-watch.pod:1320
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14440,12 +14454,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1317 ../scripts/debian-watch-4.pod:1197
+#: ../scripts/debian-watch.pod:1324 ../scripts/debian-watch-4.pod:1197
 msgid "Releases with automatically-generated tarballs (F<tarball_url>):"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1321
+#: ../scripts/debian-watch.pod:1328
 #, no-wrap
 msgid ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/releases\n"
@@ -14456,12 +14470,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1326 ../scripts/debian-watch-4.pod:1204
+#: ../scripts/debian-watch.pod:1333 ../scripts/debian-watch-4.pod:1204
 msgid "Tags with automatically-generated tarballs (F<tarball_url>):"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1330
+#: ../scripts/debian-watch.pod:1337
 #, no-wrap
 msgid ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/tags\n"
@@ -14472,17 +14486,17 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1335 ../scripts/debian-watch-4.pod:1211
+#: ../scripts/debian-watch.pod:1342 ../scripts/debian-watch-4.pod:1211
 msgid "Replace I<codeberg.org> with the Forgejo instance in question."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1337 ../scripts/debian-watch-4.pod:1213
+#: ../scripts/debian-watch.pod:1344 ../scripts/debian-watch-4.pod:1213
 msgid "PyPI"
 msgstr "PyPI"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1339 ../scripts/debian-watch-4.pod:1215
+#: ../scripts/debian-watch.pod:1346 ../scripts/debian-watch-4.pod:1215
 msgid ""
 "For PyPI based projects, pypi.debian.net runs a redirector which allows a "
 "simpler form of URL. The format below will automatically be rewritten to use "
@@ -14494,7 +14508,7 @@ msgstr ""
 "Weiterleitungsdienst mit der Watch-Datei zu verwenden:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1345
+#: ../scripts/debian-watch.pod:1352
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14512,12 +14526,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1348 ../scripts/debian-watch-4.pod:1223
+#: ../scripts/debian-watch.pod:1355 ../scripts/debian-watch-4.pod:1223
 msgid "For B<cfn-sphere>, set the watch file as:"
 msgstr "Schreiben Sie die Watch-Datei für B<cfn-sphere> wie folgt:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1352
+#: ../scripts/debian-watch.pod:1359
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14535,7 +14549,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1360
+#: ../scripts/debian-watch.pod:1367
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14557,12 +14571,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1363 ../scripts/debian-watch-4.pod:1238
+#: ../scripts/debian-watch.pod:1370 ../scripts/debian-watch-4.pod:1238
 msgid "code.google.com"
 msgstr "code.google.com"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1365
+#: ../scripts/debian-watch.pod:1372
 #, fuzzy
 #| msgid ""
 #| "Sites which used to be hosted on the Google Code service should have "
@@ -14578,12 +14592,12 @@ msgstr ""
 "nach einer neueren Site der Ursprungsautoren, falls verfügbar."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1368 ../scripts/debian-watch-4.pod:1243
+#: ../scripts/debian-watch.pod:1375 ../scripts/debian-watch-4.pod:1243
 msgid "npmjs.org (node modules)"
 msgstr "npmjs.org (Knotenmodule)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1370 ../scripts/debian-watch-4.pod:1245
+#: ../scripts/debian-watch.pod:1377 ../scripts/debian-watch-4.pod:1245
 msgid ""
 "npmjs.org modules are published in JSON files. Here is a way to read them:"
 msgstr ""
@@ -14591,7 +14605,7 @@ msgstr ""
 "Möglichkeit, sie zu lesen:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1374
+#: ../scripts/debian-watch.pod:1381
 #, no-wrap
 msgid ""
 "  Template: Npmregistry\n"
@@ -14600,14 +14614,14 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1379
+#: ../scripts/debian-watch.pod:1386
 #, fuzzy
 #| msgid "grouped package"
 msgid "Grouped package"
 msgstr "Gruppiertes Paket"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1381 ../scripts/debian-watch-4.pod:1254
+#: ../scripts/debian-watch.pod:1388 ../scripts/debian-watch-4.pod:1254
 msgid ""
 "Some node modules are split into multiple little upstream package. Here is a "
 "way to group them:"
@@ -14616,7 +14630,7 @@ msgstr ""
 "zerteilt. Hier eine Möglichkeit, sie zu gruppieren:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1384
+#: ../scripts/debian-watch.pod:1391
 #, no-wrap
 msgid ""
 "  Version: 5\n"
@@ -14625,7 +14639,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1387 ../scripts/debian-watch.pod:1415
+#: ../scripts/debian-watch.pod:1394 ../scripts/debian-watch.pod:1422
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14646,7 +14660,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1391 ../scripts/debian-watch.pod:1419
+#: ../scripts/debian-watch.pod:1398 ../scripts/debian-watch.pod:1426
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14668,7 +14682,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1396 ../scripts/debian-watch.pod:1424
+#: ../scripts/debian-watch.pod:1403 ../scripts/debian-watch.pod:1431
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14690,7 +14704,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1401 ../scripts/debian-watch.pod:1429
+#: ../scripts/debian-watch.pod:1408 ../scripts/debian-watch.pod:1436
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -14712,7 +14726,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1406 ../scripts/debian-watch-4.pod:1271
+#: ../scripts/debian-watch.pod:1413 ../scripts/debian-watch-4.pod:1271
 msgid ""
 "Package version is then the concatenation of upstream versions separated by "
 "\"+~\"."
@@ -14721,14 +14735,14 @@ msgstr ""
 "Ursprungsautoren, getrennt durch »+~«."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1409
+#: ../scripts/debian-watch.pod:1416
 msgid ""
 "To avoid having a too long version, the \"checksum\" method can be used.  In "
 "this case, the main source is automatically declared as \"group\":"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1412
+#: ../scripts/debian-watch.pod:1419
 #, no-wrap
 msgid ""
 "  Version: 5\n"
@@ -14737,7 +14751,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1434 ../scripts/debian-watch-4.pod:1291
+#: ../scripts/debian-watch.pod:1441 ../scripts/debian-watch-4.pod:1291
 msgid ""
 "The \"checksum\" is made up of the separate sum of each number composing the "
 "component versions and prefixed with ~cs (short for checksum).  Following is "
@@ -14746,7 +14760,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1439 ../scripts/debian-watch-4.pod:1296
+#: ../scripts/debian-watch.pod:1446 ../scripts/debian-watch-4.pod:1296
 #, no-wrap
 msgid ""
 "  Main: 2.0.6\n"
@@ -14762,7 +14776,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1449 ../scripts/debian-watch-4.pod:1306
+#: ../scripts/debian-watch.pod:1456 ../scripts/debian-watch-4.pod:1306
 msgid ""
 "uscan will also display the original version string before being encoded "
 "into the checksum, which can for example be used in a debian/changelog entry "
@@ -14770,7 +14784,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1453 ../scripts/debian-watch-4.pod:1310
+#: ../scripts/debian-watch.pod:1460 ../scripts/debian-watch-4.pod:1310
 #, no-wrap
 msgid ""
 "  2.0.6+~1.2.4+~2.0.1+~10.0\n"
@@ -14778,19 +14792,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1455 ../scripts/debian-watch-4.pod:1312
+#: ../scripts/debian-watch.pod:1462 ../scripts/debian-watch-4.pod:1312
 msgid ""
 "B<Note>: This feature currently accepts only versions composed of digits and "
 "full stops (`.`)."
 msgstr ""
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1458 ../scripts/debian-watch-4.pod:1315
+#: ../scripts/debian-watch.pod:1465 ../scripts/debian-watch-4.pod:1315
 msgid "direct access to the git repository (tags)"
 msgstr "direkter Zugriff auf ein Git-Depot (Markierungen)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1460 ../scripts/debian-watch-4.pod:1317
+#: ../scripts/debian-watch.pod:1467 ../scripts/debian-watch-4.pod:1317
 msgid ""
 "If the upstream only publishes its code via the git repository and its code "
 "has no web interface to obtain the release tarball, you can use B<uscan> "
@@ -14804,7 +14818,7 @@ msgstr ""
 "und zu paketieren."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1466
+#: ../scripts/debian-watch.pod:1473
 #, no-wrap
 msgid ""
 "  Source: http://git.ao2.it/tweeper.git\n"
@@ -14815,14 +14829,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1471 ../scripts/debian-watch-4.pod:1326
+#: ../scripts/debian-watch.pod:1478 ../scripts/debian-watch-4.pod:1326
 msgid "Please note \"B<git ls-remote>\" is used to obtain references for tags."
 msgstr ""
 "Bitte beachten Sie, dass »B<git ls-remote>« benutzt wird, um Bezüge zu "
 "Markierungen zu bekommen."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1473 ../scripts/debian-watch-4.pod:1328
+#: ../scripts/debian-watch.pod:1480 ../scripts/debian-watch-4.pod:1328
 msgid ""
 "If a tag B<v20.5> is the newest tag, the above example downloads "
 "I<spkg>B<-20.5.tar.xz> after making a full clone of the git repository which "
@@ -14833,7 +14847,7 @@ msgstr ""
 "wurde, was für dumme Git-Server notwendig ist."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1477
+#: ../scripts/debian-watch.pod:1484
 #, fuzzy
 #| msgid "If tags are signed, set B<pgpmode=gittag> to verify them."
 msgid "If tags are signed, set B<Pgp-Mode: gittag> to verify them."
@@ -14842,12 +14856,12 @@ msgstr ""
 "prüfen."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1479 ../scripts/debian-watch-4.pod:1334
+#: ../scripts/debian-watch.pod:1486 ../scripts/debian-watch-4.pod:1334
 msgid "direct access to the git repository (HEAD)"
 msgstr "direkter Zugriff auf das Git-Depot (HEAD)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1481 ../scripts/debian-watch-4.pod:1336
+#: ../scripts/debian-watch.pod:1488 ../scripts/debian-watch-4.pod:1336
 msgid ""
 "If the upstream only publishes its code via the git repository and its code "
 "has no web interface nor the tags to obtain the released tarball, you can "
@@ -14862,7 +14876,7 @@ msgstr ""
 "paketieren."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1488
+#: ../scripts/debian-watch.pod:1495
 #, no-wrap
 msgid ""
 "  Source: https://github.com/Debian/dh-make-golang\n"
@@ -14872,7 +14886,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1492 ../scripts/debian-watch-4.pod:1346
+#: ../scripts/debian-watch.pod:1499 ../scripts/debian-watch-4.pod:1346
 msgid ""
 "Please note that a local shallow copy of the git repository is made with "
 "\"B<git clone --bare --depth=1> ...\" normally in the target directory.  "
@@ -14887,7 +14901,7 @@ msgstr ""
 "%h>« auf dieser lokalen Kopie des Depots."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1498
+#: ../scripts/debian-watch.pod:1505
 #, fuzzy
 #| msgid ""
 #| "The generation of the upstream version string may the adjusted to your "
@@ -14901,14 +14915,14 @@ msgstr ""
 "Optionen B<pretty> und B<date> hinzufügen."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1501 ../scripts/debian-watch-4.pod:1355
+#: ../scripts/debian-watch.pod:1508 ../scripts/debian-watch-4.pod:1355
 #, fuzzy
 #| msgid "direct access to the git repository (tags)"
 msgid "direct access to the git repository (with submodules)"
 msgstr "direkter Zugriff auf ein Git-Depot (Markierungen)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1503 ../scripts/debian-watch-4.pod:1357
+#: ../scripts/debian-watch.pod:1510 ../scripts/debian-watch-4.pod:1357
 #, fuzzy
 #| msgid ""
 #| "If the upstream only publishes its code via the git repository and its "
@@ -14927,12 +14941,12 @@ msgstr ""
 "und zu paketieren."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1507
+#: ../scripts/debian-watch.pod:1514
 msgid "Use B<Git-Modules> to clone all submodules:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1511
+#: ../scripts/debian-watch.pod:1518
 #, no-wrap
 msgid ""
 "  Source: https://github.com/namespace/project\n"
@@ -14944,14 +14958,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1517
+#: ../scripts/debian-watch.pod:1524
 msgid ""
 "To clone selected submodules (and exclude others), use B<Git-Modules> with a "
 "semicolon-separated list:"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1522
+#: ../scripts/debian-watch.pod:1529
 #, no-wrap
 msgid ""
 "  Source: https://github.com/namespace/project\n"
@@ -14963,14 +14977,14 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1528 ../scripts/debian-watch-4.pod:1374
+#: ../scripts/debian-watch.pod:1535 ../scripts/debian-watch-4.pod:1374
 #, fuzzy
 #| msgid "direct access to the git repository (tags)"
 msgid "direct access to the Subversion repository (tags)"
 msgstr "direkter Zugriff auf ein Git-Depot (Markierungen)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1530 ../scripts/debian-watch-4.pod:1376
+#: ../scripts/debian-watch.pod:1537 ../scripts/debian-watch-4.pod:1376
 #, fuzzy
 #| msgid ""
 #| "If the upstream only publishes its code via the git repository and its "
@@ -14990,7 +15004,7 @@ msgstr ""
 "und zu paketieren."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1537
+#: ../scripts/debian-watch.pod:1544
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -15011,14 +15025,14 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1541 ../scripts/debian-watch-4.pod:1386
+#: ../scripts/debian-watch.pod:1548 ../scripts/debian-watch-4.pod:1386
 #, fuzzy
 #| msgid "direct access to the git repository (HEAD)"
 msgid "direct access to the Subversion repository (HEAD)"
 msgstr "direkter Zugriff auf das Git-Depot (HEAD)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1543 ../scripts/debian-watch-4.pod:1388
+#: ../scripts/debian-watch.pod:1550 ../scripts/debian-watch-4.pod:1388
 #, fuzzy
 #| msgid ""
 #| "If the upstream only publishes its code via the git repository and its "
@@ -15040,7 +15054,7 @@ msgstr ""
 "paketieren."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1548
+#: ../scripts/debian-watch.pod:1555
 #, no-wrap
 msgid ""
 "  Source: svn://svn.code.sf.net/p/jmol/code/trunk/\n"
@@ -15050,7 +15064,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1552
+#: ../scripts/debian-watch.pod:1559
 msgid ""
 "By default, B<uscan> generates the new upstream version by appending the "
 "revision number to \"0.0~svn\". This can later be changed using B<Filename-"
@@ -15058,19 +15072,19 @@ msgid ""
 msgstr ""
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1556 ../scripts/debian-watch-4.pod:1402
+#: ../scripts/debian-watch.pod:1563 ../scripts/debian-watch-4.pod:1402
 msgid "Fossil"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1558 ../scripts/debian-watch-4.pod:1404
+#: ../scripts/debian-watch.pod:1565 ../scripts/debian-watch-4.pod:1404
 msgid ""
 "For Fossil based projects, the tarball URL can be deduced from the taglist "
 "page."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1562
+#: ../scripts/debian-watch.pod:1569
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  version=4\n"
@@ -15093,26 +15107,26 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1568
+#: ../scripts/debian-watch.pod:1575
 msgid "GitLab"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1570
+#: ../scripts/debian-watch.pod:1577
 msgid ""
 "GitLab uses a specific way to expose archive corresponding to tags. Uscan "
 "embeds a B<Mode: gitlab> to be able to download such archives. Examples:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/debian-watch.pod:1575
+#: ../scripts/debian-watch.pod:1582
 #, fuzzy
 #| msgid "B<date>"
 msgid "* Using templates"
 msgstr "B<date>"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1579
+#: ../scripts/debian-watch.pod:1586
 #, fuzzy, no-wrap
 #| msgid "GitLab API. Default: L<https://salsa.debian.org/api/v4>."
 msgid ""
@@ -15122,12 +15136,12 @@ msgid ""
 msgstr "GitLab-API. Standardwert: L<https://salsa.debian.org/api/v4>."
 
 #. type: =item
-#: ../scripts/debian-watch.pod:1582
+#: ../scripts/debian-watch.pod:1589
 msgid "* Using B<Mode: gitlab>"
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1586
+#: ../scripts/debian-watch.pod:1593
 #, no-wrap
 msgid ""
 "  Source: https://salsa.debian.org/debian/devscripts\n"
@@ -15139,7 +15153,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1596
+#: ../scripts/debian-watch.pod:1603
 #, fuzzy
 #| msgid "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
 msgid ""
@@ -15148,7 +15162,7 @@ msgid ""
 msgstr "dpkg(1), mk-origtargz(1), perlre(1), uupdate(1), devscripts.conf(5)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1601 ../scripts/debian-watch-4.pod:1420
+#: ../scripts/debian-watch.pod:1608 ../scripts/debian-watch-4.pod:1420
 #: ../scripts/uscan.pl:836
 msgid ""
 "The original version of uscan was written by Christoph Lameter "

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.25.29\n"
-"POT-Creation-Date: 2025-11-26 07:44+0100\n"
+"POT-Creation-Date: 2025-12-09 18:00+0000\n"
 "PO-Revision-Date: 2025-12-08 14:42+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -509,14 +509,14 @@ msgstr ""
 "o I<program>."
 
 #. type: SH
-#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4335
+#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:4336
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:110
 #: ../scripts/deb2apptainer.1:136 ../scripts/deb2docker.1:106
 #: ../scripts/debc.1:125 ../scripts/debchange.1:486
 #: ../scripts/debcheckout.pl:231 ../scripts/debclean.1:110
 #: ../scripts/debcommit.pl:976 ../scripts/debdiff.1:269
 #: ../scripts/debdiff-apply.1:111 ../scripts/debi.1:131
-#: ../scripts/debian-watch.pod:1594 ../scripts/debian-watch-4.pod:1414
+#: ../scripts/debian-watch.pod:1601 ../scripts/debian-watch-4.pod:1414
 #: ../scripts/debrepro.pod:171 ../scripts/debrelease.1:132
 #: ../scripts/deb-reversion.dbk:247 ../scripts/deb-why-removed.pl:247
 #: ../scripts/debrsign.1:66 ../scripts/debsign.1:132 ../scripts/debsnap.1:138
@@ -567,7 +567,7 @@ msgstr ""
 #: ../scripts/debc.1:129 ../scripts/debchange.1:493
 #: ../scripts/debcheckout.pl:236 ../scripts/debclean.1:113
 #: ../scripts/debcommit.pl:972 ../scripts/debdiff.1:277 ../scripts/debi.1:133
-#: ../scripts/debian-watch.pod:1599 ../scripts/debian-watch-4.pod:1418
+#: ../scripts/debian-watch.pod:1606 ../scripts/debian-watch-4.pod:1418
 #: ../scripts/debrepro.pod:175 ../scripts/debrelease.1:136
 #: ../scripts/deb-reversion.dbk:292 ../scripts/debrsign.1:70
 #: ../scripts/debsign.1:143 ../scripts/debuild.1:459
@@ -870,12 +870,10 @@ msgstr ""
 #: ../scripts/bts.pl:243
 #, no-wrap
 msgid ""
-" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\""
-"\n"
+" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\"\n"
 "\n"
 msgstr ""
-" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\""
-"\n"
+" % bts severity 95672 wishlist , retitle it \"bts: please add a --foo option\"\n"
 "\n"
 
 #. type: textblock
@@ -2967,19 +2965,19 @@ msgstr ""
 "manual."
 
 #. type: SH
-#: ../scripts/bts.pl:4209 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
+#: ../scripts/bts.pl:4210 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
 #: ../scripts/pts-subscribe.1:34
 #, no-wrap
 msgid "ENVIRONMENT VARIABLES"
 msgstr "VARIÁVEIS DE AMBIENTE"
 
 #. type: =item
-#: ../scripts/bts.pl:4213
+#: ../scripts/bts.pl:4214
 msgid "B<DEBEMAIL>"
 msgstr "B<DEBEMAIL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4215
+#: ../scripts/bts.pl:4216
 msgid ""
 "If this is set, the From: line in the email will be set to use this email "
 "address instead of your normal email address (as would be determined by "
@@ -2990,12 +2988,12 @@ msgstr ""
 "determinado por B<mail>)."
 
 #. type: =item
-#: ../scripts/bts.pl:4219
+#: ../scripts/bts.pl:4220
 msgid "B<DEBFULLNAME>"
 msgstr "B<DEBFULLNAME>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4221
+#: ../scripts/bts.pl:4222
 msgid ""
 "If B<DEBEMAIL> is set, B<DEBFULLNAME> is examined to determine the full name "
 "to use; if this is not set, B<bts> attempts to determine a name from your "
@@ -3006,12 +3004,12 @@ msgstr ""
 "determinar um nome a partir da sua entrada F<passwd>."
 
 #. type: =item
-#: ../scripts/bts.pl:4225
+#: ../scripts/bts.pl:4226
 msgid "B<BROWSER>"
 msgstr "B<BROWSER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4227
+#: ../scripts/bts.pl:4228
 msgid ""
 "If set, it specifies the browser to use for the B<show> and B<bugs> "
 "options.  See the description above."
@@ -3020,7 +3018,7 @@ msgstr ""
 "Veja a descrição em cima."
 
 #. type: SH
-#: ../scripts/bts.pl:4232 ../scripts/debc.1:102 ../scripts/debchange.1:409
+#: ../scripts/bts.pl:4233 ../scripts/debc.1:102 ../scripts/debchange.1:409
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
 #: ../scripts/debcommit.pl:108 ../scripts/debdiff.1:199 ../scripts/debi.1:108
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
@@ -3035,7 +3033,7 @@ msgid "CONFIGURATION VARIABLES"
 msgstr "VARIÁVEIS DE CONFIGURAÇÃO"
 
 #. type: textblock
-#: ../scripts/bts.pl:4234 ../scripts/debcommit.pl:110
+#: ../scripts/bts.pl:4235 ../scripts/debcommit.pl:110
 #: ../scripts/mass-bug.pl:152
 msgid ""
 "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> are "
@@ -3052,12 +3050,12 @@ msgstr ""
 "reconhecidas são:"
 
 #. type: =item
-#: ../scripts/bts.pl:4242
+#: ../scripts/bts.pl:4243
 msgid "B<BTS_OFFLINE>"
 msgstr "B<BTS_OFFLINE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4244
+#: ../scripts/bts.pl:4245
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--offline> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bugs> "
@@ -3070,12 +3068,12 @@ msgstr ""
 "cima para mais informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4249
+#: ../scripts/bts.pl:4250
 msgid "B<BTS_CACHE>"
 msgstr "B<BTS_CACHE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4251
+#: ../scripts/bts.pl:4252
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-cache> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bug> "
@@ -3088,12 +3086,12 @@ msgstr ""
 "B<show> em cima para mais informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4256
+#: ../scripts/bts.pl:4257
 msgid "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 msgstr "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 
 #. type: textblock
-#: ../scripts/bts.pl:4258
+#: ../scripts/bts.pl:4259
 msgid ""
 "How much of the BTS should we mirror when we are asked to cache something? "
 "Just the minimum, or also the mbox or the whole thing? The default is "
@@ -3107,12 +3105,12 @@ msgstr ""
 "Apenas tem efeito na cache. Veja o comando B<cache> para mais informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4264
+#: ../scripts/bts.pl:4265
 msgid "B<BTS_FORCE_REFRESH>"
 msgstr "B<BTS_FORCE_REFRESH>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4266
+#: ../scripts/bts.pl:4267
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--force-refresh> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3125,12 +3123,12 @@ msgstr ""
 "informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4271
+#: ../scripts/bts.pl:4272
 msgid "B<BTS_MAIL_READER>"
 msgstr "B<BTS_MAIL_READER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4273
+#: ../scripts/bts.pl:4274
 msgid ""
 "If this is set, specifies a mail reader to use instead of B<mutt>.  Same as "
 "the B<--mailreader> command line option."
@@ -3139,13 +3137,13 @@ msgstr ""
 "B<mutt>. O mesmo que a opção de linha de comandos B<--mailreader>."
 
 #. type: TP
-#: ../scripts/bts.pl:4276 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
+#: ../scripts/bts.pl:4277 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4278 ../scripts/mass-bug.pl:162
+#: ../scripts/bts.pl:4279 ../scripts/mass-bug.pl:162
 msgid ""
 "If this is set, specifies a B<sendmail> command to use instead of F</usr/"
 "sbin/sendmail>.  Same as the B<--sendmail> command line option."
@@ -3155,12 +3153,12 @@ msgstr ""
 "sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4281
+#: ../scripts/bts.pl:4282
 msgid "B<BTS_ONLY_NEW>"
 msgstr "B<BTS_ONLY_NEW>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4283
+#: ../scripts/bts.pl:4284
 msgid ""
 "Download only new bugs when caching. Do not check for updates in bugs we "
 "already have.  The default is B<no>.  Same as the B<--only-new> command line "
@@ -3171,12 +3169,12 @@ msgstr ""
 "de linha de comandos B<--only-new>."
 
 #. type: =item
-#: ../scripts/bts.pl:4287
+#: ../scripts/bts.pl:4288
 msgid "B<BTS_SMTP_HOST>"
 msgstr "B<BTS_SMTP_HOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4289
+#: ../scripts/bts.pl:4290
 msgid ""
 "If this is set, specifies an SMTP host to use for sending mail rather than "
 "using the B<sendmail> command.  Same as the B<--smtp-host> command line "
@@ -3187,7 +3185,7 @@ msgstr ""
 "comandos B<--smtp-host>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4293
+#: ../scripts/bts.pl:4294
 msgid ""
 "Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both "
 "are set, unless the B<--sendmail> option is used."
@@ -3196,12 +3194,12 @@ msgstr ""
 "estiverem definidas, a menos que seja usada a opção B<--sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:4296
+#: ../scripts/bts.pl:4297
 msgid "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 msgstr "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4298
+#: ../scripts/bts.pl:4299
 msgid ""
 "If these options are set, then it is the same as the B<--smtp-username> and "
 "B<--smtp-password> options being used."
@@ -3210,22 +3208,22 @@ msgstr ""
 "smtp-username> e B<--smtp-password>."
 
 #. type: =item
-#: ../scripts/bts.pl:4301
+#: ../scripts/bts.pl:4302
 msgid "B<BTS_SMTP_HELO>"
 msgstr "B<BTS_SMTP_HELO>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4303
+#: ../scripts/bts.pl:4304
 msgid "Same as the B<--smtp-helo> command line option."
 msgstr "O mesmo que a opção de linha de comandos B<--smtp-helo>."
 
 #. type: =item
-#: ../scripts/bts.pl:4305
+#: ../scripts/bts.pl:4306
 msgid "B<BTS_INCLUDE_RESOLVED>"
 msgstr "B<BTS_INCLUDE_RESOLVED>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4307
+#: ../scripts/bts.pl:4308
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-include-resolved> "
 "command line parameter being used.  Only has an effect on the B<cache> "
@@ -3238,12 +3236,12 @@ msgstr ""
 "informação."
 
 #. type: =item
-#: ../scripts/bts.pl:4312
+#: ../scripts/bts.pl:4313
 msgid "B<BTS_SUPPRESS_ACKS>"
 msgstr "B<BTS_SUPPRESS_ACKS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4314
+#: ../scripts/bts.pl:4315
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--no-ack> command "
 "line parameter being used.  The default is B<no>."
@@ -3252,12 +3250,12 @@ msgstr ""
 "de linha de comandos B<--no-ack>. A predefinição é B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4317
+#: ../scripts/bts.pl:4318
 msgid "B<BTS_INTERACTIVE>"
 msgstr "B<BTS_INTERACTIVE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4319
+#: ../scripts/bts.pl:4320
 msgid ""
 "If this is set to B<yes> or B<force>, then it is the same as the B<--"
 "interactive> or B<--force-interactive> command line parameter being used.  "
@@ -3268,12 +3266,12 @@ msgstr ""
 "interactive>. A predefinição é B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:4323
+#: ../scripts/bts.pl:4324
 msgid "B<BTS_DEFAULT_CC>"
 msgstr "B<BTS_DEFAULT_CC>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4325
+#: ../scripts/bts.pl:4326
 msgid ""
 "Specify a list of e-mail addresses to which a carbon copy of the generated e-"
 "mail to the control bot should automatically be sent."
@@ -3283,12 +3281,12 @@ msgstr ""
 "controle."
 
 #. type: =item
-#: ../scripts/bts.pl:4328
+#: ../scripts/bts.pl:4329
 msgid "B<BTS_SERVER>"
 msgstr "B<BTS_SERVER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:4330
+#: ../scripts/bts.pl:4331
 msgid ""
 "Specify the name of a debbugs server which should be used instead of https://"
 "bugs.debian.org."
@@ -3297,7 +3295,7 @@ msgstr ""
 "https://bugs.debian.org."
 
 #. type: textblock
-#: ../scripts/bts.pl:4337
+#: ../scripts/bts.pl:4338
 msgid ""
 "Please see L<https://www.debian.org/Bugs/server-control> for more details on "
 "how to control the BTS using emails and L<https://www.debian.org/Bugs/> for "
@@ -3308,19 +3306,19 @@ msgstr ""
 "Bugs/> para mais informação sobre o BTS."
 
 #. type: textblock
-#: ../scripts/bts.pl:4341
+#: ../scripts/bts.pl:4342
 msgid "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 msgstr "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 
 #. type: =head1
-#: ../scripts/bts.pl:4343 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
+#: ../scripts/bts.pl:4344 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
 #: ../scripts/mass-bug.pl:589 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "COPYRIGHT"
 
 #. type: textblock
-#: ../scripts/bts.pl:4345
+#: ../scripts/bts.pl:4346
 msgid ""
 "This program is Copyright (C) 2001-2003 by Joey Hess <joeyh@debian.org>.  "
 "Many modifications have been made, Copyright (C) 2002-2005 Julian Gilbey "
@@ -3331,7 +3329,7 @@ msgstr ""
 "<jdg@debian.org> e Copyright (C) 2007 Josh Triplett <josh@freedesktop.org>."
 
 #. type: textblock
-#: ../scripts/bts.pl:4350 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
+#: ../scripts/bts.pl:4351 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -4975,12 +4973,8 @@ msgstr "Matrizes bash são inicializadas usando o seguinte formato:"
 #. type: Plain text
 #: ../scripts/cowpoke.1:292
 #, no-wrap
-msgid ""
-"    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc."
-"\" )\n"
-msgstr ""
-"    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc."
-"\" )\n"
+msgid "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
+msgstr "    OPTS=( \"arg1\" \"arg 2\" \"--option\" \"value\" \"--opt=val\" \"etc. etc.\" )\n"
 
 #. type: TP
 #: ../scripts/cowpoke.1:293
@@ -6209,12 +6203,8 @@ msgstr "apptainer sif list image.sif"
 #. type: TP
 #: ../scripts/deb2apptainer.1:100
 #, no-wrap
-msgid ""
-"Create a Singularity/Apptainer container with package \\f[I]x11-apps\\f[R] in "
-"directory \\f[I]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
-msgstr ""
-"Cria um contentor Singularity/Apptainer com o pacote \\f[I]x11-apps\\f[R] no d"
-"irectório \\f[I]/tmp/xeyes\\f[R], e lança \\f[I]xeyes\\f[R]:\\fR"
+msgid "Create a Singularity/Apptainer container with package \\f[I]x11-apps\\f[R] in directory \\f[I]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
+msgstr "Cria um contentor Singularity/Apptainer com o pacote \\f[I]x11-apps\\f[R] no directório \\f[I]/tmp/xeyes\\f[R], e lança \\f[I]xeyes\\f[R]:\\fR"
 
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:104
@@ -6238,12 +6228,8 @@ msgstr ""
 #. type: TP
 #: ../scripts/deb2apptainer.1:111
 #, no-wrap
-msgid ""
-"Create a Singularity/Apptainer container with \\f[I]x11-apps\\f[R] and \\f[I]m"
-"eshlab\\fR"
-msgstr ""
-"Cria um contentor Singularity/Apptainer com \\f[I]x11-apps\\f[R] e \\f[I]meshl"
-"ab\\fR"
+msgid "Create a Singularity/Apptainer container with \\f[I]x11-apps\\f[R] and \\f[I]meshlab\\fR"
+msgstr "Cria um contentor Singularity/Apptainer com \\f[I]x11-apps\\f[R] e \\f[I]meshlab\\fR"
 
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:114
@@ -6253,12 +6239,8 @@ msgstr "deb2apptainer x11-apps meshlab"
 #. type: TP
 #: ../scripts/deb2apptainer.1:114
 #, no-wrap
-msgid ""
-"Create a Singularity/Apptainer container making sure software channels are act"
-"ive:"
-msgstr ""
-"Cria um contentor Singularity/Apptainer certificando que os canais de software"
-" estão ativos:"
+msgid "Create a Singularity/Apptainer container making sure software channels are active:"
+msgstr "Cria um contentor Singularity/Apptainer certificando que os canais de software estão ativos:"
 
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:119 ../scripts/deb2docker.1:101
@@ -6277,12 +6259,8 @@ msgstr "deb2apptainer -p pre.sh x11-apps"
 #. type: TP
 #: ../scripts/deb2apptainer.1:121
 #, no-wrap
-msgid ""
-"Create a Singularity/Apptainer container based on specific Debian version, and"
-" make use of the GPU:"
-msgstr ""
-"Cria um contentor Singularity/Apptainer baseado em versão Debian específica, e"
-" faz uso da GPU:"
+msgid "Create a Singularity/Apptainer container based on specific Debian version, and make use of the GPU:"
+msgstr "Cria um contentor Singularity/Apptainer baseado em versão Debian específica, e faz uso da GPU:"
 
 #. type: Plain text
 #: ../scripts/deb2apptainer.1:126
@@ -6388,12 +6366,8 @@ msgstr "DIR/Dockerfile"
 #. type: TP
 #: ../scripts/deb2docker.1:65
 #, no-wrap
-msgid ""
-"You need of course to have Docker installed and be part of the \\f[I]docker\\f"
-"[R] group:\\fR"
-msgstr ""
-"Claro que você precisa ter o Docker instalado e fazer parte do grupo \\f[I]doc"
-"ker\\f[R] :\\fR"
+msgid "You need of course to have Docker installed and be part of the \\f[I]docker\\f[R] group:\\fR"
+msgstr "Claro que você precisa ter o Docker instalado e fazer parte do grupo \\f[I]docker\\f[R] :\\fR"
 
 #. type: Plain text
 #: ../scripts/deb2docker.1:69
@@ -6433,12 +6407,8 @@ msgstr ""
 #. type: TP
 #: ../scripts/deb2docker.1:82
 #, no-wrap
-msgid ""
-"Create a Docker container with package \\f[I]x11-apps\\f[R] in directory \\f[I"
-"]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
-msgstr ""
-"Cria um contentor Docker com o pacote \\f[I]x11-apps\\f[R] no directório \\f[I"
-"]/tmp/xeyes\\f[R], e lança \\f[I]xeyes\\f[R]:\\fR"
+msgid "Create a Docker container with package \\f[I]x11-apps\\f[R] in directory \\f[I]/tmp/xeyes\\f[R], and launch \\f[I]xeyes\\f[R]:\\fR"
+msgstr "Cria um contentor Docker com o pacote \\f[I]x11-apps\\f[R] no directório \\f[I]/tmp/xeyes\\f[R], e lança \\f[I]xeyes\\f[R]:\\fR"
 
 #. type: Plain text
 #: ../scripts/deb2docker.1:86
@@ -6448,8 +6418,7 @@ msgstr "deb2docker -o /tmp/xeyes x11-apps"
 #. type: TP
 #: ../scripts/deb2docker.1:93
 #, no-wrap
-msgid ""
-"Create a Docker container with \\f[I]x11-apps\\f[R] and \\f[I]meshlab\\fR"
+msgid "Create a Docker container with \\f[I]x11-apps\\f[R] and \\f[I]meshlab\\fR"
 msgstr "Cria um contentor Docker com \\f[I]x11-apps\\f[R] e \\f[I]meshlab\\fR"
 
 #. type: Plain text
@@ -6461,8 +6430,7 @@ msgstr "deb2docker x11-apps meshlab"
 #: ../scripts/deb2docker.1:96
 #, no-wrap
 msgid "Create a Docker container making sure software channels are active:"
-msgstr ""
-"Cria um contentor Docker certificando que os canais de software estão ativos:"
+msgstr "Cria um contentor Docker certificando que os canais de software estão ativos:"
 
 #. type: Plain text
 #: ../scripts/deb2docker.1:103
@@ -7526,8 +7494,7 @@ msgstr "B<--local>, B<-l>I<suffix>"
 #: ../scripts/debchange.1:272
 #, no-wrap
 msgid " Add a suffix to the Debian version number for a local build.\n"
-msgstr ""
-" Adiciona um sufixo ao número de versão Debian para uma compilação local.\n"
+msgstr " Adiciona um sufixo ao número de versão Debian para uma compilação local.\n"
 
 #. type: TP
 #: ../scripts/debchange.1:272
@@ -9683,7 +9650,6 @@ msgstr ""
 #. type: TP
 #: ../scripts/debdiff.1:134
 #, no-wrap
-#| msgid "B<--no-tgz-check>"
 msgid "B<--no-check>"
 msgstr "B<--no-check>"
 
@@ -9697,12 +9663,12 @@ msgid ""
 "checksums that get rotated and updated so that it is guaranteed to be "
 "already validated before we extract the source package."
 msgstr ""
-"Não verifica assinaturas e sumários de verificação antes de desempacotar "
-"os arquivos fonte.  Isto destina-se a ser usado quando o chamador garantiu "
-"a proveniência do pacote fonte, por exemplo quando um gestor de pacotes "
+"Não verifica assinaturas e sumários de verificação antes de desempacotar os "
+"arquivos fonte.  Isto destina-se a ser usado quando o chamador garantiu a "
+"proveniência do pacote fonte, por exemplo quando um gestor de pacotes "
 "descarrega o pacote fonte a partir de um repositório com índices de "
-"metadados que contêm assinaturas e sumários de verificação que são rodados "
-"e atualizados para que seja garantido estarem já validados antes de nós "
+"metadados que contêm assinaturas e sumários de verificação que são rodados e "
+"atualizados para que seja garantido estarem já validados antes de nós "
 "extrairmos o pacote fonte."
 
 #. type: Plain text
@@ -9939,15 +9905,11 @@ msgstr ""
 #. type: TP
 #: ../scripts/debdiff.1:227
 #, no-wrap
-#| msgid "B<DEBCHECKOUT_SOURCE>"
 msgid "B<DEBDIFF_CHECK_SOURCE>"
 msgstr "B<DEBDIFF_CHECK_SOURCE>"
 
 #. type: Plain text
 #: ../scripts/debdiff.1:232
-#| msgid ""
-#| "If this is set to I<no>, then it is the same as the B<--noquery> command "
-#| "line parameter being used."
 msgid ""
 "If this is set to I<no>, then it is the same as the B<--no-check> command "
 "line parameter being used."
@@ -10680,9 +10642,9 @@ msgid ""
 msgstr ""
 "* O campo B<Matching-Pattern> é recomendado. Ele especifica o padrão de "
 "correspondência de string completo para hrefs na página web. O B<uscan> "
-"também fornece modelos que preenchem este campo automaticamente I<(veja "
-"em baixo)>. Valor predefinido: "
-"C<(?:@PACOTE@)?@QUALQUER_VERSÃO@@ARQUIVO_EXTERNO@>."
+"também fornece modelos que preenchem este campo automaticamente I<(veja em "
+"baixo)>. Valor predefinido: C<(?:@PACOTE@)?"
+"@QUALQUER_VERSÃO@@ARQUIVO_EXTERNO@>."
 
 #. type: textblock
 #: ../scripts/debian-watch.pod:68
@@ -10734,8 +10696,8 @@ msgid ""
 "This is substituted with the component name that uscan is currently "
 "handling.  Value is empty if used in main paragraph."
 msgstr ""
-"Isto é substituído pelo nome de componente que o uscan lida atualmente.  "
-"O valor é vazio se usado no parágrafo principal."
+"Isto é substituído pelo nome de componente que o uscan lida atualmente.  O "
+"valor é vazio se usado no parágrafo principal."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:91 ../scripts/debian-watch-4.pod:168
@@ -10778,14 +10740,10 @@ msgstr ""
 #: ../scripts/debian-watch.pod:101
 #, no-wrap
 msgid ""
-"  [-_]?[Vv]?((?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)(?:-(?:(?:0|[1"
-"-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-"
-"Z-]*))*))?(?:\\+(?:[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?)\n"
+"  [-_]?[Vv]?((?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)(?:-(?:(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+(?:[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?)\n"
 "\n"
 msgstr ""
-"  [-_]?[Vv]?((?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)(?:-(?:(?:0|[1"
-"-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-"
-"Z-]*))*))?(?:\\+(?:[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?)\n"
+"  [-_]?[Vv]?((?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)(?:-(?:(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+(?:[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?)\n"
 "\n"
 
 #. type: textblock
@@ -10824,10 +10782,10 @@ msgid ""
 "L<https://semver.org>)>: this is substituted by pure digit upstream version "
 "regex with exactly 3 numbers: \"MAJOR.MINOR.PATCH\" I<(capturing)>."
 msgstr ""
-"Versões estáveis de acordo com as regras de atribuição de versões "
-"semânticas I<(veja L<https://semver.org>)>: isto é substituído pela "
-"expressão regular de versão de autor de dígitos pura com exatamente 3 "
-"números: \"MAJOR.MINOR.PATCH\" I<(capturando)>."
+"Versões estáveis de acordo com as regras de atribuição de versões semânticas "
+"I<(veja L<https://semver.org>)>: isto é substituído pela expressão regular "
+"de versão de autor de dígitos pura com exatamente 3 números: "
+"\"MAJOR.MINOR.PATCH\" I<(capturando)>."
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:123
@@ -10881,12 +10839,10 @@ msgstr ""
 #: ../scripts/debian-watch.pod:135
 #, no-wrap
 msgid ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:"
-"\\.(?:asc|pgp|gpg|sig|sign))'\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:\\.(?:asc|pgp|gpg|sig|sign))'\n"
 "\n"
 msgstr ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:"
-"\\.(?:asc|pgp|gpg|sig|sign))'\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))'(?:\\.(?:asc|pgp|gpg|sig|sign))'\n"
 "\n"
 
 #. type: =item
@@ -10938,8 +10894,8 @@ msgid ""
 "Templates simplify the write of B<debian/watch> files. See L<uscan-"
 "templates(5)>."
 msgstr ""
-"Os modelos simplificam a escrita de ficheiros B<debian/watch>. Veja "
-"L<uscan-templates(5)>."
+"Os modelos simplificam a escrita de ficheiros B<debian/watch>. Veja L<uscan-"
+"templates(5)>."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:156
@@ -11020,9 +10976,9 @@ msgid ""
 msgstr ""
 "* B<Version-Separator> I<< <separador> >>: string usada para montar versões "
 "de componente quando B<Version-Schema> é definido para \"group\" ou "
-"\"checksum\".  O valor predefinido é \"B<+~>\". Este parâmetro tem de estar no"
-" "
-"primeiro parágrafo I<(logo após \"Version\")>, caso contrário será ignorado."
+"\"checksum\".  O valor predefinido é \"B<+~>\". Este parâmetro tem de estar "
+"no primeiro parágrafo I<(logo após \"Version\")>, caso contrário será "
+"ignorado."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:189
@@ -11039,12 +10995,12 @@ msgid ""
 "AND UPGRADING\"> for how B<uscan> invokes the custom I<script> (or "
 "L<uupdate>)."
 msgstr ""
-"Esta linha opcional em F<debian/watch> destina-se a executar "
-"I<custom-script> com argumentos apropriados fornecidos pelo B<uscan>.  "
-"O script predefinido é L<uupdate> e scripts personalizados, se criados, "
-"devem comportar-se como se fossem o L<uupdate>.  Veja L<uscan/"
-"\"Script personalizado\"> para mais detalhes sobre scripts personalizados "
-"e L<uscan/\"HISTORIA E ATUALIZAÇÃO\"> para como o B<uscan> invoca o I<script> "
+"Esta linha opcional em F<debian/watch> destina-se a executar I<custom-"
+"script> com argumentos apropriados fornecidos pelo B<uscan>.  O script "
+"predefinido é L<uupdate> e scripts personalizados, se criados, devem "
+"comportar-se como se fossem o L<uupdate>.  Veja L<uscan/\"Script "
+"personalizado\"> para mais detalhes sobre scripts personalizados e L<uscan/"
+"\"HISTORIA E ATUALIZAÇÃO\"> para como o B<uscan> invoca o I<script> "
 "personalizado (ou L<uupdate>)."
 
 #. type: =head2
@@ -11112,8 +11068,8 @@ msgid ""
 "Add a constraint when downloading the component. Only one value is accepted "
 "for now:"
 msgstr ""
-"Adiciona uma restrição quando se descarrega o componente.  Apenas um valor "
-"é aceite por agora:"
+"Adiciona uma restrição quando se descarrega o componente.  Apenas um valor é "
+"aceite por agora:"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:228
@@ -11253,8 +11209,8 @@ msgid ""
 "B<+ds> is used when some files are removed for another reason "
 "I<(useless,...)>."
 msgstr ""
-"B<+ds> é usado quando alguns ficheiros são removidos por outra razão "
-"I<(sem utilidade,...)>."
+"B<+ds> é usado quando alguns ficheiros são removidos por outra razão I<(sem "
+"utilidade,...)>."
 
 #. type: =item
 #: ../scripts/debian-watch.pod:290
@@ -11821,17 +11777,17 @@ msgstr ""
 #: ../scripts/debian-watch.pod:1172 ../scripts/debian-watch.pod:1179
 #: ../scripts/debian-watch.pod:1196 ../scripts/debian-watch.pod:1208
 #: ../scripts/debian-watch.pod:1215 ../scripts/debian-watch.pod:1223
-#: ../scripts/debian-watch.pod:1238 ../scripts/debian-watch.pod:1246
-#: ../scripts/debian-watch.pod:1260 ../scripts/debian-watch.pod:1270
-#: ../scripts/debian-watch.pod:1280 ../scripts/debian-watch.pod:1295
-#: ../scripts/debian-watch.pod:1311 ../scripts/debian-watch.pod:1319
-#: ../scripts/debian-watch.pod:1328 ../scripts/debian-watch.pod:1343
-#: ../scripts/debian-watch.pod:1350 ../scripts/debian-watch.pod:1358
-#: ../scripts/debian-watch.pod:1372 ../scripts/debian-watch.pod:1464
-#: ../scripts/debian-watch.pod:1486 ../scripts/debian-watch.pod:1509
-#: ../scripts/debian-watch.pod:1520 ../scripts/debian-watch.pod:1535
-#: ../scripts/debian-watch.pod:1560 ../scripts/debian-watch.pod:1577
-#: ../scripts/debian-watch.pod:1584
+#: ../scripts/debian-watch.pod:1238 ../scripts/debian-watch.pod:1245
+#: ../scripts/debian-watch.pod:1253 ../scripts/debian-watch.pod:1267
+#: ../scripts/debian-watch.pod:1277 ../scripts/debian-watch.pod:1287
+#: ../scripts/debian-watch.pod:1302 ../scripts/debian-watch.pod:1318
+#: ../scripts/debian-watch.pod:1326 ../scripts/debian-watch.pod:1335
+#: ../scripts/debian-watch.pod:1350 ../scripts/debian-watch.pod:1357
+#: ../scripts/debian-watch.pod:1365 ../scripts/debian-watch.pod:1379
+#: ../scripts/debian-watch.pod:1471 ../scripts/debian-watch.pod:1493
+#: ../scripts/debian-watch.pod:1516 ../scripts/debian-watch.pod:1527
+#: ../scripts/debian-watch.pod:1542 ../scripts/debian-watch.pod:1567
+#: ../scripts/debian-watch.pod:1584 ../scripts/debian-watch.pod:1591
 #, no-wrap
 msgid ""
 "  Version: 5\n"
@@ -11846,14 +11802,12 @@ msgstr ""
 msgid ""
 "  Search-Mode: plain\n"
 "  Source: https://registry.npmjs.org/aes-js\n"
-"  Matching-Pattern: https://registry.npmjs.org/aes-js/-/aes-js-(\\d[\\d\\.]*)@"
-"ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/aes-js/-/aes-js-(\\d[\\d\\.]*)@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  Search-Mode: plain\n"
 "  Source: https://registry.npmjs.org/aes-js\n"
-"  Matching-Pattern: https://registry.npmjs.org/aes-js/-/aes-js-(\\d[\\d\\.]*)@"
-"ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/aes-js/-/aes-js-(\\d[\\d\\.]*)@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: =head3
@@ -13327,14 +13281,12 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  Source: http://developer.berlios.de/project/showfiles.php?group_id=2051\n"
-"  Matching-Pattern: http://prdownload.berlios.de/softdevice/vdr-softdevice-@AN"
-"Y_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Download-Url-Mangle: s/prdownload/download/\n"
 "\n"
 msgstr ""
 "  Source: http://developer.berlios.de/project/showfiles.php?group_id=2051\n"
-"  Matching-Pattern: http://prdownload.berlios.de/softdevice/vdr-softdevice-@AN"
-"Y_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Download-Url-Mangle: s/prdownload/download/\n"
 "\n"
 
@@ -13475,13 +13427,11 @@ msgstr "sítio FTP site (caracteres especiais de expressão regular):"
 #: ../scripts/debian-watch.pod:1181
 #, no-wrap
 msgid ""
-"  Source: ftp://ftp.worldforge.org/pub/worldforge/libs/Atlas-C++/transitional/"
-"\n"
+"  Source: ftp://ftp.worldforge.org/pub/worldforge/libs/Atlas-C++/transitional/\n"
 "  Matching-Pattern: Atlas-C\\+\\+-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
-"  Source: ftp://ftp.worldforge.org/pub/worldforge/libs/Atlas-C++/transitional/"
-"\n"
+"  Source: ftp://ftp.worldforge.org/pub/worldforge/libs/Atlas-C++/transitional/\n"
 "  Matching-Pattern: Atlas-C\\+\\+-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
@@ -13574,7 +13524,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1220 ../scripts/debian-watch.pod:1355
+#: ../scripts/debian-watch.pod:1220 ../scripts/debian-watch.pod:1362
 #: ../scripts/debian-watch-4.pod:1114 ../scripts/debian-watch-4.pod:1229
 msgid ""
 "Please note, you can still use normal functionalities of B<uscan> to set up "
@@ -13587,21 +13537,15 @@ msgstr ""
 #: ../scripts/debian-watch.pod:1225
 #, no-wrap
 msgid ""
-"  Source: http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION"
-"@/\n"
-"  Matching-Pattern: (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download"
-"\n"
-"  Filename-Mangle: s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%audacity-$"
-"1.tar.xz%\n"
+"  Source: http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/\n"
+"  Matching-Pattern: (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
+"  Filename-Mangle: s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%audacity-$1.tar.xz%\n"
 "  Uversion-Mangle: s/-pre/~pre/\n"
 "\n"
 msgstr ""
-"  Source: http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION"
-"@/\n"
-"  Matching-Pattern: (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download"
-"\n"
-"  Filename-Mangle: s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%audacity-$"
-"1.tar.xz%\n"
+"  Source: http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/\n"
+"  Matching-Pattern: (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
+"  Filename-Mangle: s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%audacity-$1.tar.xz%\n"
 "  Uversion-Mangle: s/-pre/~pre/\n"
 "\n"
 
@@ -13629,6 +13573,31 @@ msgstr ""
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:1240
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  Template: GitHub\n"
+#| "  Owner: <user>\n"
+#| "  Project: <project>\n"
+#| "\n"
+msgid ""
+"  Template: GitHub\n"
+"  Dist: <URL-to-the-project> \n"
+"\n"
+msgstr ""
+"  Template: GitHub\n"
+"  Owner: <user>\n"
+"  Project: <project>\n"
+"\n"
+
+#. type: textblock
+#: ../scripts/debian-watch.pod:1243
+#, fuzzy
+#| msgid "or"
+msgid "or:"
+msgstr "ou"
+
+#. type: verbatim
+#: ../scripts/debian-watch.pod:1247
 #, no-wrap
 msgid ""
 "  Template: GitHub\n"
@@ -13642,43 +13611,37 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1244
+#: ../scripts/debian-watch.pod:1251
 msgid "which is equivalent to:"
 msgstr "o que é equivalente a:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1248
+#: ../scripts/debian-watch.pod:1255
 #, no-wrap
 msgid ""
-"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags"
-"/\n"
-"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@AN"
-"Y_VERSION@\n"
-"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarba"
-"ll/refs/%g\n"
+"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/\n"
+"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
+"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g\n"
 "  Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%\n"
 "  Search-Mode: plain\n"
 "  Pgp-Mode: plain\n"
 "\n"
 msgstr ""
-"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags"
-"/\n"
-"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@AN"
-"Y_VERSION@\n"
-"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarba"
-"ll/refs/%g\n"
+"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/\n"
+"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
+"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g\n"
 "  Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%\n"
 "  Search-Mode: plain\n"
 "  Pgp-Mode: plain\n"
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1255 ../scripts/debian-watch.pod:1377
+#: ../scripts/debian-watch.pod:1262 ../scripts/debian-watch.pod:1384
 msgid "See L<uscan-templates(5)> for more."
 msgstr "Veja L<uscan-templates(5)> para mais."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1257 ../scripts/debian-watch-4.pod:1140
+#: ../scripts/debian-watch.pod:1264 ../scripts/debian-watch-4.pod:1140
 msgid ""
 "It is also possible to filter tags by prefix. For example to get only tags "
 "starting by C<v1>:"
@@ -13687,31 +13650,25 @@ msgstr ""
 "apenas etiquetas que comecem por C<v1>:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1262
+#: ../scripts/debian-watch.pod:1269
 #, no-wrap
 msgid ""
-"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags"
-"/v1\n"
-"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@AN"
-"Y_VERSION@\n"
-"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarba"
-"ll/refs/%g\n"
+"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1\n"
+"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
+"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g\n"
 "  Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
-"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags"
-"/v1\n"
-"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@AN"
-"Y_VERSION@\n"
-"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarba"
-"ll/refs/%g\n"
+"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1\n"
+"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
+"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g\n"
 "  Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1268 ../scripts/debian-watch-4.pod:1151
+#: ../scripts/debian-watch.pod:1275 ../scripts/debian-watch-4.pod:1151
 msgid ""
 "Alternatives with releases only (if upstream does not delete tag after "
 "release):"
@@ -13720,56 +13677,46 @@ msgstr ""
 "lançamento):"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1272
+#: ../scripts/debian-watch.pod:1279
 #, no-wrap
 msgid ""
-"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags"
-"/\n"
-"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@AN"
-"Y_VERSION@\n"
-"  Download-Url-Mangle: s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY"
-"_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g\n"
+"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/\n"
+"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
+"  Download-Url-Mangle: s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g\n"
 "  Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
-"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags"
-"/\n"
-"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@AN"
-"Y_VERSION@\n"
-"  Download-Url-Mangle: s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY"
-"_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g\n"
+"  Source: https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/\n"
+"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
+"  Download-Url-Mangle: s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g\n"
 "  Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1278 ../scripts/debian-watch-4.pod:1161
+#: ../scripts/debian-watch.pod:1285 ../scripts/debian-watch-4.pod:1161
 msgid "In case of release that does not use tags or deleted tags:"
 msgstr "No caso de lançamento que não usa etiquetas ou de etiquetas apagadas:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1282
+#: ../scripts/debian-watch.pod:1289
 #, no-wrap
 msgid ""
-"  Source: https://api.github.com/repos/<user>/<project>/releases?per_page=100"
-"\n"
-"  Matching-Pattern: https://api.github.com/repos/<user>/<project>/tarball/@ANY"
-"_VERSION@\n"
+"  Source: https://api.github.com/repos/<user>/<project>/releases?per_page=100\n"
+"  Matching-Pattern: https://api.github.com/repos/<user>/<project>/tarball/@ANY_VERSION@\n"
 "  Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
-"  Source: https://api.github.com/repos/<user>/<project>/releases?per_page=100"
-"\n"
-"  Matching-Pattern: https://api.github.com/repos/<user>/<project>/tarball/@ANY"
-"_VERSION@\n"
+"  Source: https://api.github.com/repos/<user>/<project>/releases?per_page=100\n"
+"  Matching-Pattern: https://api.github.com/repos/<user>/<project>/tarball/@ANY_VERSION@\n"
 "  Filename-Mangle: s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1287
+#: ../scripts/debian-watch.pod:1294
 msgid ""
 "If upstream releases alpha/beta tarballs, you will need to make use of the "
 "B<Uversion-Mangle> option: F<Uversion-Mangle: s/(a|alpha|b|beta|c|dev|pre|"
@@ -13779,7 +13726,7 @@ msgstr ""
 "Mangle>: F<Uversion-Mangle: s/(a|alpha|b|beta|c|dev|pre|rc)/~$1/>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1290
+#: ../scripts/debian-watch.pod:1297
 msgid ""
 "If upstream forget to tag a release for instance here the C<1.2.3> version "
 "corresponding to commit C<0123456789abcdf01234567890abcef012345678>, you "
@@ -13793,33 +13740,27 @@ msgstr ""
 "B<Download-Url-Mangle>:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1297
+#: ../scripts/debian-watch.pod:1304
 #, no-wrap
 msgid ""
-"  Source: https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-re"
-"fs/tags/\n"
-"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@AN"
-"Y_VERSION@\n"
-"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tar"
-"ball/0123456789abcdf01234567890abcef012345678%g\n"
+"  Source: https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags/\n"
+"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
+"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarball/0123456789abcdf01234567890abcef012345678%g\n"
 "  Filename-Mangle: s%.*%1.2.3~git.tar.gz%\n"
 "  Oversion-Mangle: s/.*/1.2.3~git/g\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
-"  Source: https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-re"
-"fs/tags/\n"
-"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@AN"
-"Y_VERSION@\n"
-"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tar"
-"ball/0123456789abcdf01234567890abcef012345678%g\n"
+"  Source: https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags/\n"
+"  Matching-Pattern: https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
+"  Download-Url-Mangle: s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarball/0123456789abcdf01234567890abcef012345678%g\n"
 "  Filename-Mangle: s%.*%1.2.3~git.tar.gz%\n"
 "  Oversion-Mangle: s/.*/1.2.3~git/g\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1304 ../scripts/debian-watch-4.pod:1185
+#: ../scripts/debian-watch.pod:1311 ../scripts/debian-watch-4.pod:1185
 msgid ""
 "Remember, in this case, after B<gbp> B<import-orig> B<--uscan> to revert the "
 "F<debian/watch> file."
@@ -13828,12 +13769,12 @@ msgstr ""
 "ficheiro F<debian/watch>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1307 ../scripts/debian-watch-4.pod:1188
+#: ../scripts/debian-watch.pod:1314 ../scripts/debian-watch-4.pod:1188
 msgid "Forgejo (Codeberg)"
 msgstr "Forgejo (Codeberg)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1309 ../scripts/debian-watch-4.pod:1190
+#: ../scripts/debian-watch.pod:1316 ../scripts/debian-watch-4.pod:1190
 msgid ""
 "Releases with manually-attached tarballs "
 "(F<assets[...].browser_download_url>):"
@@ -13842,79 +13783,73 @@ msgstr ""
 "(F<assets[...].browser_download_url>):"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1313
+#: ../scripts/debian-watch.pod:1320
 #, no-wrap
 msgid ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/releases\n"
-"  Matching-Pattern: https://codeberg.org/<user>/<project>/releases/download/[^"
-"/-_v]*@ANY_VERSION@/[^\"]*@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://codeberg.org/<user>/<project>/releases/download/[^/-_v]*@ANY_VERSION@/[^\"]*@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/releases\n"
-"  Matching-Pattern: https://codeberg.org/<user>/<project>/releases/download/[^"
-"/-_v]*@ANY_VERSION@/[^\"]*@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://codeberg.org/<user>/<project>/releases/download/[^/-_v]*@ANY_VERSION@/[^\"]*@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1317 ../scripts/debian-watch-4.pod:1197
+#: ../scripts/debian-watch.pod:1324 ../scripts/debian-watch-4.pod:1197
 msgid "Releases with automatically-generated tarballs (F<tarball_url>):"
 msgstr "Lançamentos com tarballs gerados-automaticamente (F<tarball_url>):"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1321
+#: ../scripts/debian-watch.pod:1328
 #, no-wrap
 msgid ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/releases\n"
-"  Matching-Pattern: https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@AN"
-"Y_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "  Filename-Mangle: s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%\n"
 "\n"
 msgstr ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/releases\n"
-"  Matching-Pattern: https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@AN"
-"Y_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "  Filename-Mangle: s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%\n"
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1326 ../scripts/debian-watch-4.pod:1204
+#: ../scripts/debian-watch.pod:1333 ../scripts/debian-watch-4.pod:1204
 msgid "Tags with automatically-generated tarballs (F<tarball_url>):"
 msgstr "Etiquetas com tarballs gerados-automaticamente (F<tarball_url>):"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1330
+#: ../scripts/debian-watch.pod:1337
 #, no-wrap
 msgid ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/tags\n"
-"  Matching-Pattern: https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@AN"
-"Y_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "  Filename-Mangle: s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%\n"
 "\n"
 msgstr ""
 "  Source: https://codeberg.org/api/v1/repos/<user>/<project>/tags\n"
-"  Matching-Pattern: https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@AN"
-"Y_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "  Filename-Mangle: s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%\n"
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1335 ../scripts/debian-watch-4.pod:1211
+#: ../scripts/debian-watch.pod:1342 ../scripts/debian-watch-4.pod:1211
 msgid "Replace I<codeberg.org> with the Forgejo instance in question."
 msgstr "Substitua I<codeberg.org> pela instância Forgejo em questão."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1337 ../scripts/debian-watch-4.pod:1213
+#: ../scripts/debian-watch.pod:1344 ../scripts/debian-watch-4.pod:1213
 msgid "PyPI"
 msgstr "PyPI"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1339 ../scripts/debian-watch-4.pod:1215
+#: ../scripts/debian-watch.pod:1346 ../scripts/debian-watch-4.pod:1215
 msgid ""
 "For PyPI based projects, pypi.debian.net runs a redirector which allows a "
 "simpler form of URL. The format below will automatically be rewritten to use "
@@ -13925,7 +13860,7 @@ msgstr ""
 "automaticamente rescrito para usar o redirecionador com o ficheiro watch:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1345
+#: ../scripts/debian-watch.pod:1352
 #, no-wrap
 msgid ""
 "  Source: https://pypi.python.org/packages/source/<initial>/<project>/\n"
@@ -13937,12 +13872,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1348 ../scripts/debian-watch-4.pod:1223
+#: ../scripts/debian-watch.pod:1355 ../scripts/debian-watch-4.pod:1223
 msgid "For B<cfn-sphere>, set the watch file as:"
 msgstr "Para B<cfn-sphere>, define o ficheiro watch como:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1352
+#: ../scripts/debian-watch.pod:1359
 #, no-wrap
 msgid ""
 "  Source: https://pypi.python.org/packages/source/c/cfn-sphere/\n"
@@ -13954,26 +13889,24 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1360
+#: ../scripts/debian-watch.pod:1367
 #, no-wrap
 msgid ""
 "  Source: https://pypi.python.org/pypi/cfn-sphere/\n"
-"  Matching-Pattern: https://pypi.python.org/packages/.*/.*/.*/cfn-sphere-@ANY_"
-"VERSION@@ARCHIVE_EXT@#.*\n"
+"  Matching-Pattern: https://pypi.python.org/packages/.*/.*/.*/cfn-sphere-@ANY_VERSION@@ARCHIVE_EXT@#.*\n"
 "\n"
 msgstr ""
 "  Source: https://pypi.python.org/pypi/cfn-sphere/\n"
-"  Matching-Pattern: https://pypi.python.org/packages/.*/.*/.*/cfn-sphere-@ANY_"
-"VERSION@@ARCHIVE_EXT@#.*\n"
+"  Matching-Pattern: https://pypi.python.org/packages/.*/.*/.*/cfn-sphere-@ANY_VERSION@@ARCHIVE_EXT@#.*\n"
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1363 ../scripts/debian-watch-4.pod:1238
+#: ../scripts/debian-watch.pod:1370 ../scripts/debian-watch-4.pod:1238
 msgid "code.google.com"
 msgstr "code.google.com"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1365
+#: ../scripts/debian-watch.pod:1372
 msgid ""
 "Sites which used to be hosted on the Google Code service should have "
 "migrated to elsewhere (GitHub?).  Please look for the newer upstream site if "
@@ -13984,12 +13917,12 @@ msgstr ""
 "mais recente, se disponível."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1368 ../scripts/debian-watch-4.pod:1243
+#: ../scripts/debian-watch.pod:1375 ../scripts/debian-watch-4.pod:1243
 msgid "npmjs.org (node modules)"
 msgstr "npmjs.org (módulos node)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1370 ../scripts/debian-watch-4.pod:1245
+#: ../scripts/debian-watch.pod:1377 ../scripts/debian-watch-4.pod:1245
 msgid ""
 "npmjs.org modules are published in JSON files. Here is a way to read them:"
 msgstr ""
@@ -13997,7 +13930,7 @@ msgstr ""
 "ler:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1374
+#: ../scripts/debian-watch.pod:1381
 #, no-wrap
 msgid ""
 "  Template: Npmregistry\n"
@@ -14009,12 +13942,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1379
+#: ../scripts/debian-watch.pod:1386
 msgid "Grouped package"
 msgstr "Pacote agrupado"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1381 ../scripts/debian-watch-4.pod:1254
+#: ../scripts/debian-watch.pod:1388 ../scripts/debian-watch-4.pod:1254
 msgid ""
 "Some node modules are split into multiple little upstream package. Here is a "
 "way to group them:"
@@ -14023,7 +13956,7 @@ msgstr ""
 "Aqui está um modo de os agrupar."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1384
+#: ../scripts/debian-watch.pod:1391
 #, no-wrap
 msgid ""
 "  Version: 5\n"
@@ -14035,77 +13968,69 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1387 ../scripts/debian-watch.pod:1415
+#: ../scripts/debian-watch.pod:1394 ../scripts/debian-watch.pod:1422
 #, no-wrap
 msgid ""
 "  Source: https://registry.npmjs.org/mongodb\n"
-"  Matching-Pattern: https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@"
-"@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
 "  Source: https://registry.npmjs.org/mongodb\n"
-"  Matching-Pattern: https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@"
-"@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1391 ../scripts/debian-watch.pod:1419
+#: ../scripts/debian-watch.pod:1398 ../scripts/debian-watch.pod:1426
 #, no-wrap
 msgid ""
 "  Component: bson\n"
 "  Source: https://registry.npmjs.org/bson\n"
-"  Matching-Pattern: https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHI"
-"VE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
 "  Component: bson\n"
 "  Source: https://registry.npmjs.org/bson\n"
-"  Matching-Pattern: https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHI"
-"VE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1396 ../scripts/debian-watch.pod:1424
+#: ../scripts/debian-watch.pod:1403 ../scripts/debian-watch.pod:1431
 #, no-wrap
 msgid ""
 "  Component: mongodb-core\n"
 "  Source: https://registry.npmjs.org/mongodb-core\n"
-"  Matching-Pattern: https://registry.npmjs.org/mongodb-core/-/mongodb-core-@AN"
-"Y_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
 "  Component: mongodb-core\n"
 "  Source: https://registry.npmjs.org/mongodb-core\n"
-"  Matching-Pattern: https://registry.npmjs.org/mongodb-core/-/mongodb-core-@AN"
-"Y_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1401 ../scripts/debian-watch.pod:1429
+#: ../scripts/debian-watch.pod:1408 ../scripts/debian-watch.pod:1436
 #, no-wrap
 msgid ""
 "  Component: requireoptional\n"
 "  Source: https://registry.npmjs.org/require_optional\n"
-"  Matching-Pattern: https://registry.npmjs.org/require_optional/-/require_opti"
-"onal-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
 "  Component: requireoptional\n"
 "  Source: https://registry.npmjs.org/require_optional\n"
-"  Matching-Pattern: https://registry.npmjs.org/require_optional/-/require_opti"
-"onal-@ANY_VERSION@@ARCHIVE_EXT@\n"
+"  Matching-Pattern: https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1406 ../scripts/debian-watch-4.pod:1271
+#: ../scripts/debian-watch.pod:1413 ../scripts/debian-watch-4.pod:1271
 msgid ""
 "Package version is then the concatenation of upstream versions separated by "
 "\"+~\"."
@@ -14114,7 +14039,7 @@ msgstr ""
 "\"+~\"."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1409
+#: ../scripts/debian-watch.pod:1416
 msgid ""
 "To avoid having a too long version, the \"checksum\" method can be used.  In "
 "this case, the main source is automatically declared as \"group\":"
@@ -14124,7 +14049,7 @@ msgstr ""
 "\"group\":"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1412
+#: ../scripts/debian-watch.pod:1419
 #, no-wrap
 msgid ""
 "  Version: 5\n"
@@ -14136,7 +14061,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1434 ../scripts/debian-watch-4.pod:1291
+#: ../scripts/debian-watch.pod:1441 ../scripts/debian-watch-4.pod:1291
 msgid ""
 "The \"checksum\" is made up of the separate sum of each number composing the "
 "component versions and prefixed with ~cs (short for checksum).  Following is "
@@ -14149,7 +14074,7 @@ msgstr ""
 "\"2.0.1\" e \"10.0\", com o tarball principal a ter versão \"2.0.6\":"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1439 ../scripts/debian-watch-4.pod:1296
+#: ../scripts/debian-watch.pod:1446 ../scripts/debian-watch-4.pod:1296
 #, no-wrap
 msgid ""
 "  Main: 2.0.6\n"
@@ -14175,7 +14100,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1449 ../scripts/debian-watch-4.pod:1306
+#: ../scripts/debian-watch.pod:1456 ../scripts/debian-watch-4.pod:1306
 msgid ""
 "uscan will also display the original version string before being encoded "
 "into the checksum, which can for example be used in a debian/changelog entry "
@@ -14186,7 +14111,7 @@ msgstr ""
 "entrada debian/changelog para facilitar o seguimento das alterações."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1453 ../scripts/debian-watch-4.pod:1310
+#: ../scripts/debian-watch.pod:1460 ../scripts/debian-watch-4.pod:1310
 #, no-wrap
 msgid ""
 "  2.0.6+~1.2.4+~2.0.1+~10.0\n"
@@ -14196,7 +14121,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1455 ../scripts/debian-watch-4.pod:1312
+#: ../scripts/debian-watch.pod:1462 ../scripts/debian-watch-4.pod:1312
 msgid ""
 "B<Note>: This feature currently accepts only versions composed of digits and "
 "full stops (`.`)."
@@ -14205,12 +14130,12 @@ msgstr ""
 "dígitos e pontos (`.`)."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1458 ../scripts/debian-watch-4.pod:1315
+#: ../scripts/debian-watch.pod:1465 ../scripts/debian-watch-4.pod:1315
 msgid "direct access to the git repository (tags)"
 msgstr "acesso direto ao repositório git (etiquetas)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1460 ../scripts/debian-watch-4.pod:1317
+#: ../scripts/debian-watch.pod:1467 ../scripts/debian-watch-4.pod:1317
 msgid ""
 "If the upstream only publishes its code via the git repository and its code "
 "has no web interface to obtain the release tarball, you can use B<uscan> "
@@ -14223,7 +14148,7 @@ msgstr ""
 "novo lançamento do autor."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1466
+#: ../scripts/debian-watch.pod:1473
 #, no-wrap
 msgid ""
 "  Source: http://git.ao2.it/tweeper.git\n"
@@ -14239,14 +14164,14 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1471 ../scripts/debian-watch-4.pod:1326
+#: ../scripts/debian-watch.pod:1478 ../scripts/debian-watch-4.pod:1326
 msgid "Please note \"B<git ls-remote>\" is used to obtain references for tags."
 msgstr ""
 "Por favor note que \"B<git ls-remote>\" é usado para obter referências para "
 "etiquetas."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1473 ../scripts/debian-watch-4.pod:1328
+#: ../scripts/debian-watch.pod:1480 ../scripts/debian-watch-4.pod:1328
 msgid ""
 "If a tag B<v20.5> is the newest tag, the above example downloads "
 "I<spkg>B<-20.5.tar.xz> after making a full clone of the git repository which "
@@ -14257,19 +14182,19 @@ msgstr ""
 "repositório git o que é necessário para servidor git dumb."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1477
+#: ../scripts/debian-watch.pod:1484
 msgid "If tags are signed, set B<Pgp-Mode: gittag> to verify them."
 msgstr ""
 "Se as etiquetas estiverem assinadas, defina B<Pgp-Mode: gittag> para as "
 "verificar."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1479 ../scripts/debian-watch-4.pod:1334
+#: ../scripts/debian-watch.pod:1486 ../scripts/debian-watch-4.pod:1334
 msgid "direct access to the git repository (HEAD)"
 msgstr "acesso direto ao repositório git (HEAD)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1481 ../scripts/debian-watch-4.pod:1336
+#: ../scripts/debian-watch.pod:1488 ../scripts/debian-watch-4.pod:1336
 msgid ""
 "If the upstream only publishes its code via the git repository and its code "
 "has no web interface nor the tags to obtain the released tarball, you can "
@@ -14283,7 +14208,7 @@ msgstr ""
 "gerada automaticamente."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1488
+#: ../scripts/debian-watch.pod:1495
 #, no-wrap
 msgid ""
 "  Source: https://github.com/Debian/dh-make-golang\n"
@@ -14297,7 +14222,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1492 ../scripts/debian-watch-4.pod:1346
+#: ../scripts/debian-watch.pod:1499 ../scripts/debian-watch-4.pod:1346
 msgid ""
 "Please note that a local shallow copy of the git repository is made with "
 "\"B<git clone --bare --depth=1> ...\" normally in the target directory.  "
@@ -14312,7 +14237,7 @@ msgstr ""
 "comportamento predefinido."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1498
+#: ../scripts/debian-watch.pod:1505
 msgid ""
 "The generation of the upstream version string may the adjusted to your taste "
 "by adding B<Git-Pretty> and B<Git-Date> options."
@@ -14321,12 +14246,12 @@ msgstr ""
 "adicionar as opções B<Git-Pretty> e B<Git-Date>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1501 ../scripts/debian-watch-4.pod:1355
+#: ../scripts/debian-watch.pod:1508 ../scripts/debian-watch-4.pod:1355
 msgid "direct access to the git repository (with submodules)"
 msgstr "acesso direto ao repositório git (com sub-módulos)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1503 ../scripts/debian-watch-4.pod:1357
+#: ../scripts/debian-watch.pod:1510 ../scripts/debian-watch-4.pod:1357
 msgid ""
 "If the upstream only publishes its code via a git repository and the "
 "repository includes submodules, you can use B<uscan> with the tags or HEAD "
@@ -14337,12 +14262,12 @@ msgstr ""
 "do repositório git para seguir e empacotar o novo lançamento do autor."
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1507
+#: ../scripts/debian-watch.pod:1514
 msgid "Use B<Git-Modules> to clone all submodules:"
 msgstr "Use B<Git-Modules> para clonar todos os sub-módulos:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1511
+#: ../scripts/debian-watch.pod:1518
 #, no-wrap
 msgid ""
 "  Source: https://github.com/namespace/project\n"
@@ -14360,7 +14285,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1517
+#: ../scripts/debian-watch.pod:1524
 msgid ""
 "To clone selected submodules (and exclude others), use B<Git-Modules> with a "
 "semicolon-separated list:"
@@ -14369,7 +14294,7 @@ msgstr ""
 "com uma lista separada por porto-e-vírgula:"
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1522
+#: ../scripts/debian-watch.pod:1529
 #, no-wrap
 msgid ""
 "  Source: https://github.com/namespace/project\n"
@@ -14387,12 +14312,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1528 ../scripts/debian-watch-4.pod:1374
+#: ../scripts/debian-watch.pod:1535 ../scripts/debian-watch-4.pod:1374
 msgid "direct access to the Subversion repository (tags)"
 msgstr "acesso direto ao repositório Subversion (tags)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1530 ../scripts/debian-watch-4.pod:1376
+#: ../scripts/debian-watch.pod:1537 ../scripts/debian-watch-4.pod:1376
 msgid ""
 "If the upstream only publishes its code via the Subversion repository and "
 "its code has no web interface to obtain the release tarball, you can use "
@@ -14405,7 +14330,7 @@ msgstr ""
 "e empacotar o novo lançamento do autor."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1537
+#: ../scripts/debian-watch.pod:1544
 #, no-wrap
 msgid ""
 "  Source: svn://svn.code.sf.net/p/jmol/code/tags/\n"
@@ -14419,12 +14344,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1541 ../scripts/debian-watch-4.pod:1386
+#: ../scripts/debian-watch.pod:1548 ../scripts/debian-watch-4.pod:1386
 msgid "direct access to the Subversion repository (HEAD)"
 msgstr "acesso direto ao repositório Subversion (HEAD)"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1543 ../scripts/debian-watch-4.pod:1388
+#: ../scripts/debian-watch.pod:1550 ../scripts/debian-watch-4.pod:1388
 msgid ""
 "If the upstream only publishes its code via the Subversion repository and "
 "its code has no web interface to obtain the release tarball, you can use "
@@ -14437,7 +14362,7 @@ msgstr ""
 "repositório com uma string de versão gerada automaticamente."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1548
+#: ../scripts/debian-watch.pod:1555
 #, no-wrap
 msgid ""
 "  Source: svn://svn.code.sf.net/p/jmol/code/trunk/\n"
@@ -14451,7 +14376,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1552
+#: ../scripts/debian-watch.pod:1559
 msgid ""
 "By default, B<uscan> generates the new upstream version by appending the "
 "revision number to \"0.0~svn\". This can later be changed using B<Filename-"
@@ -14462,12 +14387,12 @@ msgstr ""
 "B<Filename-Mangle>."
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1556 ../scripts/debian-watch-4.pod:1402
+#: ../scripts/debian-watch.pod:1563 ../scripts/debian-watch-4.pod:1402
 msgid "Fossil"
 msgstr "Fossil"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1558 ../scripts/debian-watch-4.pod:1404
+#: ../scripts/debian-watch.pod:1565 ../scripts/debian-watch-4.pod:1404
 msgid ""
 "For Fossil based projects, the tarball URL can be deduced from the taglist "
 "page."
@@ -14476,66 +14401,64 @@ msgstr ""
 "partir da página de lista de etiquetas."
 
 #. type: verbatim
-#: ../scripts/debian-watch.pod:1562
+#: ../scripts/debian-watch.pod:1569
 #, no-wrap
 msgid ""
 "  Source: http://grammalecte.net:8080/taglist\n"
 "  Matching-Pattern: /timeline\\?t=@ANY_VERSION@\n"
-"  Download-Url-Mangle: s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.ta"
-"r.gz?r=$1#\n"
+"  Download-Url-Mangle: s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar.gz?r=$1#\n"
 "  Filename-Mangle: s/timeline\\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/\n"
 "  Search-Mode: plain\n"
 "\n"
 msgstr ""
 "  Source: http://grammalecte.net:8080/taglist\n"
 "  Matching-Pattern: /timeline\\?t=@ANY_VERSION@\n"
-"  Download-Url-Mangle: s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.ta"
-"r.gz?r=$1#\n"
+"  Download-Url-Mangle: s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar.gz?r=$1#\n"
 "  Filename-Mangle: s/timeline\\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/\n"
 "  Search-Mode: plain\n"
 "\n"
 
 #. type: =head2
-#: ../scripts/debian-watch.pod:1568
+#: ../scripts/debian-watch.pod:1575
 msgid "GitLab"
 msgstr "GitLab"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1570
+#: ../scripts/debian-watch.pod:1577
 msgid ""
 "GitLab uses a specific way to expose archive corresponding to tags. Uscan "
 "embeds a B<Mode: gitlab> to be able to download such archives. Examples:"
 msgstr ""
-"GitLab usa um modo específico de expor o arquivo correspondente a "
-"etiquetas. O uscan tem embebido um B<Mode: gitlab> para ser capaz de "
-"descarregar tais arquivos. Exemplos:"
-
-#. type: =item
-#: ../scripts/debian-watch.pod:1575
-msgid "* Using templates"
-msgstr "* Usando modelos"
-
-#. type: verbatim
-#: ../scripts/debian-watch.pod:1579
-#, no-wrap
-msgid ""
-"  Template: GitLab\n"
-"  Dist: https://salsa.debian.org/debian/devscripts\n"
-"\n"
-msgstr ""
-"  Template: GitLab\n"
-"  Dist: https://salsa.debian.org/debian/devscripts\n"
-"\n"
+"GitLab usa um modo específico de expor o arquivo correspondente a etiquetas. "
+"O uscan tem embebido um B<Mode: gitlab> para ser capaz de descarregar tais "
+"arquivos. Exemplos:"
 
 #. type: =item
 #: ../scripts/debian-watch.pod:1582
-msgid "* Using B<Mode: gitlab>"
-msgstr "* Usando B<Mode: gitlab>"
+msgid "* Using templates"
+msgstr "* Usando modelos"
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:1586
 #, no-wrap
 msgid ""
+"  Template: GitLab\n"
+"  Dist: https://salsa.debian.org/debian/devscripts\n"
+"\n"
+msgstr ""
+"  Template: GitLab\n"
+"  Dist: https://salsa.debian.org/debian/devscripts\n"
+"\n"
+
+#. type: =item
+#: ../scripts/debian-watch.pod:1589
+msgid "* Using B<Mode: gitlab>"
+msgstr "* Usando B<Mode: gitlab>"
+
+#. type: verbatim
+#: ../scripts/debian-watch.pod:1593
+#, no-wrap
+msgid ""
 "  Source: https://salsa.debian.org/debian/devscripts\n"
 "  Mode: gitlab\n"
 "  Matching-Pattern: @STABLE_VERSION@\n"
@@ -14551,7 +14474,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1596
+#: ../scripts/debian-watch.pod:1603
 msgid ""
 "L<uscan(1)>, L<uscan-templates(5)>, L<mk-origtargz(1)>, L<perlre(1)>, "
 "L<uupdate(1)>, L<devscripts.conf(5)>"
@@ -14560,7 +14483,7 @@ msgstr ""
 "L<uupdate(1)>, L<devscripts.conf(5)>"
 
 #. type: textblock
-#: ../scripts/debian-watch.pod:1601 ../scripts/debian-watch-4.pod:1420
+#: ../scripts/debian-watch.pod:1608 ../scripts/debian-watch-4.pod:1420
 #: ../scripts/uscan.pl:836
 msgid ""
 "The original version of uscan was written by Christoph Lameter "
@@ -14919,12 +14842,10 @@ msgstr ""
 #: ../scripts/debian-watch-4.pod:184
 #, no-wrap
 msgid ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))(?:\\."
-"(?:asc|pgp|gpg|sig|sign))\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))(?:\\.(?:asc|pgp|gpg|sig|sign))\n"
 "\n"
 msgstr ""
-"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))(?:\\."
-"(?:asc|pgp|gpg|sig|sign))\n"
+"  (?i)(?:\\.(?:tar\\.xz|tar\\.bz2|tar\\.gz|tar\\.zstd?|zip|tgz|tbz|txz))(?:\\.(?:asc|pgp|gpg|sig|sign))\n"
 "\n"
 
 #. type: textblock
@@ -15717,14 +15638,12 @@ msgstr "sítio HTTP (pgpsigurlmangle)"
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html"
-" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html \\\n"
 "      files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html"
-" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.asc%\" http://example.com/release/@PACKAGE@.html \\\n"
 "      files/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
@@ -15820,15 +15739,13 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\""
-" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\" \\\n"
 "      http://tmrc.mit.edu/mirror/twisted/Twisted/@ANY_VERSION@/ \\\n"
 "      Twisted-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\""
-" \\\n"
+"  opts=\"pgpsigurlmangle=s%$%.sig%, dirversionmangle=s/-PRE/~pre/;s/-RC/~rc/\" \\\n"
 "      http://tmrc.mit.edu/mirror/twisted/Twisted/@ANY_VERSION@/ \\\n"
 "      Twisted-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -15864,14 +15781,12 @@ msgstr ""
 msgid ""
 "  version=4\n"
 "  opts=\"pgpsigurlmangle=s%$%.sig%\" \\\n"
-"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARC"
-"HIVE_EXT@\n"
+"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"pgpsigurlmangle=s%$%.sig%\" \\\n"
-"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARC"
-"HIVE_EXT@\n"
+"      http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: textblock
@@ -16026,15 +15941,13 @@ msgid ""
 "  version=4\n"
 "  opts=downloadurlmangle=s/prdownload/download/ \\\n"
 "  http://developer.berlios.de/project/showfiles.php?group_id=2051 \\\n"
-"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE"
-"_EXT@\n"
+"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=downloadurlmangle=s/prdownload/download/ \\\n"
 "  http://developer.berlios.de/project/showfiles.php?group_id=2051 \\\n"
-"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE"
-"_EXT@\n"
+"  http://prdownload.berlios.de/softdevice/vdr-softdevice-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: =head2
@@ -16116,15 +16029,13 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" "
-"\\\n"
+"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" \\\n"
 "  http://example.com/release/foo.html \\\n"
 "  (?:.*)/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" "
-"\\\n"
+"  opts=\"pagemangle=s%<Key>([^<]*)</Key>%<Key><a href=\"$1\">$1</a></Key>%g\" \\\n"
 "  http://example.com/release/foo.html \\\n"
 "  (?:.*)/@PACKAGE@@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
@@ -16134,13 +16045,11 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EX"
-"T@\n"
+"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EX"
-"T@\n"
+"  ftp://ftp.tex.ac.uk/tex-archive/web/c_cpp/cweb/cweb-@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: verbatim
@@ -16205,8 +16114,7 @@ msgid ""
 "  opts=\"uversionmangle=s/-pre/~pre/, \\\n"
 "    filenamemangle=s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%\\\n"
 "                         audacity-$1.tar.xz%\" \\\n"
-"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ "
-"\\\n"
+"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ \\\n"
 "    (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
 "\n"
 msgstr ""
@@ -16214,8 +16122,7 @@ msgstr ""
 "  opts=\"uversionmangle=s/-pre/~pre/, \\\n"
 "    filenamemangle=s%(?:.*)audacity-minsrc-(.+)\\.tar\\.xz/download%\\\n"
 "                         audacity-$1.tar.xz%\" \\\n"
-"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ "
-"\\\n"
+"    http://sourceforge.net/projects/audacity/files/audacity/@ANY_VERSION@/ \\\n"
 "    (?:.*)audacity-minsrc-@ANY_VERSION@@ARCHIVE_EXT@/download\n"
 "\n"
 
@@ -16231,8 +16138,7 @@ msgid ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/"
-"refs/%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\\\n"
 "  searchmode=plain \\\n"
 "   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
@@ -16241,8 +16147,7 @@ msgstr ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/"
-"refs/%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\\\n"
 "  searchmode=plain \\\n"
 "   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
@@ -16255,22 +16160,18 @@ msgid ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/"
-"refs/%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\\\n"
 "  searchmode=plain \\\n"
-"   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1 "
-"\\\n"
+"   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1 \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/"
-"refs/%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/%$1/tarball/refs/%g,\\\n"
 "  searchmode=plain \\\n"
-"   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1 "
-"\\\n"
+"   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/v1 \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
 "\n"
 
@@ -16281,8 +16182,7 @@ msgid ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VE"
-"RSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g,\\\n"
+"  downloadurlmangle=s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g,\\\n"
 "  searchmode=plain \\\n"
 "   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
@@ -16291,8 +16191,7 @@ msgstr ""
 "  version=4\n"
 "  opts=\\\n"
 "  filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,\\\n"
-"  downloadurlmangle=s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VE"
-"RSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g,\\\n"
+"  downloadurlmangle=s%api.github.com/repos/([^/]+/[^/]+)/git/refs/tags/@ANY_VERSION@%github.com/$1/archive/refs/tags/$2.tar.gz%g,\\\n"
 "  searchmode=plain \\\n"
 "   https://api.github.com/repos/<user>/<project>/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
@@ -16303,15 +16202,13 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=pla"
-"in\" \\\n"
+"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain\" \\\n"
 "      https://api.github.com/repos/<user>/<project>/releases?per_page=100 \\\n"
 "      https://api.github.com/repos/<user>/<project>/tarball/@ANY_VERSION@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=pla"
-"in\" \\\n"
+"  opts=\"filenamemangle=s%.*/@ANY_VERSION@%@PACKAGE@-$1.tar.gz%,searchmode=plain\" \\\n"
 "      https://api.github.com/repos/<user>/<project>/releases?per_page=100 \\\n"
 "      https://api.github.com/repos/<user>/<project>/tarball/@ANY_VERSION@\n"
 "\n"
@@ -16346,25 +16243,21 @@ msgstr ""
 msgid ""
 "  version=4\n"
 "  opts=\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarbal"
-"l/0123456789abcdf01234567890abcef012345678%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarball/0123456789abcdf01234567890abcef012345678%g,\\\n"
 "  oversionmangle=s/.*/1.2.3~git/g,\\\n"
 "  filenamemangle=s%.*%1.2.3~git.tar.gz%,\\\n"
 "  searchmode=plain \\\n"
-"   https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags"
-"/ \\\n"
+"   https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\\\n"
-"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarbal"
-"l/0123456789abcdf01234567890abcef012345678%g,\\\n"
+"  downloadurlmangle=s%(api.github.com/repos/[^/]+/[^/]+)/git/refs/.*%$1/tarball/0123456789abcdf01234567890abcef012345678%g,\\\n"
 "  oversionmangle=s/.*/1.2.3~git/g,\\\n"
 "  filenamemangle=s%.*%1.2.3~git.tar.gz%,\\\n"
 "  searchmode=plain \\\n"
-"   https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags"
-"/ \\\n"
+"   https://api.github.com/repos/ImageMagick/ImageMagick/git/matching-refs/tags/ \\\n"
 "   https://api.github.com/repos/[^/]+/[^/]+/git/refs/tags/@ANY_VERSION@\n"
 "\n"
 
@@ -16375,15 +16268,13 @@ msgid ""
 "  version=4\n"
 "  opts=searchmode=plain \\\n"
 "    https://codeberg.org/api/v1/repos/<user>/<project>/releases \\\n"
-"    https://codeberg.org/<user>/<project>/releases/download/[^/-_v]*@ANY_VERSI"
-"ON@/[^\"]*@ARCHIVE_EXT@\n"
+"    https://codeberg.org/<user>/<project>/releases/download/[^/-_v]*@ANY_VERSION@/[^\"]*@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=searchmode=plain \\\n"
 "    https://codeberg.org/api/v1/repos/<user>/<project>/releases \\\n"
-"    https://codeberg.org/<user>/<project>/releases/download/[^/-_v]*@ANY_VERSI"
-"ON@/[^\"]*@ARCHIVE_EXT@\n"
+"    https://codeberg.org/<user>/<project>/releases/download/[^/-_v]*@ANY_VERSION@/[^\"]*@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: verbatim
@@ -16391,19 +16282,15 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%,searchmode=p"
-"lain\" \\\n"
+"  opts=\"filenamemangle=s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%,searchmode=plain\" \\\n"
 "      https://codeberg.org/api/v1/repos/<user>/<project>/releases \\\n"
-"      https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARC"
-"HIVE_EXT@\n"
+"      https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%,searchmode=p"
-"lain\" \\\n"
+"  opts=\"filenamemangle=s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%,searchmode=plain\" \\\n"
 "      https://codeberg.org/api/v1/repos/<user>/<project>/releases \\\n"
-"      https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARC"
-"HIVE_EXT@\n"
+"      https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: verbatim
@@ -16411,19 +16298,15 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%,searchmode=p"
-"lain\" \\\n"
+"  opts=\"filenamemangle=s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%,searchmode=plain\" \\\n"
 "      https://codeberg.org/api/v1/repos/<user>/<project>/tags \\\n"
-"      https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARC"
-"HIVE_EXT@\n"
+"      https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 msgstr ""
 "  version=4\n"
-"  opts=\"filenamemangle=s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%,searchmode=p"
-"lain\" \\\n"
+"  opts=\"filenamemangle=s%.*/[^\"-_v]*@ANY_VERSION@%@PACKAGE@-$1%,searchmode=plain\" \\\n"
 "      https://codeberg.org/api/v1/repos/<user>/<project>/tags \\\n"
-"      https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARC"
-"HIVE_EXT@\n"
+"      https://codeberg.org/<user>/<project>/archive/[^\"-_v]*@ANY_VERSION@@ARCHIVE_EXT@\n"
 "\n"
 
 #. type: verbatim
@@ -16511,37 +16394,31 @@ msgid ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ gr"
-"oup\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
 "    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
-"VE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
-"N@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ gr"
-"oup\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
 "    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
-"VE_EXT@ group\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
-"N@@ARCHIVE_EXT@ group\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "\n"
 
 #. type: textblock
@@ -16561,39 +16438,31 @@ msgid ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ gr"
-"oup\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
-"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum"
-"\n"
+"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
-"VE_EXT@ checksum\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
-"N@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "\n"
 msgstr ""
 "  version=4\n"
 "  opts=\"searchmode=plain,pgpmode=none\" \\\n"
 "    https://registry.npmjs.org/mongodb \\\n"
-"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ gr"
-"oup\n"
+"    https://registry.npmjs.org/mongodb/-/mongodb-@ANY_VERSION@@ARCHIVE_EXT@ group\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=bson\" \\\n"
 "    https://registry.npmjs.org/bson \\\n"
-"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum"
-"\n"
+"    https://registry.npmjs.org/bson/-/bson-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=mongodb-core\" \\\n"
 "    https://registry.npmjs.org/mongodb-core \\\n"
-"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHI"
-"VE_EXT@ checksum\n"
+"    https://registry.npmjs.org/mongodb-core/-/mongodb-core-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "  opts=\"searchmode=plain,pgpmode=none,component=requireoptional\" \\\n"
 "    https://registry.npmjs.org/require_optional \\\n"
-"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSIO"
-"N@@ARCHIVE_EXT@ checksum\n"
+"    https://registry.npmjs.org/require_optional/-/require_optional-@ANY_VERSION@@ARCHIVE_EXT@ checksum\n"
 "\n"
 
 #. type: verbatim
@@ -16737,8 +16606,7 @@ msgid ""
 "  opts=\" \\\n"
 "    searchmode=plain, \\\n"
 "    filenamemangle=s/timeline\\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/, \\\n"
-"    downloadurlmangle=s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar"
-".gz?r=$1#\" \\\n"
+"    downloadurlmangle=s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar.gz?r=$1#\" \\\n"
 "    http://grammalecte.net:8080/taglist \\\n"
 "    /timeline\\?t=@ANY_VERSION@\n"
 "\n"
@@ -16747,8 +16615,7 @@ msgstr ""
 "  opts=\" \\\n"
 "    searchmode=plain, \\\n"
 "    filenamemangle=s/timeline\\?t=(@ANY_VERSION@)/@PACKAGE@-$1.tar.gz/, \\\n"
-"    downloadurlmangle=s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar"
-".gz?r=$1#\" \\\n"
+"    downloadurlmangle=s#/timeline\\?t=(@ANY_VERSION@)#/tarball/Grammalecte.tar.gz?r=$1#\" \\\n"
 "    http://grammalecte.net:8080/taglist \\\n"
 "    /timeline\\?t=@ANY_VERSION@\n"
 "\n"
@@ -18712,12 +18579,8 @@ msgstr ""
 #. type: TP
 #: ../scripts/debsnap.1:126
 #, no-wrap
-msgid ""
-"B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-a"
-"rchitecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
-msgstr ""
-"B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-a"
-"rchitecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
+msgid "B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
+msgstr "B<aptitude search '~i' -F '%p %V' | while read pkg ver; do debsnap -a $(dpkg-architecture -qDEB_HOST_ARCH) -a all $pkg $ver; done>"
 
 #. type: Plain text
 #: ../scripts/debsnap.1:129
@@ -19711,12 +19574,8 @@ msgstr ""
 #. type: Plain text
 #: ../scripts/debuild.1:373
 #, no-wrap
-msgid ""
-"DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -s"
-"a\"\n"
-msgstr ""
-"DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -s"
-"a\"\n"
+msgid "DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -sa\"\n"
+msgstr "DEBUILD_DPKG_BUILDPACKAGE_OPTS=\"-k'Julian Gilbey E<lt>jdg@debian.orgE<gt>' -sa\"\n"
 
 #. type: Plain text
 #: ../scripts/debuild.1:378
@@ -20044,10 +19903,8 @@ msgstr "e:"
 #: ../scripts/dep-14-convert-git-branch-names.1:30
 #, no-wrap
 msgid ""
-"  The helper tools that do create those repositories should use a command like"
-"\n"
-"  git symbolic-ref HEAD refs/heads/debian/latest to update HEAD to point to th"
-"e\n"
+"  The helper tools that do create those repositories should use a command like\n"
+"  git symbolic-ref HEAD refs/heads/debian/latest to update HEAD to point to the\n"
 "  desired branch.\n"
 msgstr ""
 "  As ferramentas de ajuda que criam esses repositórios devem usar um\n"
@@ -21698,15 +21555,13 @@ msgstr ""
 msgid ""
 "  mkdir previous latest\n"
 "  (cd latest && dget --all mypackage=1.2-1)\n"
-"  (cd previous && dget --all mypackage) # download latest 1.2-2 in this exampl"
-"e\n"
+"  (cd previous && dget --all mypackage) # download latest 1.2-2 in this example\n"
 "  diffoscope --html=diffoscope.html previous/ latest/\n"
 "\n"
 msgstr ""
 "  mkdir previous latest\n"
 "  (cd latest && dget --all mypackage=1.2-1)\n"
-"  (cd previous && dget --all mypackage) # descarrega a mais recente 1.2-2 nest"
-"e exemplo\n"
+"  (cd previous && dget --all mypackage) # descarrega a mais recente 1.2-2 neste exemplo\n"
 "  diffoscope --html=diffoscope.html previous/ latest/\n"
 "\n"
 
@@ -21724,14 +21579,12 @@ msgstr ""
 #: ../scripts/dget.pl:743
 #, no-wrap
 msgid ""
-"  dget https://mentors.debian.net/debian/pool/main/m/mypackage/mypackage_1.2-3"
-".dsc\n"
+"  dget https://mentors.debian.net/debian/pool/main/m/mypackage/mypackage_1.2-3.dsc\n"
 "  apt-get source mypackage=1.2-2\n"
 "  debdiff --from mypackage_1.2-2.dsc --to mypackage_1.2-3.dsc\n"
 "\n"
 msgstr ""
-"  dget https://mentors.debian.net/debian/pool/main/m/mypackage/mypackage_1.2-3"
-".dsc\n"
+"  dget https://mentors.debian.net/debian/pool/main/m/mypackage/mypackage_1.2-3.dsc\n"
 "  apt-get source mypackage=1.2-2\n"
 "  debdiff --from mypackage_1.2-2.dsc --to mypackage_1.2-3.dsc\n"
 "\n"
@@ -27365,18 +27218,14 @@ msgstr ""
 msgid ""
 "  salsa --user yadd checkout devscripts autodep8\n"
 "  salsa checkout yadd/devscripts js-team/npm\n"
-"  salsa --group js-team checkout --all           # All js-team active reposito"
-"ries\n"
-"  salsa checkout --all-archived                  # All your repositories, incl"
-"uding archived\n"
+"  salsa --group js-team checkout --all           # All js-team active repositories\n"
+"  salsa checkout --all-archived                  # All your repositories, including archived\n"
 "\n"
 msgstr ""
 "  salsa --user yadd checkout devscripts autodep8\n"
 "  salsa checkout yadd/devscripts js-team/npm\n"
-"  salsa --group js-team checkout --all           # Todos os repositórios js-te"
-"am activos\n"
-"  salsa checkout --all-archived                  # Todos os seus repositórios,"
-" incluindo os arquivados\n"
+"  salsa --group js-team checkout --all           # Todos os repositórios js-team activos\n"
+"  salsa checkout --all-archived                  # Todos os seus repositórios, incluindo os arquivados\n"
 "\n"
 
 #. type: =item
@@ -27716,12 +27565,10 @@ msgstr "Outro exemplo:"
 #: ../scripts/salsa.pl:287
 #, no-wrap
 msgid ""
-"  salsa merge_request --mr-dst-project debian/foo --mr-dst-branch debian/lates"
-"t\n"
+"  salsa merge_request --mr-dst-project debian/foo --mr-dst-branch debian/latest\n"
 "\n"
 msgstr ""
-"  salsa merge_request --mr-dst-project debian/foo --mr-dst-branch debian/lates"
-"t\n"
+"  salsa merge_request --mr-dst-project debian/foo --mr-dst-branch debian/latest\n"
 "\n"
 
 #. type: textblock
@@ -28093,8 +27940,8 @@ msgid ""
 "Update C<debian/watch> file for each given project to L<version 5|debian-"
 "watch(5)>."
 msgstr ""
-"Atualiza o ficheiro C<debian/watch> para cada projeto dado a "
-"L<version 5|debian-watch(5)>."
+"Atualiza o ficheiro C<debian/watch> para cada projeto dado a L<version 5|"
+"debian-watch(5)>."
 
 #. type: textblock
 #: ../scripts/salsa.pl:432
@@ -28105,8 +27952,8 @@ msgstr "As opções B<--all> e B<--debian-branch> são utilizáveis aqui."
 #: ../scripts/salsa.pl:436
 msgid "Little subcommand to get salsa path from a local git repo:"
 msgstr ""
-"Pequeno sub-comando para obter o caminho salsa a partir dum repositório "
-"git local:"
+"Pequeno sub-comando para obter o caminho salsa a partir dum repositório git "
+"local:"
 
 #. type: verbatim
 #: ../scripts/salsa.pl:438
@@ -28710,12 +28557,10 @@ msgstr ""
 #: ../scripts/salsa.pl:684
 #, no-wrap
 msgid ""
-"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline"
-" debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
 "\n"
 msgstr ""
-"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline"
-" debian/devscripts\n"
+"  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
 "\n"
 
 #. type: textblock
@@ -29349,13 +29194,11 @@ msgstr ""
 #, no-wrap
 msgid ""
 "  $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \\\n"
-"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification"
-"'\n"
+"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification'\n"
 "\n"
 msgstr ""
 "  $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \\\n"
-"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification"
-"'\n"
+"    --kgb-options 'merge_requests_events,issues_events,enable_ssl_verification'\n"
 "\n"
 
 #. type: textblock
@@ -29473,8 +29316,8 @@ msgid ""
 "Set the branch to update for B<update_watch5> command. Default to project's "
 "default branch."
 msgstr ""
-"Define o ramo a atualizar para o comando B<update_watch5>. Predefinido "
-"para o ramo predefinido do projeto."
+"Define o ramo a atualizar para o comando B<update_watch5>. Predefinido para "
+"o ramo predefinido do projeto."
 
 #. type: =head2
 #: ../scripts/salsa.pl:963
@@ -30080,12 +29923,10 @@ msgstr ""
 #: ../scripts/svnpath.pl:37
 #, no-wrap
 msgid ""
-"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.exa"
-"mple/svn/project/tags/1.0\n"
+"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.example/svn/project/tags/1.0\n"
 "\n"
 msgstr ""
-"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.exa"
-"mple/svn/project/tags/1.0\n"
+"  svn cp svn+ssh://my.server.example/svn/project/trunk svn+ssh://my.server.example/svn/project/tags/1.0\n"
 "\n"
 
 #. type: textblock
@@ -30639,9 +30480,9 @@ msgid ""
 "Old formats I<(version 1 to 4)> are described in L<debian-watch-4(5)> "
 "manpage."
 msgstr ""
-"O formato debian/watch atual está descrito no manual L<debian-watch(5)>.  "
-"Os formatos antigos I<(versão 1 a 4)> estão descritos no manual "
-"L<debian-watch-4(5)>."
+"O formato debian/watch atual está descrito no manual L<debian-watch(5)>.  Os "
+"formatos antigos I<(versão 1 a 4)> estão descritos no manual L<debian-"
+"watch-4(5)>."
 
 #. type: textblock
 #: ../scripts/uscan.pl:138
@@ -30770,10 +30611,10 @@ msgid ""
 "Included->I<component> stanzas which include files that were previously "
 "excluded. This is useful to exclude most but not all files in a directory:"
 msgstr ""
-"O ficheiro F<debian/copyright> também pode conter as estrofes "
-"B<Files-Included> e B<Files-Included->I<component> as quais incluem "
-"ficheiros que foram excluídos anteriormente. Isto é útil para excluir a "
-"maioria mas não todos os ficheiros num directório:"
+"O ficheiro F<debian/copyright> também pode conter as estrofes B<Files-"
+"Included> e B<Files-Included->I<component> as quais incluem ficheiros que "
+"foram excluídos anteriormente. Isto é útil para excluir a maioria mas não "
+"todos os ficheiros num directório:"
 
 #. type: verbatim
 #: ../scripts/uscan.pl:190
@@ -30943,8 +30784,7 @@ msgid ""
 "  \tsubpkt 16 len 8 (issuer key ID C77E2D6872543FAF)\n"
 "  \tdata: [4091 bits]\n"
 "  gpg: assuming signed data in `foo-2.0.tar.gz'\n"
-"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FA"
-"F\n"
+"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FAF\n"
 "  ...\n"
 "\n"
 msgstr ""
@@ -30958,8 +30798,7 @@ msgstr ""
 "  \tsubpkt 16 len 8 (issuer key ID C77E2D6872543FAF)\n"
 "  \tdata: [4091 bits]\n"
 "  gpg: assuming signed data in `foo-2.0.tar.gz'\n"
-"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FA"
-"F\n"
+"  gpg: Signature made Sun 18 Oct 2015 11:11:09 PM JST using RSA key ID 72543FAF\n"
 "  ...\n"
 "\n"
 
@@ -31461,36 +31300,22 @@ msgstr ""
 #: ../scripts/uscan.pl:473
 #, no-wrap
 msgid ""
-"  |        --http-header value         |           Good for          | Never u"
-"sed |\n"
-"  +------------------------------------+-----------------------------+--------"
-"----+\n"
-"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |        "
-"    |\n"
-"  | https://example.org.com/@Hdr=Value |                             |     X  "
-"    |\n"
-"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |        "
-"    |\n"
-"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |        "
-"    |\n"
-"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X  "
-"    |\n"
+"  |        --http-header value         |           Good for          | Never used |\n"
+"  +------------------------------------+-----------------------------+------------+\n"
+"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |            |\n"
+"  | https://example.org.com/@Hdr=Value |                             |     X      |\n"
+"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |            |\n"
+"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |            |\n"
+"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X      |\n"
 "\n"
 msgstr ""
-"  |        --http-header value         |           Good for          | Never u"
-"sed |\n"
-"  +------------------------------------+-----------------------------+--------"
-"----+\n"
-"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |        "
-"    |\n"
-"  | https://example.org.com/@Hdr=Value |                             |     X  "
-"    |\n"
-"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |        "
-"    |\n"
-"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |        "
-"    |\n"
-"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X  "
-"    |\n"
+"  |        --http-header value         |           Good for          | Never used |\n"
+"  +------------------------------------+-----------------------------+------------+\n"
+"  | https://example.org.com@Hdr=Value  | https://example.org.com/... |            |\n"
+"  | https://example.org.com/@Hdr=Value |                             |     X      |\n"
+"  | https://e.com:1879@Hdr=Value       | https://e.com:1879/...      |            |\n"
+"  | https://e.com:1879/dir@Hdr=Value   | https://e.com:1879/dir/...  |            |\n"
+"  | https://e.com:1879/dir/@Hdr=Value  |                             |     X      |\n"
 "\n"
 
 #. type: =item
