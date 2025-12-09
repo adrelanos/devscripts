@@ -198,6 +198,10 @@ my %ccsubmitters = ();
 # Global for commands generating replies
 my %reply = (to => {}, cc => {});
 
+# Globals for btsmail() # TODO: rename btsmail -> ctlmail.
+my @ctlcmds;
+my $ctlsubject = '';
+
 =head1 SYNOPSIS
 
 =head2 Send Bug Change Request
@@ -1074,7 +1078,7 @@ if ($btsserver =~ /^debbugs\.gnu\.org/) {
 my $btscgipkgurl   = $btscgiurl . 'pkgreport.cgi';
 my $btscgibugurl   = $btscgiurl . 'bugreport.cgi';
 my $btscgispamurl  = $btscgiurl . 'bugspam.cgi';
-my $btsemail       = 'control@' . $btsserver;
+my $btsctlemail    = 'control@' . $btsserver;
 my $packagesserver = '';
 if ($btsserver =~ /^bugs(-[\w-]+)?\.debian\.org/i) {
     $packagesserver = 'packages.debian.org';
@@ -1126,8 +1130,6 @@ while (@ARGV) {
 $ncommand-- if $iscommand;
 
 # Grub through the symbol table to find matching commands.
-my $subject = '';
-my $body    = '';
 my @command;
 our $index;
 
@@ -1170,10 +1172,9 @@ for $index (0 .. $ncommand) {
     }
 }
 
-# Send all cached commands.
-mailbtsall($subject, $body) if length $body;
+main();
 
-# Unnecessary, but we'll do this for clarity
+# Unnecessary, but we'll do this for clarity, only subs below.
 exit 0;
 
 =head1 COMMANDS
@@ -1922,7 +1923,7 @@ sub bts_done {
     }
 
     # Include the submitter in the email, so we act like a mail to -done
-    $ccsubmitters{"$bug-submitter"} = 1;
+    $ccsubmitters{$bug} = 1;
 }
 
 =item B<reopen> [I<bug>] [I<submitter>]
@@ -3586,15 +3587,36 @@ sub bugargs {
 
 # Stores up some extra information for a mail to the bts.
 sub mailbts {
-    if ($subject eq '') {
-        $subject = $_[0];
-    } elsif (length($subject) + length($_[0]) < 100) {
-        $subject .= ", $_[0]" if length($_[0]);
-    } elsif ($subject !~ / ...$/) {
-        $subject .= " ...";
+    my $short_subj = shift;
+    my $cmd        = shift || die 'no cmd';
+
+    if ($ctlsubject eq '') {
+        $ctlsubject = $short_subj;
+    } elsif (length($ctlsubject) + length($short_subj) < 100) {
+        $ctlsubject .= ", $short_subj" if length($short_subj);
+    } elsif ($ctlsubject !~ / ...$/) {
+        $ctlsubject .= " ...";
     }
-    $body .= "$comment[$index]\n" if $comment[$index];
-    $body .= "$_[1]\n";
+    die '$index undef, called outside command loop?' if not defined $index;
+    push @ctlcmds, "$comment[$index]" if $comment[$index];
+    push @ctlcmds, "$cmd";
+}
+
+sub make_pseudoheader {
+    my $phdr = '';
+    $phdr = (join("\n", @_) . "\n") if @_;
+    foreach (@ctlcmds) {
+        # Optimize pseudoheader a bit.
+        if (keys %donebugs == 1) {
+            s/^close ([0-9]+) ([^ \/]+)$/Version: $2/ && goto out;
+            s/^fixed ([0-9]+) ([^ \/]+)$/Version: $2/ && goto out;
+        }
+        s/^/Control: /;
+      out:
+        $phdr .= $_ . "\n";
+    }
+
+    return $phdr ? ($phdr . "\n") : '';
 }
 
 # Extract an array of email addresses from a string
@@ -3613,7 +3635,7 @@ sub extract_addresses {
 
 # Send one full mail message using the smtphost or sendmail.
 sub send_mail {
-    my ($from, $to, $cc, $subject, $body) = @_;
+    my ($hdrs, $rcpts, $from, $subject, $body) = @_;
 
     my @fromaddresses = extract_addresses($from);
     unless (@fromaddresses) {
@@ -3627,12 +3649,11 @@ sub send_mail {
     my $date = strftime "%a, %d %b %Y %T %z", localtime;
 
     my $message = fold_from_header("From: $from") . "\n";
-    $message .= "To: $to\n"               if length $to;
-    $message .= "Cc: $cc\n"               if length $cc;
+    $message .= join("\n", @{$hdrs}) . "\n";
     $message .= "X-Debbugs-No-Ack: Yes\n" if not $requestack;
+    $message .= "Subject: $subject\n"     if length $subject;
     $message
-      .= "Subject: $subject\n"
-      . "Date: $date\n"
+      .= "Date: $date\n"
       . "User-Agent: devscripts bts/$version$toolname\n"
       . "Message-ID: <$msgid>\n" . "\n";
 
@@ -3709,12 +3730,10 @@ sub send_mail {
         $smtp->mail($fromaddress)
           or die
           "$progname: failed to set SMTP from address $fromaddress\n($@)\n";
-        my @addresses = extract_addresses($to);
-        push @addresses, extract_addresses($cc);
-        foreach my $address (@addresses) {
-            $smtp->recipient($address)
+        foreach my $rcpt (map { extract_addresses($_) } @{$rcpts}) {
+            $smtp->recipient($rcpt)
               or die
-              "$progname: failed to set SMTP recipient $address\n($@)\n";
+              "$progname: failed to set SMTP recipient $rcpt\n($@)\n";
         }
         $smtp->data($message)
           or die "$progname: failed to send message as SMTP DATA\n($@)\n";
@@ -3743,17 +3762,6 @@ sub send_mail {
             }
         }
     }
-}
-
-sub generate_packages_cc {
-    my @ccs;
-    if (keys %ccpackages && $packagesserver) {
-        push @ccs, map { "$_\@$packagesserver" } sort keys %ccpackages;
-    }
-    if (keys %ccsubmitters && $btsserver) {
-        push @ccs, map { "$_\@$btsserver" } sort keys %ccsubmitters;
-    }
-    return @ccs;
 }
 
 sub get_from_header {
@@ -3787,35 +3795,48 @@ sub get_from_header {
     return $name ? "$name <$email>" : $email;
 }
 
-sub get_ccemails {
-    if ($interactive eq 'force' || $use_mutt) {
-        push @ccemails, generate_packages_cc();
+sub get_interactive_cc {
+    my %cc = ();
+    if ($packagesserver) {
+        $cc{"$_\@$packagesserver"} = 1 foreach keys %ccpackages;
     }
-    if ($ccsecurity) {
-        push @ccemails, $ccsecurity;
+    if ($btsserver) {
+        $cc{"$_-submitter\@$btsserver"} = 1 foreach keys %ccsubmitters;
     }
-    return join(', ', @ccemails);
+    return %cc;
 }
 
-# Sends all cached mail to the bts (duh).
+sub get_mail_cc {
+    my %cc;
+    if ($interactive eq 'force' || $use_mutt) {
+        %cc = (%cc, get_interactive_cc());
+    }
+    if ($ccsecurity) {
+        $cc{$ccsecurity} = 1;
+    }
+    return %cc;
+}
+
+# Sends mail to the bts.
 sub mailbtsall {
+    my $hdrs    = shift;
+    my $rcpts   = shift;
     my $subject = shift;
     my $body    = shift;
+
+    @$hdrs or die "no headers given";
+    @$rcpts or die "no rcpts given";
 
     my $charset = `locale charmap`;
     chomp $charset;
     $charset =~ s/^ANSI_X3\.4-19(68|86)$/US-ASCII/;
     $subject = MIME_encode_mimewords($subject, 'Charset' => $charset);
 
-    my $ccemail = get_ccemails();
     if (my $from = get_from_header()) {
         $from = MIME_encode_mimewords($from, 'Charset' => $charset);
-        send_mail($from, $btsemail, $ccemail, $subject, $body);
+        send_mail($hdrs, $rcpts, $from, $subject, $body);
     } else {    # No From header. Need to fake it.
-        my $header = "";
-
-        $header = "To: $btsemail\n";
-        $header .= "Cc: $ccemail\n"          if length $ccemail;
+        my $header = join("\n", @{$hdrs}) . "\n";
         $header .= "X-Debbugs-No-Ack: Yes\n" if not $requestack;
         $header .= "Subject: $subject\n"
           . "User-Agent: devscripts bts/$version$toolname\n" . "\n";
@@ -3855,6 +3876,43 @@ sub mailbtsall {
     }
 }
 
+sub main {
+    my @hdrs = ();
+    my %to   = ();
+    my %cc   = ();
+    my $subject;
+    my $body;
+
+    # Decide on control@ or reply mail.
+    if ($reply{greeting}) {
+        # Force interactive editing for replies and new reports.
+        $interactive = 'force' if not $use_mutt;
+
+        %to = %{ $reply{to} };
+        %cc = (get_mail_cc(), %{ $reply{cc} });
+
+        $subject = $reply{subject} // $ctlsubject;
+        # ctlsubject fallback for 'done' without 'reply'. See
+        # fixup_done_bugs.
+
+        my @phdrs = ();
+
+        $body = $reply{greeting} ? "Hi,\n\n" : '';
+        $body .= $reply{body} // '';
+        $body = make_pseudoheader(@phdrs) . $body;
+    } elsif (@ctlcmds) {    # control@ mail
+        $to{$btsctlemail} = 1;
+        %cc               = get_mail_cc();
+        $subject          = $ctlsubject;
+        $body             = join "", map { $_ . "\n" } @ctlcmds;
+    }
+
+    %to or die "no To addressess!";
+    unshift(@hdrs, "Cc: " . join(', ', sort keys %cc)) if %cc;
+    unshift(@hdrs, "To: " . join(', ', sort keys %to));
+    mailbtsall(\@hdrs, [ keys %to, keys %cc ], $subject, $body);
+}
+
 sub confirmmail {
     my ($header, $body) = @_;
 
@@ -3878,8 +3936,7 @@ sub confirmmail {
                 # added due to interactive).
                 if ($interactive ne 'force' && !$setHeader) {
                     $setHeader = 1;
-                    my @ccemails = generate_packages_cc();
-                    my $ccs      = join(', ', @ccemails);
+                    my $ccs = join(', ', get_interactive_cc());
                     if ($header =~ m/^Cc: (.*?)$/m) {
                         $ccs = "$1, $ccs";
                         $header =~ s/^Cc: .*?$/Cc: $ccs/m;
@@ -3944,7 +4001,7 @@ sub mailto {
     my ($subject, $body, $to, $from) = @_;
 
     if (defined($from) || $noaction) {
-        send_mail($from, $to, '', $subject, $body);
+        send_mail([ "To: $to" ], [ $to ], $from, $subject, $body);
     } else {    # No $from
         if (!find_command('mailx')) {
             die
