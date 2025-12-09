@@ -932,7 +932,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $config_vars{'BTS_SUPPRESS_ACKS'} =~ /^(yes|no)$/
       or $config_vars{'BTS_SUPPRESS_ACKS'} = 'no';
     $config_vars{'BTS_INTERACTIVE'} =~ $interactive_re
-      or $config_vars{'BTS_INTERACTIVE'} = 'no';
+      or die "$progname: BTS_INTERACTIVE must be 'force', 'yes' or 'no'.\n";
     $config_vars{'BTS_EXPERT'} =~ /^(yes|no)$/
       or die "$progname: BTS_EXPERT must be 'yes' or 'no'\n";
     $config_vars{'BTS_SMTP_REPORTBUG'} =~ /^(yes|no)$/
