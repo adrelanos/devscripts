@@ -806,17 +806,20 @@ Do not suppress acknowledgement mails.  This is the default behaviour.
 
 =item B<-i>, B<--interactive>
 
-Before sending an e-mail to the control bot, display the content and
-allow it to be edited, or the sending cancelled.
+Before sending an e-mail, display the content and allow it to be edited, or
+the sending cancelled.
 
 =item B<--force-interactive>
 
-Similar to B<--interactive>, with the exception that an editor is spawned
-before prompting for confirmation of the message to be sent.
+Force interactive editing immediately. Similar to B<--interactive>, except
+editor is spawned before the send/cancel/edit prompt.
 
 =item B<--no-interactive>
 
-Send control e-mails without confirmation.  This is the default behaviour.
+Immediately send bug change request e-mails without confirmation.
+
+This is the default behaviour except if B<--mutt> is implicitly active and
+for some commands which require composing a written reply (B<done>, B<reply>).
 
 =item B<-q>, B<--quiet>
 
@@ -3529,10 +3532,10 @@ Valid options are:
    --no-include-resolved  Do not cache bugs marked as resolved
    --no-ack               Suppress BTS acknowledgment mails
    --ack                  Do not do so (default)
-   -i, --interactive      Prompt for confirmation before sending e-mail
-   --force-interactive    Same as --interactive, with the exception that an
-                          editor is spawned before confirmation is requested
-   --no-interactive       Do not do so (default)
+   -i, --interactive      Prompt for confirmation before sending e-mail.
+   --force-interactive    Force interactive editing immediately. Similar to
+                          --interactive, except editor is spawned before prompt.
+   --no-interactive       Send e-mail immediately, without prompt (default).
    -q, --quiet            Only display information about newly cached pages.
                           If given twice, only display error messages.
    --no-conf, --noconf    Do not read devscripts config files;
