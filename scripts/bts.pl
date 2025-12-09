@@ -2483,7 +2483,7 @@ sub bts_unblock {
     mailbts("unblock $bug with @blockers", "unblock $bug with @blockers");
 }
 
-=item B<merge> I<bug> [B<with>] I<bug> [I<bug> ...]
+=item B<merge> [I<bug>] [B<with>] I<bug> [I<bug> ...]
 
 Merge a set of bugs together.
 
