@@ -1908,7 +1908,8 @@ sub bts_reply {
         if ($bug_status->{$bug}->{archived}) {
             warn
               "bts reply: Bug#$bug is archived, adding unarchive command.\n";
-            mailbts('', "unarchive $bug");
+            mailbts('', "unarchive $bug")
+              unless grep(/^unarchive $bug/, @ctlcmds);
         }
     }
 
