@@ -1286,29 +1286,21 @@ L<https://www.debian.org/Bugs/server-control>
 
 =over 4
 
-=item B<show> [I<options>] [I<bug number> | I<package> | I<maintainer> | B<:> ] [I<opt>B<=>I<val> ...]
-
-=item B<show> [I<options>] [B<src:>I<package> | B<from:>I<submitter>] [I<opt>B<=>I<val> ...]
-
-=item B<show> [I<options>] [B<tag:>I<tag> | B<usertag:>I<tag> ] [I<opt>B<=>I<val> ...]
-
-=item B<show> [B<release-critical> | B<release-critical/>... | B<RC>]
-
-This is a synonym for B<bts bugs>.
-
-=cut
-
-sub bts_show {
-    goto &bts_bugs;
-}
-
 =item B<bugs> [I<options>] [I<bug_number> | I<package> | I<maintainer> | B<:> ] [I<opt>B<=>I<val> ...]
+
+=item B<show> [I<options>] [I<bug number> | I<package> | I<maintainer> | B<:> ] [I<opt>B<=>I<val> ...]
 
 =item B<bugs> [I<options>] [B<src:>I<package> | B<from:>I<submitter>] [I<opt>B<=>I<val> ...]
 
+=item B<show> [I<options>] [B<src:>I<package> | B<from:>I<submitter>] [I<opt>B<=>I<val> ...]
+
 =item B<bugs> [I<options>] [B<tag:>I<tag> | B<usertag:>I<tag> ] [I<opt>B<=>I<val> ...]
 
+=item B<show> [I<options>] [B<tag:>I<tag> | B<usertag:>I<tag> ] [I<opt>B<=>I<val> ...]
+
 =item B<bugs> [B<release-critical> | B<release-critical/>... | B<RC>]
+
+=item B<show> [B<release-critical> | B<release-critical/>... | B<RC>]
 
 Display selected bugs in a web browser (default or B<--web>) or in a mail
 reader when B<--mbox> is given.
@@ -1426,6 +1418,10 @@ For example, on most Linux systems a good thing to do would be:
 BROWSER='mozilla -raise -remote "openURL(%s,new-window)":links'
 
 =cut
+
+sub bts_show {
+    goto &bts_bugs;
+}
 
 sub bts_bugs {
     @ARGV = @_;    # needed for GetOptions
