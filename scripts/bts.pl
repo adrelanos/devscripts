@@ -1699,6 +1699,7 @@ sub read_bugmail {
     my $empty   = 1;
     my $msgidx  = 0;      # positive means this is a multi message mbox
 
+    $! = 0;
     while (my $line = readline($handle)) {
         chomp($line);
         $empty = 0;
@@ -1769,7 +1770,7 @@ sub read_bugmail {
         }
     }
     if ($!) {
-        die "bts reply: unexpected error while reading $filemsg: $!\n";
+        warn "bts reply: WARN: unexpected error while reading $filemsg: $!\n";
     }
     if ($empty) {
         warn "bts reply: no input, skipping\n" if $debug;
