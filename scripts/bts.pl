@@ -1395,8 +1395,14 @@ files' access times; a cached bug will then be subject to auto-cleaning
 30 days after its initial download, even if it has been accessed in the
 meantime.
 
-Any other B<bts> commands following this on the command-line will be
-executed after the browser has been exited.
+=for comment =head2 Execution of Subsequent Commands
+
+=for comment TODO: https://salsa.debian.org/debian/sensible-utils/-/merge_requests/14
+
+Other B<bts> commands following on the command-line will be executed after
+sensible-browser has quit. With most post modern graphical browsers
+(firefox, chromium) will exit immediately, but when using a terminal
+browser B<bts> wait for you to quit it before continuing command execution.
 
 The desired browser can be specified and configured by setting the
 B<BROWSER> environment variable. See L<sensible-browser(1)>.
