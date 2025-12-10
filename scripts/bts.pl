@@ -769,7 +769,7 @@ does not resolve or does not appear to belong to the host using it.
 
 =item B<--bts-server>
 
-Use a debbugs server other than https://bugs.debian.org.
+Use a debbugs server other than the default https://bugs.debian.org.
 
 =item B<-f>, B<--force-refresh>
 
@@ -1174,7 +1174,7 @@ if ($btsserver =~ m%^https?://(.*)/?$%) {
     $btsurl    = $btsserver . '/';
     $btsserver = $1;
 } else {
-    $btsurl = "http://$btsserver/";
+    $btsurl = "https://$btsserver/";
 }
 $btsurl =~ s%//$%/%;
 my $btscgiurl = $btsurl . 'cgi-bin/';
@@ -1189,7 +1189,7 @@ my $btsctlemail    = 'control@' . $btsserver;
 my $packagesserver = '';
 if ($btsserver =~ /^bugs(-[\w-]+)?\.debian\.org/i) {
     $packagesserver = 'packages.debian.org';
-    $btscgispamurl =~ s|$btsurl|http://bugs-master.debian.org/|;
+    $btscgispamurl =~ s|$btsurl|https://bugs-master.debian.org/|;
 }
 no warnings 'once';
 $Devscripts::Debbugs::btsurl = $btsurl;
