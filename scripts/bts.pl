@@ -2234,8 +2234,8 @@ all the specified bugs are presumed to need fixing in one of these
 packages.
 
 Clears all existing version tracking records (B<found> and B<fixed>) for
-I<bug>. If the optional I<version> is given a 'found' record for the new
-packages is added. If the affected version is is not yet known use the
+each I<bug>. If the optional I<version> is given a 'found' record for the
+new packages is added. If the affected version is is not yet known use the
 B<found> command once an analysis is avalable.
 
 If other packages are merely receiving unactionable reports use the
