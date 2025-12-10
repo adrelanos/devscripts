@@ -1715,7 +1715,7 @@ sub read_bugmail {
             }
             if ($reading == Mbox) {    # Reset message state and read headers
                 $reading = Headers;
-                if ($m{bug} && $m{subject}) {
+                if (exists $m{bug} && exists $m{subject}) {
                     %last = %m;
                 }
                 %m = ();
@@ -1738,7 +1738,7 @@ sub read_bugmail {
                 $line # Avoid automated messages: closed|they-closed|forwarded|ack|ack-info
                 =~ /^X-Debian-PR-Message: (?:report|followup) ([0-9]+)$/i
             ) {
-                if (defined $m{bug} && $m{bug} ne $1 && $nomulti) {
+                if (exists $m{bug} && $m{bug} ne $1 && $nomulti) {
                     goto err_several;
                 }
                 $m{bug} = $1;
@@ -1746,7 +1746,7 @@ sub read_bugmail {
                 $hdr = lc($1);
                 $m{$hdr} = $2;
                 say "HeaderCont: $hdr: $m{$hdr}" if $debug > 1;
-                if ($m{$hdr} && $nomulti) {
+                if (exists $m{$hdr} && $nomulti) {
                     die
 "bts reply: Several '$1' mail headers found! Not supported yet.\n";
                 }
