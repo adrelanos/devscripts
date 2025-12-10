@@ -713,7 +713,11 @@ system mailer instead.
 
 =item B<--soap-timeout=>I<SECONDS>
 
-Specify a timeout for SOAP calls as used by the B<select> and B<status> commands.
+Timeout when fetching bug status information from the BTS in B<--online>
+mode.
+
+Defaults to 5 seconds when B<--interactive> or B<--mutt> are active; 30
+seconds otherwise (B<--no-interactive>).
 
 =item B<--smtp-host=>I<SMTPHOST>
 
@@ -1105,6 +1109,8 @@ $use_mutt = 0         if $opt_sendmail or $opt_smtphost;
 
 if ($opt_soap_timeout) {
     Devscripts::Debbugs::soap_timeout($opt_soap_timeout);
+} elsif ($use_mutt or $interactive ne 'no') {
+    Devscripts::Debbugs::soap_timeout(5);
 }
 
 if ($opt_sendmail and $opt_smtphost) {
