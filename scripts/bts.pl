@@ -1399,9 +1399,7 @@ Any other B<bts> commands following this on the command-line will be
 executed after the browser has been exited.
 
 The desired browser can be specified and configured by setting the
-B<BROWSER> environment variable.  The conventions follow those defined by
-Eric Raymond at http://www.catb.org/~esr/BROWSER/; we here reproduce the
-relevant part.
+B<BROWSER> environment variable. See L<sensible-browser(1)>.
 
 The value of B<BROWSER> may consist of a colon-separated series of
 browser command parts. These should be tried in order until one
@@ -5470,7 +5468,7 @@ your F<passwd> entry.
 =item B<BROWSER>
 
 If set, it specifies the browser to use for the B<show> and B<bugs>
-options.  See the description above.
+options. See L<sensible-brower(1)>.
 
 =back
 
