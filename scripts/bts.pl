@@ -66,7 +66,7 @@ use URI 1.37;
 use URI::QueryParam;
 
 use Scalar::Util qw(looks_like_number);
-use POSIX        qw(locale_h strftime isatty);
+use POSIX        qw(locale_h strftime isatty WNOHANG);
 
 setlocale(LC_TIME, "C");    # so that strftime is locale independent
 
@@ -1418,10 +1418,6 @@ also be useful for people who share files like F<.profile> across
 multiple systems. We need B<%s> because some popular browsers have
 remote-invocation syntax that requires it. Unless B<%%> reduces to %, it
 won't be possible to have a literal B<%s> in the string.
-
-For example, on most Linux systems a good thing to do would be:
-
-BROWSER='mozilla -raise -remote "openURL(%s,new-window)":links'
 
 =cut
 
@@ -4399,7 +4395,7 @@ sub download {
         }
     }
 
-    print "Downloading $url ... "
+    print "Caching $url ... "
       if !$quiet
       and $thing ne "css/bugs.css";
     IO::Handle::flush(\*STDOUT);
@@ -4462,7 +4458,7 @@ sub download {
             print "$bug_current/$bug_total" if $bug_total;
             print "\n";
         } elsif ($quiet == 1 and $manual and $thing ne "css/bugs.css") {
-            print "Downloading $url ... (cached new version)\n";
+            print "Caching $url ... (cached new version)\n";
         } elsif ($quiet > 1) {
             # do nothing
         }
@@ -5078,12 +5074,17 @@ Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
                     runbrowser($btsurl . $thing);
                 }
 
-                waitpid($pid, 0);
-                warn "bts debug: child $pid exited $?"
+                my $child;
+                if (($child = waitpid($pid, WNOHANG)) == 0) {
+                    print("\nStill downloading cache hang on ... ");
+                    IO::Handle::flush(\*STDOUT);
+                }
+                $child = waitpid($pid, 0) if not $child;
+                $child and say "bts debug: child $child exited $?"
                   if $debug;
                 return;
             }
-            warn "bts debug: child $$: Doing background download()" if $debug;
+            say "bts debug: child $$: Doing background download()" if $debug;
             # Now in background child
         }
         # May be in background child
@@ -5204,9 +5205,11 @@ sub prunecache {
 sub runbrowser {
     my $URL = shift;
 
+    say("Browsing to $URL");
     if (system('sensible-browser', $URL) >> 8 != 0) {
         warn "Problem running sensible-browser: $!\n";
     }
+    say("bts debug: browser quit.") if $debug;
 }
 
 # Determines which mailreader to use
@@ -5359,6 +5362,8 @@ sub bts_mirror {
         my $response = $ua->request($request);
 
         if ($response->is_success) {
+            # TODO: Debbugs replaced Last-Modified with ETag.
+            # See https://salsa.debian.org/debbugs-team/debbugs/61c42ddd
             my $lm = $response->last_modified;
             if (defined $lm and $lm <= abs($timestamp)) {
                 return (MIRROR_UP_TO_DATE, $response->status_line);
