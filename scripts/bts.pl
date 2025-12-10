@@ -1758,6 +1758,11 @@ sub read_bugmail {
             } elsif ($line =~ /^(Content-Type:[^;]*)/i) {
                 # others not supported for now
                 say "bts reply: Skipping mail due to unsupported '$1'";
+                $m{msg} = $m{msg}
+                  // ">> bts: Failed to extract message body due to unsupported '$1'";
+                if (exists $m{bug} && exists $m{subject}) {
+                    %last = %m;
+                }
                 %m = ();
                 if ($msgidx) {
                     $reading = Body;
@@ -4139,7 +4144,7 @@ sub confirmmail {
             print "\n", $header, "\n", $body, "\n---\n";
 
             my $def = 'y';
-            if ($body =~ /^>> *bts:/m) {
+            if ($body =~ /^(> )?>> *bts:/m) {
                 warn
 "WARN: Mail contans template message '>> bts: ...' please replace it with your message\n";
                 $def = 'e';
