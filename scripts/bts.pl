@@ -2159,7 +2159,14 @@ sub bts_retitle {
     if (!length $title) {
         die "bts retitle: set title of $bug to what?\n";
     }
-    mailbts("retitle $bug to $title", "retitle $bug $title");
+    my %status     = fetch_bugs_status($bug);
+    my %bug_status = %{ $status{$bug} };
+    $title =~ s/^\s+|\s+$//g;    # trim spaces
+    if ($bug_status{subject} eq $title) {
+        warn "bts retitle: Bug#$bug alread has subject '$title'.\n";
+    } else {
+        mailbts("retitle $bug to $title", "retitle $bug $title");
+    }
 }
 
 =item B<summary> [I<bug>] [I<messagenum>]
