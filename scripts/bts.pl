@@ -2288,10 +2288,10 @@ sub check_versiontracking {
     my %status     = fetch_bugs_status($bug);
     my %bug_status = %{ $status{$bug} };
 
-    my $done   = $bug_status{done};
-    my $srcpkg = $bug_status{source};
-    my $binpkg = $bug_status{package};
-    my %fixed  = %{ $bug_status{$verb} or {} };    # ugh! perl! :X
+    my $done    = $bug_status{done};
+    my $srcpkgs = split(/, /, $bug_status{source});    # can be multiple O_O
+    my $binpkg  = $bug_status{package};
+    my %fixed   = %{ $bug_status{$verb} or {} };       # ugh! perl! :X
         #^ Note: read %fixed as fixed or found depending on $verb.
     if ($debug > 1) {
         use Data::Dumper;
