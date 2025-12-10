@@ -2707,10 +2707,8 @@ will remove all indications that I<bug> affects other packages.
 sub bts_affects {
     my ($bug, $sep) = bugargs(\@_, 1, '^(\+|-|=)$', 'otherargs')
       or die "bts affects: mark what bug as affecting another package?\n";
-    if (!@_) {
-        die "bts affects: mark which package as affected?\n";
-    }
     $sep && unshift(@_, $sep);
+    @_ or die "bts affects: mark which package as affected?\n";
 
     # Parse the rest of the command line.
     my $cmd  = "affects $bug";
