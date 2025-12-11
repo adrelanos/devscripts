@@ -875,6 +875,7 @@ my $requestack      = 1;
 my $interactive_re  = '^(force|no|yes)$';
 my $interactive     = 'no';
 my @ccemails        = ();
+my @bccemails       = ();
 my $toolname        = "";
 my $btsserver       = 'https://bugs.debian.org';
 my $btssmtp         = 'reportbug.debian.org:587';
@@ -907,6 +908,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
         'BTS_SUPPRESS_ACKS'      => 'no',
         'BTS_INTERACTIVE'        => 'no',
         'BTS_DEFAULT_CC'         => '',
+        'BTS_NONMUA_BCC'         => '',
         'BTS_SERVER'             => $btsserver,
         'BTS_EXPERT'             => 'no',
     );
@@ -992,8 +994,10 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $requestack      = $config_vars{'BTS_SUPPRESS_ACKS'} eq 'no'     ? 1 : 0;
     $interactive     = $config_vars{'BTS_INTERACTIVE'};
     push @ccemails, $config_vars{'BTS_DEFAULT_CC'} || ();
+    push @bccemails, $config_vars{'BTS_NONMUA_BCC'} || ();
     $btsserver  = $config_vars{'BTS_SERVER'};
     $expertmode = $config_vars{'BTS_EXPERT'} eq 'yes' ? 1 : 0;
+
 }
 
 my ($opt_help,      $opt_version,    $opt_noconf);
@@ -3983,6 +3987,11 @@ sub get_mail_cc {
     return %cc;
 }
 
+sub get_nonmua_bcc {
+    return () if $use_mutt;
+    return map { ($_ => 1) } @bccemails;
+}
+
 sub send_using_mua {
     my $message = shift;
 
@@ -4126,7 +4135,7 @@ sub main {
     my @hdrs = ();
     my %to   = ();
     my %cc   = ();
-    my %bcc  = map { ($_ => 1) } @bccemails;
+    my %bcc  = get_nonmua_bcc();
     my $subject;
     my $body;
 
