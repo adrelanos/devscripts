@@ -993,11 +993,13 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $includeresolved = $config_vars{'BTS_INCLUDE_RESOLVED'} eq 'yes' ? 1 : 0;
     $requestack      = $config_vars{'BTS_SUPPRESS_ACKS'} eq 'no'     ? 1 : 0;
     $interactive     = $config_vars{'BTS_INTERACTIVE'};
-    push @ccemails, $config_vars{'BTS_DEFAULT_CC'} || ();
-    push @bccemails, $config_vars{'BTS_NONMUA_BCC'} || ();
-    $btsserver  = $config_vars{'BTS_SERVER'};
-    $expertmode = $config_vars{'BTS_EXPERT'} eq 'yes' ? 1 : 0;
+    $btsserver       = $config_vars{'BTS_SERVER'};
+    $expertmode      = $config_vars{'BTS_EXPERT'} eq 'yes' ? 1 : 0;
 
+    my $conf_cc = $config_vars{'BTS_DEFAULT_CC'};
+    push(@ccemails, split(/,\s*/, $conf_cc)) if $conf_cc;
+    my $conf_bcc = $config_vars{'BTS_NONMUA_BCC'};
+    push(@bccemails, split(/,\s*/, $conf_bcc)) if $conf_bcc;
 }
 
 my ($opt_help,      $opt_version,    $opt_noconf);
