@@ -1257,8 +1257,14 @@ for $index (0 .. $ncommand) {
         $command[$index] = $matches[0];
     }
 
-    if ($command[$index] eq 'bts_reply') {
-        $implicit_reply = 0;    # explicit reply command cancels implicit
+    # Some commands cancel implicit reply
+    my %cancel_cmds = (
+        bts_reply => 1,
+    );
+    my $lcmd = $command[$index];
+    if (exists $cancel_cmds{$lcmd}) {
+        say "bts debug: Cancelling implicit reply due to '$lcmd" if $debug;
+        $implicit_reply = 0;
     }
 }
 
