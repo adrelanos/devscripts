@@ -220,7 +220,7 @@ B<bts> [I<options>] I<command> [B<#>I<comment>] [B<,> I<command> [B<#>I<comment>
   B<done>|B<close>, B<reopen>, B<archive>, B<unarchive>.
 
 =item * Bug Organisation I<command>s:
-  B<reassign>, B<clone>, B<merge>, B<forcemerge>, B<unmerge>,
+  B<reassign>, B<clone>, B<merge>, B<forcemerge>, B<unmerge>.
 
 =item * Metadata I<command>s:
   B<retitle>, B<summary>, B<severity>,
@@ -232,55 +232,55 @@ B<bts> [I<options>] I<command> [B<#>I<comment>] [B<,> I<command> [B<#>I<comment>
  B<affects>.
 
 =item * Version Tracking I<command>s:
-  B<found>, B<notfound>, B<fixed>, B<notfixed>,
+  B<found>, B<notfound>, B<fixed>, B<notfixed>.
 
 =item * Tagging I<command>s:
   B<tags>, B<user>, B<usertags>.
 
 =item * Coordination I<command>s:
-  B<owner>, B<noowner>|B<disown>, B<claim>, B<unclaim>
+  B<owner>, B<noowner>|B<disown>, B<claim>, B<unclaim>.
 
 =item * Blast radius control I<command>s:
-  B<package>, B<limit>
+  B<package>, B<limit>.
 
 =back
 
 
 =head2 Compose Quoted Reply With In-Line Bug Changes
 
-B<bts> B<reply> I<bug-no>[B<#>I<msg-no>] , I<command> [B<#>I<comment>] [I<command> [B<#>I<comment>]]...
+B<bts reply> I<bug-no>[B<#>I<msg-no>] , I<command> [B<#>I<comment>] [I<command> [B<#>I<comment>]]...
 
 =head2 Read Bugs (Web or E-Mail)
 
-B<bts> B<show>|B<bugs> I<bug-selection>...
+B<bts show>|B<bugs> I<bug-selection>...
 
 
 =head2 Prepare to Work Offline
 
-B<bts> B<cache>|B<cleancache> I<bug-selection>...
+B<bts cache>|B<cleancache> I<bug-selection>...
 
 
 =head2 Manage $EMAIL Subscription
 
-B<bts> B<subscribe>|B<unsubscribe> I<bug-number>
+B<bts subscribe>|B<unsubscribe> I<bug-number>
 
 
 =head2 Contribute to Spam Fighting
 
-B<bts> B<reportspam>|B<spamreport> I<bug-number>...
+B<bts reportspam>|B<spamreport> I<bug-number>...
 
 =head2 Scripting
 
 =over 2
 
 =item * List matching bug numbers:
-  B<bts> B<select> I<bug-selection>...
+  B<bts select> I<bug-selection>...
 
 =item * Fetch Live Bug Status:
-  B<bts> B<status> I<bug-number>
+  B<bts status> I<bug-number>
 
 =item * List bugs in local cache (for shell completion):
-  B<bts> B<listcachedbugs>
+  B<bts listcachedbugs>
 
 =back
 
