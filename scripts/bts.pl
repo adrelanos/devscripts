@@ -534,7 +534,7 @@ already exists in the BTS,
 When multiple commands all checks must succeed before any email is sent so
 you may fearlessly iterate on B<bts> commands.
 
-Many of checks involve fetching information from the BTS online. Use
+Many of the checks involve fetching online information from the BTS. Use
 B<--offline> to disable these. Purely B<bts> internal consistency checks
 such as marking the same bug as B<done> twice cannot be bypassed this way.
 
