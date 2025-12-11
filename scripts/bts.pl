@@ -2454,7 +2454,7 @@ command.
 =cut
 
 sub bts_notfound {
-    my $bug = bugargs(\@_, 1, '^in$', 'otherargs')
+    my ($bug, undef) = bugargs(\@_, 1, '^in$', 'otherargs')
       or die "bts notfound: what bug?\n";
     my $version = shift
       or die "bts notfound: remove record \#$bug from which version?\n";
