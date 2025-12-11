@@ -1059,10 +1059,6 @@ if (!$use_default_cc) {
     @ccemails = ();
 }
 
-if (@opt_ccemails) {
-    push @ccemails, @opt_ccemails;
-}
-
 if ($opt_mail && $opt_web) {
     die "$progname: --mail and --web are mutually exclusive!\n";
 }
@@ -3980,6 +3976,7 @@ sub get_mail_cc {
     if ($interactive eq 'force' || $use_mutt) {
         %cc = (%cc, get_interactive_cc());
     }
+    $cc{$_} = 1 foreach (@ccemails, @opt_ccemails);
     if ($ccsecurity) {
         $cc{$ccsecurity} = 1;
     }
@@ -4129,6 +4126,7 @@ sub main {
     my @hdrs = ();
     my %to   = ();
     my %cc   = ();
+    my %bcc  = map { ($_ => 1) } @bccemails;
     my $subject;
     my $body;
 
@@ -4175,11 +4173,12 @@ sub main {
     }
 
     if (%to) {
+        unshift(@hdrs, "Bcc: " . join(', ', sort keys %bcc)) if %bcc;
         unshift(@hdrs, "Cc: " . join(', ', sort keys %cc)) if %cc;
         unshift(@hdrs, "To: " . join(', ', sort keys %to));
 
         $body = addfooter($body) if not $use_mutt;
-        send_mail(\@hdrs, [keys %to, keys %cc], $subject, $body);
+        send_mail(\@hdrs, [keys %to, keys %cc, keys %bcc], $subject, $body);
     }
 
     send_scriptions();
