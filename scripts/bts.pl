@@ -996,11 +996,6 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $expertmode = $config_vars{'BTS_EXPERT'} eq 'yes' ? 1 : 0;
 }
 
-if (exists $ENV{'BUGSOFFLINE'}) {
-    warn
-"BUGSOFFLINE environment variable deprecated: please use ~/.devscripts\nor --offline/-o option instead!  (See bts(1) for details.)\n";
-}
-
 my ($opt_help,      $opt_version,    $opt_noconf);
 my ($opt_cachemode, $opt_mailreader, $opt_sendmail, $opt_smtphost);
 my ($opt_smtpuser,  $opt_smtppass,   $opt_smtphelo);
