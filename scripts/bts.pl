@@ -1074,6 +1074,8 @@ if ($opt_mail && $opt_web) {
 
 $mboxmode = 1 if $opt_mail  && !$opt_web;
 $mboxmode = 0 if !$opt_mail && $opt_web;
+say "bts debug: Workflow is mail" if $debug and $opt_mail;
+say "bts debug: Workflow is web"  if $debug and $opt_web;
 
 my $default_mua = 'mutt';
 $default_mua = 'aerc'    if find_command('aerc');
@@ -1085,6 +1087,11 @@ $default_mua = 'mutt'    if find_command('mutt');
 # See https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-_005f
 my $inside_mua = $ENV{'_'} if $ENV{'_'} =~ /(^|\/)(aerc|neomutt|mutt)$/;
 $default_mua = $2 if $inside_mua;
+
+# For testing use the following (doesn't work without env):
+#     $ env _=/usr/bin/mutt ./bts.pl
+
+say "bts debug: Detected default MUA: $default_mua" if $debug;
 
 if ($opt_mailreader) {
     if ($opt_mailreader =~ /\%s/) {
@@ -1111,10 +1118,14 @@ if ($inside_mua) {    # use explicit path since we have it handy
     $mailreader =~ s/^\S+/$inside_mua/;
     $muttcmd    =~ s/^\S+/$inside_mua/;
 }
+say "bts debug: Inside MUA: $inside_mua" if $debug and $inside_mua;
 
 $use_mutt = 1         if $mboxmode && $inside_mua;   # TODO: Remember $sub_mail
 $use_mutt = $opt_mutt if defined $opt_mutt && $opt_mutt;
 $use_mutt = 0         if $opt_sendmail or $opt_smtphost;
+
+say "bts debug: \$mailreader: $mailreader" if $debug and $use_mutt;
+say "bts debug: \$muttcmd: $muttcmd"       if $debug and $use_mutt;
 
 if ($opt_soap_timeout) {
     Devscripts::Debbugs::soap_timeout($opt_soap_timeout);
@@ -1218,6 +1229,7 @@ my $iscommand = 1;
 
 # 'reply' command is implied for --mail workflow when launched from MUA
 my $implicit_reply = $mboxmode && $inside_mua;
+say "bts debug: Implicit reply active" if $debug and $implicit_reply;
 
 if (!isatty(\*STDIN)) {
     open(TTY, "+</dev/tty") or die "Cannot open /dev/tty: $!";
