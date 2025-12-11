@@ -1854,17 +1854,18 @@ sub quote_message {
 Compose a reply to a bug BTS including bug changes.
 
 A draft is prepared, quoting I<message-no> or the latest non-automated
-message taken from either 1) the I<bug-number>'s online mbox message
-archive or 2) the mbox or single raw email message written to standard
+message taken from either 1) the I<bug-number>'s online MBOX message
+archive or 2) the MBOX or single raw email message written to standard
 input (B<->).
 
 All other bug change commands given are included in the mail as
 pseudoheader lines -- mostly 'B<Control:>' but more idiomatic headers
 B<bts> knows about may be used instead.
 
-The B<reply> command is implied when B<bts> is invoked from a supported MUA
-(see B<--mutt>). The implicit command is cancelled when an explicit
-B<reply> command is present.
+A B<reply> command reading from STDIN is executed implicitly before other
+commands when B<bts> is invoked from a supported MUA (see B<--mutt>). The
+implicit command is cancelled when an explicit B<reply>, B<context>,
+B<show>|B<bugs> or B<status> command is present.
 
 =cut
 
