@@ -250,6 +250,10 @@ B<bts> [I<options>] I<command> [B<#>I<comment>] [B<,> I<command> [B<#>I<comment>
 
 B<bts reply> I<bug-no>[B<#>I<msg-no>] , I<command> [B<#>I<comment>] [I<command> [B<#>I<comment>]]...
 
+=head2 Set Implicit Bug from MUA Message Context
+
+B<bts context>  < bug-message.eml
+
 =head2 Read Bugs (Web or E-Mail)
 
 B<bts show>|B<bugs> I<bug-selection>...
@@ -342,13 +346,18 @@ B<bts> B<version>|B<help>
  $ bts reply 43233#15 , done  # .. and add Control: pseudoheader to close
 
 
-=head2 Reply to bug on stdin, i.e. from command-line mailreader
+=head2 Reply to bug on stdin, i.e. from command-line mailreader (MUA)
 
  $ bts reply -                  # reply and quote piped bug message
  $ bts reply - , close          #.. and close bug
  $ bts severity normal , close  #.. 'reply -' is implied inside supported MUA
 
 Hint: Run from (neo)mutt <B<pipe-entry>> command ("B<|>" key).
+
+
+=head2 Change bug from command-line mailreader
+
+ $ bts context , retitle 'flub: Does not nub!' , reassign flub
 
 
 =head2 Subscribe $EMAIL to a bug:
@@ -420,9 +429,9 @@ these browsers being from the same era of computing.
 
 To make reading and changing bugs enjoyable a highly configurable
 command-line e-mail client (MUA) such as mutt(1), neomutt(1) or aerc(1) is
-recommended. By using B<bts reply> together with your MUA's pipe command
-you can make full use of B<bts> without so much as leaving your
-MUA. WARNING: Terminal mailing can be *highly* addictive.
+recommended. By using B<bts reply> and B<bts context> together with your
+MUA's pipe command you can make full use of B<bts> without so much as
+leaving your MUA. WARNING: Terminal mailing can be *highly* addictive.
 
 
 =head2 E-Mail Processing
@@ -1259,7 +1268,11 @@ for $index (0 .. $ncommand) {
 
     # Some commands cancel implicit reply
     my %cancel_cmds = (
-        bts_reply => 1,
+        bts_reply   => 1,
+        bts_context => 1,
+        bts_show    => 1,
+        bts_bugs    => 1,
+        bts_status  => 1,
     );
     my $lcmd = $command[$index];
     if (exists $cancel_cmds{$lcmd}) {
@@ -1850,11 +1863,12 @@ sub bts_reply {
     if (@_ > 0 && $_[0] eq '-') {
         say "bts reply: reading bug mail from stdin" if $debug;
 
-        our $reply_stdin_consumed;
-        if ($reply_stdin_consumed) {
-            die "bts reply: reading stdin is only possible once\n";
+        our $stdin_consumed;
+        if ($stdin_consumed) {
+            die
+"bts reply: reading stdin is only possible once$stdin_consumed\n";
         }
-        $reply_stdin_consumed = 1;
+        $stdin_consumed = " (reply command)";
 
         %m = read_bugmail(*STDIN, 'on stdin') or return;
         $_[0] = delete $m{bug}
@@ -1976,6 +1990,35 @@ sub bts_reply {
     $reply{body} .= "On $m{date} " if exists $m{date};
     $reply{body} .= "$m{from} wrote:\n";
     $reply{body} .= quote_message($m{msg}) . "\n";
+}
+
+=item B<context>
+
+Read email or MBOX from stdin to establish implicit bug context.
+
+Similar to B<reply> but for sending plain control@ messages without
+including a written rationale.
+
+=cut
+
+sub bts_context {
+    my %m;
+    my $msgno = '';
+
+    say "bts context: reading bug mail from stdin" if $debug;
+
+    our $stdin_consumed;
+    if ($stdin_consumed) {
+        die
+          "bts context: reading stdin is only possible once$stdin_consumed\n";
+    }
+    $stdin_consumed = " ('context' command)";
+
+    %m = read_bugmail(*STDIN, 'on stdin') or return;
+    $m{bug}
+      or die
+"bts context: no X-Debian-PR-Message line or Bug# Subject found on stdin.\n";
+    $main::it = $m{bug};
 }
 
 =item B<clone> [I<bug>] [B<to>] I<new_ID> [I<new_ID> ...]
