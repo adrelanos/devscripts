@@ -2730,19 +2730,19 @@ sub bts_tags {
         }
     }
 
-    my $cmd = '';
+    my $str = '';
     foreach my $cmd (@$commands) {
         if ($cmd->{op} ne '=' && !@{ $cmd->{tags} }) {
             die "bts tags: set what tag?\n";
         }
-        $cmd .= " $cmd->{op} " . join(' ', @{ $cmd->{tags} });
+        $str .= " $cmd->{op} " . join(' ', @{ $cmd->{tags} });
     }
-    if (!$cmd && $curop eq '=') {
-        $cmd = " $curop";
+    if (!$str && $curop eq '=') {
+        $str = " $curop";
     }
 
-    if ($cmd) {
-        mailbts("tagging $bug", $base_command . $cmd);
+    if ($str) {
+        mailbts("tagging $bug", $base_command . $str);
     }
 }
 
