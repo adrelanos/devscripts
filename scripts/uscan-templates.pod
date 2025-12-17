@@ -73,7 +73,14 @@ using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
 
 =head3 Example
 
-Example for https://github.com/guimard/llng-docker:
+Using the B<Dist> parameter:
+
+  Version: 5
+
+  Template: GitHub
+  Dist: https://github.com/guimard/llng-docker
+
+Using the B<Owner> and B<Project> parameters:
 
   Version: 5
 
