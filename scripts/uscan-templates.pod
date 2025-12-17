@@ -43,9 +43,9 @@ Here is the list of available templates:
 
 =item * L</Npmregistry>
 
-=item * L<GitLab>
+=item * L</GitLab>
 
-=item * L<Pypi>
+=item * L</Pypi>
 
 =back
 
