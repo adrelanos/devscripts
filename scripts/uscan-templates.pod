@@ -138,21 +138,6 @@ using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
 
 =head2 Npmregistry
 
-This template just replaces:
-
-  Version: 5
-
-  Template: Npmregistry
-  Dist: @lemonldapng/handler
-
-by:
-
-  Version: 5
-
-  Source: https://registry.npmjs.org/@lemonldapng/handler
-  Matching-Pattern: https://registry.npmjs.org/@lemonldapng/handler/-/handler-@ANY_VERSION@@ARCHIVE_EXT@
-  Search-Mode: plain
-
 =head3 Specific parameters
 
 =over
@@ -164,6 +149,13 @@ use B<ANY_VERSION> macro to find valid version. You can override this here
 using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
 
 =back
+
+=head3 Example
+
+  Version: 5
+
+  Template: Npmregistry
+  Dist: @lemonldapng/handler
 
 =head2 Pypi
 
