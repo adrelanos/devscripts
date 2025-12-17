@@ -39,11 +39,11 @@ Here is the list of available templates:
 
 =item * L</GitHub>
 
+=item * L</GitLab>
+
 =item * L</Metacpan>
 
 =item * L</Npmregistry>
-
-=item * L</GitLab>
 
 =item * L</Pypi>
 
@@ -87,6 +87,31 @@ Using the B<Owner> and B<Project> parameters:
   Template: GitHub
   Owner: guimard
   Project: llng-docker
+
+=head2 GitLab
+
+This template uses B<Mode: gitlab> to download package.
+
+=head3 Specific parameters
+
+=over
+
+=item * B<Dist>: URL to the project
+
+=item * B<Release-Only> I<< <yes> >>: when set, search only in "/release" instead of "/tags"
+
+=item * B<Version-Type> I<< (default: B<ANY_VERSION>) >>: by default, templates
+use B<ANY_VERSION> macro to find valid version. You can override this here
+using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
+
+=back
+
+=head3 Example
+
+  Version: 5
+
+  Template: GitLab
+  Dist: https://salsa.debian.org/debian/devscripts
 
 =head2 Metacpan
 
@@ -139,31 +164,6 @@ use B<ANY_VERSION> macro to find valid version. You can override this here
 using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
 
 =back
-
-=head2 GitLab
-
-This template uses B<Mode: gitlab> to download package.
-
-=head3 Specific parameters
-
-=over
-
-=item * B<Dist>: URL to the project
-
-=item * B<Release-Only> I<< <yes> >>: when set, search only in "/release" instead of "/tags"
-
-=item * B<Version-Type> I<< (default: B<ANY_VERSION>) >>: by default, templates
-use B<ANY_VERSION> macro to find valid version. You can override this here
-using a valid macro name I<(ANY_VERSION or STABLE_VERSION or SEMANTIC_VERSION)>
-
-=back
-
-=head3 Example
-
-  Version: 5
-
-  Template: GitLab
-  Dist: https://salsa.debian.org/debian/devscripts
 
 =head2 Pypi
 
