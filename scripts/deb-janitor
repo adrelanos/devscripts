@@ -131,7 +131,10 @@ def merge(
                 result["result_code"],
             )
             return 1
-        logging.warning("Last run was not success: %s, merging anyway.")
+        logging.warning(
+            "Last run was not success: %s, merging anyway.",
+            result["result_code"],
+        )
 
     remotes = subprocess.check_output(["git", "remote"], text=True).splitlines(False)
     if "debian-janitor" not in remotes:

@@ -212,7 +212,10 @@ class ReproducibleCheck:
         # "Architecture: all" binary packages should pretend to the system's
         # default architecture for lookup purposes.
         default_architecture = apt.apt_pkg.config.find("APT::Architecture")
-        self.log.debug("Using %s as our 'Architecture: all' lookup")
+        self.log.debug(
+            "Using %s as our 'Architecture: all' lookup",
+            default_architecture,
+        )
 
         for (binary, architecture, version), source in sorted(installed.items()):
             if architecture == "all":
