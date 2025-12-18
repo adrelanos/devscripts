@@ -2111,7 +2111,8 @@ sub fixup_done_bugs {
 
     # Done mails shouldn't be sent without an explanation. Forces
     # interactive editing.
-    $reply{greeting} = 1;
+    #$reply{greeting} = 1;
+    $interactive = 'force' if !$use_mutt;
 
     my %status;
     if (!$offlinemode) {
@@ -2136,7 +2137,7 @@ sub fixup_done_bugs {
 
     # One done bug can be reply to -done addess, multiple must go to
     # control@ or Control: pseudoheader.
-    if (%donebugs == 1) {
+    if (0 && %donebugs == 1) {    # Disabled due to IRC feedback
         my ($bug) = keys %donebugs;
         $reply{to}->{ "$bug-done@" . $btsserver } = 1;
         return;
