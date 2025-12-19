@@ -63,7 +63,7 @@ This template uses GitHub API to find archives to download.
 
 =item * B<Project> I<< <project> >> (ignored if "Dist" is used)
 
-=item * B<Release-Only> I<< <yes> >>: when set, search only in "/release" instead of "/tags"
+=item * B<Release-Only> I<< <yes> >>: when set, search only in "/releases" instead of "/tags"
 
 =item * B<Version-Type> I<< (default: B<ANY_VERSION>) >>: by default, templates
 use B<ANY_VERSION> macro to find valid version. You can override this here
@@ -98,7 +98,7 @@ This template uses B<Mode: gitlab> to download package.
 
 =item * B<Dist>: URL to the project
 
-=item * B<Release-Only> I<< <yes> >>: when set, search only in "/release" instead of "/tags"
+=item * B<Release-Only> I<< <yes> >>: when set, search only in "/releases" instead of "/tags"
 
 =item * B<Version-Type> I<< (default: B<ANY_VERSION>) >>: by default, templates
 use B<ANY_VERSION> macro to find valid version. You can override this here
