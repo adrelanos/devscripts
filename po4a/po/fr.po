@@ -15,7 +15,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
-"POT-Creation-Date: 2025-12-16 14:02+0000\n"
+"POT-Creation-Date: 2025-12-22 13:42+0000\n"
 "PO-Revision-Date: 2025-11-26 07:50+0100\n"
 "Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -236,7 +236,7 @@ msgstr ""
 #: ../scripts/nmudiff.1:24 ../scripts/origtargz.pl:100
 #: ../scripts/plotchangelog.1:43 ../scripts/pts-subscribe.1:18
 #: ../scripts/rc-alert.1:17 ../scripts/rmadison.pl:282 ../scripts/sadt.pod:42
-#: ../scripts/salsa.pl:453 ../doc/suspicious-source.1:34
+#: ../scripts/salsa.pl:517 ../doc/suspicious-source.1:34
 #: ../scripts/tagpending.pl:94 ../scripts/transition-check.pl:42
 #: ../scripts/uupdate.1:54 ../scripts/whodepends.1:10
 #: ../scripts/who-uploads.1:15 ../scripts/who-permits-upload.pl:62
@@ -521,7 +521,7 @@ msgstr ""
 "même incorrecte de telles variables vers le I<programme>."
 
 #. type: SH
-#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:5719
+#: ../scripts/annotate-output.1:107 ../scripts/bts.pl:5720
 #: ../scripts/checkbashisms.1:72 ../scripts/cowpoke.1:379 ../scripts/dcmd.1:110
 #: ../scripts/deb2apptainer.1:136 ../scripts/deb2docker.1:106
 #: ../scripts/debc.1:125 ../scripts/debchange.1:486
@@ -541,7 +541,7 @@ msgstr ""
 #: ../scripts/mk-origtargz.pl:214 ../scripts/nmudiff.1:127
 #: ../scripts/origtargz.pl:162 ../scripts/plotchangelog.1:124
 #: ../scripts/pts-subscribe.1:51 ../scripts/rc-alert.1:121
-#: ../scripts/rmadison.pl:406 ../scripts/sadt.pod:74 ../scripts/salsa.pl:1125
+#: ../scripts/rmadison.pl:406 ../scripts/sadt.pod:74 ../scripts/salsa.pl:1217
 #: ../scripts/tagpending.pl:149 ../scripts/uscan.pl:829
 #: ../scripts/uupdate.1:189 ../scripts/who-permits-upload.pl:167
 #: ../scripts/wnpp-alert.1:29 ../scripts/wnpp-check.1:26
@@ -594,7 +594,7 @@ msgstr ""
 #: ../scripts/nmudiff.1:131 ../scripts/origtargz.pl:166
 #: ../scripts/plotchangelog.1:126 ../scripts/pts-subscribe.1:56
 #: ../scripts/rc-alert.1:125 ../scripts/rmadison.pl:410
-#: ../scripts/salsa.pl:1129 ../scripts/svnpath.pl:96
+#: ../scripts/salsa.pl:1221 ../scripts/svnpath.pl:96
 #: ../scripts/transition-check.pl:81 ../scripts/uscan.pl:834
 #: ../scripts/uupdate.1:196 ../scripts/whodepends.1:19
 #: ../scripts/who-uploads.1:73 ../scripts/who-permits-upload.pl:162
@@ -2695,23 +2695,23 @@ msgstr ""
 "fois."
 
 #. type: =item
-#: ../scripts/bts.pl:1528 ../scripts/bts.pl:3021
+#: ../scripts/bts.pl:1528 ../scripts/bts.pl:3022
 #: ../scripts/who-permits-upload.pl:92
 msgid "B<package>"
 msgstr "B<package>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1530 ../scripts/bts.pl:3023
+#: ../scripts/bts.pl:1530 ../scripts/bts.pl:3024
 msgid "Binary package name."
 msgstr "Nom d’un paquet binaire."
 
 #. type: =item
-#: ../scripts/bts.pl:1532 ../scripts/bts.pl:3025
+#: ../scripts/bts.pl:1532 ../scripts/bts.pl:3026
 msgid "B<source>"
 msgstr "B<source>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1534 ../scripts/bts.pl:3027
+#: ../scripts/bts.pl:1534 ../scripts/bts.pl:3028
 msgid "Source package name."
 msgstr "Nom d’un paquet source."
 
@@ -2726,22 +2726,22 @@ msgid "E-mail address of the maintainer."
 msgstr "Adresse électronique du responsable."
 
 #. type: =item
-#: ../scripts/bts.pl:1540 ../scripts/bts.pl:3005
+#: ../scripts/bts.pl:1540 ../scripts/bts.pl:3006
 msgid "B<submitter>"
 msgstr "B<submitter>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1542 ../scripts/bts.pl:3007
+#: ../scripts/bts.pl:1542 ../scripts/bts.pl:3008
 msgid "E-mail address of the submitter."
 msgstr "Adresse électronique de l’auteur du bogue."
 
 #. type: =item
-#: ../scripts/bts.pl:1544 ../scripts/bts.pl:3033
+#: ../scripts/bts.pl:1544 ../scripts/bts.pl:3034
 msgid "B<severity>"
 msgstr "B<severity>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1546 ../scripts/bts.pl:3035
+#: ../scripts/bts.pl:1546 ../scripts/bts.pl:3036
 msgid "Bug severity."
 msgstr "Sévérité du bogue."
 
@@ -2759,7 +2759,7 @@ msgid ""
 msgstr "État du bogue. Soit B<open>, B<done> ou B<forwarded>."
 
 #. type: =item
-#: ../scripts/bts.pl:1552 ../scripts/bts.pl:3029
+#: ../scripts/bts.pl:1552 ../scripts/bts.pl:3030
 msgid "B<tag>"
 msgstr "B<tag>"
 
@@ -2773,12 +2773,12 @@ msgstr ""
 "peuvent être des \"usertags\" en plus des étiquettes traditionnelles."
 
 #. type: =item
-#: ../scripts/bts.pl:1557 ../scripts/bts.pl:3037
+#: ../scripts/bts.pl:1557 ../scripts/bts.pl:3038
 msgid "B<owner>"
 msgstr "B<owner>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1559 ../scripts/bts.pl:3039
+#: ../scripts/bts.pl:1559 ../scripts/bts.pl:3040
 msgid "Bug's owner."
 msgstr "Propriétaire du bogue."
 
@@ -2793,7 +2793,7 @@ msgid "Address of someone who sent mail to the log."
 msgstr "Adresse d’une personne qui a envoyé un courrier au journal."
 
 #. type: =item
-#: ../scripts/bts.pl:1565 ../scripts/bts.pl:3041
+#: ../scripts/bts.pl:1565 ../scripts/bts.pl:3042
 msgid "B<affects>"
 msgstr "B<affects>"
 
@@ -2825,12 +2825,12 @@ msgstr ""
 "(\"usertags\")."
 
 #. type: =item
-#: ../scripts/bts.pl:1577 ../scripts/bts.pl:3045
+#: ../scripts/bts.pl:1577 ../scripts/bts.pl:3046
 msgid "B<archive>"
 msgstr "B<archive>"
 
 #. type: textblock
-#: ../scripts/bts.pl:1579 ../scripts/bts.pl:3047
+#: ../scripts/bts.pl:1579 ../scripts/bts.pl:3048
 msgid ""
 "Whether to search archived bugs or normal bugs; defaults to B<0> (i.e. only "
 "search normal bugs). As a special case, if archive is B<both>, both archived "
@@ -2856,7 +2856,7 @@ msgid "bts select submitter:jrandomdeveloper@example.com tag:wontfix"
 msgstr "bts select submitter:undéveloppeur@example.com tag:wontfix"
 
 #. type: textblock
-#: ../scripts/bts.pl:1590 ../scripts/bts.pl:3059
+#: ../scripts/bts.pl:1590 ../scripts/bts.pl:3060
 msgid ""
 "If a key is used multiple times then the set of bugs selected includes those "
 "matching any of the supplied values; for example"
@@ -3072,14 +3072,14 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2153
+#: ../scripts/bts.pl:2154
 #, fuzzy
 #| msgid "B<reopen> I<bug> [I<submitter>]"
 msgid "B<reopen> [I<bug>] [I<submitter>]"
 msgstr "B<reopen> I<bogue> [I<rapporteur>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2155
+#: ../scripts/bts.pl:2156
 msgid ""
 "(Deprecated) Record that a I<bug> previously marked B<done> should be acted "
 "upon again by the maintainer. Optionally change I<submitter> -- unclear why "
@@ -3087,14 +3087,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2159
+#: ../scripts/bts.pl:2160
 msgid ""
 "Clears all B<fixed> version tracking records only if I<bug> is currently "
 "closed -- not very predictable behaviour and it is somewhat rude."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2162
+#: ../scripts/bts.pl:2163
 msgid ""
 "Instead prefer the more predictable B<found> command (without arguments) if "
 "you really want to do this, but also consider the more respectful approach "
@@ -3102,14 +3102,14 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2185
+#: ../scripts/bts.pl:2186
 #, fuzzy
 #| msgid "B<archive> I<bug>"
 msgid "B<archive> [I<bug>]"
 msgstr "B<archive> I<bogue>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2187
+#: ../scripts/bts.pl:2188
 msgid ""
 "Archive a I<bug> that has previously been archived but is currently not.  "
 "The I<bug> must fulfill all of the requirements for archiving with the "
@@ -3120,57 +3120,57 @@ msgstr ""
 "de ceux basés sur le temps."
 
 #. type: =item
-#: ../scripts/bts.pl:2199
+#: ../scripts/bts.pl:2200
 #, fuzzy
 #| msgid "B<unarchive> I<bug>"
 msgid "B<unarchive> [I<bug>]"
 msgstr "B<unarchive> I<bogue>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2201
+#: ../scripts/bts.pl:2202
 msgid "Unarchive a I<bug> that is currently archived."
 msgstr "Désarchiver un I<bogue> qui est déjà archivé."
 
 #. type: =item
-#: ../scripts/bts.pl:2221
+#: ../scripts/bts.pl:2222
 #, fuzzy
 #| msgid "B<retitle> I<bug> I<title>"
 msgid "B<retitle> [I<bug>] I<title>"
 msgstr "B<retitle> I<bogue> I<titre>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2223
+#: ../scripts/bts.pl:2224
 msgid "Change the I<title> of the I<bug>."
 msgstr "Changer le I<titre> du I<bogue>."
 
 #. type: =item
-#: ../scripts/bts.pl:2243
+#: ../scripts/bts.pl:2244
 #, fuzzy
 #| msgid "B<summary> I<bug> [I<messagenum>]"
 msgid "B<summary> [I<bug>] [I<messagenum>]"
 msgstr "B<summary> I<bogue> [I<numéro_message>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2245
+#: ../scripts/bts.pl:2246
 msgid "Select a message number that should be used as the summary of a I<bug>."
 msgstr ""
 "Sélectionner un numéro de message qui doit être utilisé comme résumé d’un "
 "I<bogue>."
 
 #. type: textblock
-#: ../scripts/bts.pl:2248
+#: ../scripts/bts.pl:2249
 msgid "If no message number is given, the summary is cleared."
 msgstr "Si aucun numéro de message n’est fourni, le résumé est supprimé."
 
 #. type: =item
-#: ../scripts/bts.pl:2264
+#: ../scripts/bts.pl:2265
 #, fuzzy
 #| msgid "B<submitter> I<bug> [I<bug> ...] I<submitter-email>"
 msgid "B<submitter> [I<bug> ...] I<submitter-email>"
 msgstr "B<submitter> I<bogue> [I<bogue> ...] I<adresse-du-rapporteur>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2266
+#: ../scripts/bts.pl:2267
 #, fuzzy
 #| msgid ""
 #| "Change the submitter address of a I<bug> or a number of bugs, with B<!> "
@@ -3186,7 +3186,7 @@ msgstr ""
 "adresse du rapporteur\"."
 
 #. type: =item
-#: ../scripts/bts.pl:2287
+#: ../scripts/bts.pl:2288
 #, fuzzy
 #| msgid "B<reassign> I<bug> [I<bug> ...] I<package> [I<version>]"
 msgid ""
@@ -3194,7 +3194,7 @@ msgid ""
 msgstr "B<reassign> I<bogue> [I<bogue> ...] I<paquet> [I<version>]"
 
 #. type: =item
-#: ../scripts/bts.pl:2289
+#: ../scripts/bts.pl:2290
 #, fuzzy
 #| msgid "B<reassign> I<bug> [I<bug> ...] I<package> [I<version>]"
 msgid ""
@@ -3202,14 +3202,14 @@ msgid ""
 msgstr "B<reassign> I<bogue> [I<bogue> ...] I<paquet> [I<version>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2291
+#: ../scripts/bts.pl:2292
 msgid ""
 "Change the assigned I<package> set for all I<bug>s given. This indicates all "
 "the specified bugs are presumed to need fixing in one of these packages."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2295
+#: ../scripts/bts.pl:2296
 msgid ""
 "Clears all existing version tracking records (B<found> and B<fixed>) for "
 "each I<bug>. If the optional I<version> is given a 'found' record for the "
@@ -3218,14 +3218,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2300
+#: ../scripts/bts.pl:2301
 msgid ""
 "If other packages are merely receiving unactionable reports use the "
 "B<affects> command to make the I<bug> show up in their bug listings."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2303
+#: ../scripts/bts.pl:2304
 msgid ""
 "If the bug is likeley to need individual fixes across several packages you "
 "should instead B<clone> the bug and B<reassign> the clone to the other "
@@ -3233,7 +3233,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/bts.pl:2307
+#: ../scripts/bts.pl:2308
 #, no-wrap
 msgid ""
 " $ bts clone 69042 to -1 , assign -1 to other-package\n"
@@ -3241,21 +3241,21 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2309
+#: ../scripts/bts.pl:2310
 msgid ""
 "The command adds the maintainers of the new package to CC if B<--mutt> or "
 "B<--force-interactive> are active."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2397
+#: ../scripts/bts.pl:2398
 #, fuzzy
 #| msgid "B<found> I<bug> [I<version>]"
 msgid "B<found> [I<bug>] [in] [I<source-package>B</>]I<version>"
 msgstr "B<found> I<bogue> [I<version>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2399
+#: ../scripts/bts.pl:2400
 #, fuzzy
 #| msgid ""
 #| "Remove the record that I<bug> was encountered in the given version of the "
@@ -3269,7 +3269,7 @@ msgstr ""
 "découvert."
 
 #. type: textblock
-#: ../scripts/bts.pl:2403
+#: ../scripts/bts.pl:2404
 msgid ""
 "This implicitly changes I<bug>'s completion state to not B<done> indicating "
 "it should be acted upon by the maintainer unless I<version> is less than the "
@@ -3277,7 +3277,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/bts.pl:2407
+#: ../scripts/bts.pl:2408
 #, no-wrap
 msgid ""
 "    $ bts status 123456 fields:fixed_versions\n"
@@ -3285,14 +3285,14 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2409
+#: ../scripts/bts.pl:2410
 #, fuzzy
 #| msgid "B<found> I<bug> [I<version>]"
 msgid "B<found> [I<bug>]"
 msgstr "B<found> I<bogue> [I<version>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2411
+#: ../scripts/bts.pl:2412
 msgid ""
 "(Expert) Clear all B<fixed> version tracking records in I<bug> and change "
 "it's completion state to indicate that it is not B<done> and should be acted "
@@ -3300,7 +3300,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2416
+#: ../scripts/bts.pl:2417
 msgid ""
 "To be respectful consider using the B<reply> command and appeal to the "
 "maintainer for why they should still act on the bug. You can simultaniously "
@@ -3309,14 +3309,14 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2442
+#: ../scripts/bts.pl:2443
 #, fuzzy
 #| msgid "B<dget> [I<options>] [B<--all>] I<package>[B<=>I<version>] ..."
 msgid "B<notfound> [I<bug>] [B<in>] [I<source-package>B</>]I<version>"
 msgstr "B<dget> [I<options>] [B<--all>] I<paquet>[B<=>I<version>] ..."
 
 #. type: textblock
-#: ../scripts/bts.pl:2444
+#: ../scripts/bts.pl:2445
 #, fuzzy
 #| msgid ""
 #| "Remove the record that I<bug> was encountered in the given version of the "
@@ -3330,21 +3330,21 @@ msgstr ""
 "découvert."
 
 #. type: textblock
-#: ../scripts/bts.pl:2448
+#: ../scripts/bts.pl:2449
 msgid ""
 "Do not use this if changes were actively made in Debian to address I<bug>. "
 "Use B<done> or B<fixed> instead as appropriate."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2451
+#: ../scripts/bts.pl:2452
 msgid ""
 "Version tracking records for a bug are cleared entirely by the B<reassign> "
 "command."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2466
+#: ../scripts/bts.pl:2467
 #, fuzzy
 #| msgid "B<affects> I<bug> [B<+>|B<->|B<=>] I<package> [I<package> ...]"
 msgid ""
@@ -3352,7 +3352,7 @@ msgid ""
 msgstr "B<affects> I<bogue> [B<+>|B<->|B<=>] I<paquet> [I<paquet> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2468
+#: ../scripts/bts.pl:2469
 msgid ""
 "Add a version tracking record to indicate a closed I<bug> was also fixed in "
 "I<version> of the binary package I<bug> is currently assigned to or I<source-"
@@ -3360,20 +3360,20 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2472
+#: ../scripts/bts.pl:2473
 msgid ""
 "This does not affect I<bug>'s completion state. Use the B<done> command to "
 "indicate no further action is expected on a bug instead."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2501
+#: ../scripts/bts.pl:2502
 msgid ""
 "B<notfixed> [I<bug>] [B<in>|B<by>|B<since>] [I<source-package>B</>]I<version>"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2503
+#: ../scripts/bts.pl:2504
 #, fuzzy
 #| msgid ""
 #| "Remove the record that a I<bug> was fixed in the given version of the "
@@ -3386,21 +3386,21 @@ msgstr ""
 "Enlever l’indication que ce I<bogue> est corrigé dans une version donnée."
 
 #. type: textblock
-#: ../scripts/bts.pl:2507
+#: ../scripts/bts.pl:2508
 msgid ""
 "This does not affect I<bug>'s completion state. Use the B<found> command to "
 "reopen a bug that was erroniously marked B<done> and B<fixed> in I<version>."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2511
+#: ../scripts/bts.pl:2512
 msgid ""
 "If the bug is not assigned to the correct package use the B<reassign> "
 "command instead which also removes all version tracking records."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2514
+#: ../scripts/bts.pl:2515
 #, fuzzy
 #| msgid ""
 #| "This is equivalent to the sequence of commands \"B<found> I<bug> "
@@ -3413,21 +3413,21 @@ msgstr ""
 "I<version>\", \"B<notfound> I<bogue> I<version>\"."
 
 #. type: =item
-#: ../scripts/bts.pl:2531
+#: ../scripts/bts.pl:2532
 #, fuzzy
 #| msgid "B<block> I<bug> B<by>|B<with> I<bug> [I<bug> ...]"
 msgid "B<block> [I<bug>] [B<by>|B<with>] I<blocker-bug> [I<blocker-bug> ...]"
 msgstr "B<block> I<bogue> B<by>|B<with> I<bogue> [I<bogue> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:2533
+#: ../scripts/bts.pl:2534
 #, fuzzy
 #| msgid "B<block> I<bug> B<by>|B<with> I<bug> [I<bug> ...]"
 msgid "B<blocked> [I<bug>] [B<by>|B<with>] I<blocker-bug> [I<blocker-bug> ...]"
 msgstr "B<block> I<bogue> B<by>|B<with> I<bogue> [I<bogue> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2535
+#: ../scripts/bts.pl:2536
 #, fuzzy
 #| msgid ""
 #| "Note that a I<bug> is blocked from being fixed by a set of other bugs."
@@ -3439,7 +3439,7 @@ msgstr ""
 "d’autres bogues."
 
 #. type: =item
-#: ../scripts/bts.pl:2549
+#: ../scripts/bts.pl:2550
 #, fuzzy
 #| msgid "B<unblock> I<bug> B<by>|B<with> I<bug> [I<bug> ...]"
 msgid ""
@@ -3448,7 +3448,7 @@ msgid ""
 msgstr "B<unblock> I<bogue> B<by>|B<with> I<bogue> [I<bogue> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2551
+#: ../scripts/bts.pl:2552
 #, fuzzy
 #| msgid ""
 #| "Note that a I<bug> is blocked from being fixed by a set of other bugs."
@@ -3460,26 +3460,26 @@ msgstr ""
 "d’autres bogues."
 
 #. type: =item
-#: ../scripts/bts.pl:2564
+#: ../scripts/bts.pl:2565
 #, fuzzy
 #| msgid "B<merge> I<bug> I<bug> [I<bug> ...]"
 msgid "B<merge> [I<bug>] [B<with>] I<bug> [I<bug> ...]"
 msgstr "B<merge> I<bogue> I<bogue> [I<bogue> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2566
+#: ../scripts/bts.pl:2567
 msgid "Merge a set of bugs together."
 msgstr "Fusionner plusieurs bogues."
 
 #. type: =item
-#: ../scripts/bts.pl:2581
+#: ../scripts/bts.pl:2582
 #, fuzzy
 #| msgid "B<forcemerge> I<bug> I<bug> [I<bug> ...]"
 msgid "B<forcemerge> [I<bug>] [B<with>] I<bug> [I<bug> ...]"
 msgstr "B<forcemerge> I<bogue> I<bogue> [I<bogue> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2583
+#: ../scripts/bts.pl:2584
 msgid ""
 "Forcibly merge a set of bugs together. The first I<bug> listed is the master "
 "bug, and its settings (those which must be equal in a normal B<merge>) are "
@@ -3491,69 +3491,69 @@ msgstr ""
 "bogues qui suivent."
 
 #. type: =item
-#: ../scripts/bts.pl:2598
+#: ../scripts/bts.pl:2599
 #, fuzzy
 #| msgid "B<unmerge> I<bug>"
 msgid "B<unmerge> [I<bug>]"
 msgstr "B<unmerge> I<bogue>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2600
+#: ../scripts/bts.pl:2601
 msgid "Unmerge a I<bug>."
 msgstr "Annuler la fusion d’un I<bogue>."
 
 #. type: =item
-#: ../scripts/bts.pl:2610
+#: ../scripts/bts.pl:2611
 #, fuzzy
 #| msgid "B<tag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgid "B<tag> [I<bug>] [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgstr "B<tag> I<bogue> [B<+>|B<->|B<=>] I<étiquette> [I<étiquette> ..]"
 
 #. type: =item
-#: ../scripts/bts.pl:2612
+#: ../scripts/bts.pl:2613
 #, fuzzy
 #| msgid "B<tags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgid "B<tags> [I<bug>] [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgstr "B<tags> I<bogue> [B<+>|B<->|B<=>] I<étiquette> [I<étiquette> ..]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2614
+#: ../scripts/bts.pl:2615
 msgid ""
 "Add or remove a I<tag>s on a I<bug>. The tag must be from the predefined "
 "list of valid tags below or abbreviated to a unique substring of one."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2619
+#: ../scripts/bts.pl:2620
 msgid "Abbreviations"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2621
+#: ../scripts/bts.pl:2622
 msgid ""
 "Using B<fixed> will set the tag B<fixed>, not B<fixed-upstream>. However "
 "B<fix> would not be acceptable."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2624
+#: ../scripts/bts.pl:2625
 msgid "Multiple tags"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2626
+#: ../scripts/bts.pl:2627
 msgid ""
 "Operating on several tags in one command is possible. The B<+> or B<-> "
 "operators define whether subsequent tags are added or removed."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2629
+#: ../scripts/bts.pl:2630
 msgid "Adding and removing"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2631
+#: ../scripts/bts.pl:2632
 msgid ""
 "The B<tag> command defaults to adding tags (B<+>) while the B<tags> command "
 "will currently complain if none of B<+>/B<->/B<=> are specified. In a future "
@@ -3562,14 +3562,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2636
+#: ../scripts/bts.pl:2637
 msgid ""
 "At least one tag must be specified, unless the B<=> flag is used. The "
 "command below will remove all tags from the specified I<bug>."
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/bts.pl:2639
+#: ../scripts/bts.pl:2640
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  bts tags <bug> =\n"
@@ -3582,12 +3582,12 @@ msgstr ""
 "\n"
 
 #. type: =item
-#: ../scripts/bts.pl:2641
+#: ../scripts/bts.pl:2642
 msgid "CCs"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2643
+#: ../scripts/bts.pl:2644
 #, fuzzy
 #| msgid ""
 #| "Adding/removing the B<security> tag will add \"team@security.debian.org\" "
@@ -3600,12 +3600,12 @@ msgstr ""
 "\"team@security.debian.org\" à la liste Cc du message de contrôle."
 
 #. type: =item
-#: ../scripts/bts.pl:2646
+#: ../scripts/bts.pl:2647
 msgid "Avaliable tags"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2648
+#: ../scripts/bts.pl:2649
 msgid ""
 "The list of valid tags and their significance is available at L<https://"
 "www.debian.org/Bugs/Developer#tags>. The current valid tags are:"
@@ -3615,7 +3615,7 @@ msgstr ""
 "valables actuellement sont les suivantes :"
 
 #. type: textblock
-#: ../scripts/bts.pl:2652
+#: ../scripts/bts.pl:2653
 msgid ""
 "patch, wontfix, moreinfo, unreproducible, fixed, help, security, upstream, "
 "pending, d-i, confirmed, ipv6, lfs, fixed-upstream, l10n, newcomer, a11y, "
@@ -3626,7 +3626,7 @@ msgstr ""
 "ftbfs"
 
 #. type: textblock
-#: ../scripts/bts.pl:2656
+#: ../scripts/bts.pl:2657
 msgid ""
 "There is also a tag for each release of Debian since \"potato\". Note that "
 "this list may be out of date, see the website for the most up to date source."
@@ -3636,14 +3636,14 @@ msgstr ""
 "avoir la source la plus à jour."
 
 #. type: =item
-#: ../scripts/bts.pl:2660
+#: ../scripts/bts.pl:2661
 #, fuzzy
 #| msgid "Examples:"
 msgid "Examples"
 msgstr "Exemples :"
 
 #. type: verbatim
-#: ../scripts/bts.pl:2662
+#: ../scripts/bts.pl:2663
 #, no-wrap
 msgid ""
 " # Add moreinfo tag\n"
@@ -3654,7 +3654,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/bts.pl:2667
+#: ../scripts/bts.pl:2668
 #, no-wrap
 msgid ""
 " # Add fixed, remove wontfix and unreproducible tags\n"
@@ -3664,7 +3664,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: ../scripts/bts.pl:2671
+#: ../scripts/bts.pl:2672
 #, no-wrap
 msgid ""
 " # Clear tag list\n"
@@ -3673,14 +3673,14 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2748
+#: ../scripts/bts.pl:2749
 #, fuzzy
 #| msgid "B<affects> I<bug> [B<+>|B<->|B<=>] I<package> [I<package> ...]"
 msgid "B<affects> [I<bug>] [B<+>|B<->|B<=>] I<package> [I<package> ...]"
 msgstr "B<affects> I<bogue> [B<+>|B<->|B<=>] I<paquet> [I<paquet> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2750
+#: ../scripts/bts.pl:2751
 msgid ""
 "Record that a I<bug> affects a I<package> other than the bug's assigned "
 "package."
@@ -3688,7 +3688,7 @@ msgstr ""
 
 # NOTE: package list -> bug list
 #. type: textblock
-#: ../scripts/bts.pl:2753
+#: ../scripts/bts.pl:2754
 #, fuzzy
 #| msgid ""
 #| "Indicates that a I<bug> affects a I<package> other than that against "
@@ -3711,7 +3711,7 @@ msgstr ""
 "indiqué, sauf si l’attribut B<=> est utilisé, où la commande"
 
 #. type: verbatim
-#: ../scripts/bts.pl:2758
+#: ../scripts/bts.pl:2759
 #, fuzzy, no-wrap
 #| msgid ""
 #| "  bts affects <bug> =\n"
@@ -3724,46 +3724,46 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/bts.pl:2760
+#: ../scripts/bts.pl:2761
 msgid "will remove all indications that I<bug> affects other packages."
 msgstr ""
 "va supprimer toutes les indications que le I<bogue> affecte d’autres paquets."
 
 #. type: =item
-#: ../scripts/bts.pl:2795
+#: ../scripts/bts.pl:2796
 msgid "B<user> I<email>"
 msgstr "B<user> I<adresse>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2797
+#: ../scripts/bts.pl:2798
 msgid "Specify a user I<email> address before using the B<usertags> command."
 msgstr ""
 "Indiquer l’I<adresse> électronique d’un utilisateur avant d’utiliser la "
 "commande B<usertags>."
 
 #. type: =item
-#: ../scripts/bts.pl:2814
+#: ../scripts/bts.pl:2815
 #, fuzzy
 #| msgid "B<usertag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgid "B<usertag> [I<bug>] [B<+>|B<->|B<=>] [I<freeform-tag> ...]"
 msgstr "B<usertag> I<bogue> [B<+>|B<->|B<=>] I<étiquette> [I<étiquette> ...]"
 
 #. type: =item
-#: ../scripts/bts.pl:2816
+#: ../scripts/bts.pl:2817
 #, fuzzy
 #| msgid "B<usertags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]"
 msgid "B<usertags> [I<bug>] [B<+>|B<->|B<=>] [I<freeform-tag> ...]"
 msgstr "B<usertags> I<bogue> [B<+>|B<->|B<=>] I<étiquette> [I<étiquette> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2818
+#: ../scripts/bts.pl:2819
 msgid ""
 "Mirrors B<tags> command, but with freeform tags namespaced by preceeding "
 "B<user> command or $EMAIL/$DEBEMAIL (in that order) from the enviornment."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2821
+#: ../scripts/bts.pl:2822
 msgid ""
 "Add or remove freeform \"usertags\" on a I<bug>. The name of I<freeform-"
 "tag>s must be exact, there is no pre-defined list of valid tag names unlike "
@@ -3771,21 +3771,21 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:2825
+#: ../scripts/bts.pl:2826
 msgid ""
 "See B<tags> command for detailed usage. TODO: check usage is exactly the "
 "same regarding '+moreinfo' vs '+ moreinfo'."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2868
+#: ../scripts/bts.pl:2869
 #, fuzzy
 #| msgid "B<claim> I<bug> [I<claim>]"
 msgid "B<claim> [I<bug>] [for] [I<claim>]"
 msgstr "B<claim> I<bogue> [I<adresse>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2870
+#: ../scripts/bts.pl:2871
 msgid ""
 "Record that you have claimed a I<bug> (e.g. for a bug squashing party).  "
 "I<claim> should be a unique token allowing the bugs you have claimed to be "
@@ -3797,7 +3797,7 @@ msgstr ""
 "souvent utilisée."
 
 #. type: textblock
-#: ../scripts/bts.pl:2874 ../scripts/bts.pl:2902
+#: ../scripts/bts.pl:2875 ../scripts/bts.pl:2903
 msgid ""
 "If no I<claim> is specified, the environment variable B<DEBEMAIL> or "
 "B<EMAIL> (checked in that order) is used."
@@ -3806,33 +3806,33 @@ msgstr ""
 "B<DEBEMAIL> et B<EMAIL> sont utilisées (dans cet ordre)."
 
 #. type: textblock
-#: ../scripts/bts.pl:2877
+#: ../scripts/bts.pl:2878
 msgid ""
 "See L<https://lists.debian.org/msgid-search/"
 "20050908170731.GA20584@cyan.localnet>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:2898
+#: ../scripts/bts.pl:2899
 #, fuzzy
 #| msgid "B<unclaim> I<bug> [I<claim>]"
 msgid "B<unclaim> [I<bug>] [B<for>] [I<claim>]"
 msgstr "B<unclaim> I<bogue> [I<adresse>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2900
+#: ../scripts/bts.pl:2901
 msgid "Remove the record that you have claimed a bug."
 msgstr "Supprimer votre revendication pour un I<bogue>."
 
 #. type: =item
-#: ../scripts/bts.pl:2924
+#: ../scripts/bts.pl:2925
 #, fuzzy
 #| msgid "B<severity> I<bug> I<severity>"
 msgid "B<severity> [I<bug>] I<severity>"
 msgstr "B<severity> I<bogue> I<sévérité>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2926
+#: ../scripts/bts.pl:2927
 msgid ""
 "Change the I<severity> of a I<bug>. Available severities are: B<wishlist>, "
 "B<minor>, B<normal>, B<important>, B<serious>, B<grave>, B<critical>. The "
@@ -3843,14 +3843,14 @@ msgstr ""
 "B<critical>. Cette sévérité peut être abrégée en une sous-chaîne unique."
 
 #. type: =item
-#: ../scripts/bts.pl:2946
+#: ../scripts/bts.pl:2947
 #, fuzzy
 #| msgid "B<forwarded> I<bug> I<address>"
 msgid "B<forwarded> [I<bug>] I<address>"
 msgstr "B<forwarded> I<bogue> I<adresse>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2948
+#: ../scripts/bts.pl:2949
 msgid ""
 "Mark the I<bug> as forwarded to the given I<address> (usually an email "
 "address or a URL for an upstream bug tracker)."
@@ -3859,24 +3859,24 @@ msgstr ""
 "adresse électronique ou une URL pour un système de suivi amont)."
 
 #. type: =item
-#: ../scripts/bts.pl:2968
+#: ../scripts/bts.pl:2969
 #, fuzzy
 #| msgid "B<notforwarded> I<bug>"
 msgid "B<notforwarded> [I<bug>]"
 msgstr "B<notforwarded> I<bogue>"
 
 #. type: textblock
-#: ../scripts/bts.pl:2970
+#: ../scripts/bts.pl:2971
 msgid "Mark a I<bug> as not forwarded."
 msgstr "Marquer le I<bogue> comme n’ayant pas été transmis."
 
 #. type: =item
-#: ../scripts/bts.pl:2980
+#: ../scripts/bts.pl:2981
 msgid "B<package> [I<package> ...]"
 msgstr "B<package> [I<paquet> ...]"
 
 #. type: textblock
-#: ../scripts/bts.pl:2982
+#: ../scripts/bts.pl:2983
 msgid ""
 "The following commands will only apply to bugs against the listed "
 "I<package>s; this acts as a safety mechanism for the BTS.  If no packages "
@@ -3887,12 +3887,12 @@ msgstr ""
 "aucun paquet n’est listé, cette vérification est désactivée à nouveau."
 
 #. type: =item
-#: ../scripts/bts.pl:2996
+#: ../scripts/bts.pl:2997
 msgid "B<limit> [I<key>[B<:>I<value>]] ..."
 msgstr "B<limit> [I<clef>[B<:>I<valeur>]] ..."
 
 #. type: textblock
-#: ../scripts/bts.pl:2998
+#: ../scripts/bts.pl:2999
 msgid ""
 "The following commands will only apply to bugs which meet the specified "
 "criterion; this acts as a safety mechanism for the BTS.  If no I<value>s are "
@@ -3906,47 +3906,47 @@ msgstr ""
 "zéro."
 
 #. type: =item
-#: ../scripts/bts.pl:3009
+#: ../scripts/bts.pl:3010
 msgid "B<date>"
 msgstr "B<date>"
 
 #. type: textblock
-#: ../scripts/bts.pl:3011
+#: ../scripts/bts.pl:3012
 msgid "Date the bug was submitted."
 msgstr "Date à laquelle le bogue a été soumis."
 
 #. type: =item
-#: ../scripts/bts.pl:3013
+#: ../scripts/bts.pl:3014
 msgid "B<subject>"
 msgstr "B<subject>"
 
 #. type: textblock
-#: ../scripts/bts.pl:3015
+#: ../scripts/bts.pl:3016
 msgid "Subject of the bug."
 msgstr "Sujet du bogue."
 
 #. type: =item
-#: ../scripts/bts.pl:3017
+#: ../scripts/bts.pl:3018
 msgid "B<msgid>"
 msgstr "B<msgid>"
 
 #. type: textblock
-#: ../scripts/bts.pl:3019
+#: ../scripts/bts.pl:3020
 msgid "Message-id of the initial bug report."
 msgstr "Identifiant du message du rapport de bogue initial."
 
 #. type: textblock
-#: ../scripts/bts.pl:3031
+#: ../scripts/bts.pl:3032
 msgid "Tags applied to the bug."
 msgstr "Étiquettes du bogue."
 
 #. type: textblock
-#: ../scripts/bts.pl:3043
+#: ../scripts/bts.pl:3044
 msgid "Bugs affecting this package."
 msgstr "Bogues qui affectent ce paquet."
 
 #. type: textblock
-#: ../scripts/bts.pl:3053
+#: ../scripts/bts.pl:3054
 msgid ""
 "For example, to limit the set of bugs affected by the subsequent control "
 "commands to those submitted by jrandomdeveloper@example.com and tagged "
@@ -3957,17 +3957,17 @@ msgstr ""
 "undéveloppeur@example.com qui ont l’étiquette B<wontfix>, on utilisera"
 
 #. type: textblock
-#: ../scripts/bts.pl:3057
+#: ../scripts/bts.pl:3058
 msgid "bts limit submitter:jrandomdeveloper@example.com tag:wontfix"
 msgstr "bts limit submitter:undéveloppeur@example.com tag:wontfix"
 
 #. type: textblock
-#: ../scripts/bts.pl:3062
+#: ../scripts/bts.pl:3063
 msgid "bts limit package:foo severity:wishlist severity:minor"
 msgstr "bts limit package:toto severity:wishlist severity:minor"
 
 #. type: textblock
-#: ../scripts/bts.pl:3064
+#: ../scripts/bts.pl:3065
 msgid ""
 "only applies the subsequent control commands to bugs of package foo with "
 "either B<wishlist> or B<minor> severity."
@@ -3976,14 +3976,14 @@ msgstr ""
 "toto avec pour sévérité B<wishlist> ou B<minor>."
 
 #. type: =item
-#: ../scripts/bts.pl:3139
+#: ../scripts/bts.pl:3140
 #, fuzzy
 #| msgid "B<owner> I<bug> I<owner-email>"
 msgid "B<owner> [I<bug>] I<owner-email>"
 msgstr "B<owner> I<bogue> I<adresse-du-propriétaire>"
 
 #. type: textblock
-#: ../scripts/bts.pl:3141
+#: ../scripts/bts.pl:3142
 msgid ""
 "Change the \"owner\" address of a I<bug>, with B<!> meaning \"use the "
 "address on the current email as the new owner address\"."
@@ -3993,45 +3993,45 @@ msgstr ""
 "de propriétaire\"."
 
 #. type: textblock
-#: ../scripts/bts.pl:3144
+#: ../scripts/bts.pl:3145
 msgid "The owner of a bug accepts responsibility for dealing with it."
 msgstr "Le propriétaire d’un bogue accepte la responsabilité de s’en occuper."
 
 #. type: =item
-#: ../scripts/bts.pl:3156
+#: ../scripts/bts.pl:3157
 #, fuzzy
 #| msgid "B<noowner> I<bug>"
 msgid "B<noowner> [I<bug>]"
 msgstr "B<noowner> I<bogue>"
 
 #. type: =item
-#: ../scripts/bts.pl:3158
+#: ../scripts/bts.pl:3159
 #, fuzzy
 #| msgid "B<noowner> I<bug>"
 msgid "B<disown> [I<bug>]"
 msgstr "B<noowner> I<bogue>"
 
 #. type: textblock
-#: ../scripts/bts.pl:3160
+#: ../scripts/bts.pl:3161
 msgid "Mark a bug as having no \"owner\"."
 msgstr "Marquer un bogue comme n’ayant pas de \"propriétaire\"."
 
 #. type: =item
-#: ../scripts/bts.pl:3172
+#: ../scripts/bts.pl:3173
 #, fuzzy
 #| msgid "B<subscribe> I<bug> [I<email>]"
 msgid "B<subscribe> [I<bug>] [B<email>] [I<email>]"
 msgstr "B<subscribe> I<bogue> [I<adresse>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:3174
+#: ../scripts/bts.pl:3175
 #, fuzzy
 #| msgid "will remove all tags from the specified I<bug>."
 msgid "Subscribe the given I<email> address to the specified I<bug> reports."
 msgstr "va supprimer toutes les étiquettes du I<bogue> indiqué."
 
 #. type: textblock
-#: ../scripts/bts.pl:3176
+#: ../scripts/bts.pl:3177
 #, fuzzy
 #| msgid ""
 #| "Subscribe the given I<email> address to the specified I<bug> report.  If "
@@ -4050,7 +4050,7 @@ msgstr ""
 "utilisée."
 
 #. type: textblock
-#: ../scripts/bts.pl:3180
+#: ../scripts/bts.pl:3181
 #, fuzzy
 #| msgid ""
 #| "After executing this command, you will be sent a subscription "
@@ -4068,26 +4068,26 @@ msgstr ""
 "Utilisez la commande unsubscribe pour vous désabonner."
 
 #. type: textblock
-#: ../scripts/bts.pl:3184
+#: ../scripts/bts.pl:3185
 msgid "Use the B<unsubscribe> command to undo the subscription."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:3197
+#: ../scripts/bts.pl:3198
 #, fuzzy
 #| msgid "B<unsubscribe> I<bug> [I<email>]"
 msgid "B<unsubscribe> [I<bug> ...] [B<email>] [I<email>]"
 msgstr "B<unsubscribe> I<bogue> [I<adresse>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:3199
+#: ../scripts/bts.pl:3200
 #, fuzzy
 #| msgid "will remove all tags from the specified I<bug>."
 msgid "Unsubscribe the given email address from the specified I<bug> reports."
 msgstr "va supprimer toutes les étiquettes du I<bogue> indiqué."
 
 #. type: textblock
-#: ../scripts/bts.pl:3201
+#: ../scripts/bts.pl:3202
 #, fuzzy
 #| msgid ""
 #| "Unsubscribe the given email address from the specified bug report.  As "
@@ -4108,7 +4108,7 @@ msgstr ""
 "adresse électronique, votre adresse par défaut va être utilisée."
 
 #. type: textblock
-#: ../scripts/bts.pl:3206
+#: ../scripts/bts.pl:3207
 #, fuzzy
 #| msgid ""
 #| "After executing this command, you will be sent an unsubscription "
@@ -4123,7 +4123,7 @@ msgstr ""
 "B<subscribe>, évidemment, pour vous abonner."
 
 #. type: textblock
-#: ../scripts/bts.pl:3209
+#: ../scripts/bts.pl:3210
 msgid ""
 "Currently there is no self-service mechanism to list all your subscriptions "
 "or to unsubscribe from all bugs. Contact the Debian Listmaster Team <https://"
@@ -4132,28 +4132,28 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:3226
+#: ../scripts/bts.pl:3227
 #, fuzzy
 #| msgid "B<spamreport> I<bug> ..."
 msgid "B<spamreport> [I<bug>] ..."
 msgstr "B<spamreport> I<bogue> ..."
 
 #. type: =item
-#: ../scripts/bts.pl:3228
+#: ../scripts/bts.pl:3229
 #, fuzzy
 #| msgid "B<reportspam> I<bug> ..."
 msgid "B<reportspam> [I<bug>] ..."
 msgstr "B<reportspam> I<bogue> ..."
 
 #. type: textblock
-#: ../scripts/bts.pl:3230
+#: ../scripts/bts.pl:3231
 msgid ""
 "Record that I<bug> constains SPAM messages. A Debian contributor will review "
 "the bug log and remove the offending message(s)."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:3264
+#: ../scripts/bts.pl:3265
 msgid ""
 "B<cache> [I<options>] [I<maint_email> | I<pkg> | B<src:>I<pkg> | "
 "B<from:>I<submitter>]"
@@ -4162,14 +4162,14 @@ msgstr ""
 "B<from:>I<rapporteur>]"
 
 #. type: =item
-#: ../scripts/bts.pl:3266
+#: ../scripts/bts.pl:3267
 msgid ""
 "B<cache> [I<options>] [B<release-critical> | B<release-critical/>... | B<RC>]"
 msgstr ""
 "B<cache> [I<options>] [B<release-critical> | B<release-critical/>... | B<RC>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:3268
+#: ../scripts/bts.pl:3269
 msgid ""
 "Generate or update a cache of bug reports for the given email address or "
 "package. By default it downloads all bugs belonging to the email address in "
@@ -4194,12 +4194,12 @@ msgstr ""
 "B<XDG_CACHE_HOME> n’est pas défini, dans F<~/.cache/devscripts/bts/>."
 
 #. type: textblock
-#: ../scripts/bts.pl:3279
+#: ../scripts/bts.pl:3280
 msgid "You can use the cached bugs with the B<-o> switch. For example:"
 msgstr "Vous pouvez utiliser le cache grâce à l’option B<-o>. Par exemple :"
 
 #. type: verbatim
-#: ../scripts/bts.pl:3281
+#: ../scripts/bts.pl:3282
 #, no-wrap
 msgid ""
 "  bts -o bugs\n"
@@ -4211,7 +4211,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/bts.pl:3284
+#: ../scripts/bts.pl:3285
 msgid ""
 "Also, B<bts> will update the files in it in a piecemeal fashion as it "
 "downloads information from the BTS using the B<show> command. You might thus "
@@ -4227,7 +4227,7 @@ msgstr ""
 "vous accédez fréquemment pendant la semaine."
 
 #. type: textblock
-#: ../scripts/bts.pl:3290
+#: ../scripts/bts.pl:3291
 msgid ""
 "Some options affect the behaviour of the B<cache> command.  The first is the "
 "setting of B<--cache-mode>, which controls how much B<bts> downloads of the "
@@ -4253,7 +4253,7 @@ msgstr ""
 "comme étant résolus doivent être téléchargés lors de la mise en cache."
 
 #. type: textblock
-#: ../scripts/bts.pl:3301
+#: ../scripts/bts.pl:3302
 #, fuzzy
 #| msgid ""
 #| "Each of these is configurable from the configuration file, as described "
@@ -4269,7 +4269,7 @@ msgstr ""
 "commande B<cache> qu’au début de la ligne de commande."
 
 #. type: textblock
-#: ../scripts/bts.pl:3305
+#: ../scripts/bts.pl:3306
 msgid ""
 "Finally, B<-q> or B<--quiet> will suppress messages about caches being up-to-"
 "date, and giving the option twice will suppress all cache messages (except "
@@ -4280,7 +4280,7 @@ msgstr ""
 "propos du cache (à l’exception des messages d’erreur)."
 
 #. type: textblock
-#: ../scripts/bts.pl:3309
+#: ../scripts/bts.pl:3310
 msgid ""
 "Beware of caching RC, though: it will take a LONG time! (With 1000+ RC bugs "
 "and a delay of 5 seconds between bugs, you're looking at a minimum of 1.5 "
@@ -4292,12 +4292,12 @@ msgstr ""
 "que ça.)"
 
 #. type: =item
-#: ../scripts/bts.pl:3444
+#: ../scripts/bts.pl:3445
 msgid "B<cleancache> I<package> | B<src:>I<package> | I<maintainer>"
 msgstr "B<cleancache> I<paquet> | B<src:>I<paquet> | I<responsable>"
 
 #. type: =item
-#: ../scripts/bts.pl:3446
+#: ../scripts/bts.pl:3447
 msgid ""
 "B<cleancache from:>I<submitter> | B<tag:>I<tag> | B<usertag:>I<tag> | "
 "I<number> | B<ALL>"
@@ -4306,7 +4306,7 @@ msgstr ""
 "B<usertag:>I<étiquette> | I<numéro> | B<ALL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:3448
+#: ../scripts/bts.pl:3449
 msgid ""
 "Clean the cache for the specified I<package>, I<maintainer>, etc., as "
 "described above for the B<bugs> command, or clean the entire cache if B<ALL> "
@@ -4323,12 +4323,12 @@ msgstr ""
 "par défaut."
 
 #. type: =item
-#: ../scripts/bts.pl:3496
+#: ../scripts/bts.pl:3497
 msgid "B<listcachedbugs> [I<number>]"
 msgstr "B<listcachedbugs> [I<numéro>]"
 
 #. type: textblock
-#: ../scripts/bts.pl:3498
+#: ../scripts/bts.pl:3499
 msgid ""
 "List cached bug ids (intended to support bash completion). The optional "
 "number argument restricts the list to those bug ids that start with that "
@@ -4339,22 +4339,22 @@ msgstr ""
 "liste aux bogues dont l’identifiant débute par ce numéro."
 
 #. type: =item
-#: ../scripts/bts.pl:3530
+#: ../scripts/bts.pl:3531
 msgid "B<version>"
 msgstr "B<version>"
 
 #. type: textblock
-#: ../scripts/bts.pl:3532
+#: ../scripts/bts.pl:3533
 msgid "Display version and copyright information."
 msgstr "Afficher la version et le copyright."
 
 #. type: =item
-#: ../scripts/bts.pl:3547
+#: ../scripts/bts.pl:3548
 msgid "B<help>"
 msgstr "B<help>"
 
 #. type: textblock
-#: ../scripts/bts.pl:3549
+#: ../scripts/bts.pl:3550
 msgid ""
 "Display a short summary of commands, suspiciously similar to parts of this "
 "man page."
@@ -4363,19 +4363,19 @@ msgstr ""
 "parties de cette page de manuel."
 
 #. type: SH
-#: ../scripts/bts.pl:5529 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
+#: ../scripts/bts.pl:5530 ../scripts/debuild.1:88 ../scripts/diff2patches.1:40
 #: ../scripts/pts-subscribe.1:34
 #, no-wrap
 msgid "ENVIRONMENT VARIABLES"
 msgstr "VARIABLES D’ENVIRONNEMENT"
 
 #. type: =item
-#: ../scripts/bts.pl:5533
+#: ../scripts/bts.pl:5534
 msgid "B<DEBEMAIL>"
 msgstr "B<DEBEMAIL>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5535
+#: ../scripts/bts.pl:5536
 msgid ""
 "If this is set, the From: line in the email will be set to use this email "
 "address instead of your normal email address (as would be determined by "
@@ -4386,12 +4386,12 @@ msgstr ""
 "serait déterminée par B<mail>)."
 
 #. type: =item
-#: ../scripts/bts.pl:5539
+#: ../scripts/bts.pl:5540
 msgid "B<DEBFULLNAME>"
 msgstr "B<DEBFULLNAME>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5541
+#: ../scripts/bts.pl:5542
 msgid ""
 "If B<DEBEMAIL> is set, B<DEBFULLNAME> is examined to determine the full name "
 "to use; if this is not set, B<bts> attempts to determine a name from your "
@@ -4402,12 +4402,12 @@ msgstr ""
 "de votre entrée I<passwd>."
 
 #. type: =item
-#: ../scripts/bts.pl:5545
+#: ../scripts/bts.pl:5546
 msgid "B<BROWSER>"
 msgstr "B<BROWSER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5547
+#: ../scripts/bts.pl:5548
 #, fuzzy
 #| msgid ""
 #| "If set, it specifies the browser to use for the B<show> and B<bugs> "
@@ -4420,7 +4420,7 @@ msgstr ""
 "B<show> et B<bugs>. Consultez la description précédente."
 
 #. type: SH
-#: ../scripts/bts.pl:5552 ../scripts/debc.1:102 ../scripts/debchange.1:409
+#: ../scripts/bts.pl:5553 ../scripts/debc.1:102 ../scripts/debchange.1:409
 #: ../scripts/debcheckout.pl:180 ../scripts/debclean.1:93
 #: ../scripts/debcommit.pl:108 ../scripts/debdiff.1:199 ../scripts/debi.1:108
 #: ../scripts/debrelease.1:105 ../scripts/debrsign.1:57
@@ -4436,7 +4436,7 @@ msgstr "VARIABLES DE CONFIGURATION"
 
 # NOTE: presque identique
 #. type: textblock
-#: ../scripts/bts.pl:5554
+#: ../scripts/bts.pl:5555
 #, fuzzy
 #| msgid ""
 #| "The two configuration files F</etc/devscripts.conf> and F<~/.devscripts> "
@@ -4459,18 +4459,18 @@ msgstr ""
 "à cette fin. Les variables actuellement reconnues sont :"
 
 #. type: =for
-#: ../scripts/bts.pl:5560
+#: ../scripts/bts.pl:5561
 msgid ""
 "comment TODO: Replace \"Same as ...\" with more explicit \"Overidden by ...\""
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5564
+#: ../scripts/bts.pl:5565
 msgid "B<BTS_OFFLINE>"
 msgstr "B<BTS_OFFLINE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5566
+#: ../scripts/bts.pl:5567
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--offline> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bugs> "
@@ -4483,12 +4483,12 @@ msgstr ""
 "commande B<show> ci-dessus pour plus d’informations."
 
 #. type: =item
-#: ../scripts/bts.pl:5571
+#: ../scripts/bts.pl:5572
 msgid "B<BTS_CACHE>"
 msgstr "B<BTS_CACHE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5573
+#: ../scripts/bts.pl:5574
 msgid ""
 "If this is set to B<no>, then it is the same as the B<--no-cache> command "
 "line parameter being used.  Only has an effect on the B<show> and B<bug> "
@@ -4501,12 +4501,12 @@ msgstr ""
 "B<show> ci-dessus pour plus d’informations."
 
 #. type: =item
-#: ../scripts/bts.pl:5578
+#: ../scripts/bts.pl:5579
 msgid "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 msgstr "B<BTS_CACHE_MODE=>{B<min>,B<mbox>,B<full>}"
 
 #. type: textblock
-#: ../scripts/bts.pl:5580
+#: ../scripts/bts.pl:5581
 #, fuzzy
 #| msgid ""
 #| "How much of the BTS should we mirror when we are asked to cache "
@@ -4528,12 +4528,12 @@ msgstr ""
 "documentation de la commande B<cache> pour plus d’informations."
 
 #. type: =item
-#: ../scripts/bts.pl:5586
+#: ../scripts/bts.pl:5587
 msgid "B<BTS_FORCE_REFRESH>"
 msgstr "B<BTS_FORCE_REFRESH>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5588
+#: ../scripts/bts.pl:5589
 #, fuzzy
 #| msgid ""
 #| "If this is set to B<yes>, then it is the same as the B<--force-refresh> "
@@ -4552,133 +4552,133 @@ msgstr ""
 "plus d’informations."
 
 #. type: =item
-#: ../scripts/bts.pl:5593
+#: ../scripts/bts.pl:5594
 msgid "B<BTS_WORKFLOW>={B<mail>,B<web>}"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:5595
+#: ../scripts/bts.pl:5596
 msgid ""
 "Set the default I<Workflow Mode>. Overidden by \"Workflow Mode Options\" B<--"
 "mail> and B<--web>, see B<OPTIONS>. See also \"Workflows\" in B<DESCRIPTION>."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:5599
+#: ../scripts/bts.pl:5600
 msgid "When set to B<mail> unlocks implicit enablement of B<--mutt>."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5601
+#: ../scripts/bts.pl:5602
 msgid "B<BTS_MAIL_READER>"
 msgstr "B<BTS_MAIL_READER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5603
+#: ../scripts/bts.pl:5604
 msgid ""
 "Interactive command-line mail client (MUA) to use for reading mailbox files "
 "when using the mail workflow (B<--mail>, B<BTS_WORKFLOW=mail>)."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:5606
+#: ../scripts/bts.pl:5607
 msgid ""
 "Default depends on mailreaders avalable on the system. The following are "
 "tried in order (first match wins):"
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5611
+#: ../scripts/bts.pl:5612
 msgid ""
 "* A (supported) MUA B<bts> is running inside of as determined by examining "
 "$_, the 'underscore' environment variable)."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5614
+#: ../scripts/bts.pl:5615
 msgid "* 'B<mutt -f %s>' -- if mutt is installed,"
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5616
+#: ../scripts/bts.pl:5617
 msgid "* 'B<neomutt -f %s>' -- if neomutt is installed,"
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5618
+#: ../scripts/bts.pl:5619
 msgid "* 'B<aerc -I mbox:%s>' -- if B<bts> is invoked from inside B<aerc>,"
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5620
+#: ../scripts/bts.pl:5621
 msgid "* 'B<aerc mbox:%s>' -- if aerc is installed otherwise."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:5624
+#: ../scripts/bts.pl:5625
 #, fuzzy
 #| msgid "Same as the B<--smtp-helo> command line option."
 msgid "Can be overridden by B<--mailreader> command-line option."
 msgstr "Identique à l’option en ligne de commande B<--smtp-helo>."
 
 #. type: textblock
-#: ../scripts/bts.pl:5626
+#: ../scripts/bts.pl:5627
 msgid "The 'B<%s>' is replaced by the path to an MBOX file."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5628
+#: ../scripts/bts.pl:5629
 #, fuzzy
 #| msgid "B<BTS_SENDMAIL_COMMAND>"
 msgid "B<BTS_MUTT_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5630
+#: ../scripts/bts.pl:5631
 msgid ""
 "Interactive command-line mail client (MUA) to use for interactively "
 "composing and sending mails when B<--mutt> is active or implied."
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:5633
+#: ../scripts/bts.pl:5634
 msgid ""
 "Default depends on mail clients avalable on the system. The following are "
 "tried in order:"
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5638
+#: ../scripts/bts.pl:5639
 msgid ""
 "* A supported MUA B<bts> is running inside of as determined by examining $_, "
 "the 'underscore' environment variable)."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5641
+#: ../scripts/bts.pl:5642
 msgid "* 'B<mutt -H %s>' -- if mutt is installed,"
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5643
+#: ../scripts/bts.pl:5644
 msgid "* 'B<neomutt -H %s>' -- if neomutt is installed,"
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:5647
+#: ../scripts/bts.pl:5648
 msgid ""
 "The 'B<%s>' is replaced by the path to a raw draft email message file "
 "including headers."
 msgstr ""
 
 #. type: TP
-#: ../scripts/bts.pl:5650 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
+#: ../scripts/bts.pl:5651 ../scripts/mass-bug.pl:160 ../scripts/nmudiff.1:123
 #, no-wrap
 msgid "B<BTS_SENDMAIL_COMMAND>"
 msgstr "B<BTS_SENDMAIL_COMMAND>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5652
+#: ../scripts/bts.pl:5653
 #, fuzzy
 #| msgid ""
 #| "If this is set, specifies a B<sendmail> command to use instead of F</usr/"
@@ -4692,12 +4692,12 @@ msgstr ""
 "commande B<--sendmail>."
 
 #. type: =item
-#: ../scripts/bts.pl:5655
+#: ../scripts/bts.pl:5656
 msgid "B<BTS_ONLY_NEW>"
 msgstr "B<BTS_ONLY_NEW>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5657
+#: ../scripts/bts.pl:5658
 #, fuzzy
 #| msgid ""
 #| "Download only new bugs when caching. Do not check for updates in bugs we "
@@ -4713,12 +4713,12 @@ msgstr ""
 "défaut est B<no>. Identique à l’option en ligne de commande B<--only-new>."
 
 #. type: =item
-#: ../scripts/bts.pl:5661
+#: ../scripts/bts.pl:5662
 msgid "B<BTS_SMTP_HOST>"
 msgstr "B<BTS_SMTP_HOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5663
+#: ../scripts/bts.pl:5664
 #, fuzzy
 #| msgid ""
 #| "If this is set, specifies an SMTP host to use for sending mail rather "
@@ -4734,7 +4734,7 @@ msgstr ""
 "l’option en ligne de commande B<--smtp-host>."
 
 #. type: textblock
-#: ../scripts/bts.pl:5667
+#: ../scripts/bts.pl:5668
 msgid ""
 "Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both "
 "are set, unless the B<--sendmail> option is used."
@@ -4744,14 +4744,14 @@ msgstr ""
 "sendmail> soit utilisée."
 
 #. type: =item
-#: ../scripts/bts.pl:5670
+#: ../scripts/bts.pl:5671
 #, fuzzy
 #| msgid "B<BTS_SMTP_HOST>"
 msgid "B<BTS_SMTP_REPORTBUG>"
 msgstr "B<BTS_SMTP_HOST>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5672
+#: ../scripts/bts.pl:5673
 msgid ""
 "If set to B<yes> use Debian's open submission reportbug.debian.org SMTP "
 "server to send bug reports and change requests. No account registration or "
@@ -4760,19 +4760,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: ../scripts/bts.pl:5677
+#: ../scripts/bts.pl:5678
 msgid ""
 "If set to B<yes> it is equivalent to setting both "
 "B<BTS_SMTP_HOST>=reportbug.debian.org:587 and B<BTS_INTERACTIVE>=yes."
 msgstr ""
 
 #. type: =item
-#: ../scripts/bts.pl:5680
+#: ../scripts/bts.pl:5681
 msgid "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 msgstr "B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5682
+#: ../scripts/bts.pl:5683
 msgid ""
 "If these options are set, then it is the same as the B<--smtp-username> and "
 "B<--smtp-password> options being used."
@@ -4781,24 +4781,24 @@ msgstr ""
 "B<--smtp-password>."
 
 #. type: =item
-#: ../scripts/bts.pl:5685
+#: ../scripts/bts.pl:5686
 msgid "B<BTS_SMTP_HELO>"
 msgstr "B<BTS_SMTP_HELO>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5687
+#: ../scripts/bts.pl:5688
 #, fuzzy
 #| msgid "Same as the B<--smtp-helo> command line option."
 msgid "Same as the B<--smtp-helo> command-line option."
 msgstr "Identique à l’option en ligne de commande B<--smtp-helo>."
 
 #. type: =item
-#: ../scripts/bts.pl:5689
+#: ../scripts/bts.pl:5690
 msgid "B<BTS_INCLUDE_RESOLVED>"
 msgstr "B<BTS_INCLUDE_RESOLVED>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5691
+#: ../scripts/bts.pl:5692
 #, fuzzy
 #| msgid ""
 #| "If this is set to B<no>, then it is the same as the B<--no-include-"
@@ -4817,12 +4817,12 @@ msgstr ""
 "pour plus d’informations."
 
 #. type: =item
-#: ../scripts/bts.pl:5696
+#: ../scripts/bts.pl:5697
 msgid "B<BTS_SUPPRESS_ACKS>"
 msgstr "B<BTS_SUPPRESS_ACKS>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5698
+#: ../scripts/bts.pl:5699
 msgid ""
 "If this is set to B<yes>, then it is the same as the B<--no-ack> command "
 "line parameter being used.  The default is B<no>."
@@ -4831,12 +4831,12 @@ msgstr ""
 "valeur par défaut est B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:5701
+#: ../scripts/bts.pl:5702
 msgid "B<BTS_INTERACTIVE>"
 msgstr "B<BTS_INTERACTIVE>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5703
+#: ../scripts/bts.pl:5704
 #, fuzzy
 #| msgid ""
 #| "If this is set to B<yes> or B<force>, then it is the same as the B<--"
@@ -4851,12 +4851,12 @@ msgstr ""
 "interactive> ou B<--force-interactive>. La valeur par défaut est B<no>."
 
 #. type: =item
-#: ../scripts/bts.pl:5707
+#: ../scripts/bts.pl:5708
 msgid "B<BTS_DEFAULT_CC>"
 msgstr "B<BTS_DEFAULT_CC>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5709
+#: ../scripts/bts.pl:5710
 msgid ""
 "Specify a list of e-mail addresses to which a carbon copy of the generated e-"
 "mail to the control bot should automatically be sent."
@@ -4866,12 +4866,12 @@ msgstr ""
 "automatiquement."
 
 #. type: =item
-#: ../scripts/bts.pl:5712
+#: ../scripts/bts.pl:5713
 msgid "B<BTS_SERVER>"
 msgstr "B<BTS_SERVER>"
 
 #. type: textblock
-#: ../scripts/bts.pl:5714
+#: ../scripts/bts.pl:5715
 msgid ""
 "Specify the name of a debbugs server which should be used instead of https://"
 "bugs.debian.org."
@@ -4880,7 +4880,7 @@ msgstr ""
 "https://bugs.debian.org."
 
 #. type: textblock
-#: ../scripts/bts.pl:5721
+#: ../scripts/bts.pl:5722
 msgid ""
 "Please see L<https://www.debian.org/Bugs/server-control> for more details on "
 "how to control the BTS using emails and L<https://www.debian.org/Bugs/> for "
@@ -4891,19 +4891,19 @@ msgstr ""
 "www.debian.org/Bugs/> pour plus d’informations sur le BTS."
 
 #. type: textblock
-#: ../scripts/bts.pl:5725
+#: ../scripts/bts.pl:5726
 msgid "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 msgstr "querybts(1), reportbug(1), pts-subscribe(1), devscripts.conf(5)"
 
 #. type: =head1
-#: ../scripts/bts.pl:5727 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
+#: ../scripts/bts.pl:5728 ../scripts/chdist.pl:145 ../scripts/debsnap.1:146
 #: ../scripts/mass-bug.pl:589 ../scripts/tagpending.pl:425
 #, no-wrap
 msgid "COPYRIGHT"
 msgstr "COPYRIGHT"
 
 #. type: textblock
-#: ../scripts/bts.pl:5729
+#: ../scripts/bts.pl:5730
 msgid ""
 "This program is Copyright (C) 2001-2003 by Joey Hess <joeyh@debian.org>.  "
 "Many modifications have been made, Copyright (C) 2002-2005 Julian Gilbey "
@@ -4915,7 +4915,7 @@ msgstr ""
 "<josh@freedesktop.org>."
 
 #. type: textblock
-#: ../scripts/bts.pl:5734 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
+#: ../scripts/bts.pl:5735 ../scripts/chdist.pl:150 ../scripts/mass-bug.pl:593
 msgid ""
 "It is licensed under the terms of the GPL, either version 2 of the License, "
 "or (at your option) any later version."
@@ -5190,7 +5190,7 @@ msgstr "Exécuter le mode de débogage"
 #: ../scripts/debclean.1:87 ../scripts/diff2patches.1:22
 #: ../scripts/grep-excuses.1:23 ../scripts/mass-bug.pl:135
 #: ../scripts/nmudiff.1:92 ../scripts/plotchangelog.1:92
-#: ../scripts/salsa.pl:561 ../scripts/uscan.pl:505
+#: ../scripts/salsa.pl:625 ../scripts/uscan.pl:505
 #, no-wrap
 msgid "B<--help>"
 msgstr "B<--help>"
@@ -18550,7 +18550,7 @@ msgstr ""
 "entre la première et la seconde construction."
 
 #. type: =item
-#: ../scripts/debrepro.pod:62 ../scripts/salsa.pl:434
+#: ../scripts/debrepro.pod:62 ../scripts/salsa.pl:498
 msgid "B<path>"
 msgstr "B<path>"
 
@@ -21779,7 +21779,7 @@ msgstr "Branche principale pour l’empaquetage (par exemple 'debian/latest')"
 
 #. type: =item
 #: ../scripts/dep-14-convert-git-branch-names.1:39 ../scripts/grep-excuses.1:43
-#: ../scripts/hardening-check.pl:671 ../scripts/salsa.pl:504
+#: ../scripts/hardening-check.pl:671 ../scripts/salsa.pl:568
 #, no-wrap
 msgid "B<--debug>"
 msgstr "B<--debug>"
@@ -23313,7 +23313,7 @@ msgstr ""
 "certifiée."
 
 #. type: =item
-#: ../scripts/dget.pl:687 ../scripts/salsa.pl:472
+#: ../scripts/dget.pl:687 ../scripts/salsa.pl:536
 msgid "B<--no-cache>"
 msgstr "B<--no-cache>"
 
@@ -24413,7 +24413,7 @@ msgstr ""
 
 #. type: TP
 #: ../scripts/dscverify.1:34 ../scripts/plotchangelog.1:78
-#: ../scripts/salsa.pl:599 ../scripts/uupdate.1:98
+#: ../scripts/salsa.pl:663 ../scripts/uupdate.1:98
 #, no-wrap
 msgid "B<--verbose>"
 msgstr "B<--verbose>"
@@ -25197,7 +25197,7 @@ msgid "Kees Cook <kees@debian.org>"
 msgstr "Kees Cook <kees@debian.org>"
 
 #. type: =head1
-#: ../scripts/hardening-check.pl:696 ../scripts/salsa.pl:1133
+#: ../scripts/hardening-check.pl:696 ../scripts/salsa.pl:1225
 msgid "COPYRIGHT AND LICENSE"
 msgstr "COPYRIGHT ET LICENCE"
 
@@ -25789,7 +25789,7 @@ msgid "Set the BTS pseudo-header for tags."
 msgstr "Définir le pseudo-en-tête \"tags\" pour le BTS."
 
 #. type: =item
-#: ../scripts/mass-bug.pl:94 ../scripts/salsa.pl:586
+#: ../scripts/mass-bug.pl:94 ../scripts/salsa.pl:650
 msgid "B<--user>"
 msgstr "B<--user>"
 
@@ -28822,8 +28822,8 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:41 ../scripts/salsa.pl:45 ../scripts/salsa.pl:526
-#: ../scripts/salsa.pl:555
+#: ../scripts/salsa.pl:41 ../scripts/salsa.pl:45 ../scripts/salsa.pl:590
+#: ../scripts/salsa.pl:619
 msgid "or"
 msgstr "ou"
 
@@ -29808,11 +29808,188 @@ msgstr ""
 
 #. type: =item
 #: ../scripts/salsa.pl:394
+#, fuzzy
+#| msgid "B<rename_branch>"
+msgid "B<rename_branches>"
+msgstr "B<rename_branch>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:396
+msgid ""
+"Rename several branches at once in a given project.  The first argument is "
+"the project name, followed by branch mappings.  The default branch is "
+"detected automatically and updated if renamed."
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/salsa.pl:400
+#, no-wrap
+msgid ""
+"  salsa rename_branches my-project master:debian/latest debian/master:debian/unstable\n"
+"\n"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/salsa.pl:402
+msgid ""
+"You can use B<--no-wait> to avoid waiting for the changes to be reflected on "
+"the server, and B<--no-fail> to continue even if a branch rename fails."
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/salsa.pl:405
+#, no-wrap
+msgid ""
+"  salsa rename_branches --no-wait --no-fail my-project master:debian/latest\n"
+"\n"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/salsa.pl:407
+msgid "You can use B<--dep14> to use DEP-14 default branch mappings."
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/salsa.pl:409
+#, no-wrap
+msgid ""
+"  salsa rename_branches --dep14 my-project\n"
+"\n"
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:411
+#, fuzzy
+#| msgid "I<filename>"
+msgid "B<file>"
+msgstr "I<nom_fichier>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:413
+msgid "Manipulate repository files on Salsa."
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/salsa.pl:415
+#, no-wrap
+msgid ""
+"  salsa file <get|create|edit|delete|create_or_edit> <project_name> <file_path> [options]\n"
+"\n"
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:419
+#, fuzzy
+#| msgid "I<dget>(1)"
+msgid "B<get>"
+msgstr "B<dget>(1)"
+
+#. type: textblock
+#: ../scripts/salsa.pl:421
+msgid "Retrieves the content of a file from a repository."
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/salsa.pl:423
+#, no-wrap
+msgid ""
+"  salsa file get my-project README.md --ref my-branch\n"
+"\n"
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:425
+#, fuzzy
+#| msgid "B<--create>"
+msgid "B<create>"
+msgstr "B<--create>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:427
+#, fuzzy
+#| msgid "Creates a merge request."
+msgid "Creates a new file in a repository."
+msgstr "Crée une \"merge request\"."
+
+#. type: verbatim
+#: ../scripts/salsa.pl:429
+#, no-wrap
+msgid ""
+"  salsa file create my-project README.md --content-from-file path/to/README.md --branch my-branch --commit-message \"Add README\"\n"
+"\n"
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:431
+#, fuzzy
+#| msgid "B<--edit>, B<-e>"
+msgid "B<edit>"
+msgstr "B<--edit>, B<-e>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:433
+#, fuzzy
+#| msgid "First, an existing file is looked for."
+msgid "Edits an existing file in a repository."
+msgstr "D’abord, un fichier existant est recherché."
+
+#. type: verbatim
+#: ../scripts/salsa.pl:435
+#, no-wrap
+msgid ""
+"  salsa file edit my-project README.md --content-from-file path/to/README.md --branch my-branch --commit-message \"Update README\"\n"
+"\n"
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:437
+#, fuzzy
+#| msgid "B<default>"
+msgid "B<delete>"
+msgstr "B<default>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:439
+#, fuzzy
+#| msgid "pushes local repository."
+msgid "Deletes a file from a repository."
+msgstr "pousse le dépôt local."
+
+#. type: verbatim
+#: ../scripts/salsa.pl:441
+#, no-wrap
+msgid ""
+"  salsa file delete my-project README.md --branch my-branch --commit-message \"Remove README\"\n"
+"\n"
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:443
+#, fuzzy
+#| msgid "B<create_repo>"
+msgid "B<create_or_edit>"
+msgstr "B<create_repo>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:445
+msgid "Creates a new file or edits an existing file in a repository."
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/salsa.pl:447
+#, no-wrap
+msgid ""
+"  salsa file create_or_edit my-project README.md --content-from-file path/to/README.md --branch my-branch --commit-message \"Update README\"\n"
+"\n"
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:451
 msgid "B<search_projects> or B<search_repo> or B<search>"
 msgstr "B<search_projects>, B<search_repo> ou B<search>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:396
+#: ../scripts/salsa.pl:453
 msgid ""
 "Search for a project using given string. Shows name, owner ID and other "
 "information."
@@ -29821,7 +29998,7 @@ msgstr ""
 "propriétaire et d’autres informations."
 
 #. type: verbatim
-#: ../scripts/salsa.pl:399
+#: ../scripts/salsa.pl:456
 #, no-wrap
 msgid ""
 "  salsa search_projects devscripts\n"
@@ -29835,12 +30012,12 @@ msgstr ""
 "\n"
 
 #. type: =item
-#: ../scripts/salsa.pl:403
+#: ../scripts/salsa.pl:460
 msgid "B<update_projects> or B<update_repo>"
 msgstr "B<update_projects> ou B<update_repo>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:405
+#: ../scripts/salsa.pl:462
 msgid ""
 "Configure projects using parameters given to command line.  A project name "
 "has to be given unless B<--all> or B<--all-archived> is set. Prefer to use "
@@ -29851,7 +30028,7 @@ msgstr ""
 "archived>ne soit utilisé. Préférer B<update_safe>."
 
 #. type: verbatim
-#: ../scripts/salsa.pl:409
+#: ../scripts/salsa.pl:466
 #, no-wrap
 msgid ""
 "  salsa --user yadd --tagpending --kgb --irc=devscripts update_projects test\n"
@@ -29867,7 +30044,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:414
+#: ../scripts/salsa.pl:471
 msgid ""
 "By default when using B<--all>, salsa will fail on first error. If you want "
 "to continue, set B<--no-fail>. In this case, salsa will display a warning "
@@ -29880,12 +30057,12 @@ msgstr ""
 "suivant. Pour voir alors les erreurs complètes, utiliser B<--verbose>."
 
 #. type: =item
-#: ../scripts/salsa.pl:419
+#: ../scripts/salsa.pl:476
 msgid "B<update_safe>"
 msgstr "B<update_safe>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:421
+#: ../scripts/salsa.pl:478
 msgid ""
 "Launch B<check_projects> and ask before launching B<update_projects> (unless "
 "B<--yes>)."
@@ -29894,7 +30071,7 @@ msgstr ""
 "si B<--yes>)."
 
 #. type: verbatim
-#: ../scripts/salsa.pl:423
+#: ../scripts/salsa.pl:480
 #, no-wrap
 msgid ""
 "  salsa --user yadd --tagpending --kgb --irc=devscripts update_safe test\n"
@@ -29910,12 +30087,12 @@ msgstr ""
 "\n"
 
 #. type: =item
-#: ../scripts/salsa.pl:428
+#: ../scripts/salsa.pl:485
 msgid "B<update_watch5>"
 msgstr "B<update_watch5>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:430
+#: ../scripts/salsa.pl:487
 msgid ""
 "Update C<debian/watch> file for each given project to L<version 5|debian-"
 "watch(5)>."
@@ -29924,17 +30101,39 @@ msgstr ""
 "pour chaque projet donné."
 
 #. type: textblock
-#: ../scripts/salsa.pl:432
+#: ../scripts/salsa.pl:489
 msgid "Options B<--all> and B<--debian-branch> are usable here."
 msgstr "Les options B<--all> et B<--debian-branch> sont utilisables ici."
 
+#. type: =item
+#: ../scripts/salsa.pl:491
+#, fuzzy
+#| msgid "B<update_repo>"
+msgid "B<update_gbp_conf>"
+msgstr "B<update_repo>"
+
 #. type: textblock
-#: ../scripts/salsa.pl:436
+#: ../scripts/salsa.pl:493
+msgid ""
+"Update debian/gbp.conf with the branches discovered on the server.  The "
+"first argument is the project name."
+msgstr ""
+
+#. type: verbatim
+#: ../scripts/salsa.pl:496
+#, no-wrap
+msgid ""
+"  salsa update_gbp_conf my-project\n"
+"\n"
+msgstr ""
+
+#. type: textblock
+#: ../scripts/salsa.pl:500
 msgid "Little subcommand to get salsa path from a local git repo:"
 msgstr "Petite commande pour obtenir le chemin à partir d'un dépôt git local :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:438
+#: ../scripts/salsa.pl:502
 #, no-wrap
 msgid ""
 "  salsa path\n"
@@ -29946,37 +30145,37 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: ../scripts/salsa.pl:443
+#: ../scripts/salsa.pl:507
 msgid "Other"
 msgstr "Autre"
 
 #. type: =item
-#: ../scripts/salsa.pl:447
+#: ../scripts/salsa.pl:511
 msgid "B<purge_cache>"
 msgstr "B<purge_cache>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:449
+#: ../scripts/salsa.pl:513
 msgid "Empty local cache."
 msgstr "Cache local vide."
 
 #. type: =head2
-#: ../scripts/salsa.pl:455
+#: ../scripts/salsa.pl:519
 msgid "General options"
 msgstr "Options générales"
 
 #. type: =item
-#: ../scripts/salsa.pl:459
+#: ../scripts/salsa.pl:523
 msgid "B<--chdir> or B<-C>"
 msgstr "B<--chdir> or B<-C>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:461
+#: ../scripts/salsa.pl:525
 msgid "Change directory before launching command:"
 msgstr "Changer de répertoire avant de lancer la commande :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:463
+#: ../scripts/salsa.pl:527
 #, no-wrap
 msgid ""
 "  salsa --chdir ~/debian checkout debian/libapache2-mod-fcgid\n"
@@ -29986,12 +30185,12 @@ msgstr ""
 "\n"
 
 #. type: =item
-#: ../scripts/salsa.pl:465
+#: ../scripts/salsa.pl:529
 msgid "B<--cache-file>"
 msgstr "B<--cache-file>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:467
+#: ../scripts/salsa.pl:531
 msgid ""
 "File to store cached values. An empty value disables cache.  Default: "
 "C<~/.cache/salsa.json>."
@@ -30000,22 +30199,22 @@ msgstr ""
 "Défaut : B<~/.cache/salsa.json>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:470
+#: ../scripts/salsa.pl:534
 msgid "C<.devscripts> value: B<SALSA_CACHE_FILE>"
 msgstr "Valeur C<.devscripts> : B<SALSA_CACHE_FILE>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:474
+#: ../scripts/salsa.pl:538
 msgid "Disable cache usage. Same as B<--cache-file ''>"
 msgstr "Désactive le cache. Identique à B<--cache-file ''>"
 
 #. type: =item
-#: ../scripts/salsa.pl:476
+#: ../scripts/salsa.pl:540
 msgid "B<--conf-file> or B<--conffile>"
 msgstr "B<--conf-file> or B<--conffile>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:478
+#: ../scripts/salsa.pl:542
 msgid ""
 "Add or replace default configuration files.  This can only be used as the "
 "first option given on the command-line.  Default: C</etc/devscripts.conf> "
@@ -30026,12 +30225,12 @@ msgstr ""
 "C</etc/devscripts.conf> et C<~/.devscripts>."
 
 #. type: =item
-#: ../scripts/salsa.pl:485 ../scripts/uscan.pl:281
+#: ../scripts/salsa.pl:549 ../scripts/uscan.pl:281
 msgid "replace:"
 msgstr "remplacer :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:487
+#: ../scripts/salsa.pl:551
 #, no-wrap
 msgid ""
 "  salsa --conf-file test.conf <command>...\n"
@@ -30043,12 +30242,12 @@ msgstr ""
 "\n"
 
 #. type: =item
-#: ../scripts/salsa.pl:490 ../scripts/uscan.pl:285
+#: ../scripts/salsa.pl:554 ../scripts/uscan.pl:285
 msgid "add:"
 msgstr "ajouter :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:492
+#: ../scripts/salsa.pl:556
 #, no-wrap
 msgid ""
 "  salsa --conf-file +test.conf <command>...\n"
@@ -30060,7 +30259,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:495 ../scripts/uscan.pl:289
+#: ../scripts/salsa.pl:559 ../scripts/uscan.pl:289
 msgid ""
 "If one B<--conf-file> has no C<+>, default configuration files are ignored."
 msgstr ""
@@ -30068,12 +30267,12 @@ msgstr ""
 "configuration par défaut sont ignorés."
 
 #. type: =item
-#: ../scripts/salsa.pl:499
+#: ../scripts/salsa.pl:563
 msgid "B<--no-conf> or B<--noconf>"
 msgstr "B<--no-conf> or B<--noconf>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:501 ../scripts/uscan.pl:295
+#: ../scripts/salsa.pl:565 ../scripts/uscan.pl:295
 msgid ""
 "Don't read any configuration files. This can only be used as the first "
 "option given on the command-line."
@@ -30082,28 +30281,28 @@ msgstr ""
 "première position de la ligne de commande."
 
 #. type: textblock
-#: ../scripts/salsa.pl:506
+#: ../scripts/salsa.pl:570
 msgid "Enable debugging output."
 msgstr "Active l’affichage verbeux."
 
 #. type: =item
-#: ../scripts/salsa.pl:508
+#: ../scripts/salsa.pl:572
 msgid "B<--group>"
 msgstr "B<--group>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:510
+#: ../scripts/salsa.pl:574
 msgid "Team to use. Use C<salsa search_groups name> to find it."
 msgstr ""
 "Équipe à utiliser. Utiliser C<salsa search_groups nom> pour le trouver."
 
 #. type: textblock
-#: ../scripts/salsa.pl:512
+#: ../scripts/salsa.pl:576
 msgid "If you want to use a subgroup, you have to set its full path:"
 msgstr "Pour utiliser un sous-groupe, il faut en saisir le chemin complet :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:514
+#: ../scripts/salsa.pl:578
 #, no-wrap
 msgid ""
 "  salsa --group perl-team/modules/packages check_projects lemonldap-ng\n"
@@ -30113,12 +30312,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:516
+#: ../scripts/salsa.pl:580
 msgid "C<.devscripts> value: B<SALSA_GROUP>"
 msgstr "Valeur C<.devscripts> : B<SALSA_GROUP>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:518
+#: ../scripts/salsa.pl:582
 msgid ""
 "Be careful when you use B<SALSA_GROUP> in your C<.devscripts> file. Every "
 "B<salsa> command will be executed in group space, for example if you want to "
@@ -30135,7 +30334,7 @@ msgstr ""
 "utiliser un alias dans votre fichier C<.bashrc>. Exemple :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:524
+#: ../scripts/salsa.pl:588
 #, no-wrap
 msgid ""
 "  alias jsteam_admin=\"salsa --group js-team\"\n"
@@ -30145,7 +30344,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:528 ../scripts/salsa.pl:557
+#: ../scripts/salsa.pl:592 ../scripts/salsa.pl:621
 #, no-wrap
 msgid ""
 "  alias jsteam_admin=\"salsa --conf-file ~/.js.conf\n"
@@ -30155,12 +30354,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:530
+#: ../scripts/salsa.pl:594
 msgid "or to use both .devscripts and .js.conf:"
 msgstr "ou pour utiliser à la fois .devscripts et .js.conf :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:532
+#: ../scripts/salsa.pl:596
 #, no-wrap
 msgid ""
 "  alias jsteam_admin=\"salsa --conf-file +~/.js.conf\n"
@@ -30170,12 +30369,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:534
+#: ../scripts/salsa.pl:598
 msgid "then you can fix B<SALSA_GROUP> in C<~/.js.conf>"
 msgstr "on peut alors indiquer B<SALSA_GROUP> dans C<~/.js.conf>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:536
+#: ../scripts/salsa.pl:600
 msgid ""
 "To enable bash completion for your alias, add this in your .bashrc file:"
 msgstr ""
@@ -30183,7 +30382,7 @@ msgstr ""
 "fichier C<.bashrc> :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:538
+#: ../scripts/salsa.pl:602
 #, no-wrap
 msgid ""
 "  _completion_loader salsa\n"
@@ -30195,23 +30394,23 @@ msgstr ""
 "\n"
 
 #. type: =item
-#: ../scripts/salsa.pl:541
+#: ../scripts/salsa.pl:605
 msgid "B<--group-id>"
 msgstr "B<--group-id>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:543
+#: ../scripts/salsa.pl:607
 msgid "Group ID to use. Use C<salsa search_groups name> to find it."
 msgstr ""
 "Groupe à utiliser. Utiliser C<salsa search_groups nom> pour le trouver."
 
 #. type: textblock
-#: ../scripts/salsa.pl:545
+#: ../scripts/salsa.pl:609
 msgid "C<.devscripts> value: B<SALSA_GROUP_ID>"
 msgstr "Valeur C<.devscripts> : B<SALSA_GROUP_ID>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:547
+#: ../scripts/salsa.pl:611
 msgid ""
 "Be careful when you use B<SALSA_GROUP_ID> in your C<.devscripts> file. Every "
 "B<salsa> command will be executed in group space, for example if you want to "
@@ -30228,7 +30427,7 @@ msgstr ""
 "utiliser un alias dans votre fichier C<.bashrc>. Exemple :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:553
+#: ../scripts/salsa.pl:617
 #, no-wrap
 msgid ""
 "  alias jsteam_admin=\"salsa --group-id 2666\"\n"
@@ -30238,67 +30437,67 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:559
+#: ../scripts/salsa.pl:623
 msgid "then you can fix B<SALSA_GROUP_ID> in C<~/.js.conf>."
 msgstr "on peut alors indiquer B<SALSA_GROUP_ID> dans C<~/.js.conf>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:563
+#: ../scripts/salsa.pl:627
 msgid "Displays this manpage."
 msgstr "Affiche cette page de manuel."
 
 #. type: =item
-#: ../scripts/salsa.pl:565
+#: ../scripts/salsa.pl:629
 msgid "B<--info> or B<-i>"
 msgstr "B<--info> or B<-i>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:567
+#: ../scripts/salsa.pl:631
 msgid "Prompt before sensible changes."
 msgstr "Demander avant les changements sensibles."
 
 #. type: textblock
-#: ../scripts/salsa.pl:569
+#: ../scripts/salsa.pl:633
 msgid "C<.devscripts> value: B<SALSA_INFO> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_INFO> (yes/no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:571
+#: ../scripts/salsa.pl:635
 msgid "B<--path>"
 msgstr "B<--path>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:573
+#: ../scripts/salsa.pl:637
 msgid "Repository path.  Default to group or user path."
 msgstr "Chemin du dépôt. Par défaut, chemin du groupe ou de l’utilisateur."
 
 #. type: textblock
-#: ../scripts/salsa.pl:576
+#: ../scripts/salsa.pl:640
 msgid "C<.devscripts> value: B<SALSA_REPO_PATH>"
 msgstr "Valeur C<.devscripts> : B<SALSA_REPO_PATH>"
 
 #. type: =item
-#: ../scripts/salsa.pl:578
+#: ../scripts/salsa.pl:642
 msgid "B<--token>"
 msgstr "B<--token>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:580
+#: ../scripts/salsa.pl:644
 msgid "Token value (see above)."
 msgstr "Valeur du jeton (voir ci-avant)."
 
 #. type: =item
-#: ../scripts/salsa.pl:582
+#: ../scripts/salsa.pl:646
 msgid "B<--token-file>"
 msgstr "B<--token-file>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:584
+#: ../scripts/salsa.pl:648
 msgid "File to find token (see above)."
 msgstr "Fichier où trouver le jeton (voir ci-avant)."
 
 #. type: textblock
-#: ../scripts/salsa.pl:588
+#: ../scripts/salsa.pl:652
 msgid ""
 "Username to use. If neither B<--group>, B<--group-id>, B<--user> or B<--user-"
 "id> is set, salsa uses current user ID (corresponding to salsa private "
@@ -30309,12 +30508,12 @@ msgstr ""
 "courant (correspondant au propriétaire du jeton privé salsa)."
 
 #. type: =item
-#: ../scripts/salsa.pl:591
+#: ../scripts/salsa.pl:655
 msgid "B<--user-id>"
 msgstr "B<--user-id>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:593
+#: ../scripts/salsa.pl:657
 msgid ""
 "User ID to use. Use C<salsa search_users name> to find one. If neither B<--"
 "group>, B<--group-id>, B<--user> or B<--user-id> is set, salsa uses current "
@@ -30326,42 +30525,42 @@ msgstr ""
 "privé salsa)."
 
 #. type: textblock
-#: ../scripts/salsa.pl:597
+#: ../scripts/salsa.pl:661
 msgid "C<.devscripts> value: B<SALSA_USER_ID>"
 msgstr "Valeur C<.devscripts> : B<SALSA_USER_ID>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:601
+#: ../scripts/salsa.pl:665
 msgid "Enable verbose output."
 msgstr "Affiche plus de logs."
 
 #. type: =item
-#: ../scripts/salsa.pl:603
+#: ../scripts/salsa.pl:667
 msgid "B<--yes>"
 msgstr "B<--yes>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:605
+#: ../scripts/salsa.pl:669
 msgid "Never ask for consent."
 msgstr "Ne jamais demander de consentement."
 
 #. type: textblock
-#: ../scripts/salsa.pl:607
+#: ../scripts/salsa.pl:671
 msgid "C<.devscripts> value: B<SALSA_YES> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_YES> (yes/no)"
 
 #. type: =head2
-#: ../scripts/salsa.pl:611
+#: ../scripts/salsa.pl:675
 msgid "List/search project options"
 msgstr "Options de liste/recherche des projets"
 
 #. type: =item
-#: ../scripts/salsa.pl:615
+#: ../scripts/salsa.pl:679
 msgid "B<--archived>, B<--no-archived>"
 msgstr "B<--archived>, B<--no-archived>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:617
+#: ../scripts/salsa.pl:681
 msgid ""
 "Instead of looking to active projects, list or search in archived projects.  "
 "Note that you can't have both archived and unarchived projects in the same "
@@ -30372,22 +30571,22 @@ msgstr ""
 "archivés dans la même requête. Défaut: no I<(ie --no-archived)>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:622
+#: ../scripts/salsa.pl:686
 msgid "C<.devscripts> value: B<SALSA_ARCHIVED> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_ARCHIVED> (yes/no)"
 
 #. type: =head2
-#: ../scripts/salsa.pl:626
+#: ../scripts/salsa.pl:690
 msgid "Update/create project options"
 msgstr "Options de mise-à-jour/création de projet"
 
 #. type: =item
-#: ../scripts/salsa.pl:630
+#: ../scripts/salsa.pl:694
 msgid "B<--all>, B<--all-archived>"
 msgstr "B<--all>, B<--all-archived>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:632
+#: ../scripts/salsa.pl:696
 msgid ""
 "When set, all projects of group/user are affected by command.  B<--all> will "
 "filter all active projects, whereas B<--all-archived> will include active "
@@ -30398,17 +30597,17 @@ msgstr ""
 "archived> inclura les projets actifs et archivés."
 
 #. type: =item
-#: ../scripts/salsa.pl:638
+#: ../scripts/salsa.pl:702
 msgid "B<--skip>, B<--no-skip>"
 msgstr "B<--skip>, B<--no-skip>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:640
+#: ../scripts/salsa.pl:704
 msgid "Ignore project with B<--all> or B<--all-achived>. Example:"
 msgstr "Ignorer les projet (contexte B<--all> ou B<--all-achived>). Exemple :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:642
+#: ../scripts/salsa.pl:706
 #, no-wrap
 msgid ""
 "  salsa update_projects --tagpending --all --skip qa --skip devscripts\n"
@@ -30418,12 +30617,12 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:644
+#: ../scripts/salsa.pl:708
 msgid "To set multiples values, use spaces. Example:"
 msgstr "Pour indiquer plusieurs valeurs, utiliser des espaces. Exemple :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:646
+#: ../scripts/salsa.pl:710
 #, no-wrap
 msgid ""
 "  SALSA_SKIP=qa devscripts\n"
@@ -30433,7 +30632,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:648
+#: ../scripts/salsa.pl:712
 msgid ""
 "Using B<--no-skip> will ignore any projects to be skipped and include them."
 msgstr ""
@@ -30441,24 +30640,24 @@ msgstr ""
 "les inclura donc."
 
 #. type: textblock
-#: ../scripts/salsa.pl:650
+#: ../scripts/salsa.pl:714
 msgid "C<.devscripts> value: B<SALSA_SKIP>"
 msgstr "Valeur C<.devscripts> : B<SALSA_SKIP>"
 
 #. type: =item
-#: ../scripts/salsa.pl:652
+#: ../scripts/salsa.pl:716
 msgid "B<--skip-file>"
 msgstr "B<--skip-file>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:654
+#: ../scripts/salsa.pl:718
 msgid "Ignore projects in this file (1 project per line)."
 msgstr ""
 "Ignorer les projets dont les noms sont inclus dans ce ficher (1 projet par "
 "ligne)"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:656
+#: ../scripts/salsa.pl:720
 #, no-wrap
 msgid ""
 "  salsa update_projects --tagpending --all --skip-file ~/.skip\n"
@@ -30468,17 +30667,17 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:658
+#: ../scripts/salsa.pl:722
 msgid "C<.devscripts> value: B<SALSA_SKIP_FILE>"
 msgstr "Valeur C<.devscripts> : B<SALSA_SKIP_FILE>"
 
 #. type: =item
-#: ../scripts/salsa.pl:662
+#: ../scripts/salsa.pl:726
 msgid "B<--build-timeout>"
 msgstr "B<--build-timeout>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:664
+#: ../scripts/salsa.pl:728
 msgid ""
 "The maximum amount of time, in seconds, that a job can run.  Default: 3600 "
 "(60 minutes)."
@@ -30486,7 +30685,7 @@ msgstr ""
 "Temps maximum d’exécution d’un job en secondes. Défaut : 3600 (60 minutes)."
 
 #. type: verbatim
-#: ../scripts/salsa.pl:667
+#: ../scripts/salsa.pl:731
 #, no-wrap
 msgid ""
 "  salsa update_safe myrepo --build-timeout 3600\n"
@@ -30496,17 +30695,17 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:669
+#: ../scripts/salsa.pl:733
 msgid "C<.devscripts> value: B<SALSA_BUILD_TIMEOUT>"
 msgstr "Valeur C<.devscripts> : B<SALSA_BUILD_TIMEOUT>"
 
 #. type: =item
-#: ../scripts/salsa.pl:671
+#: ../scripts/salsa.pl:735
 msgid "B<--avatar-path>"
 msgstr "B<--avatar-path>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:673
+#: ../scripts/salsa.pl:737
 msgid ""
 "Path to an image for the project's avatar.  If path value contains \"%p\", "
 "it is replaced by project name."
@@ -30515,17 +30714,17 @@ msgstr ""
 "il sera remplacé par le nom du projet."
 
 #. type: textblock
-#: ../scripts/salsa.pl:676
+#: ../scripts/salsa.pl:740
 msgid "C<.devscripts> value: B<SALSA_AVATAR_PATH>"
 msgstr "Valeur C<.devscripts> : B<SALSA_AVATAR_PATH>"
 
 #. type: =item
-#: ../scripts/salsa.pl:678
+#: ../scripts/salsa.pl:742
 msgid "B<--ci-config-path>"
 msgstr "B<--ci-config-path>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:680
+#: ../scripts/salsa.pl:744
 msgid ""
 "Configure configuration file path of GitLab CI.  Default: empty.  Example:"
 msgstr ""
@@ -30533,7 +30732,7 @@ msgstr ""
 "vide. Exemple :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:684
+#: ../scripts/salsa.pl:748
 #, no-wrap
 msgid ""
 "  salsa update_safe --ci-config-path recipes/debian.yml@salsa-ci-team/pipeline debian/devscripts\n"
@@ -30543,17 +30742,17 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:686
+#: ../scripts/salsa.pl:750
 msgid "C<.devscripts> value: B<SALSA_CI_CONFIG_PATH>"
 msgstr "Valeur C<.devscripts> : B<SALSA_CI_CONFIG_PATH>"
 
 #. type: =item
-#: ../scripts/salsa.pl:688
+#: ../scripts/salsa.pl:752
 msgid "B<--desc>, B<--no-desc>"
 msgstr "B<--desc>, B<--no-desc>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:690
+#: ../scripts/salsa.pl:754
 msgid ""
 "Configure a project's description using pattern given in B<desc-pattern>."
 msgstr ""
@@ -30561,17 +30760,17 @@ msgstr ""
 "B<desc-pattern>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:692
+#: ../scripts/salsa.pl:756
 msgid "C<.devscripts> value: B<SALSA_DESC> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_DESC> (yes/no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:694
+#: ../scripts/salsa.pl:758
 msgid "B<--desc-pattern>"
 msgstr "B<--desc-pattern>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:696
+#: ../scripts/salsa.pl:760
 msgid ""
 "Project's description pattern. \"%p\" is replaced by project's name, while "
 "\"%P\" is replaced by project's name given in command (may contains full "
@@ -30583,38 +30782,38 @@ msgstr ""
 "Défaut : \"Debian package %p\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:701
+#: ../scripts/salsa.pl:765
 msgid "C<.devscripts> value: B<SALSA_DESC_PATTERN>"
 msgstr "Valeur C<.devscripts> : B<SALSA_DESC_PATTERN>"
 
 #. type: =item
-#: ../scripts/salsa.pl:703
+#: ../scripts/salsa.pl:767
 msgid "B<--email>, B<--no-email>, B<--disable-email>"
 msgstr "B<--email>, B<--no-email>, B<--disable-email>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:705
+#: ../scripts/salsa.pl:769
 msgid "Enable, ignore or disable email-on-push."
 msgstr "Active, ignore ou désactive email-on-push."
 
 #. type: textblock
-#: ../scripts/salsa.pl:707
+#: ../scripts/salsa.pl:771
 msgid "C<.devscripts> value: B<SALSA_EMAIL> (yes/ignore/no, default: ignore)"
 msgstr ""
 "Valeur C<.devscripts> : B<SALSA_EMAIL> (yes/ignore/no, défaut : ignore)"
 
 #. type: =item
-#: ../scripts/salsa.pl:709
+#: ../scripts/salsa.pl:773
 msgid "B<--email-recipient>"
 msgstr "B<--email-recipient>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:711
+#: ../scripts/salsa.pl:775
 msgid "Email-on-push recipient. Can be multi valued:"
 msgstr "Destinataire Email-on-push. Peut être multi-valué :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:713
+#: ../scripts/salsa.pl:777
 #, no-wrap
 msgid ""
 "  $ salsa update_safe myrepo \\\n"
@@ -30628,14 +30827,14 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:717
+#: ../scripts/salsa.pl:781
 msgid "If recipient value contains \"%p\", it is replaced by project name."
 msgstr ""
 "Si la chaîne destinataire contient la macro \"%p\", elle sera remplacée par "
 "le nom du projet."
 
 #. type: textblock
-#: ../scripts/salsa.pl:719
+#: ../scripts/salsa.pl:783
 msgid ""
 "C<.devscripts> value: B<SALSA_EMAIL_RECIPIENTS> (use spaces to separate "
 "multiples recipients)"
@@ -30644,17 +30843,17 @@ msgstr ""
 "séparer les destinataires multiples)"
 
 #. type: =item
-#: ../scripts/salsa.pl:722
+#: ../scripts/salsa.pl:786
 msgid "B<--analytics>"
 msgstr "B<--analytics>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:724
+#: ../scripts/salsa.pl:788
 msgid "Set analytics feature with permissions."
 msgstr "Activer la fonctionnalité \"analytics\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:726
+#: ../scripts/salsa.pl:790
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_ANALYTICS> (yes/private/no, default: "
 "yes)"
@@ -30663,34 +30862,34 @@ msgstr ""
 "yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:728
+#: ../scripts/salsa.pl:792
 msgid "B<--auto-devops>"
 msgstr "B<--auto-devops>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:730
+#: ../scripts/salsa.pl:794
 msgid "Set auto devops feature."
 msgstr "Activer la fonctionnalité \"auto devops\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:732
+#: ../scripts/salsa.pl:796
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_AUTO_DEVOPS> (yes/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_AUTO_DEVOPS> (yes/no, défaut : yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:734
+#: ../scripts/salsa.pl:798
 msgid "B<--container>"
 msgstr "B<--container>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:736
+#: ../scripts/salsa.pl:800
 msgid "Set container feature with permissions."
 msgstr "Activer la fonctionnalité \"container\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:738
+#: ../scripts/salsa.pl:802
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_CONTAINER> (yes/private/no, default: "
 "yes)"
@@ -30699,17 +30898,17 @@ msgstr ""
 "yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:740
+#: ../scripts/salsa.pl:804
 msgid "B<--environments>"
 msgstr "B<--environments>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:742
+#: ../scripts/salsa.pl:806
 msgid "Set environments feature with permissions."
 msgstr "Activer la fonctionnalité \"environnements\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:744
+#: ../scripts/salsa.pl:808
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_ENVIRONMENTS> (yes/private/no, default: "
 "yes)"
@@ -30718,17 +30917,17 @@ msgstr ""
 "défaut : yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:746
+#: ../scripts/salsa.pl:810
 msgid "B<--feature-flags>"
 msgstr "B<--feature-flags>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:748
+#: ../scripts/salsa.pl:812
 msgid "Set feature flags feature with permissions."
 msgstr "Activer la fonctionnalité \"feature\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:750
+#: ../scripts/salsa.pl:814
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_FEATURE_FLAGS> (yes/private/no, "
 "default: yes)"
@@ -30737,34 +30936,34 @@ msgstr ""
 "défaut : yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:752
+#: ../scripts/salsa.pl:816
 msgid "B<--forks>"
 msgstr "B<--forks>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:754
+#: ../scripts/salsa.pl:818
 msgid "Set forking a project feature with permissions."
 msgstr "Activer la possibilité de fork avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:756
+#: ../scripts/salsa.pl:820
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_FORKS> (yes/private/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_FORKS> (yes/private/no, défaut: yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:758
+#: ../scripts/salsa.pl:822
 msgid "B<--infrastructure>"
 msgstr "B<--infrastructure>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:760
+#: ../scripts/salsa.pl:824
 msgid "Set infrastructure feature with permissions."
 msgstr "Activer les fonctionnalités d’infrastructure avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:762
+#: ../scripts/salsa.pl:826
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_INFRASTRUCTURE> (yes/private/no, "
 "default: yes)"
@@ -30773,132 +30972,132 @@ msgstr ""
 "défaut: yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:764
+#: ../scripts/salsa.pl:828
 msgid "B<--issues>"
 msgstr "B<--issues>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:766
+#: ../scripts/salsa.pl:830
 msgid "Set issues feature with permissions."
 msgstr "Activer la création de tickets avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:768
+#: ../scripts/salsa.pl:832
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_ISSUES> (yes/private/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_ISSUES> (yes/ignore/no, défaut: yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:770
+#: ../scripts/salsa.pl:834
 msgid "B<--jobs>"
 msgstr "B<--jobs>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:772
+#: ../scripts/salsa.pl:836
 msgid "Set jobs feature with permissions."
 msgstr "Activer la fonctionnalité \"jobs\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:774
+#: ../scripts/salsa.pl:838
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_JOBS> (yes/private/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_JOBS> (yes/private/no, défaut: yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:776
+#: ../scripts/salsa.pl:840
 msgid "B<--lfs>"
 msgstr "B<--lfs>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:778
+#: ../scripts/salsa.pl:842
 msgid "Set Large File Storage (LFS) feature."
 msgstr "Activer la fonctionnalité \"Large File Storage\" (LFS)."
 
 #. type: textblock
-#: ../scripts/salsa.pl:780
+#: ../scripts/salsa.pl:844
 msgid "C<.devscripts> value: B<SALSA_ENABLE_LFS> (yes/no, default: yes)"
 msgstr "Valeurs C<.devscripts> : B<SALSA_ENABLE_LFS> (yes/no, défaut: yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:782
+#: ../scripts/salsa.pl:846
 msgid "B<--mr>"
 msgstr "B<--mr>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:784
+#: ../scripts/salsa.pl:848
 msgid "Set merge requests feature with permissions."
 msgstr "Activer la création de \"merge-requests\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:786
+#: ../scripts/salsa.pl:850
 msgid "C<.devscripts> value: B<SALSA_ENABLE_MR> (yes/private/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_MR> (yes/ignore/no, défaut: yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:788
+#: ../scripts/salsa.pl:852
 msgid "B<--monitor>"
 msgstr "B<--monitor>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:790
+#: ../scripts/salsa.pl:854
 msgid "Set monitor feature with permissions."
 msgstr "Activer la fonctionnalité moniteur avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:792
+#: ../scripts/salsa.pl:856
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_MONITOR> (yes/private/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_MONITOR> (yes/ignore/no, défaut: yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:794
+#: ../scripts/salsa.pl:858
 msgid "B<--packages>"
 msgstr "B<--packages>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:796
+#: ../scripts/salsa.pl:860
 msgid "Set packages feature."
 msgstr "Active la fonctionnalité \"packages\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:798
+#: ../scripts/salsa.pl:862
 msgid "C<.devscripts> value: B<SALSA_ENABLE_PACKAGES> (yes/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_PACKAGES> (yes/no, défaut: yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:800
+#: ../scripts/salsa.pl:864
 msgid "B<--pages>"
 msgstr "B<--pages>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:802
+#: ../scripts/salsa.pl:866
 msgid "Set pages feature with permissions."
 msgstr "Activer la fonctionnalité \"pages\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:804
+#: ../scripts/salsa.pl:868
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_PAGES> (yes/private/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_PAGES> (yes/private/no, défaut : yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:806
+#: ../scripts/salsa.pl:870
 msgid "B<--releases>"
 msgstr "B<--releases>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:808
+#: ../scripts/salsa.pl:872
 msgid "Set releases feature with permissions."
 msgstr "Activer la fonctionnalité \"releases\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:810
+#: ../scripts/salsa.pl:874
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_RELEASES> (yes/private/no, default: yes)"
 msgstr ""
@@ -30906,12 +31105,12 @@ msgstr ""
 "yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:812
+#: ../scripts/salsa.pl:876
 msgid "B<--enable-remove-source-branch>, B<--disable-remove-source-branch>"
 msgstr "B<--enable-remove-source-branch>, B<--disable-remove-source-branch>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:814
+#: ../scripts/salsa.pl:878
 msgid ""
 "Enable or disable deleting source branch option by default for all new merge "
 "requests."
@@ -30920,56 +31119,56 @@ msgstr ""
 "pour toutes les nouvelles \"merge requests\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:817
+#: ../scripts/salsa.pl:881
 msgid ""
 "C<.devscripts> value: B<SALSA_REMOVE_SOURCE_BRANCH> (yes/no, default: yes)"
 msgstr ""
 "Valeur C<.devscripts> : B<SALSA_REMOVE_SOURCE_BRANCH> (yes/no, défaut : yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:819
+#: ../scripts/salsa.pl:883
 msgid "B<--repo>"
 msgstr "B<--repo>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:821
+#: ../scripts/salsa.pl:885
 msgid "Set the project's repository feature with permissions."
 msgstr "Activer la fonctionnalité répertoire-projet avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:823
+#: ../scripts/salsa.pl:887
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_REPO> (yes/private/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_REPO> (yes/ignore/no, défaut: yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:825
+#: ../scripts/salsa.pl:889
 msgid "B<--request-access>"
 msgstr "B<--request-access>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:827
+#: ../scripts/salsa.pl:891
 msgid "Allow users to request member access."
 msgstr "Autoriser les utilisateurs à demander un accès membre."
 
 #. type: textblock
-#: ../scripts/salsa.pl:829
+#: ../scripts/salsa.pl:893
 msgid "C<.devscripts> value: B<SALSA_REQUEST_ACCESS> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_REQUEST_ACCESS> (yes/no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:831
+#: ../scripts/salsa.pl:895
 msgid "B<--requirements>"
 msgstr "B<--requirements>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:833
+#: ../scripts/salsa.pl:897
 msgid "Set requirements feature with permissions."
 msgstr "Activer la fonctionnalité \"requirements\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:835
+#: ../scripts/salsa.pl:899
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_REQUIREMENTS> (yes/private/no, default: "
 "yes)"
@@ -30978,48 +31177,48 @@ msgstr ""
 "défaut : yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:837
+#: ../scripts/salsa.pl:901
 msgid "B<--security-compliance>"
 msgstr "B<--security-compliance>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:839
+#: ../scripts/salsa.pl:903
 msgid "Enable or disabled Security and Compliance feature."
 msgstr ""
 "Activer ou désactiver les fonctionnalités de sécurité et compatibilité."
 
 #. type: textblock
-#: ../scripts/salsa.pl:841
+#: ../scripts/salsa.pl:905
 msgid "C<.devscripts> value: B<SALSA_ENABLE_SECURITY_COMPLIANCE> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_ENABLE_SECURITY_COMPLIANCE> (yes/no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:843
+#: ../scripts/salsa.pl:907
 msgid "B<--service-desk>"
 msgstr "B<--service-desk>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:845
+#: ../scripts/salsa.pl:909
 msgid "Allow service desk feature."
 msgstr "Autorise la fonctionnalité \"service desk\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:847
+#: ../scripts/salsa.pl:911
 msgid "C<.devscripts> value: B<SALSA_ENABLE_SERVICE_DESK> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_ENABLE_SERVICE_DESK> (yes/no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:849
+#: ../scripts/salsa.pl:913
 msgid "B<--snippets>"
 msgstr "B<--snippets>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:851
+#: ../scripts/salsa.pl:915
 msgid "Set snippets feature with permissions."
 msgstr "Activer la fonctionnalité \"snippets\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:853
+#: ../scripts/salsa.pl:917
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_SNIPPETS> (yes/private/no, default: yes)"
 msgstr ""
@@ -31027,29 +31226,29 @@ msgstr ""
 "yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:855
+#: ../scripts/salsa.pl:919
 msgid "B<--wiki>"
 msgstr "B<--wiki>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:857
+#: ../scripts/salsa.pl:921
 msgid "Set wiki feature with permissions."
 msgstr "Activer la fonctionnalité \"wiki\" avec permissions."
 
 #. type: textblock
-#: ../scripts/salsa.pl:859
+#: ../scripts/salsa.pl:923
 msgid ""
 "C<.devscripts> value: B<SALSA_ENABLE_WIKI> (yes/private/no, default: yes)"
 msgstr ""
 "Valeurs C<.devscripts> : B<SALSA_ENABLE_WIKI> (yes/private/no, défaut : yes)"
 
 #. type: =item
-#: ../scripts/salsa.pl:861
+#: ../scripts/salsa.pl:925
 msgid "B<--irc-channel>"
 msgstr "B<--irc-channel>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:863
+#: ../scripts/salsa.pl:927
 msgid ""
 "IRC channel for KGB or Irker. Can be used more than one time only with B<--"
 "irker>."
@@ -31058,7 +31257,7 @@ msgstr ""
 "avec B<--irker>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:866
+#: ../scripts/salsa.pl:930
 msgid ""
 "B<Important>: channel must not include the first \"#\". If salsa finds a "
 "channel starting with \"#\", it will consider that the channel starts with 2 "
@@ -31069,17 +31268,17 @@ msgstr ""
 "par 2 \"#\" !"
 
 #. type: textblock
-#: ../scripts/salsa.pl:869
+#: ../scripts/salsa.pl:933
 msgid "C<.devscript> value: B<SALSA_IRC_CHANNEL>"
 msgstr "Valeur C<.devscripts> : B<SALSA_IRC_CHANNEL>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:871
+#: ../scripts/salsa.pl:935
 msgid "Multiple values must be space separated."
 msgstr "Les valeurs multiples doivent être séparées par des espaces."
 
 #. type: textblock
-#: ../scripts/salsa.pl:873
+#: ../scripts/salsa.pl:937
 msgid ""
 "Since configuration files are read using B<sh>, be careful when using \"#\": "
 "you must enclose the channel with quotes, else B<sh> will consider it as a "
@@ -31091,73 +31290,73 @@ msgstr ""
 "valeur."
 
 #. type: =item
-#: ../scripts/salsa.pl:877
+#: ../scripts/salsa.pl:941
 msgid "B<--irker>, B<--no-irker>, B<--disable-irker>"
 msgstr "B<--irker>, B<--no-irker>, B<--disable-irker>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:879
+#: ../scripts/salsa.pl:943
 msgid "Enable, ignore or disable Irker service."
 msgstr "Active, ignore ou désactive Irker."
 
 #. type: textblock
-#: ../scripts/salsa.pl:881
+#: ../scripts/salsa.pl:945
 msgid "C<.devscripts> value: B<SALSA_IRKER> (yes/ignore/no, default: ignore)"
 msgstr ""
 "Valeur C<.devscripts> : B<SALSA_IRKER> (yes/ignore/no, défaut : ignore)"
 
 #. type: =item
-#: ../scripts/salsa.pl:883
+#: ../scripts/salsa.pl:947
 msgid "B<--irker-host>"
 msgstr "B<--irker-host>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:885
+#: ../scripts/salsa.pl:949
 msgid "Irker host.  Default: ruprecht.snow-crash.org."
 msgstr "Hôte Irker. Défaut : ruprecht.snow-crash.org."
 
 #. type: textblock
-#: ../scripts/salsa.pl:888
+#: ../scripts/salsa.pl:952
 msgid "C<.devscripts> value: B<SALSA_IRKER_HOST>"
 msgstr "Valeur C<.devscripts> : B<SALSA_IRKER_HOST>"
 
 #. type: =item
-#: ../scripts/salsa.pl:890
+#: ../scripts/salsa.pl:954
 msgid "B<--irker-port>"
 msgstr "B<--irker-port>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:892
+#: ../scripts/salsa.pl:956
 msgid "Irker port.  Default: empty (default value)."
 msgstr "Hôte Irker. Défaut : vide (valeur par défaut)."
 
 #. type: textblock
-#: ../scripts/salsa.pl:895
+#: ../scripts/salsa.pl:959
 msgid "C<.devscripts> value: B<SALSA_IRKER_PORT>"
 msgstr "Valeur C<.devscripts> : B<SALSA_IRKER_Port>"
 
 #. type: =item
-#: ../scripts/salsa.pl:897
+#: ../scripts/salsa.pl:961
 msgid "B<--kgb>, B<--no-kgb>, B<--disable-kgb>"
 msgstr "B<--kgb>, B<--no-kgb>, B<--disable-kgb>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:899
+#: ../scripts/salsa.pl:963
 msgid "Enable, ignore or disable KGB webhook."
 msgstr "Active, ignore ou désactive le webhook KGB."
 
 #. type: textblock
-#: ../scripts/salsa.pl:901
+#: ../scripts/salsa.pl:965
 msgid "C<.devscripts> value: B<SALSA_KGB> (yes/ignore/no, default: ignore)"
 msgstr "Valeur C<.devscripts> : B<SALSA_KGB> (yes/ignore/no, défaut : ignore)"
 
 #. type: =item
-#: ../scripts/salsa.pl:903
+#: ../scripts/salsa.pl:967
 msgid "B<--kgb-options>"
 msgstr "B<--kgb-options>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:905
+#: ../scripts/salsa.pl:969
 msgid ""
 "List of KGB enabled options (comma separated).  Default: issues_events, "
 "merge_requests_events, note_events, pipeline_events, push_events, "
@@ -31168,7 +31367,7 @@ msgstr ""
 "push_events, tag_push_events, wiki_page_events, enable_ssl_verification"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:910
+#: ../scripts/salsa.pl:974
 #, no-wrap
 msgid ""
 "  $ salsa update_safe debian/devscripts --kgb --irc-channel devscripts \\\n"
@@ -31180,7 +31379,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:913
+#: ../scripts/salsa.pl:977
 msgid ""
 "List of available options: confidential_comments_events, "
 "confidential_issues_events, confidential_note_events, "
@@ -31193,17 +31392,17 @@ msgstr ""
 "note_events, pipeline_events, tag_push_events, wiki_page_events"
 
 #. type: textblock
-#: ../scripts/salsa.pl:918
+#: ../scripts/salsa.pl:982
 msgid "C<.devscripts> value: B<SALSA_KGB_OPTIONS>"
 msgstr "Valeur C<.devscripts> : B<SALSA_KGB_OPTIONS>"
 
 #. type: =item
-#: ../scripts/salsa.pl:920
+#: ../scripts/salsa.pl:984
 msgid "B<--no-fail>"
 msgstr "B<--no-fail>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:922
+#: ../scripts/salsa.pl:986
 msgid ""
 "Don't stop on error when using B<update_projects> with B<--all> or B<--all-"
 "archived> when set to yes."
@@ -31212,17 +31411,36 @@ msgstr ""
 "avec B<--all> ou B<--all-archived>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:925
+#: ../scripts/salsa.pl:989
 msgid "C<.devscripts> value: B<SALSA_NO_FAIL> (yes/no, default: no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_NO_FAIL> (yes/no, défaut : no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:927
+#: ../scripts/salsa.pl:991
+#, fuzzy
+#| msgid "B<--no-wrap>"
+msgid "B<--no-wait>"
+msgstr "B<--no-wrap>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:993
+msgid "Don't wait for the server to confirm the changes."
+msgstr ""
+
+#. type: textblock
+#: ../scripts/salsa.pl:995
+#, fuzzy
+#| msgid "C<.devscripts> value: B<SALSA_NO_FAIL> (yes/no, default: no)"
+msgid "C<.devscripts> value: B<SALSA_NO_WAIT> (yes/no, default: no)"
+msgstr "Valeur C<.devscripts> : B<SALSA_NO_FAIL> (yes/no, défaut : no)"
+
+#. type: =item
+#: ../scripts/salsa.pl:997
 msgid "B<--rename-head>, B<--no-rename-head>"
 msgstr "B<--rename-head>, B<--no-rename-head>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:929
+#: ../scripts/salsa.pl:999
 msgid ""
 "Rename HEAD branch given by B<--source-branch> into B<--dest-branch> and "
 "change \"default branch\" of project. Works only with B<update_projects>."
@@ -31231,64 +31449,64 @@ msgstr ""
 "et changer la branche par défaut. Ne fonctionne qu’avec B<update_projects>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:932
+#: ../scripts/salsa.pl:1002
 msgid "C<.devscripts> value: B<SALSA_RENAME_HEAD> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_RENAME_HEAD> (yes/no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:936
+#: ../scripts/salsa.pl:1006
 msgid "B<--source-branch>"
 msgstr "B<--source-branch>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:938
+#: ../scripts/salsa.pl:1008
 msgid "Default: \"master\"."
 msgstr "Défaut : \"master\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:940
+#: ../scripts/salsa.pl:1010
 msgid "C<.devscripts> value: B<SALSA_SOURCE_BRANCH>"
 msgstr "Valeur C<.devscripts> : B<SALSA_SOURCE_BRANCH>"
 
 #. type: =item
-#: ../scripts/salsa.pl:942
+#: ../scripts/salsa.pl:1012
 msgid "B<--dest-branch>"
 msgstr "B<--dest-branch>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:944
+#: ../scripts/salsa.pl:1014
 msgid "Default: \"debian/latest\"."
 msgstr "Défaut : \"debian/latest\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:946
+#: ../scripts/salsa.pl:1016
 msgid "C<.devscripts> value: B<SALSA_DEST_BRANCH>"
 msgstr "Valeur C<.devscripts> : B<SALSA_DEST_BRANCH>"
 
 #. type: =item
-#: ../scripts/salsa.pl:950
+#: ../scripts/salsa.pl:1020
 msgid "B<--tagpending>, B<--no-tagpending>, B<--disable-tagpending>"
 msgstr "B<--tagpending>, B<--no-tagpending>, B<--disable-tagpending>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:952
+#: ../scripts/salsa.pl:1022
 msgid "Enable, ignore or disable \"tagpending\" webhook."
 msgstr "Active, ignore ou désactive le webhook \"tagpending\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:954
+#: ../scripts/salsa.pl:1024
 msgid ""
 "C<.devscripts> value: B<SALSA_TAGPENDING> (yes/ignore/no, default: ignore)"
 msgstr ""
 "Valeur C<.devscripts> : B<SALSA_TAGPENDING> (yes/ignore/no, défaut : ignore)"
 
 #. type: =item
-#: ../scripts/salsa.pl:956
+#: ../scripts/salsa.pl:1026
 msgid "B<--debian-branch>"
 msgstr "B<--debian-branch>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:958
+#: ../scripts/salsa.pl:1028
 msgid ""
 "Set the branch to update for B<update_watch5> command. Default to project's "
 "default branch."
@@ -31296,43 +31514,110 @@ msgstr ""
 "Sélectionne la branche à mettre à jour pour la commande B<update_watch5>. "
 "Par défaut utilise la branche par défaut du projet."
 
+#. type: =item
+#: ../scripts/salsa.pl:1031
+#, fuzzy
+#| msgid "B<--deb>"
+msgid "B<--dep14>"
+msgstr "B<--deb>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:1033
+msgid "Use DEP-14 default branch mappings for C<rename_branches> command."
+msgstr ""
+
+#. type: textblock
+#: ../scripts/salsa.pl:1035
+#, fuzzy
+#| msgid "C<.devscripts> value: B<SALSA_DESC> (yes/no)"
+msgid "C<.devscripts> value: B<SALSA_DEP14> (yes/no)"
+msgstr "Valeur C<.devscripts> : B<SALSA_DESC> (yes/no)"
+
+#. type: =item
+#: ../scripts/salsa.pl:1037
+#, fuzzy
+#| msgid "B<--dest-branch>"
+msgid "B<--branch>"
+msgstr "B<--dest-branch>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:1039
+msgid "Branch to use for C<file> command."
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:1041
+#, fuzzy
+#| msgid "B<--repl>"
+msgid "B<--ref>"
+msgstr "B<--repl>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:1043
+msgid "Ref to use for C<file get> command."
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:1045
+#, fuzzy
+#| msgid "B<--comments>"
+msgid "B<--commit-message>"
+msgstr "B<--comments>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:1047
+msgid "Commit message to use for C<file> command."
+msgstr ""
+
+#. type: =item
+#: ../scripts/salsa.pl:1049
+#, fuzzy
+#| msgid "B<--control>"
+msgid "B<--content-from-file>"
+msgstr "B<--control>"
+
+#. type: textblock
+#: ../scripts/salsa.pl:1051
+msgid "File to read content from, for the C<file> command."
+msgstr ""
+
 #. type: =head2
-#: ../scripts/salsa.pl:963
+#: ../scripts/salsa.pl:1055
 msgid "Pipeline schedules"
 msgstr "Calendriers des pipelines"
 
 #. type: =item
-#: ../scripts/salsa.pl:967
+#: ../scripts/salsa.pl:1059
 msgid "B<--schedule-desc>"
 msgstr "B<--schedule-desc>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:969
+#: ../scripts/salsa.pl:1061
 msgid "Description of the pipeline schedule."
 msgstr "Description de la planification du pipeline."
 
 #. type: =item
-#: ../scripts/salsa.pl:971
+#: ../scripts/salsa.pl:1063
 msgid "B<--schedule-ref>"
 msgstr "B<--schedule-ref>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:973
+#: ../scripts/salsa.pl:1065
 msgid "Branch or tag name that is triggered."
 msgstr "Nom de la branche ou du tag déclenché."
 
 #. type: =item
-#: ../scripts/salsa.pl:975
+#: ../scripts/salsa.pl:1067
 msgid "B<--schedule-cron>"
 msgstr "B<--schedule-cron>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:977
+#: ../scripts/salsa.pl:1069
 msgid "Cron schedule. Example:"
 msgstr "Calendrier \"cron\". Exemple :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:979
+#: ../scripts/salsa.pl:1071
 #, no-wrap
 msgid ""
 "  0 1 * * *.\n"
@@ -31342,34 +31627,34 @@ msgstr ""
 "\n"
 
 #. type: =item
-#: ../scripts/salsa.pl:981
+#: ../scripts/salsa.pl:1073
 msgid "B<--schedule-tz>"
 msgstr "B<--schedule-tz>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:983
+#: ../scripts/salsa.pl:1075
 msgid "Time zone to run cron schedule.  Default: UTC."
 msgstr "Fuseau horaire pour lancer les événements \"cron\". Défaut : UTC."
 
 #. type: =item
-#: ../scripts/salsa.pl:986
+#: ../scripts/salsa.pl:1078
 msgid "B<--schedule-enable>, B<--schedule-disable>"
 msgstr "B<--schedule-enable>, B<--schedule-disable>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:988
+#: ../scripts/salsa.pl:1080
 msgid "Enable/disable the pipeline schedule to run.  Default: disabled."
 msgstr ""
 "Activer/désactiver la planification du pipeline à exécuter. Défaut : "
 "désactivé."
 
 #. type: =item
-#: ../scripts/salsa.pl:991
+#: ../scripts/salsa.pl:1083
 msgid "B<--schedule-run>"
 msgstr "B<--schedule-run>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:993
+#: ../scripts/salsa.pl:1085
 msgid ""
 "Trigger B<--schedule-desc> scheduled pipeline to run immediately.  Default: "
 "false."
@@ -31378,82 +31663,82 @@ msgstr ""
 "s’exécute immédiatement. Défaut : false."
 
 #. type: =item
-#: ../scripts/salsa.pl:996
+#: ../scripts/salsa.pl:1088
 msgid "B<--schedule-delete>"
 msgstr "B<--schedule-delete>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:998
+#: ../scripts/salsa.pl:1090
 msgid "Delete B<--schedule-desc> pipeline schedule."
 msgstr "Supprimer la planification du pipeline décrit par B<--schedule-desc>."
 
 #. type: =head2
-#: ../scripts/salsa.pl:1002
+#: ../scripts/salsa.pl:1094
 msgid "CI status options"
 msgstr "Options du statut de la CI"
 
 #. type: =item
-#: ../scripts/salsa.pl:1006
+#: ../scripts/salsa.pl:1098
 msgid "B<--retry-failed-pipelines>"
 msgstr "B<--retry-failed-pipelines>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1008
+#: ../scripts/salsa.pl:1100
 msgid "Ask to GitLab to retry pipelines that have failed."
 msgstr "Demander à GitLab de retenter les pipelines qui ont échoué."
 
 #. type: =head2
-#: ../scripts/salsa.pl:1012
+#: ../scripts/salsa.pl:1104
 msgid "Merge requests options"
 msgstr "Options pour les \"merge requests\""
 
 #. type: =item
-#: ../scripts/salsa.pl:1016
+#: ../scripts/salsa.pl:1108
 msgid "B<--mr-title>"
 msgstr "B<--mr-title>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1018
+#: ../scripts/salsa.pl:1110
 msgid "Title for merge request.  Default: last commit title."
 msgstr "Titre de la \"merge request\" Défaut : titre du dernier commit."
 
 #. type: =item
-#: ../scripts/salsa.pl:1021
+#: ../scripts/salsa.pl:1113
 msgid "B<--mr-desc>"
 msgstr "B<--mr-desc>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1023
+#: ../scripts/salsa.pl:1115
 msgid "Description of new MR.  Default:"
 msgstr "Description de la nouvelle MR. Défaut :"
 
 #. type: =item
-#: ../scripts/salsa.pl:1028
+#: ../scripts/salsa.pl:1120
 msgid "empty if B<--mr-title> is set"
 msgstr "vide is B<--mr-title> est indiqué"
 
 #. type: =item
-#: ../scripts/salsa.pl:1030
+#: ../scripts/salsa.pl:1122
 msgid "last commit description if any"
 msgstr "description du dernier commit si elle existe"
 
 #. type: =item
-#: ../scripts/salsa.pl:1034
+#: ../scripts/salsa.pl:1126
 msgid "B<--mr-dst-branch> (or second command line argument)"
 msgstr "B<--mr-dst-branch>(ou second argument de la ligne de commande)"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1036
+#: ../scripts/salsa.pl:1128
 msgid "Destination branch.  Default: \"master\"."
 msgstr "Branche de destination. Défaut : \"master\"."
 
 #. type: =item
-#: ../scripts/salsa.pl:1039
+#: ../scripts/salsa.pl:1131
 msgid "B<--mr-dst-project> (or first command line argument)"
 msgstr "B<--mr-dst-projet>(ou premier argument de la ligne de commande)"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1041
+#: ../scripts/salsa.pl:1133
 msgid ""
 "Destination project.  Default: project from which the current project was "
 "forked; or, if not found, \"upstream\" value found using B<git remote --"
@@ -31464,7 +31749,7 @@ msgstr ""
 "à défaut le projet courant."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1046
+#: ../scripts/salsa.pl:1138
 msgid ""
 "If B<--mr-dst-project> is set to B<same>, salsa will use source project as "
 "destination."
@@ -31473,22 +31758,22 @@ msgstr ""
 "comme destination."
 
 #. type: =item
-#: ../scripts/salsa.pl:1049
+#: ../scripts/salsa.pl:1141
 msgid "B<--mr-src-branch>"
 msgstr "B<--mr-src-branch>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1051
+#: ../scripts/salsa.pl:1143
 msgid "Source branch.  Default: current branch."
 msgstr "Branche source. Défaut : branche courante."
 
 #. type: =item
-#: ../scripts/salsa.pl:1054
+#: ../scripts/salsa.pl:1146
 msgid "B<--mr-src-project>"
 msgstr "B<--mr-src-project>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1056
+#: ../scripts/salsa.pl:1148
 msgid ""
 "Source project.  Default: current project found using B<git remote --verbose "
 "show>."
@@ -31497,124 +31782,124 @@ msgstr ""
 "verbose show>."
 
 #. type: =item
-#: ../scripts/salsa.pl:1060
+#: ../scripts/salsa.pl:1152
 msgid "B<--mr-allow-squash>, B<--no-mr-allow-squash>"
 msgstr "B<--mr-allow-squash>, B<--no-mr-allow-squash>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1062
+#: ../scripts/salsa.pl:1154
 msgid "Allow upstream project to squash your commits, this is the default."
 msgstr ""
 "Autorise le projet amont à regrouper les commits (squash), c’est la valeur "
 "par défaut."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1064
+#: ../scripts/salsa.pl:1156
 msgid "C<.devscripts> value: B<SALSA_MR_ALLOW_SQUASH> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_MR_ALLOW_SQUASH> (yes/no)"
 
 #. type: =item
-#: ../scripts/salsa.pl:1066
+#: ../scripts/salsa.pl:1158
 msgid "B<--mr-remove-source-branch>, B<--no-mr-remove-source-branch>"
 msgstr "B<--mr-remove-source-branch>, B<--no-mr-remove-source-branch>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1068
+#: ../scripts/salsa.pl:1160
 msgid "Remove source branch if merge request is accepted.  Default: no."
 msgstr "Effacer la branche source si la requête est acceptée. Défaut : no."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1071
+#: ../scripts/salsa.pl:1163
 msgid "C<.devscripts> value: B<SALSA_MR_REMOVE_SOURCE_BRANCH> (yes/no)"
 msgstr "Valeur C<.devscripts> : B<SALSA_MR_REMOVE_SOURCE_BRANCH> (yes/no)"
 
 #. type: =head2
-#: ../scripts/salsa.pl:1075
+#: ../scripts/salsa.pl:1167
 msgid "Options to manage other GitLab instances"
 msgstr "Options pour gérer d’autres instances GitLab"
 
 #. type: =item
-#: ../scripts/salsa.pl:1079
+#: ../scripts/salsa.pl:1171
 msgid "B<--api-url>"
 msgstr "B<--api-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1081
+#: ../scripts/salsa.pl:1173
 msgid "GitLab API.  Default: L<https://salsa.debian.org/api/v4>."
 msgstr "API GitLab. Défaut : L<https://salsa.debian.org/api/v4>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1084
+#: ../scripts/salsa.pl:1176
 msgid "C<.devscripts> value: B<SALSA_API_URL>"
 msgstr "Valeur C<.devscripts> : B<SALSA_API_URL>"
 
 #. type: =item
-#: ../scripts/salsa.pl:1086
+#: ../scripts/salsa.pl:1178
 msgid "B<--git-server-url>"
 msgstr "B<--git-server-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1088
+#: ../scripts/salsa.pl:1180
 msgid "Default: \"git@salsa.debian.org:\"."
 msgstr "Défaut : \"git@salsa.debian.org:\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1090
+#: ../scripts/salsa.pl:1182
 msgid "C<.devscripts> value: B<SALSA_GIT_SERVER_URL>"
 msgstr "Valeur C<.devscripts> : B<SALSA_GIT_SERVER_URL>"
 
 #. type: =item
-#: ../scripts/salsa.pl:1092
+#: ../scripts/salsa.pl:1184
 msgid "B<--irker-server-url>"
 msgstr "B<--irker-server-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1094
+#: ../scripts/salsa.pl:1186
 msgid "Default: \"ircs://irc.oftc.net:6697/\"."
 msgstr "Défaut : \"ircs://irc.oftc.net:6697/\"."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1096
+#: ../scripts/salsa.pl:1188
 msgid "C<.devscripts> value: B<SALSA_IRKER_SERVER_URL>"
 msgstr "Valeur C<.devscripts> : B<SALSA_IRKER_SERVER_URL>"
 
 #. type: =item
-#: ../scripts/salsa.pl:1098
+#: ../scripts/salsa.pl:1190
 msgid "B<--kgb-server-url>"
 msgstr "B<--kgb-server-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1100
+#: ../scripts/salsa.pl:1192
 msgid "Default: L<https://kgb.debian.net/webhook/?channel=>."
 msgstr "Défault : L<http://kgb.debian.net/webhook/?channel=>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1102
+#: ../scripts/salsa.pl:1194
 msgid "C<.devscripts> value: B<SALSA_KGB_SERVER_URL>"
 msgstr "Valeur C<.devscripts> : B<SALSA_KGB_SERVER_URL>"
 
 #. type: =item
-#: ../scripts/salsa.pl:1104
+#: ../scripts/salsa.pl:1196
 msgid "B<--tagpending-server-url>"
 msgstr "B<--tagpending-server-url>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1106
+#: ../scripts/salsa.pl:1198
 msgid "Default: L<https://webhook.salsa.debian.org/tagpending/>."
 msgstr "Défaut : L<https://webhook.salsa.debian.org/tagpending/>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1108
+#: ../scripts/salsa.pl:1200
 msgid "C<.devscripts> value: B<SALSA_TAGPENDING_SERVER_URL>"
 msgstr "Valeur C<.devscripts> : B<SALSA_TAGPENDING_SERVER_URL>"
 
 #. type: =head3
-#: ../scripts/salsa.pl:1112
+#: ../scripts/salsa.pl:1204
 msgid "Configuration file example"
 msgstr "Exemple de fichier de configuration"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1114
+#: ../scripts/salsa.pl:1206
 msgid ""
 "Example to use salsa with L<https://gitlab.ow2.org> (group \"lemonldap-ng\"):"
 msgstr ""
@@ -31622,7 +31907,7 @@ msgstr ""
 "\"lemonldap-ng\"):"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:1116
+#: ../scripts/salsa.pl:1208
 #, no-wrap
 msgid ""
 "  SALSA_TOKEN=`cat ~/.ow2-gitlab-token`\n"
@@ -31638,14 +31923,14 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1121
+#: ../scripts/salsa.pl:1213
 msgid "Then to use it, add something like this in your C<.bashrc> file:"
 msgstr ""
 "Ensuite pour l’utiliser, ajouter quelque chose comme suit dans votre fichier "
 "C<.bashrc> :"
 
 #. type: verbatim
-#: ../scripts/salsa.pl:1123
+#: ../scripts/salsa.pl:1215
 #, no-wrap
 msgid ""
 "  alias llng_admin='salsa --conffile ~/.salsa-ow2.conf'\n"
@@ -31655,22 +31940,22 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1127
+#: ../scripts/salsa.pl:1219
 msgid "B<dpt-salsa>"
 msgstr "B<dpt-salsa>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1131
+#: ../scripts/salsa.pl:1223
 msgid "Xavier Guimard E<lt>yadd@debian.orgE<gt>"
 msgstr "Xavier Guimard E<lt>yadd@debian.orgE<gt>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1135
+#: ../scripts/salsa.pl:1227
 msgid "Copyright (C) 2018, Xavier Guimard E<lt>yadd@debian.orgE<gt>"
 msgstr "Droits d’auteur (C) 2018, Xavier Guimard E<lt>yadd@debian.orgE<gt>"
 
 #. type: textblock
-#: ../scripts/salsa.pl:1137
+#: ../scripts/salsa.pl:1229
 msgid ""
 "It contains code formerly found in L<dpt-salsa> I<(pkg-perl-tools)> "
 "copyright 2018, gregor herrmann E<lt>gregoa@debian.orgE<gt>."
@@ -31679,7 +31964,7 @@ msgstr ""
 "d’auteur (C) 2018, gregor herrmann E<lt>gregoa@debian.orgE<gt>."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1140
+#: ../scripts/salsa.pl:1232
 msgid ""
 "This library is free software; you can redistribute it and/or modify it "
 "under the terms of the GNU General Public License as published by the Free "
@@ -31691,7 +31976,7 @@ msgstr ""
 "publiée par la Free Software Foundation, version 2 ou ultérieure."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1145
+#: ../scripts/salsa.pl:1237
 msgid ""
 "This program is distributed in the hope that it will be useful, but WITHOUT "
 "ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or "
@@ -31704,7 +31989,7 @@ msgstr ""
 "pour plus de détails."
 
 #. type: textblock
-#: ../scripts/salsa.pl:1150
+#: ../scripts/salsa.pl:1242
 msgid ""
 "You should have received a copy of the GNU General Public License along with "
 "this program.  If not, see L<http://www.gnu.org/licenses/>."
@@ -36807,9 +37092,6 @@ msgstr ""
 #~ msgid "B<check_repo>"
 #~ msgstr "B<check_repo>"
 
-#~ msgid "B<create_repo>"
-#~ msgstr "B<create_repo>"
-
 #~ msgid "B<del_repo>"
 #~ msgstr "B<del_repo>"
 
@@ -36818,9 +37100,6 @@ msgstr ""
 
 #~ msgid "Set protection"
 #~ msgstr "Mettre une protection"
-
-#~ msgid "B<update_repo>"
-#~ msgstr "B<update_repo>"
 
 #~ msgid "B<-C>, B<--chdir>"
 #~ msgstr "B<-C>, B<--chdir>"
