@@ -2099,8 +2099,7 @@ sub bts_done {
 
     $donebugs{$bug} = $index;    # for bts_fixed, fixup_done_bugs
     if (length($version)) {
-        check_fixedbugs($bug);
-        $fixedbugs{$bug} = $version;
+        check_fixedbugs($bug, $version);
     }
 
     # Note: Manipulation of globals for mailing happens in fixup_done_bugs.
@@ -2481,7 +2480,7 @@ sub bts_fixed {
     my $version = shift or die "bts fixed: Bug#$bug fixed in which version?\n";
     opts_done(@_);
 
-    check_fixedbugs($bug);
+    check_fixedbugs($bug, $version);
 
     if (!$offlinemode && !check_versiontracking($bug, $version, 'fixed')) {
         die
@@ -2493,10 +2492,13 @@ sub bts_fixed {
 }
 
 sub check_fixedbugs {
-    my $bug = shift;
-    !exists $fixedbugs{$bug}
-      or die
-"bts $shortcmd[$index]: Preceeding command already marked Bug#$bug as fixed in version '$fixedbugs{$bug}'!";
+    my ($bug, $version) = @_;
+    my $prev_ver = $fixedbugs{$bug};
+    $prev_ver
+      and $prev_ver eq $version
+      and die
+"bts $shortcmd[$index]: Preceeding command marked Bug#$bug as fixed in version '$prev_ver'!\n  Fixed vs. not fixed. Please decide.\n";
+    $fixedbugs{$bug} = $version;
 }
 
 =item B<notfixed> [I<bug>] [B<in>|B<by>|B<since>] [I<source-package>B</>]I<version>
@@ -2523,7 +2525,7 @@ sub bts_notfixed {
     my $version = shift or die "bts notfixed: which version?\n";
     opts_done(@_);
 
-    check_fixedbugs($bug);
+    check_fixedbugs($bug, $version);
     $offlinemode or check_versiontracking($bug, $version, 'notfixed');
 
     mailbts("notfixed $bug in $version", "notfixed $bug $version");
