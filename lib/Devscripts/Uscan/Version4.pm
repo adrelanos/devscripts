@@ -42,8 +42,7 @@ qr#https:\/\/(?:fastapi.metacpan.org\/v1\/release|metacpan.org\/(?:release|dist)
         qr#https://github.com/([^/]+)/([^/]+)/(releases|tags)# => sub {
             my ($res) = @_;
             $res->{Template} = 'Github';
-            $res->{Owner}    = $1;
-            $res->{Project}  = $2;
+            $res->{Dist}     = "https://github.com/$1/$2";
             delete $res->{$_}
               foreach (
                 qw(Source Matching-Pattern Downloadurlmangle Filenamemangle));
