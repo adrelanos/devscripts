@@ -14,8 +14,8 @@ sub transform {
     $watchSource->{searchmode}      ||= 'plain';
     $watchSource->{pgpmode}         ||= 'none';
 
-    $watchSource->{versionmangle} = 's/.*-//; s/\.tar\.gz//'
-      unless defined $watchSource->{versionmangle};
+    $watchSource->{uversionmangle} = 's/(rc|a|b|c)/~$1/'
+      unless defined $watchSource->{uversionmangle};
 
     return $watchSource;
 }

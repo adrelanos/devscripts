@@ -1,1 +1,6 @@
-<html><body><a href="foo-7.0.0.tar.gz">foo-7.0.0.tar.gz</a></body></html>
+<html>
+<body>
+  <a href="/foo/foo-7.0.0.tar.gz">foo-7.0.0.tar.gz</a><br/>
+  <a href="/foo/foo-7.0.0rc1.tar.gz">foo-7.0.0rc1.tar.gz</a><br/>
+</body>
+</html>
