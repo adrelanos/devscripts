@@ -4023,7 +4023,7 @@ sub send_using_smtp {
       or die
       "$progname: When sending with SMTP \$EMAIL or \$DEBEMAIL MUST be set to
 determine envelope sender (RCPT FROM).\n";
-    my $rcpts;
+    my $rcpts   = shift;
     my $message = shift;
 
     my @fromaddresses = extract_addresses($from);
