@@ -1,7 +1,7 @@
-devscripts (2.25.34) UNRELEASED; urgency=medium
+devscripts (2.26.1) UNRELEASED; urgency=medium
 
-  * debchange: Update man page with new multimaint-merge default 'yes'
-    (Closes: #1104615)
+  * Start 2.26.1 development. d/changelog entries will be written on
+    release using the git commit messages.
 
  -- Otto Kekäläinen <otto@debian.org>  Sat, 03 Jan 2026 17:40:20 -0800
 
