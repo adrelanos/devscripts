@@ -1079,10 +1079,12 @@ $default_mua = 'aerc'    if find_command('aerc');
 $default_mua = 'neomutt' if find_command('neomutt');
 $default_mua = 'mutt'    if find_command('mutt');
 
-# Prefer to use MUA we're running inside of. Turns out $_ is funky magic
-# not only in perl but in the shell too o_O.
-# See https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-_005f
-my $inside_mua = $ENV{'_'} if $ENV{'_'} =~ /(^|\/)(aerc|neomutt|mutt)$/;
+# Prefer to use MUA we're running inside of. Checking the underscore
+# environment variable
+#   https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-_005f
+# Yes this is a bash/zsh'ism however when unavailable we degrade gracefully.
+my $inside_mua = $ENV{'_'}
+  if defined $ENV{'_'} and $ENV{'_'} =~ /(^|\/)(aerc|neomutt|mutt)$/;
 $default_mua = $2 if $inside_mua;
 
 # For testing use the following (doesn't work without env):
