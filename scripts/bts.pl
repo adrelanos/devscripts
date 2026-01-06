@@ -4130,7 +4130,7 @@ sub send_scriptions {
         mailto(
             "${act}scription request for bug #$bug",
             '',       # empty body
-            $bug . '-subscribe@' . $btsserver,
+            $bug . "-${act}scribe@" . $btsserver,
             $email    # From
         );
     }
