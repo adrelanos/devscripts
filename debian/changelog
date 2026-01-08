@@ -1,9 +1,21 @@
-devscripts (2.26.3) UNRELEASED; urgency=medium
+devscripts (2.26.3) unstable; urgency=medium
 
-  * Start 2.26.3 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Simon McVittie ]
+  * sadt: Split Tests, Features, Restrictions according to the spec.
+    Closes: #1121898.
 
- -- Holger Levsen <holger@debian.org>  Thu, 08 Jan 2026 12:14:15 +0100
+  [ Arnaud Rebillout ]
+  * uscan-templates.pod:
+    - Add missing internal links for GitLab and Pypi.
+    - Rework the GitHub example to mention Dist keyword.
+    - Re-order alphabetically.
+    - Rework npmregistry to be in line with the rest.
+    - release is plural in links.
+
+  [ Holger Levsen ]
+  * test/t/uscan/meta(data-)cpan/wanted_files: bump wanted version.
+
+ -- Holger Levsen <holger@debian.org>  Thu, 08 Jan 2026 12:14:51 +0100
 
 devscripts (2.26.2) unstable; urgency=medium
 
