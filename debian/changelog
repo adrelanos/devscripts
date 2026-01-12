@@ -1,9 +1,13 @@
-devscripts (2.26.4) UNRELEASED; urgency=medium
+devscripts (2.26.4) unstable; urgency=medium
 
-  * Start 2.26.4 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Agustin Martin Domingo ]
+  * scripts/{debian-watch*.pod,uscan.pl}: Fix custom scripts (or uupdate) stuff.
+    Thanks to Guillem Jover. Closes: #1121408.
 
- -- Holger Levsen <holger@debian.org>  Thu, 08 Jan 2026 12:17:53 +0100
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Mon, 12 Jan 2026 16:26:32 +0100
 
 devscripts (2.26.3) unstable; urgency=medium
 
