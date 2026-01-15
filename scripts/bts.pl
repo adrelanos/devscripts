@@ -3792,6 +3792,7 @@ sub bugargs {
 "$progname: You provided the implict bug '$arg' without context!\n";
             }
             $arg = $main::it;
+            say "bugargs: Using implicit ($main::it)" if $debug;
             # only allow using $it once
             $disallow_implicit_msg = 'again';
             goto valid;
@@ -3819,6 +3820,7 @@ sub bugargs {
 
         # Got a valid bug number.
         $main::it = $arg;    # allow user to refer back to 'it' later
+        say "bugargs: Assigning implicit = $arg" if $debug;
       valid:
         shift @{$args};      # remove from caller's args array
         push @bugs, $arg;
