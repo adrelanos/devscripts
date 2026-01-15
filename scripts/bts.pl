@@ -1623,13 +1623,19 @@ checking is performed on any specified fields.
 
 sub fetch_bugs_status {
     my @bugs   = @_;
-    my $status = Devscripts::Debbugs::status(map { [bug => $_] } @bugs);
+    my $status = Devscripts::Debbugs::status
+      map { [bug => $_] }
+      map { $_ < 0 ? $clonedbugs{$_} : $_ } @bugs;
     if ($debug > 1) {
         use Data::Dumper;
         say Dumper($status);
     }
     $status or die 'Failed to fetch bugs status via SOAP.\n';
     foreach my $bug (@bugs) {
+        my $clone = $clonedbugs{$bug};
+        if (exists $clonedbugs{$bug}) {
+            $$status{$bug} = $$status{$clone};
+        }
         $$status{$bug} or die 'Failed to fetch Bug#$bug status via SOAP.\n';
     }
     return %$status;
@@ -2054,7 +2060,7 @@ sub bts_clone {
         if (exists $clonedbugs{$_}) {
             die "bts clone: new ID '$_' not unique!";
         }
-        $clonedbugs{$_} = 1;
+        $clonedbugs{$_} = $bug;
     }
     mailbts("cloning $bug", "clone $bug " . join(" ", @_));
 }
