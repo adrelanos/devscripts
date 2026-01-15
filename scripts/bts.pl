@@ -2240,11 +2240,17 @@ sub bts_retitle {
     if (!length $title) {
         die "bts retitle: set title of $bug to what?\n";
     }
-    my %status     = fetch_bugs_status($bug);
-    my %bug_status = %{ $status{$bug} };
     $title =~ s/^\s+|\s+$//g;    # trim spaces
-    if ($bug_status{subject} eq $title) {
-        warn "bts retitle: Bug#$bug alread has subject '$title'.\n";
+
+    my $subject;
+    if (!$offlinemode) {
+        my %status     = fetch_bugs_status($bug);
+        my %bug_status = %{ $status{$bug} };
+        $subject = $bug_status{subject};
+    }
+
+    if (defined $subject && $subject eq $title) {
+        warn "bts retitle: Bug#$bug alread has subject '$title'. Skipping.\n";
     } else {
         mailbts("retitle $bug to $title", "retitle $bug $title");
     }
