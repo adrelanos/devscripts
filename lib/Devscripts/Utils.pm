@@ -16,7 +16,9 @@ sub ds_exec_no_fail {
         exec       => [@_],
         to_file    => '/dev/null',
         wait_child => 1,
-        nocheck    => 1,
+        no_check   => 1,
+        # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+        nocheck => 1,
     );
     return $?;
 }
@@ -29,7 +31,9 @@ sub ds_exec {
     spawn(
         exec       => [@_],
         wait_child => 1,
-        nocheck    => 1,
+        no_check   => 1,
+        # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+        nocheck => 1,
     );
     if ($?) {
         local $, = ' ';

@@ -38,7 +38,7 @@ package main;
 
 =head1 NAME
 
-bts - developers' command line interface to the Debian Bug Tracking System
+bts - command-line interface for Debian's Bug Tracking System (BTS)
 
 =cut
 
@@ -66,7 +66,7 @@ use URI 1.37;
 use URI::QueryParam;
 
 use Scalar::Util qw(looks_like_number);
-use POSIX        qw(locale_h strftime);
+use POSIX        qw(locale_h strftime isatty WNOHANG);
 
 setlocale(LC_TIME, "C");    # so that strftime is locale independent
 
@@ -127,9 +127,12 @@ sub MIRROR_DOWNLOADED { 1; }
 sub MIRROR_UP_TO_DATE { 2; }
 my $NONPRINT = "\\x00-\\x1F\\x7F-\\xFF";    # we need this later for MIME stuff
 
+our $onlinecheck_bypass_msg
+  = "\n  Use the --offline option to bypass this check at your own peril.";
+
 my $progname = basename($0);
 my $modified_conf_msg;
-my $debug = (exists $ENV{'DEBUG'} and $ENV{'DEBUG'}) ? 1 : 0;
+my $debug = exists $ENV{'DEBUG'} && $ENV{'DEBUG'};
 
 # Program version handling
 # The BTS changed its format :/  Pages downloaded using old versions
@@ -168,12 +171,13 @@ our (@gTags, @valid_tags, %valid_tags);
 my @valid_severities = qw(wishlist minor normal important
   serious grave critical);
 
-my $browser;    # Will set if necessary
-
 $ENV{HOME} = File::HomeDir->my_home;
 my $cachedir
   = $ENV{XDG_CACHE_HOME} || File::Spec->catdir($ENV{HOME}, '.cache');
 $cachedir = File::Spec->catdir($cachedir, 'devscripts', 'bts');
+
+my $EMAIL = checkemail($ENV{'DEBEMAIL'})
+  || checkemail($ENV{'EMAIL'});
 
 my $timestampdb = File::Spec->catfile($cachedir, 'bts_timestamps.db');
 my $prunestamp  = File::Spec->catfile($cachedir, 'bts_prune.timestamp');
@@ -186,72 +190,428 @@ END {
 }
 
 my %clonedbugs   = ();
+my %donebugs     = ();
+my %fixedbugs    = ();
 my %ccpackages   = ();
 my %ccsubmitters = ();
 
+# Global for commands generating replies
+my %reply = (to => {}, cc => {});
+
+# Global for commands that want to submit@ new bugs.
+my %submit;
+
+# Globals for btsmail() # TODO: rename btsmail -> ctlmail.
+my @ctlcmds;
+my $ctlsubject = '';
+
+# Global for 'subscribe' and 'unsubscribe' commands
+my %scription;
+
 =head1 SYNOPSIS
 
-B<bts> [I<options>] I<command> [I<args>] [B<#>I<comment>] [B<.>|B<,> I<command> [I<args>] [B<#>I<comment>]] ...
+=head2 Send Bug Change Request
+
+B<bts> [I<options>] I<command> [B<#>I<comment>] [B<,> I<command> [B<#>I<comment>]] ...
+
+=over 2
+
+=item * Bug State I<command>s:
+  B<done>|B<close>, B<reopen>, B<archive>, B<unarchive>.
+
+=item * Bug Organisation I<command>s:
+  B<reassign>, B<clone>, B<merge>, B<forcemerge>, B<unmerge>.
+
+=item * Metadata I<command>s:
+  B<retitle>, B<summary>, B<severity>,
+  B<forwarded>, B<notforwarded>,
+  B<blocked>, B<unblock>,
+  B<submitter>.
+
+=item * Bug Linking I<command>s:
+ B<affects>.
+
+=item * Version Tracking I<command>s:
+  B<found>, B<notfound>, B<fixed>, B<notfixed>.
+
+=item * Tagging I<command>s:
+  B<tags>, B<user>, B<usertags>.
+
+=item * Coordination I<command>s:
+  B<owner>, B<noowner>|B<disown>, B<claim>, B<unclaim>.
+
+=item * Blast radius control I<command>s:
+  B<package>, B<limit>.
+
+=back
+
+
+=head2 Compose Quoted Reply With In-Line Bug Changes
+
+B<bts reply> I<bug-no>[B<#>I<msg-no>] , I<command> [B<#>I<comment>] [I<command> [B<#>I<comment>]]...
+
+=head2 Set Implicit Bug from MUA Message Context
+
+B<bts context>  < bug-message.eml
+
+=head2 Read Bugs (Web or E-Mail)
+
+B<bts show>|B<bugs> I<bug-selection>...
+
+
+=head2 Prepare to Work Offline
+
+B<bts cache>|B<cleancache> I<bug-selection>...
+
+
+=head2 Manage $EMAIL Subscription
+
+B<bts subscribe>|B<unsubscribe> I<bug-number>
+
+
+=head2 Contribute to Spam Fighting
+
+B<bts reportspam>|B<spamreport> I<bug-number>...
+
+=head2 Scripting
+
+=over 2
+
+=item * List matching bug numbers:
+  B<bts select> I<bug-selection>...
+
+=item * Fetch Live Bug Status:
+  B<bts status> I<bug-number>
+
+=item * List bugs in local cache (for shell completion):
+  B<bts listcachedbugs>
+
+=back
+
+
+=head2 About bts(1)
+
+B<bts> B<version>|B<help>
+
+
+
+=head1 EXAMPLE
+
+=head2 Change bugs
+
+ $ bts severity 69042 normal
+ $ bts merge 69042 43233
+ $ bts retitle 69042 This is a better bug description
+
+
+=head2 Many canges at once (new implicit bug syntax)
+
+ $ bts severity 69042 normal , merge with 43233 , retitle Another title
+
+
+=head2 Many canges at once (classic syntax)
+
+ $ bts severity 69042 normal , merge it 43233 , retitle it Another title
+ $ bts severity 69042 normal , merge -1 43233 , retitle -1 Another title
+
+
+=head2 Read complete bug report discussion
+
+ $ bts show 69042         # in a browser
+ $ bts show --mbox 69042  # in a mailreader - all messages
+
+
+=head2 List bugs
+
+ $ bts show wget          # all bugs in a package
+ $ bts show from:$EMAIL   # reported by you
+
+
+=head2 Read all mails for several bugs
+
+ $ bts show --mbox             # in packages maintained by you
+ $ bts show --mbox deb@e.mail  # .. or someone else's
+
+ $ bts show --mbox src:wget    # in a source package
+
+
+=head2 Reply to bug
+
+ $ bts reply 43233            # reply to bug no. 43233
+ $ bts reply 43233 , done     # .. and add pseudoheader to close
+ $ bts done 43233 , reply     # .. other way around also works
+
+ # Quote a message
+ $ bts reply 43233#15         # reply to bug no. 43233 quoting message 15
+ $ bts reply 43233#15 , done  # .. and add Control: pseudoheader to close
+
+
+=head2 Reply to bug on stdin, i.e. from command-line mailreader (MUA)
+
+ $ bts reply -                  # reply and quote piped bug message
+ $ bts reply - , close          #.. and close bug
+ $ bts severity normal , close  #.. 'reply -' is implied inside supported MUA
+
+Hint: Run from (neo)mutt <B<pipe-entry>> command ("B<|>" key).
+
+
+=head2 Change bug from command-line mailreader
+
+ $ bts context , retitle 'flub: Does not nub!' , reassign flub
+
+
+=head2 Subscribe $EMAIL to a bug:
+
+ $ bts subscribe 69042
+
+
+=head2 List selected bugs - for scripting:
+
+ $ bugs=$(bts select src:libc6)
+ $ for bug in $bugs; do echo $bug needs fixing; done
+
+
+
 
 =head1 DESCRIPTION
 
-This is a command line interface to the Debian Bug Tracking System
-(BTS), intended mainly
-for use by developers. It lets the BTS be manipulated using simple commands
-that can be run at the prompt or in a script, does various sanity checks on
-the input, and constructs and sends a mail to the BTS control address for
-you. A local cache of web pages and e-mails from the BTS may also be
-created and updated.
+B<bts> is the command-line interface for Debian's Bug Tracking System
+(BTS). It is intended for use by Debian contributors and if you're reading
+this that means I<*you*>.
 
-In general, the command line interface is the same as what you would write
-in a mail to control@bugs.debian.org, just prefixed with "bts". For
-example:
+B<bts> helps make the many common tasks involving bugs in Debian more
+convenien and enhances your workflow with offline capabilities through
+local caching.
 
- % bts severity 69042 normal
- % bts merge 69042 43233
- % bts retitle 69042 blah blah
 
-A few additional commands have been added for your convenience, and this
-program is less strict about what constitutes a valid bug number. For example,
-"severity Bug#85942 normal" is understood, as is "severity #85942 normal".
-(Of course, your shell may regard "#" as a comment character though, so you
-may need to quote it!)
+=head2 Contributing to Bugs
 
-Also, for your convenience, this program allows you to abbreviate commands
-to the shortest unique substring (similar to how cvs lets you abbreviate
-commands). So it understands things like "bts cl 85942".
+Debian invites I<everyone> to contribute by reporting, analyzing, replying
+to and triaging bugs -- without the need for permission or so much as an
+account.
 
-It is also possible to include a comment in the mail sent to the BTS. If
-your shell does not strip out the comment in a command like
-"bts severity 30321 normal #inflated severity", then this program is smart
-enough to figure out where the comment is, and include it in the email.
-Note that most shells do strip out such comments before they get to the
-program, unless the comment is quoted.  (Something like "bts
-severity #85942 normal" will not be treated as a comment!)
+A standard e-mail address (see I<$EMAIL>) and a willingness to learn and
+collaborate is all that's needed to participate.
 
-You can specify multiple commands by separating them with a single dot,
-rather like B<update-rc.d>; a single comma may also be used; all the
-commands will then be sent in a single mail. It is important the dot/comma is
-surrounded by whitespace so it is not mistaken for part of a command.  For
-example (quoting where necessary so that B<bts> sees the comment):
+That being said we ask you to use B<bts> and the BTS in general
+responsibly. Start by subscribing to packages (pts-subscribe(1)) or
+particular bugs of interest to you ("bts subscribe 69042"). Try to observe
+other Debian contributors' working conventions. The Debian Mentors
+community <https://wiki.debian.org/DebianMentors> is happy to help if you
+have questions.
 
- % bts severity 95672 normal , merge 95672 95673 \#they are the same!
+You can find more on how we work at <https://wiki.debian.org/BugTriage> and
+<https://wiki.debian.org/BugReport/WorkingOn>.
 
-The abbreviation "it" may be used to refer to the last mentioned bug
-number, so you could write:
+Mistakes happen, but consider that other busy volunteers may have to use
+time they could otherwise spend fixing bugs to help you clean them up.
 
- % bts severity 95672 wishlist , retitle it "bts: please add a --foo option"
+To learn from other people in an in-person setting you may find a Bug
+Squashing Party or more general Debian Event to attend near you:
+<https://wiki.debian.org/BSP>,
+<https://wiki.debian.org/DebianEvents>.
 
-Please use this program responsibly, and do take our users into
-consideration.
+
+=head2 Workflows
+
+B<bts> supports reading bugs in a web- or e-mail-based worflow, but to make
+changes B<bts> will always send e-mail to a BTS I<service> e-mail address
+(I<service>B<@bugs.debian.org>).
+
+The web-based workflow supports both graphical and command-line
+browsers. While graphical browsers such as firefox or chromium may be
+familiar, you should consider traditional command-line browsers such as
+w3m(1) or lynx(1) for allowing a more focused workflow without context
+switches out of your terminal.
+
+The software running the Debian BTS, "Debbugs", has first-class support for
+these browsers being from the same era of computing.
+
+To make reading and changing bugs enjoyable a highly configurable
+command-line e-mail client (MUA) such as mutt(1), neomutt(1) or aerc(1) is
+recommended. By using B<bts reply> and B<bts context> together with your
+MUA's pipe command you can make full use of B<bts> without so much as
+leaving your MUA. WARNING: Terminal mailing can be *highly* addictive.
+
+
+=head2 E-Mail Processing
+
+Being E-Mail BTS change requests are asynchrounous and may take
+considerable time to get through anti-spam measures. You should expect up
+to half an hour of delay when making your first change.
+
+You will receive an acknowledgment mail from the BTS when the changes are
+accepted. You can file ACK messages into a folder for mail delivery
+troubleshooting purposes (check the B<X-Debian-PR-Message:> header for
+automated filtering) or suppress them using B<--no-ack> or
+B<BTS_SUPPRESS_ACKS>=yes.
+
+=head2 Sending E-Mail
+
+To get started with B<bts> right now use B<--smtp-reportbug> to send emails
+exclusively to BTS addressess without having to worry about configuration
+until you need more.
+
+Once you want to send mail directly to wider internet destinations outside
+BTS mail addresses (for CC'ing people) B<bts> supports the following:
+
+=over 2
+
+=item * interactive command-line E-Mail clients (MUAs): B<mutt>, B<neomutt> and B<aerc> using B<--mutt>,
+
+=item * connecting directly to an SMTP server using B<--smtp-host>,
+
+=item * system mailer (B<sendmail> compatible) (see B<--sendmail>)
+
+=for comment TIL history: mail is oldest, then came sendmail, then mailx.
+See https://heirloom.sourceforge.net/mailx_history.html
+
+=back
+
+=head2 Control Commands
+
+The commands used by B<bts> mirror Debbugs control commands but with
+support for abbreviations, more relaxed syntax and helpful local validation
+and cross-checking of the current bug state on the BTS server.
+
+Debbugs control reference: <https://www.debian.org/Bugs/server-control>
+
+B<bts> is also less strict about what constitutes a valid bug number. For
+example the following are understood:
+
+ $ bts severity Bug#85942 normal
+ $ bts severity \#85942 normal
+
+In the latter command a POSIX shell will interpret the hash ("#") as
+starting a a comment since it's not in the middle of a shellword, so you
+need to quote or escape it it as we've done here.
+
+B<bts> allows you to abbreviate commands to the shortest unique
+substring. It understands "bts cl 85942" as an alias for the "close"
+command.
+
+
+=head2 Control Command Comments
+
+It is possible to add comments to BTS control commands to explain why the
+changes were made:
+
+ $ bts severity 30321 normal \#Not as severe as claimed
+
+Note that POSIX shells will remove these comments unless the hash "#"
+comment character is escaped with a backslash as we've done above or quoted
+with single '' or double quotes "" as below.
+
+ $ bts severity 30321 normal '# Still not all that severe'
+
+Generally speaking it's preferred to use the B<reply> command to include
+C<Control> pseudoheaders in your response to the bug report
+instead. However including comments can still be useful in that context to
+document what you want to achive to other contributors in complex cases.
+
+
+=head2 Multiple Commands
+
+You can send multiple commands in a single e-mail by separating them with a
+period or comma, like so:
+
+ $ bts severity 95672 normal , done 96642 0.38-7 \#Fixed by fix-it.patch
+
+It is important the commas are surrounded by whitespace so your shell
+passes them to B<bts> as distinct arguments.
+
+ $ bts severity 95672 normal , merge 95672 95673 \#they are the same!
+
+
+=head2 Consistency Checks
+
+Many commands support internal and online consistency checks. For example:
+
+=over 2
+
+=item * B<fixed>, B<found>: complain when the record that's being made
+already exists in the BTS,
+
+=item * B<notfixed>, B<notfound>: complain when the record being removed doesn't exist,
+
+=item * B<done>: checks whether the bug is alread marked 'done',
+
+=item * B<archive>, B<unarchive>: check whether the bug is already/not yet archived.
+
+=back
+
+When multiple commands all checks must succeed before any email is sent so
+you may fearlessly iterate on B<bts> commands.
+
+Many of the checks involve fetching online information from the BTS. Use
+B<--offline> to disable these. Purely B<bts> internal consistency checks
+such as marking the same bug as B<done> twice cannot be bypassed this way.
+
+
+=head2 The Implicit Bug
+
+To refer to the last mentioned bug number minus one "-1" may be used. The
+deprecated alias "it" is also allowed. For example you could write:
+
+ $ bts severity 95672 wishlist , retitle -1 bts: please add a foo option
+
+Alternatively you can also omit the bug number entirely as long as the
+resulting usage is unambigous, i.e. the argument(s) don't look like
+bug-numbers.
+
+ $ bts done 95672 , fixed 0.1-3
+
+Every command allows at least one keyword of
+B<to>/B<by>/B<from>/B<with>/B<since>/B<email>/B<+>/B<->/B<=> (see B<COMMANDS>) to
+disambiguate the meaning.
+
+Commands that take multiple bug numbers (B<assign>/B<merge>/B<blocked>)
+require the use of a keyword to omit the implicit bug argument, but it is
+optional for other commands.
+
+ $ bts reopen 95672 , merge with 123456   # is equivalent to:
+ $ bts reopen 95672 , merge -1 123456
+
+ $ bts reopen 95672 , blocked by 123456   # is equivalent to:
+ $ bts reopen 95672 , blocked -1 123456
+
+When the B<clone> command is involved the meaning of -1 can become
+confusing. Below we allocate -1 as a "new ID" instead of using it to refer
+to the previously mentioned bug number 95672. Consequently:
+
+ $ bts done 95672 , clone to -1 -2        # is equivalent to:
+ $ bts done 95672 , clone 95672 to -1 -2
+
+and similarly
+
+ $ bts done 95672 , clone -1 -1 -2        # expands to:
+ $ bts done 95672 , clone 95672 -1 -2
+
+Further, after the B<clone -1> command 'B<-1>' no longer refers to the
+implicit bug number, but rather the number newly allocated by the BTS
+server. You can use 'B<it>' or the keyword syntax to disambiguate.
+
+ $ bts clone 95672 to -1 -2 , done        # expands to:
+ $ bts clone 95672 to -1 -2 , done 95672
+
+whereas
+
+ $ bts clone 95672 to -1 -2 , done -1     # is already fully expanded.
+
 
 =head1 OPTIONS
 
-B<bts> examines the B<devscripts> configuration files as described
-below.  Command line options override the configuration file settings,
-though.
+B<bts> examines the B<devscripts> configuration files as described below.
+Command-line options override the configuration file settings as you'd
+expect.
 
 =over 4
+
+=item Workflow Mode Options
+
+See also "Workflows" in B<DESCRIPTION>.
+
+=over 2
 
 =item B<-o>, B<--offline>
 
@@ -263,6 +623,20 @@ information on setting up a cache.
 
 Opposite of B<--offline>; overrides any configuration file directive to work
 offline.
+
+=item B<-m>|B<--mail>|B<--mbox>
+
+Use command-line e-mail workflow for reading bugs and sending change
+request emails. When asked to display bugs invoke a mail reader
+(B<--mailreader>, B<BTS_MAIL_READER>). When sending emails default to
+composing in a command-line email client (B<--mutt>, B<BTS_MUTT_COMMAND>).
+
+=item B<-w>|B<--web>
+
+Use web workflow for reading bugs. Opposite of B<--mail>. When asked to
+display bugs use a web-browser (I<$BROWSER> or sensible-browser(1)).
+
+=back
 
 =item B<-n>, B<--no-action>
 
@@ -284,20 +658,17 @@ Default is B<min>.
 =item B<--cache-delay=>I<seconds>
 
 Time in seconds to delay between each download, to avoid hammering the BTS
-web server. Default is 5 seconds.
+web server. Default is 0 seconds.
 
-=item B<--mbox>
+=item B<--mailreader=>I<COMMAND>
 
-Open a mail reader to read the mbox corresponding to a given bug number
-for B<show> and B<bugs> commands.
+A (shell) command invoked to read a bug mailbox.
 
-=item B<--mailreader=>I<READER>
+The I<COMMAND> must contain the replacement marker "B<%s>" which is
+expanded to path to an mbox file.
 
-Specify the command to read the mbox.  Must contain a "B<%s>" string
-(unquoted!), which will be replaced by the name of the mbox file.  The
-command will be split on white space and will not be passed to a
-shell.  Default is 'B<mutt -f %s>'.  (Also, B<%%> will be substituted by a
-single B<%> if this is needed.)
+Default depends on mailreaders avalable on the system. See
+B<BTS_MAIL_READER> config option.
 
 =item B<--cc-addr=>I<CC_EMAIL_ADDRESS>
 
@@ -317,28 +688,45 @@ list.
 
 =item B<--sendmail=>I<SENDMAILCMD>
 
-Specify the B<sendmail> command.  The command will be split on white
-space and will not be passed to a shell.  Default is
-F</usr/sbin/sendmail>.  The B<-t> option will be automatically added if
-the command is F</usr/sbin/sendmail> or F</usr/sbin/exim*>.  For other
-mailers, if they require a B<-t> option, this must be included in the
+Specify the system mailer (B<sendmail> compatible) command to use for
+sending email.
+
+The command will be split on white space and will not be passed to a shell.
+Default is F</usr/sbin/sendmail>.  The B<-t> option will be automatically
+added if the command is F</usr/sbin/sendmail> or F</usr/sbin/exim*>.  For
+other mailers, if they require a B<-t> option, this must be included in the
 I<SENDMAILCMD>, for example: B<--sendmail="/usr/sbin/mymailer -t">.
+
+Conflicts with explicit B<--mutt>, B<--smtp-hots> and
+B<--smtp-reportbug>. Overrides implicit B<--mutt> and B<BTS_SMTP_HOST>.
 
 =item B<--mutt>
 
-Use B<mutt> for sending of mails. Default is not to use B<mutt>, except for some
-commands.
+Use interactive command line mail client (B<BTS_MUTT_COMMAND>) for sending
+of mails instead of SMTP (B<--smtp-host>) or system mailer (B<--sendmail>).
 
-Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment in order
-to use B<mutt> to send emails.
+Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment
+in order to use B<mutt> to send emails.
+
+If B<--mutt> is given B<--interactive> and B<--force-interactive> are
+ineffective.
+
+B<--mutt> is implied when B<bts> is invoked from inside a command-line mail
+client as determined by $_ (see B<BTS_MUTT_COMMAND> for detailed logic) and
+e-mail workflow is active (B<--mail>, B<BTS_WORKFLOW=mail>).
 
 =item B<--no-mutt>
 
-Don't use B<mutt> for sending of mails.
+Cancel implicit or explicit B<--mutt> reverting to sending with SMTP or
+system mailer instead.
 
 =item B<--soap-timeout=>I<SECONDS>
 
-Specify a timeout for SOAP calls as used by the B<select> and B<status> commands.
+Timeout when fetching bug status information from the BTS in B<--online>
+mode.
+
+Defaults to 5 seconds when B<--interactive> or B<--mutt> are active; 30
+seconds otherwise (B<--no-interactive>).
 
 =item B<--smtp-host=>I<SMTPHOST>
 
@@ -352,25 +740,29 @@ order to use a port other than the default.  It may also begin with
 If SMTPS not specified, B<bts> will still try to use STARTTLS if it's advertised
 by the SMTP host.
 
-Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment in order
-to use direct SMTP connections to send emails.
+Note that one of B<$DEBEMAIL> or B<$EMAIL> must be set in the environment
+in order to use direct SMTP connections to send emails.
 
-Note that when sending directly via an SMTP host, specifying addresses in
-B<--cc-addr> or B<BTS_DEFAULT_CC> that the SMTP host will not relay will cause the
-SMTP host to reject the entire mail.
+Conflicts with B<--mutt> and B<--sendmail>. Overidden by B<--smtp-reportbug>.
 
-Note also that the use of the B<reassign> command may, when either B<--mutt>
-or B<--force-interactive> mode is enabled, lead to the automatic addition of a Cc
-to I<$newpackage>@packages.debian.org.  In these cases, the note above regarding
-relaying applies.  The submission interface (port 587) on reportbug.debian.org
-does not support relaying and, as such, should not be used as an SMTP server
-for B<bts> under the circumstances described in this paragraph.
+=item B<--smtp-reportbug>
+
+Use the the reportbug.debian.org SMTP server to send bug reports and change
+requests (no account registration or authentication needed).
+
+Equivalent to B<--smtp-host=reportbug.debian.org:587 --interactive>.
+
+Note that reportbug.debian.org is rate limited to a small number of mails
+per hour and only email destined for bugs.debian.org is
+accepted. Consequently using B<--cc-addr>, B<BTS_DEFAULT_CC>, B<reply> or
+B<reassign> commands will likeley cause mails to be rejected while
+sending.
 
 =item B<--smtp-username=>I<USERNAME>, B<--smtp-password=>I<PASSWORD>
 
-Specify the credentials to use when connecting to the SMTP server
-specified by B<--smtp-host>.  If the server does not require authentication
-then these options should not be used.
+Specify the credentials to use when connecting to the SMTP server specified
+by B<--smtp-host>.  If the server does not require authentication then
+these options should not be used.
 
 If a username is specified but not a password, B<bts> will prompt for
 the password before sending the mail.
@@ -386,7 +778,7 @@ does not resolve or does not appear to belong to the host using it.
 
 =item B<--bts-server>
 
-Use a debbugs server other than https://bugs.debian.org.
+Use a debbugs server other than the default https://bugs.debian.org.
 
 =item B<-f>, B<--force-refresh>
 
@@ -427,17 +819,20 @@ Do not suppress acknowledgement mails.  This is the default behaviour.
 
 =item B<-i>, B<--interactive>
 
-Before sending an e-mail to the control bot, display the content and
-allow it to be edited, or the sending cancelled.
+Before sending an e-mail, display the content and allow it to be edited, or
+the sending cancelled.
 
 =item B<--force-interactive>
 
-Similar to B<--interactive>, with the exception that an editor is spawned
-before prompting for confirmation of the message to be sent.
+Force interactive editing immediately. Similar to B<--interactive>, except
+editor is spawned before the send/cancel/edit prompt.
 
 =item B<--no-interactive>
 
-Send control e-mails without confirmation.  This is the default behaviour.
+Immediately send bug change request e-mails without confirmation.
+
+This is the default behaviour except if B<--mutt> is implicitly active and
+for some commands which require composing a written reply (B<done>, B<reply>).
 
 =item B<-q>, B<--quiet>
 
@@ -462,13 +857,15 @@ my $cachemode    = 'min';
 my $cachemode_re = '^(full|mbox|min)$';
 my $refreshmode  = 0;
 my $updatemode   = 0;
-my $mailreader   = 'mutt -f %s';
-my $muttcmd      = 'mutt -H %s';
+my $mboxmode     = 0;
+my $mailreader   = '';
+my $muttcmd      = '';
 my $sendmailcmd  = '/usr/sbin/sendmail';
 my $smtphost     = '';
 my $smtpuser     = '';
 my $smtppass     = '';
 my $smtphelo     = '';
+my $expertmode   = 0;
 my $noaction     = 0;
 
 # regexp for mailers which require a -t option
@@ -478,8 +875,10 @@ my $requestack      = 1;
 my $interactive_re  = '^(force|no|yes)$';
 my $interactive     = 'no';
 my @ccemails        = ();
+my @bccemails       = ();
 my $toolname        = "";
 my $btsserver       = 'https://bugs.debian.org';
+my $btssmtp         = 'reportbug.debian.org:587';
 my $use_mutt        = 0;
 
 # Next, read read configuration files and then command line
@@ -496,9 +895,12 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
         'BTS_CACHE_MODE'         => 'min',
         'BTS_FORCE_REFRESH'      => 'no',
         'BTS_ONLY_NEW'           => 'no',
+        'BTS_WORKFLOW'           => 'web',
         'BTS_MAIL_READER'        => 'mutt -f %s',
+        'BTS_MUTT_COMMAND'       => 'mutt -H %s',
         'BTS_SENDMAIL_COMMAND'   => '/usr/sbin/sendmail',
         'BTS_INCLUDE_RESOLVED'   => 'yes',
+        'BTS_SMTP_REPORTBUG'     => 'no',
         'BTS_SMTP_HOST'          => '',
         'BTS_SMTP_AUTH_USERNAME' => '',
         'BTS_SMTP_AUTH_PASSWORD' => '',
@@ -506,7 +908,9 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
         'BTS_SUPPRESS_ACKS'      => 'no',
         'BTS_INTERACTIVE'        => 'no',
         'BTS_DEFAULT_CC'         => '',
+        'BTS_NONMUA_BCC'         => '',
         'BTS_SERVER'             => $btsserver,
+        'BTS_EXPERT'             => 'no',
     );
     my %config_default = %config_vars;
 
@@ -522,7 +926,7 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     my $shell_out = `/bin/bash -c '$shell_cmd'`;
     @config_vars{ keys %config_vars } = split /\n/, $shell_out, -1;
 
-    # Check validity
+    # Check validity # TODO: Migrate rest of vars to die instead of default.
     $config_vars{'BTS_OFFLINE'} =~ /^(yes|no)$/
       or $config_vars{'BTS_OFFLINE'} = 'no';
     $config_vars{'BTS_CACHE'} =~ /^(yes|no)$/
@@ -533,8 +937,12 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
       or $config_vars{'BTS_FORCE_REFRESH'} = 'no';
     $config_vars{'BTS_ONLY_NEW'} =~ /^(yes|no)$/
       or $config_vars{'BTS_ONLY_NEW'} = 'no';
+    $config_vars{'BTS_WORKFLOW'} =~ /^(web|mail)$/
+      or die "$progname: BTS_WORKFLOW must be 'web' or 'mail'\n";
     $config_vars{'BTS_MAIL_READER'} =~ /\%s/
-      or $config_vars{'BTS_MAIL_READER'} = 'mutt -f %s';
+      or die "$progname: BTS_MAIL_READER must contain '%s'.\n";
+    $config_vars{'BTS_MUTT_COMMAND'} =~ /\%s/
+      or die "$progname: BTS_MUTT_COMMAND must contain '%s'.\n";
     $config_vars{'BTS_SENDMAIL_COMMAND'} =~ /./
       or $config_vars{'BTS_SENDMAIL_COMMAND'} = '/usr/sbin/sendmail';
     $config_vars{'BTS_INCLUDE_RESOLVED'} =~ /^(yes|no)$/
@@ -542,7 +950,11 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $config_vars{'BTS_SUPPRESS_ACKS'} =~ /^(yes|no)$/
       or $config_vars{'BTS_SUPPRESS_ACKS'} = 'no';
     $config_vars{'BTS_INTERACTIVE'} =~ $interactive_re
-      or $config_vars{'BTS_INTERACTIVE'} = 'no';
+      or die "$progname: BTS_INTERACTIVE must be 'force', 'yes' or 'no'.\n";
+    $config_vars{'BTS_EXPERT'} =~ /^(yes|no)$/
+      or die "$progname: BTS_EXPERT must be 'yes' or 'no'\n";
+    $config_vars{'BTS_SMTP_REPORTBUG'} =~ /^(yes|no)$/
+      or die "$progname: BTS_SMTP_REPORTBUG=$1 must be 'yes' or 'no'!\n";
 
     if (!length $config_vars{'BTS_SMTP_HOST'}
         and $config_vars{'BTS_SENDMAIL_COMMAND'} ne '/usr/sbin/sendmail') {
@@ -569,31 +981,34 @@ if (@ARGV and $ARGV[0] =~ /^--no-?conf$/) {
     $cachemode       = $config_vars{'BTS_CACHE_MODE'};
     $refreshmode     = $config_vars{'BTS_FORCE_REFRESH'} eq 'yes' ? 1 : 0;
     $updatemode      = $config_vars{'BTS_ONLY_NEW'} eq 'yes'      ? 1 : 0;
+    $mboxmode        = $config_vars{'BTS_WORKFLOW'} eq 'mail'     ? 1 : 0;
     $mailreader      = $config_vars{'BTS_MAIL_READER'};
+    $muttcmd         = $config_vars{'BTS_MUTT_COMMAND'};
     $sendmailcmd     = $config_vars{'BTS_SENDMAIL_COMMAND'};
     $smtphost        = $config_vars{'BTS_SMTP_HOST'};
+    $smtphost        = $btssmtp if $config_vars{'BTS_SMTP_REPORTBUG'} eq 'yes';
     $smtpuser        = $config_vars{'BTS_SMTP_AUTH_USERNAME'};
     $smtppass        = $config_vars{'BTS_SMTP_AUTH_PASSWORD'};
     $smtphelo        = $config_vars{'BTS_SMTP_HELO'};
     $includeresolved = $config_vars{'BTS_INCLUDE_RESOLVED'} eq 'yes' ? 1 : 0;
     $requestack      = $config_vars{'BTS_SUPPRESS_ACKS'} eq 'no'     ? 1 : 0;
     $interactive     = $config_vars{'BTS_INTERACTIVE'};
-    push @ccemails, $config_vars{'BTS_DEFAULT_CC'} || ();
-    $btsserver = $config_vars{'BTS_SERVER'};
-}
+    $btsserver       = $config_vars{'BTS_SERVER'};
+    $expertmode      = $config_vars{'BTS_EXPERT'} eq 'yes' ? 1 : 0;
 
-if (exists $ENV{'BUGSOFFLINE'}) {
-    warn
-"BUGSOFFLINE environment variable deprecated: please use ~/.devscripts\nor --offline/-o option instead!  (See bts(1) for details.)\n";
+    my $conf_cc = $config_vars{'BTS_DEFAULT_CC'};
+    push(@ccemails, split(/,\s*/, $conf_cc)) if $conf_cc;
+    my $conf_bcc = $config_vars{'BTS_NONMUA_BCC'};
+    push(@bccemails, split(/,\s*/, $conf_bcc)) if $conf_bcc;
 }
 
 my ($opt_help,      $opt_version,    $opt_noconf);
 my ($opt_cachemode, $opt_mailreader, $opt_sendmail, $opt_smtphost);
 my ($opt_smtpuser,  $opt_smtppass,   $opt_smtphelo);
-my $opt_cachedelay = 5;
+my $opt_cachedelay = 0;
+my ($opt_web, $opt_mail);
 my $opt_mutt;
 my $opt_soap_timeout;
-my $mboxmode       = 0;
 my $quiet          = 0;
 my @opt_ccemails   = ();
 my $use_default_cc = 1;
@@ -601,19 +1016,22 @@ my $ccsecurity     = "";
 
 Getopt::Long::Configure(qw(gnu_compat bundling require_order));
 GetOptions(
-    "help|h"                    => \$opt_help,
-    "version"                   => \$opt_version,
-    "o"                         => \$offlinemode,
-    "offline!"                  => \$offlinemode,
-    "online"                    => sub { $offlinemode = 0; },
-    "cache!"                    => \$caching,
-    "cache-mode|cachemode=s"    => \$opt_cachemode,
-    "cache-delay=i"             => \$opt_cachedelay,
-    "m|mbox"                    => \$mboxmode,
-    "mailreader|mail-reader=s"  => \$opt_mailreader,
-    "cc-addr=s"                 => \@opt_ccemails,
-    "sendmail=s"                => \$opt_sendmail,
-    "smtp-host|smtphost=s"      => \$opt_smtphost,
+    "help|h"                   => \$opt_help,
+    "version"                  => \$opt_version,
+    "o"                        => \$offlinemode,
+    "offline!"                 => \$offlinemode,
+    "online"                   => sub { $offlinemode = 0; },
+    "cache!"                   => \$caching,
+    "cache-mode|cachemode=s"   => \$opt_cachemode,
+    "cache-delay=i"            => \$opt_cachedelay,
+    "m|mbox|mail"              => \$opt_mail,
+    "w|web"                    => \$opt_web,
+    "mailreader|mail-reader=s" => \$opt_mailreader,
+    "cc-addr=s"                => \@opt_ccemails,
+    "sendmail=s"               => \$opt_sendmail,
+    "smtp-host|smtphost=s"     => \$opt_smtphost,
+    "smtp-reportbug"           =>
+      sub { $opt_smtphost = $btssmtp; $interactive = 'yes'; },
     "smtp-user|smtp-username=s" => \$opt_smtpuser,
     "smtp-pass|smtp-password=s" => \$opt_smtppass,
     "smtp-helo=s"               => \$opt_smtphelo,
@@ -647,9 +1065,32 @@ if (!$use_default_cc) {
     @ccemails = ();
 }
 
-if (@opt_ccemails) {
-    push @ccemails, @opt_ccemails;
+if ($opt_mail && $opt_web) {
+    die "$progname: --mail and --web are mutually exclusive!\n";
 }
+
+$mboxmode = 1 if $opt_mail  && !$opt_web;
+$mboxmode = 0 if !$opt_mail && $opt_web;
+say "bts debug: Workflow is mail" if $debug and $opt_mail;
+say "bts debug: Workflow is web"  if $debug and $opt_web;
+
+my $default_mua = 'mutt';
+$default_mua = 'aerc'    if find_command('aerc');
+$default_mua = 'neomutt' if find_command('neomutt');
+$default_mua = 'mutt'    if find_command('mutt');
+
+# Prefer to use MUA we're running inside of. Checking the underscore
+# environment variable
+#   https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-_005f
+# Yes this is a bash/zsh'ism however when unavailable we degrade gracefully.
+my $inside_mua = $ENV{'_'}
+  if defined $ENV{'_'} and $ENV{'_'} =~ /(^|\/)(aerc|neomutt|mutt)$/;
+$default_mua = $2 if $inside_mua;
+
+# For testing use the following (doesn't work without env):
+#     $ env _=/usr/bin/mutt ./bts.pl
+
+say "bts debug: Detected default MUA: $default_mua" if $debug;
 
 if ($opt_mailreader) {
     if ($opt_mailreader =~ /\%s/) {
@@ -658,22 +1099,45 @@ if ($opt_mailreader) {
         warn
 "$progname: ignoring invalid --mailreader option: invalid mail command following it.\n";
     }
+} elsif (!$mailreader) {
+    my $aerc_I = $inside_mua ? '-I' : '';
+    $mailreader = 'aerc $aerc_I mbox:%s' if $default_mua eq 'aerc';
+    $mailreader = 'neomutt -f %s'        if $default_mua eq 'neomutt';
+    $mailreader = 'mutt -f %s'           if $default_mua eq 'mutt';
 }
 
-if ($opt_mutt) {
-    $use_mutt = 1;
+if (!$muttcmd) {
+    # TODO: Integrate aerc, Bug#1122192.
+    # $muttcmd = 'aerc-muttwrapper -H %s' if $default_mua eq 'aerc';
+    $muttcmd = 'neomutt -H %s' if $default_mua eq 'neomutt';
+    $muttcmd = 'mutt -H %s'    if $default_mua eq 'mutt';
 }
+
+if ($inside_mua) {    # use explicit path since we have it handy
+    $mailreader =~ s/^\S+/$inside_mua/;
+    $muttcmd    =~ s/^\S+/$inside_mua/;
+}
+say "bts debug: Inside MUA: $inside_mua" if $debug and $inside_mua;
+
+$use_mutt = 1         if $mboxmode && $inside_mua;   # TODO: Remember $sub_mail
+$use_mutt = $opt_mutt if defined $opt_mutt && $opt_mutt;
+$use_mutt = 0         if $opt_sendmail or $opt_smtphost;
+
+say "bts debug: \$mailreader: $mailreader" if $debug and $use_mutt;
+say "bts debug: \$muttcmd: $muttcmd"       if $debug and $use_mutt;
 
 if ($opt_soap_timeout) {
     Devscripts::Debbugs::soap_timeout($opt_soap_timeout);
+} elsif ($use_mutt or $interactive ne 'no') {
+    Devscripts::Debbugs::soap_timeout(5);
 }
 
 if ($opt_sendmail and $opt_smtphost) {
-    die "$progname: --sendmail and --smtp-host mutually exclusive\n";
-} elsif ($opt_mutt and $opt_sendmail) {
-    die "$progname: --sendmail and --mutt mutually exclusive\n";
-} elsif ($opt_mutt and $opt_smtphost) {
-    die "$progname: --smtp-host and --mutt mutually exclusive\n";
+    die "$progname: --sendmail and --smtp-host are mutually exclusive!\n";
+} elsif ($opt_sendmail and $opt_mutt) {
+    die "$progname: --sendmail and --mutt mutually exclusive!\n";
+} elsif ($opt_smtphost and $opt_mutt) {
+    die "$progname: --smtp-host and --mutt are mutually exclusive!\n";
 }
 
 $smtphost = $opt_smtphost if $opt_smtphost;
@@ -695,7 +1159,7 @@ if ($opt_sendmail) {
 
 if ($opt_sendmail) {
     $sendmailcmd = $opt_sendmail;
-    $smtphost    = '';
+    $smtphost    = '';              # overrides BTS_SMTP_HOST
 } else {
     if (length $smtphost and !length $smtphelo) {
         if (-e "/etc/mailname") {
@@ -729,7 +1193,7 @@ if ($btsserver =~ m%^https?://(.*)/?$%) {
     $btsurl    = $btsserver . '/';
     $btsserver = $1;
 } else {
-    $btsurl = "http://$btsserver/";
+    $btsurl = "https://$btsserver/";
 }
 $btsurl =~ s%//$%/%;
 my $btscgiurl = $btsurl . 'cgi-bin/';
@@ -739,11 +1203,12 @@ if ($btsserver =~ /^debbugs\.gnu\.org/) {
 my $btscgipkgurl   = $btscgiurl . 'pkgreport.cgi';
 my $btscgibugurl   = $btscgiurl . 'bugreport.cgi';
 my $btscgispamurl  = $btscgiurl . 'bugspam.cgi';
-my $btsemail       = 'control@' . $btsserver;
+my $btssubmitemail = 'submit@' . $btsserver;
+my $btsctlemail    = 'control@' . $btsserver;
 my $packagesserver = '';
 if ($btsserver =~ /^bugs(-[\w-]+)?\.debian\.org/i) {
     $packagesserver = 'packages.debian.org';
-    $btscgispamurl =~ s|$btsurl|http://bugs-master.debian.org/|;
+    $btscgispamurl =~ s|$btsurl|https://bugs-master.debian.org/|;
 }
 no warnings 'once';
 $Devscripts::Debbugs::btsurl = $btsurl;
@@ -755,11 +1220,23 @@ if (@ARGV == 0) {
 }
 
 # Otherwise, parse the arguments
-my @command;
+my @shortcmd;
 my @args;
 our @comment = ('');
 my $ncommand  = 0;
 my $iscommand = 1;
+
+# 'reply' command is implied for --mail workflow when launched from MUA
+my $implicit_reply = $mboxmode && $inside_mua;
+say "bts debug: Implicit reply active" if $debug and $implicit_reply;
+
+if (!isatty(\*STDIN)) {
+    open(TTY, "+</dev/tty") or die "Cannot open /dev/tty: $!";
+} else {
+    open(TTY, "<&STDIN") or die "Could not dup STDIN: $!";
+}
+# Note: To test /dev/tty failure case use $ setsid -w sh -c './bts.pl reply'
+
 while (@ARGV) {
     $_ = shift @ARGV;
     if ($_ =~ /^[\.,]$/) {
@@ -768,7 +1245,7 @@ while (@ARGV) {
         $iscommand = 1;
         $comment[$ncommand] = '';
     } elsif ($iscommand) {
-        push @command, $_;
+        push @shortcmd, $_;
         $iscommand = 0;
     } elsif ($comment[$ncommand]) {
         $comment[$ncommand] .= " $_";
@@ -781,34 +1258,61 @@ while (@ARGV) {
 $ncommand-- if $iscommand;
 
 # Grub through the symbol table to find matching commands.
-my $subject = '';
-my $body    = '';
+my @command;
 our $index;
+
+# First pass, expand (abbreviated) commands.
 for $index (0 .. $ncommand) {
-    no strict 'refs';
-    if (exists $::{"bts_$command[$index]"}) {
-        "bts_$command[$index]"->(@{ $args[$index] });
-    } elsif ($command[$index] =~ /^#/) {
-        mailbts('', $command[$index]);
+    my $cmd = $shortcmd[$index];
+    if (exists $::{"bts_$cmd"}) {
+        $command[$index] = "bts_$cmd";
     } else {
-        my @matches = grep /^bts_\Q$command[$index]\E/, keys %::;
+        my @matches = grep /^bts_\Q$cmd\E/, keys %::;
         if (@matches != 1) {
             die
-"$progname: Couldn't find a unique match for the command $command[$index]!\nRun $progname --help for a list of valid commands.\n";
+"$progname: Couldn't find a unique match for the command $cmd!\nRun $progname --help for a list of valid commands.\n";
         }
 
         # Replace the abbreviated command with its expanded equivalent
         $command[$index] = $matches[0];
-        $command[$index] =~ s/^bts_//;
+    }
 
-        $matches[0]->(@{ $args[$index] });
+    # Some commands cancel implicit reply
+    my %cancel_cmds = (
+        bts_reply   => 1,
+        bts_context => 1,
+        bts_show    => 1,
+        bts_bugs    => 1,
+        bts_status  => 1,
+    );
+    my $lcmd = $command[$index];
+    if (exists $cancel_cmds{$lcmd}) {
+        say "bts debug: Cancelling implicit reply due to '$lcmd" if $debug;
+        $implicit_reply = 0;
     }
 }
 
-# Send all cached commands.
-mailbtsall($subject, $body) if length $body;
+if ($implicit_reply) {
+    unshift(@shortcmd, "reply");
+    unshift(@command,  "bts_reply");
+    unshift(@args,     ['-']);
+    $ncommand++;
+}
 
-# Unnecessary, but we'll do this for clarity
+# Second pass, actually run commands.
+for $index (0 .. $ncommand) {
+    no strict 'refs';
+
+    if ($command[$index] =~ /^#/) {
+        mailbts('', $shortcmd[$index]);
+    } else {
+        $command[$index]->(@{ $args[$index] });
+    }
+}
+
+main();
+
+# Unnecessary, but we'll do this for clarity, only subs below.
 exit 0;
 
 =head1 COMMANDS
@@ -818,39 +1322,34 @@ L<https://www.debian.org/Bugs/server-control>
 
 =over 4
 
-=item B<show> [I<options>] [I<bug number> | I<package> | I<maintainer> | B<:> ] [I<opt>B<=>I<val> ...]
-
-=item B<show> [I<options>] [B<src:>I<package> | B<from:>I<submitter>] [I<opt>B<=>I<val> ...]
-
-=item B<show> [I<options>] [B<tag:>I<tag> | B<usertag:>I<tag> ] [I<opt>B<=>I<val> ...]
-
-=item B<show> [B<release-critical> | B<release-critical/>... | B<RC>]
-
-This is a synonym for B<bts bugs>.
-
-=cut
-
-sub bts_show {
-    goto &bts_bugs;
-}
-
 =item B<bugs> [I<options>] [I<bug_number> | I<package> | I<maintainer> | B<:> ] [I<opt>B<=>I<val> ...]
+
+=item B<show> [I<options>] [I<bug number> | I<package> | I<maintainer> | B<:> ] [I<opt>B<=>I<val> ...]
 
 =item B<bugs> [I<options>] [B<src:>I<package> | B<from:>I<submitter>] [I<opt>B<=>I<val> ...]
 
+=item B<show> [I<options>] [B<src:>I<package> | B<from:>I<submitter>] [I<opt>B<=>I<val> ...]
+
 =item B<bugs> [I<options>] [B<tag:>I<tag> | B<usertag:>I<tag> ] [I<opt>B<=>I<val> ...]
+
+=item B<show> [I<options>] [B<tag:>I<tag> | B<usertag:>I<tag> ] [I<opt>B<=>I<val> ...]
 
 =item B<bugs> [B<release-critical> | B<release-critical/>... | B<RC>]
 
-Display the page listing the requested bugs in a web browser using
-sensible-browser(1).
+=item B<show> [B<release-critical> | B<release-critical/>... | B<RC>]
 
-Options may be specified after the B<bugs> command in addition to or
-instead of options at the start of the command line: recognised
-options at this point are: B<-o>/B<--offline>/B<--online>, B<-m>/B<--mbox>, B<--mailreader>
-and B<-->[B<no->]B<cache>.  These are described earlier in this manpage.  If
+Display selected bugs in a web browser (default or B<--web>) or in a mail
+reader when B<--mbox> is given.
+
+Options that may be specified after the B<bugs> sub-command in addition to
+or instead of options at the start of the command-line are:
+B<-o>/B<--offline>/B<--online>, B<-m>/B<--mbox>, B<--mailreader> and
+B<-->[B<no->]B<cache>.  These are described earlier in this manpage.  If
 either the B<-o> or B<--offline> option is used, or there is already an
 up-to-date copy in the local cache, the cached version will be used.
+
+When using B<--mbox> reading more than one bug report's mails at once using
+the argument syntax described below is possible.
 
 The meanings of the possible arguments are as follows:
 
@@ -926,13 +1425,17 @@ files' access times; a cached bug will then be subject to auto-cleaning
 30 days after its initial download, even if it has been accessed in the
 meantime.
 
-Any other B<bts> commands following this on the command line will be
-executed after the browser has been exited.
+=for comment =head2 Execution of Subsequent Commands
+
+=for comment TODO: https://salsa.debian.org/debian/sensible-utils/-/merge_requests/14
+
+Other B<bts> commands following on the command-line will be executed after
+sensible-browser has quit. With most post modern graphical browsers
+(firefox, chromium) will exit immediately, but when using a terminal
+browser B<bts> wait for you to quit it before continuing command execution.
 
 The desired browser can be specified and configured by setting the
-B<BROWSER> environment variable.  The conventions follow those defined by
-Eric Raymond at http://www.catb.org/~esr/BROWSER/; we here reproduce the
-relevant part.
+B<BROWSER> environment variable. See L<sensible-browser(1)>.
 
 The value of B<BROWSER> may consist of a colon-separated series of
 browser command parts. These should be tried in order until one
@@ -950,21 +1453,22 @@ multiple systems. We need B<%s> because some popular browsers have
 remote-invocation syntax that requires it. Unless B<%%> reduces to %, it
 won't be possible to have a literal B<%s> in the string.
 
-For example, on most Linux systems a good thing to do would be:
-
-BROWSER='mozilla -raise -remote "openURL(%s,new-window)":links'
-
 =cut
+
+sub bts_show {
+    goto &bts_bugs;
+}
 
 sub bts_bugs {
     @ARGV = @_;    # needed for GetOptions
-    my ($sub_offlinemode, $sub_caching, $sub_mboxmode, $sub_mailreader);
+    my ($sub_offlinemode, $sub_caching, $sub_mail, $sub_mailreader);
     GetOptions(
         "o"                        => \$sub_offlinemode,
         "offline!"                 => \$sub_offlinemode,
         "online"                   => sub { $sub_offlinemode = 0; },
         "cache!"                   => \$sub_caching,
-        "m|mbox"                   => \$sub_mboxmode,
+        "m|mbox|mail"              => \$sub_mail,
+        "w|web"                    => sub { $sub_mail = 0; },
         "mailreader|mail-reader=s" => \$sub_mailreader,
     ) or die "$progname: unknown options for bugs command\n";
     @_ = @ARGV;    # whatever's left
@@ -975,8 +1479,8 @@ sub bts_bugs {
     if (defined $sub_caching) {
         ($caching, $sub_caching) = ($sub_caching, $caching);
     }
-    if (defined $sub_mboxmode) {
-        ($mboxmode, $sub_mboxmode) = ($sub_mboxmode, $mboxmode);
+    if (defined $sub_mail) {
+        ($mboxmode, $sub_mail) = ($sub_mail, $mboxmode);
     }
     if (defined $sub_mailreader) {
         if ($sub_mailreader =~ /\%s/) {
@@ -990,29 +1494,14 @@ sub bts_bugs {
 
     my $url = sanitizething(shift);
     if (!$url) {
-        if (defined $ENV{'DEBEMAIL'}) {
-            $url = $ENV{'DEBEMAIL'};
-        } else {
-            if (defined $ENV{'EMAIL'}) {
-                $url = $ENV{'EMAIL'};
-            } else {
-                die
+        $url = $EMAIL
+          or die
 "bts bugs: Please set DEBEMAIL or EMAIL to your Debian email address.\n";
-            }
-        }
     }
     if ($url =~ /^.*\s<(.*)>\s*$/) { $url = $1; }
     $url =~ s/^:$//;
 
-    # Are there any options?
-    my $urlopts = '';
-    if (@_) {
-        $urlopts = join(";", '', @_);    # so it'll be ";opt1=val1;opt2=val2"
-        $urlopts =~ s/:/=/g;
-        $urlopts =~ s/;tag=/;include=/;
-    }
-
-    browse($url, $urlopts);
+    browse($url, @_);
 
     # revert options
     if (defined $sub_offlinemode) {
@@ -1021,8 +1510,8 @@ sub bts_bugs {
     if (defined $sub_caching) {
         $caching = $sub_caching;
     }
-    if (defined $sub_mboxmode) {
-        $mboxmode = $sub_mboxmode;
+    if (defined $sub_mail) {
+        $mboxmode = $sub_mail;
     }
     if (defined $sub_mailreader) {
         $mailreader = $sub_mailreader;
@@ -1060,7 +1549,7 @@ Bug severity.
 
 =item B<status>
 
-Status of the bug.  One of B<open>, B<done>, or B<forwarded>.
+Completion status of the bug.  One of B<open>, B<done>, or B<forwarded>.
 
 =item B<tag>
 
@@ -1131,6 +1620,26 @@ If B<fields> is given, only those fields will be displayed.  No validity
 checking is performed on any specified fields.
 
 =cut
+
+sub fetch_bugs_status {
+    my @bugs   = @_;
+    my $status = Devscripts::Debbugs::status
+      map { [bug => $_] }
+      map { $_ < 0 ? $clonedbugs{$_} : $_ } @bugs;
+    if ($debug > 1) {
+        use Data::Dumper;
+        say Dumper($status);
+    }
+    $status or die 'Failed to fetch bugs status via SOAP.\n';
+    foreach my $bug (@bugs) {
+        my $clone = $clonedbugs{$bug};
+        if (exists $clonedbugs{$bug}) {
+            $$status{$bug} = $$status{$clone};
+        }
+        $$status{$bug} or die 'Failed to fetch Bug#$bug status via SOAP.\n';
+    }
+    return %$status;
+}
 
 sub bts_status {
     my @args = @_;
@@ -1206,92 +1715,482 @@ sub bts_status {
     }
 }
 
-=item B<clone> I<bug> I<new_ID> [I<new_ID> ...]
+# Extract bug number, subject and (body) message from email stream
+# (optionally mbox).
+sub read_bugmail {
+    my $handle  = shift;
+    my $filemsg = shift;
+    my $msgid   = shift;
 
-The B<clone> control command allows you to duplicate a I<bug> report. It is useful
-in the case where a single report actually indicates that multiple distinct
-bugs have occurred. "New IDs" are negative numbers, separated by spaces,
-which may be used in subsequent control commands to refer to the newly
-duplicated bugs.  A new report is generated for each new ID.
+    my $nomulti = 0;    # 0=Find last message
+
+    # Accumulate
+    my $hdr;
+    my %m;
+    my %last;
+
+    # State
+    use constant { Mbox => 1, Headers => 2, HeaderCont => 3, Body => 4, };
+    my $reading = Mbox;
+    my $empty   = 1;
+    my $msgidx  = 0;      # positive means this is a multi message mbox
+
+    $! = 0;
+    while (my $line = readline($handle)) {
+        chomp($line);
+        $empty = 0;
+
+        if ($reading == Mbox || ($reading == Body && $msgidx)) {
+            # TODO: mutt doesn't escape /^From / lines properly on save wtf?
+            # BTS seems fine from code tho, but should actually test it.
+            if ($line =~ /^From (unknown |[^ @]*@)/) {    # mbox header?
+                $msgidx++;
+                say "read_bugmail: got MBOX header ($msgidx): $line"
+                  if $debug > 1;
+                $reading = Mbox;
+            }
+            if ($reading == Mbox) {    # Reset message state and read headers
+                $reading = Headers;
+                if (exists $m{bug} && exists $m{subject}) {
+                    %last = %m;
+                }
+                %m = ();
+                next;
+            }
+        } elsif ($reading == HeaderCont) {
+            if ($line =~ /^[ \t]/) {    # continuation line
+                $m{$hdr} .= $line;
+            } else {
+                $m{$hdr} =~ s/^\s+|\s+$//g;    # trim spaces
+                $m{$hdr} =~ s/\s+/ /g;         # squash spaces
+                $reading = Headers;
+            }
+        }
+
+        if ($reading == Body) {
+            $m{msg} .= "$line\n";
+        } elsif ($reading == Headers) {
+            if (
+                $line # Avoid automated messages: closed|they-closed|forwarded|ack|ack-info
+                =~ /^X-Debian-PR-Message: (?:report|followup) ([0-9]+)$/i
+            ) {
+                if (exists $m{bug} && $m{bug} ne $1 && $nomulti) {
+                    goto err_several;
+                }
+                $m{bug} = $1;
+            } elsif ($line =~ /^(Subject|Date|From|To|Cc):(.*)$/i) {
+                $hdr = lc($1);
+                $m{$hdr} = $2;
+                say "HeaderCont: $hdr: $m{$hdr}" if $debug > 1;
+                if (exists $m{$hdr} && $nomulti) {
+                    die
+"bts reply: Several '$1' mail headers found! Not supported yet.\n";
+                }
+                $reading = HeaderCont;    # read header continuation lines
+            } elsif ($line
+                =~ /^Content-Type: *text\/plain($|;|; *charset="?(us-ascii|utf-8)"?)/i
+            ) {
+                # ok.
+            } elsif ($line =~ /^(Content-Type:[^;]*)/i) {
+                # others not supported for now
+                say "bts reply: Skipping mail due to unsupported '$1'";
+                $m{msg} = $m{msg}
+                  // ">> bts: Failed to extract message body due to unsupported '$1'";
+                if (exists $m{bug} && exists $m{subject}) {
+                    %last = %m;
+                }
+                %m = ();
+                if ($msgidx) {
+                    $reading = Body;
+                } else {
+                    last;
+                }
+            } elsif ($line eq '') {
+                $reading = Body;
+            }
+        }
+    }
+    if ($!) {
+        warn "bts reply: WARN: unexpected error while reading $filemsg: $!\n";
+    }
+    if ($empty) {
+        warn "bts reply: no input, skipping\n" if $debug;
+        return;
+    }
+    if (!$m{bug} && %last) {
+        %m = %last;
+    }
+
+    if ($debug) {
+        foreach my $key ('bug', 'subject', 'from', 'date') {
+            say "read_bugmail: found $key: $m{$key}" if exists $m{$key};
+        }
+    }
+
+    if ($m{subject} =~ /(?:Bug#([0-9]+):)/) {
+        if ($m{bug} && $m{bug} ne $1 && $nomulti) {
+            goto err_several;
+        }
+        $m{bug} = $1;
+        say "read_bugmail: bug number from Subject is $1" if $debug;
+    }
+
+    return %m;
+
+  err_several:
+    die "bts reply: Several bug numbers were found!
+  => $m{bug} and $2
+This is not yet supported.\n";
+}
+
+sub quote_message {
+    my $msg = shift;
+
+    if (length($msg)) {
+        $msg =~ s/^\s+//;
+        $msg =~ s/^/> /mg;
+    }
+
+    return $msg;
+}
+
+=item B<reply> [I<bug> | I<bug-number>B<#>I<message-no> | B<->]
+
+Compose a reply to a bug BTS including bug changes.
+
+A draft is prepared, quoting I<message-no> or the latest non-automated
+message taken from either 1) the I<bug-number>'s online MBOX message
+archive or 2) the MBOX or single raw email message written to standard
+input (B<->).
+
+All other bug change commands given are included in the mail as
+pseudoheader lines -- mostly 'B<Control:>' but more idiomatic headers
+B<bts> knows about may be used instead.
+
+A B<reply> command reading from STDIN is executed implicitly before other
+commands when B<bts> is invoked from a supported MUA (see B<--mutt>). The
+implicit command is cancelled when an explicit B<reply>, B<context>,
+B<show>|B<bugs> or B<status> command is present.
+
+=cut
+
+sub bts_reply {
+    my %m;
+    my $msgno = '';
+
+    if (@_ > 0 && $_[0] eq '-') {
+        say "bts reply: reading bug mail from stdin" if $debug;
+
+        our $stdin_consumed;
+        if ($stdin_consumed) {
+            die
+"bts reply: reading stdin is only possible once$stdin_consumed\n";
+        }
+        $stdin_consumed = " (reply command)";
+
+        %m = read_bugmail(*STDIN, 'on stdin') or return;
+        $_[0] = delete $m{bug}
+          or die
+"bts reply: no X-Debian-PR-Message line or Bug# Subject found on stdin.\n";
+# TODO: Initial report doesn't have PR-Message line in mbox, but
+# mail delivered to Maintainer/subscribers does. Fix it on Debbugs
+# archival side or add special handling here?
+#
+# Test:
+#   $ curl 'https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=123456;msg=5;mboxmaint=yes' | grep -i X-Debian
+    } elsif (@_ > 0 && $_[0] =~ s/([0-9])#([0-9]+)$/$1/) {
+        $msgno = ";msg=$2";    # additional URL parameter
+    }
+
+    my $bug = bugargs(\@_, 1)
+      or die "bts reply: reply to which bug?\n";
+
+    @_ == 0 or die "bts reply: excess arguments: @_\n";
+
+    # Nothing other than deleted $m{bug} was found?
+    if (!%m && !$offlinemode) {    # Get message from mbox
+        my $mbox_handle;
+        my $filemsg;
+
+        if (!have_lwp()) {
+            die "$progname: Couldn't run bts reply: $lwp_broken\n";
+        }
+        init_agent();
+
+        if ($msgno eq '') {    # download whole bug mbox
+            warn "Downloading Bug#$bug mails ...\n" if $debug;
+            download(
+                $bug,
+                '',    # no urlparams
+                0,     #=manual
+                1,     #=mboxing
+            );
+            my $filemsg = mboxfile($bug);
+            open($mbox_handle, "<", $filemsg);
+        } else {    # download single message
+            warn "Downloading Bug#$bug message $msgno ...\n" if $debug;
+            ($mbox_handle, undef) = tempfile(
+                "bts-bug$bug-XXXXXX",
+                SUFFIX => ".eml",
+                DIR    => File::Spec->tmpdir,
+                UNLINK => 1
+            );
+
+            my $thing = "$bug$msgno";
+            $filemsg = "$thing mbox";
+            my $email = download_mbox($thing);
+            print($mbox_handle $email);
+            seek($mbox_handle, 0, SEEK_SET);
+        }
+
+        if ($mbox_handle) {
+            %m = read_bugmail($mbox_handle, "in $filemsg")
+              or die "bts reply: reading bug mbox failed\n";
+            close($mbox_handle);
+        }
+    }
+
+    # Query bug status if not working offline
+    my $bug_status;
+    if (!$offlinemode) {
+        warn "Querying BTS for Bug#$bug status ...\n";
+        $bug_status = Devscripts::Debbugs::status([bug => $bug]);
+        if ($bug_status->{$bug}->{archived}) {
+            warn
+              "bts reply: Bug#$bug is archived, adding unarchive command.\n";
+            mailbts('', "unarchive $bug")
+              unless grep(/^unarchive $bug/, @ctlcmds);
+        }
+    }
+
+    # Deal with Subject
+    if (!$m{subject} && $bug_status) {
+        $m{subject} = $bug_status->{$bug}->{subject}
+          or die
+          "bts reply: Failed to extract bug subject from bug status object.";
+
+        $m{subject} = "Bug#$bug: $m{subject}";
+    }
+    if (length($m{subject})) {
+        # Keep first seen subject
+        $reply{subject} ||= "Re: $m{subject}";
+    } else {
+        die "bts reply: No bug Subject available.
+  Try --online mode to fetch it from BTS.\n";
+    }
+
+    exists $m{from} or die "bts reply: No From: header found!\n";
+
+    # Validation done, commit to sending
+
+    (my $eml_handle, undef) = tempfile(
+        "bts-reply-bug$bug-XXXXXX",
+        SUFFIX => ".eml",
+        DIR    => File::Spec->tmpdir,
+        UNLINK => 1
+    );
+    $eml_handle or die "bts reply: \$eml_handle is undef";
+
+    # Accumulate To: header
+    $reply{to}->{ $m{from} } = 1;
+
+    # TODO: Support nicer greetings for people in To in complex cases, eg
+    #
+    # Dear Submitter,  # just one, put it first. could fetch submitter name
+    # Hi $m{from},     # cumulative
+
+    # Accumulate CC: header
+    if ($m{cc}) {
+        $reply{cc}->{ $m{cc} } = 1;
+    }
+
+    $reply{greeting} = 1;
+    $reply{body} .= "On $m{date} " if exists $m{date};
+    $reply{body} .= "$m{from} wrote:\n";
+    $reply{body} .= quote_message($m{msg}) . "\n";
+}
+
+=item B<context>
+
+Read email or MBOX from stdin to establish implicit bug context.
+
+Similar to B<reply> but for sending plain control@ messages without
+including a written rationale.
+
+=cut
+
+sub bts_context {
+    my %m;
+    my $msgno = '';
+
+    say "bts context: reading bug mail from stdin" if $debug;
+
+    our $stdin_consumed;
+    if ($stdin_consumed) {
+        die
+          "bts context: reading stdin is only possible once$stdin_consumed\n";
+    }
+    $stdin_consumed = " ('context' command)";
+
+    %m = read_bugmail(*STDIN, 'on stdin') or return;
+    $m{bug}
+      or die
+"bts context: no X-Debian-PR-Message line or Bug# Subject found on stdin.\n";
+    $main::it = $m{bug};
+}
+
+=item B<clone> [I<bug>] [B<to>] I<new_ID> [I<new_ID> ...]
+
+The B<clone> command duplicates a I<bug> report.
+
+It is useful in the case where a single report actually indicates that
+multiple distinct bugs have occurred. "New IDs" are negative numbers,
+separated by spaces, which may be used in subsequent control commands to
+refer to the newly duplicated bugs.  A new report is generated for each new
+ID.
 
 =cut
 
 sub bts_clone {
-    my $bug = checkbug(shift) or die "bts clone: clone what bug?\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^to$')
+      or die "bts clone: clone what bug?\n";
     @_ or die "bts clone: must specify at least one new ID\n";
     foreach (@_) {
         $_ =~ /^-\d+$/ or die "bts clone: new IDs must be negative numbers\n";
-        $clonedbugs{$_} = 1;
+        if (exists $clonedbugs{$_}) {
+            die "bts clone: new ID '$_' not unique!";
+        }
+        $clonedbugs{$_} = $bug;
     }
     mailbts("cloning $bug", "clone $bug " . join(" ", @_));
 }
 
-sub common_close {
-    my $bug = checkbug(shift) or die "bts $command[$index]: close what bug?\n";
-    my $version = shift;
-    $version = "" unless defined $version;
-    opts_done(@_);
-    mailbts("closing $bug", "close $bug $version");
-    return $bug;
-}
+=item B<done> [I<bug>] [B<in>|B<by>|B<since>] [I<version>]
 
-# Do not include this in the manpage - it's deprecated
-#
-# =item B<close> I<bug> I<version>
-#
-# Close a I<bug>. Remember that using this to close a bug is often bad manners,
-# sending an informative mail to nnnnn-done@bugs.debian.org is much better.
-# You should specify which I<version> of the package closed the I<bug>, if
-# possible.
-#
-# =cut
+=item B<close> [I<bug>] [B<in>|B<by>|B<since>] [I<version>]
 
-sub bts_close {
-    my ($bug) = common_close(@_);
-    warn <<"EOT";
-$progname: Closing $bug as you requested.
-Please note that the "$progname close" command is deprecated!
-It is usually better to email nnnnnn-done\@$btsserver with
-an informative mail.
-Please remember to email $bug-submitter\@$btsserver with
-an explanation of why you have closed this bug.  Thank you!
-EOT
-}
+Indicate no further action is expected on I<bug>.
 
-=item B<done> I<bug> [I<version>]
+Changes I<bug>'s completion state to "done", closing it for now. Optionally
+add a version tracking record that it was B<fixed> in I<version>.
 
-Mark a I<bug> as Done. This forces interactive mode since done messages should
-include an explanation why the bug is being closed.  You should specify which
-I<version> of the package closed the bug, if possible.
+The BTS will record who completed a I<bug>. You can see this in the bug
+status 'done' field:
+
+    $ bts status 123456 fields:done
+
+The B<done> command always asks you to compose a mail interactively. Please
+document why the bug is being closed in your message.
+
+While you should specify which I<version> of the package fixed the bug if
+possible you can also do this later with the B<fixed> command.
+
+Bugs which remain closed for about a month without email activity are
+archived (made read-only). Use B<unarchive> to undo this.
+
+Closed, but non-archived bugs can be reopened with the B<found> command.
 
 =cut
 
+sub bts_close { goto &bts_done; }
+
 sub bts_done {
-    my ($bug) = common_close(@_);
-    # Force interactive mode since done mails shouldn't be sent without an
-    # explanation
-    if (not $use_mutt) {
-        $interactive = 'force';
+    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$', 'otherargs')
+      or die "bts $shortcmd[$index]: close what bug?\n";
+    my $version = shift // '';
+    opts_done(@_);
+    $version !~ /\//
+      or die
+"bts $shortcmd[$index]: version '$version' must not contain a slash '/'!";
+    !exists $donebugs{$bug}
+      or die "bts $shortcmd[$index]: Duplicate 'done' command for Bug#$bug!";
+
+    $donebugs{$bug} = $index;    # for bts_fixed, fixup_done_bugs
+    if (length($version)) {
+        check_fixedbugs($bug, $version);
     }
 
-    # Include the submitter in the email, so we act like a mail to -done
-    $ccsubmitters{"$bug-submitter"} = 1;
+    # Note: Manipulation of globals for mailing happens in fixup_done_bugs.
 }
 
-=item B<reopen> I<bug> [I<submitter>]
+sub fixup_done_bugs {
+    %donebugs or return;
 
-Reopen a I<bug>, with optional I<submitter>.
+    # Done mails shouldn't be sent without an explanation. Forces
+    # interactive editing.
+    #$reply{greeting} = 1;
+    $interactive = 'force' if !$use_mutt;
+
+    my %status;
+    if (!$offlinemode) {
+        warn "bts done: Fetching Bug status from BTS ...\n";
+        %status = fetch_bugs_status(keys %donebugs);
+    }
+
+    if (not exists $reply{done}) {
+        $reply{done}
+          .= ">> bts: Explain why you're closing these bugs here:\n";
+        if (%status == 0) {
+            $reply{done}
+              .= ">> Bug #" . join(", #", keys %donebugs) . " <<\n\n";
+        } else {
+            foreach my $bug (sort keys %donebugs) {
+                $reply{done}
+                  .= ">> - Bug #$bug: " . $status{$bug}->{subject} . "\n";
+            }
+            $reply{done} .= "\n\n";
+        }
+    }
+
+    # One done bug can be reply to -done addess, multiple must go to
+    # control@ or Control: pseudoheader.
+    if (0 && %donebugs == 1) {    # Disabled due to IRC feedback
+        my ($bug) = keys %donebugs;
+        $reply{to}->{ "$bug-done@" . $btsserver } = 1;
+        return;
+    }
+
+    foreach my $bug (keys %donebugs) {
+        $reply{to}->{ "$bug-submitter@" . $btsserver } = 1;
+        $index = $donebugs{$bug};    # very ugly global hack FIXME
+        my $version = $fixedbugs{$bug} // '';
+        mailbts("closing $bug", "close $bug $version");
+    }
+}
+
+=item B<reopen> [I<bug>] [I<submitter>]
+
+(Deprecated) Record that a I<bug> previously marked B<done> should be acted
+upon again by the maintainer. Optionally change I<submitter> -- unclear why
+you'd want to do this here.
+
+Clears all B<fixed> version tracking records only if I<bug> is currently
+closed -- not very predictable behaviour and it is somewhat rude.
+
+Instead prefer the more predictable B<found> command (without arguments) if
+you really want to do this, but also consider the more respectful approach
+documented there.
 
 =cut
 
 sub bts_reopen {
-    my $bug       = checkbug(shift) or die "bts reopen: reopen what bug?\n";
+    my $bug       = bugargs(\@_, 1) or die "bts reopen: reopen what bug?\n";
     my $submitter = shift || '';    # optional
     opts_done(@_);
+    # TODO: Document = and !
+    # TODO: Add $submitter to CC.
+    # TODO: Add warning about cleared versiontracking records (from SOAP)
+    # TODO: SOAP Check if bug is actually marked 'done'
+    $expertmode
+      or die
+      "bts reopen: Deprecated (expert) command due to unpredictable behaviour.
+
+  Appeal to maintainer using 'reply' command or use more predictable 'found'
+  expert command instead.\n";
     mailbts("reopening $bug", "reopen $bug $submitter");
 }
 
-=item B<archive> I<bug>
+=item B<archive> [I<bug>]
 
 Archive a I<bug> that has previously been archived but is currently not.
 The I<bug> must fulfill all of the requirements for archiving with the
@@ -1300,39 +2199,64 @@ exception of those that are time-based.
 =cut
 
 sub bts_archive {
-    my $bug = checkbug(shift) or die "bts archive: archive what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts archive: archive what bug?\n";
     opts_done(@_);
     mailbts("archiving $bug", "archive $bug");
 }
 
-=item B<unarchive> I<bug>
+=item B<unarchive> [I<bug>]
 
 Unarchive a I<bug> that is currently archived.
 
 =cut
 
 sub bts_unarchive {
-    my $bug = checkbug(shift) or die "bts unarchive: unarchive what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts unarchive: unarchive what bug?\n";
     opts_done(@_);
+
+    if (!$offlinemode) {
+        my %status     = fetch_bugs_status($bug);
+        my %bug_status = %{ $status{$bug} };
+
+        $bug_status{archived}
+          or die
+          "bts unarchive: Bug#$bug is not archived!$onlinecheck_bypass_msg\n";
+    }
+
     mailbts("unarchiving $bug", "unarchive $bug");
 }
 
-=item B<retitle> I<bug> I<title>
+=item B<retitle> [I<bug>] I<title>
 
 Change the I<title> of the I<bug>.
 
 =cut
 
 sub bts_retitle {
-    my $bug   = checkbug(shift) or die "bts retitle: retitle what bug?\n";
+    my ($bug, $sep) = bugargs(\@_, 1, '^[^0-9-]')
+      or die "bts retitle: retitle what bug?\n";
+    $sep && unshift(@_, $sep);
     my $title = join(" ", @_);
     if (!length $title) {
         die "bts retitle: set title of $bug to what?\n";
     }
-    mailbts("retitle $bug to $title", "retitle $bug $title");
+    $title =~ s/^\s+|\s+$//g;    # trim spaces
+
+    my $subject;
+    if (!$offlinemode) {
+        my %status     = fetch_bugs_status($bug);
+        my %bug_status = %{ $status{$bug} };
+        $subject = $bug_status{subject};
+    }
+
+    if (defined $subject && $subject eq $title) {
+        warn "bts retitle: Bug#$bug alread has subject '$title'. Skipping.\n";
+    } else {
+        mailbts("retitle $bug to $title", "retitle $bug $title");
+    }
 }
 
-=item B<summary> I<bug> [I<messagenum>]
+=item B<summary> [I<bug>] [I<messagenum>]
 
 Select a message number that should be used as
 the summary of a I<bug>.
@@ -1342,16 +2266,22 @@ If no message number is given, the summary is cleared.
 =cut
 
 sub bts_summary {
-    my $bug = checkbug(shift)
+    my $bug = bugargs(\@_, 1)
       or die "bts summary: change summary of what bug?\n";
     my $msg = shift || '';
+    # TODO: Document messagenum=0, make it work nicely with bts_reply.
+    # TODO: Consider adding support for Message-ID on Debbugs side for mail
+    # workflow. Or figure out clientside way to synthesize msgnum also
+    # useful for 'bts reply -#123' to select a message from in an mbox
+    # while offline.
     mailbts("summary $bug $msg", "summary $bug $msg");
 }
 
-=item B<submitter> I<bug> [I<bug> ...] I<submitter-email>
+=item B<submitter> [I<bug> ...] I<submitter-email>
 
-Change the submitter address of a I<bug> or a number of bugs, with B<!> meaning
-"use the address on the current email as the new submitter address".
+Change the submitter mail address of a I<bug> or a number of bugs, with
+B<!> meaning the BTS should use the mail address of the change request
+e-mail message.
 
 =cut
 
@@ -1361,37 +2291,56 @@ sub bts_submitter {
     if (!defined $submitter) {
         die "bts submitter: change submitter to what?\n";
     }
-    foreach (@_) {
-        my $bug = checkbug($_)
-          or die "bts submitter: $_ is not a bug number\n";
-        mailbts("submitter $bug", "submitter $bug $submitter");
+    my @bugs = bugargs(\@_, 0)
+      or die "bts submitter: invalid bug number\n";
+    @bugs >= 1
+      or die "bts submitter: need at least one bug number\n";
+    foreach (@bugs) {
+        mailbts("submitter $_", "submitter $_ $submitter");
     }
 }
 
-=item B<reassign> I<bug> [I<bug> ...] I<package> [I<version>]
+=item B<assign> [I<bug> ...] [B<to>] I<package>[B<,>I<package> ...] [I<version>]
 
-Reassign a I<bug> or a number of bugs to a different I<package>.
-The I<version> field is optional; see the explanation at
-L<https://www.debian.org/Bugs/server-control>.
+=item B<reassign> [I<bug> ...] [B<to>] I<package>[B<,>I<package> ...] [I<version>]
+
+Change the assigned I<package> set for all I<bug>s given. This indicates
+all the specified bugs are presumed to need fixing in one of these
+packages.
+
+Clears all existing version tracking records (B<found> and B<fixed>) for
+each I<bug>. If the optional I<version> is given a 'found' record for the
+new packages is added. If the affected version is is not yet known use the
+B<found> command once an analysis is avalable.
+
+If other packages are merely receiving unactionable reports use the
+B<affects> command to make the I<bug> show up in their bug listings.
+
+If the bug is likeley to need individual fixes across several packages you
+should instead B<clone> the bug and B<reassign> the clone to the other
+package(s). For example:
+
+ $ bts clone 69042 to -1 , assign -1 to other-package
+
+The command adds the maintainers of the new package to CC if B<--mutt> or
+B<--force-interactive> are active.
 
 =cut
 
+sub bts_assign { goto &bts_reassign; }
+
 sub bts_reassign {
-    my ($bug, @bugs);
-    while ($_ = shift) {
-        $bug = checkbug($_, 1) or last;
-        push @bugs, $bug;
-    }
-    @bugs or die "bts reassign: reassign what bug(s)?\n";
-    my $package = $_ or die "bts reassign: reassign bug(s) to what package?\n";
-    my $version = shift;
-    $version = "" unless defined $version;
+    my @bugs = bugargs(\@_, 0, '^to$', 'otherargs')
+      or die "bts reassign: reassign what bug(s)?\n";
+    my $package = shift
+      or die "bts reassign: reassign bug(s) to what package?\n";
+    my $version = shift // '';
     if (length $version and $version !~ /\d/) {
         die "bts reassign: version number $version contains no digits!\n";
     }
     opts_done(@_);
 
-    foreach $bug (@bugs) {
+    foreach my $bug (@bugs) {
         mailbts("reassign $bug to $package",
             "reassign $bug $package $version");
     }
@@ -1402,186 +2351,318 @@ sub bts_reassign {
     }
 }
 
-=item B<found> I<bug> [I<version>]
+sub check_versiontracking {
+    my $bug     = shift;
+    my $version = shift;
+    my $cmd     = shift;
+    my $verb    = $cmd =~ 'fixed' ? 'fixed' : 'found';
 
-Indicate that a I<bug> was found to exist in a particular package version.
-Without I<version>, the list of fixed versions is cleared and the bug is
-reopened.
+    warn "check_versiontracking: $bug, $version, $cmd, $verb\n"
+      if $debug;
+
+    my %status     = fetch_bugs_status($bug);
+    my %bug_status = %{ $status{$bug} };
+
+    my $done    = $bug_status{done};
+    my $srcpkgs = split(/, /, $bug_status{source});    # can be multiple O_O
+    my $binpkg  = $bug_status{package};
+    my %fixed   = %{ $bug_status{$verb} or {} };       # ugh! perl! :X
+        #^ Note: read %fixed as fixed or found depending on $verb.
+    if ($debug > 1) {
+        use Data::Dumper;
+        say Dumper(\%fixed);
+    }
+
+    my $pkgmsg;
+    my $vermsg = $version;
+    if ($version) {
+        if ($version =~ /^src:/) {
+            die "bts $cmd: Invalid 'fixed' version record '$version'\n";
+        }
+        if ($version =~ /^([^\/]+)\/(.+)$/) {
+            $pkgmsg = "source package src:$1";
+            $vermsg = $2;
+        } else {
+            $pkgmsg = "binary package $binpkg";
+        }
+
+        my $is_fixed = exists $fixed{$version};
+
+        $verb =~ s/^not//;
+
+        my $msg       = "bts $cmd: Bug#$bug";
+        my $tail      = "in $pkgmsg.$onlinecheck_bypass_msg\n";
+        my $fixedvers = %fixed
+          && "\nMaybe you meant one of these '$verb' records:\n"
+          . join('', map { " - " . $_ . "\n" } keys %fixed);
+
+        $cmd !~ '^not'
+          && $is_fixed
+          && die
+"$msg is already recorded as being $verb at version '$vermsg' $tail\n";
+
+        $cmd =~ '^not'
+          && !$is_fixed
+          && die
+"$msg has no record of being $verb at version '$vermsg' $tail$fixedvers\n";
+    }
+
+    return $done;
+}
+
+=item B<found> [I<bug>] [in] [I<source-package>B</>]I<version>
+
+Add a version tracking record to indicate I<bug> was found to be present in
+the given I<version> of the binary package to which I<bug> is currently
+assigned or I<source-package> if given.
+
+This implicitly changes I<bug>'s completion state to not B<done> indicating
+it should be acted upon by the maintainer unless I<version> is less than
+the current highest fixed version on record, see:
+
+    $ bts status 123456 fields:fixed_versions
+
+=item B<found> [I<bug>]
+
+(Expert) Clear all B<fixed> version tracking records in I<bug> and change
+it's completion state to indicate that it is not B<done> and should be
+acted upon my the maintainer -- this is somewhat rude so you better be
+sure.
+
+To be respectful consider using the B<reply> command and appeal to the
+maintainer for why they should still act on the bug. You can simultaniously
+use additional B<found> commands to record which I<version>s you can
+demonstrate to be affected in the BTS.
 
 =cut
 
 sub bts_found {
-    my $bug     = checkbug(shift) or die "bts found: found what bug?\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^in$', 'otherargs')
+      or die "bts found: found what bug?\n";
     my $version = shift;
     if (!defined $version) {
+        $expertmode or die "bts found: what version?\n
+(Enable expert mode to allow clearing fixed_versions implicitly)\n";
+        # TODO: Introduce +-= for versiontracking to make CLI more
+        # consistent.
         warn
-"$progname: found has no version number, but sending to the BTS anyway\n";
+"bts found: no version given. This will clear 'fixed' version tracking records.
+  Sending to the BTS anyway as your expertly highness requested.\n";
         $version = "";
     }
     opts_done(@_);
+    $offlinemode or check_versiontracking($bug, $version, 'found');
     mailbts("found $bug in $version", "found $bug $version");
 }
 
-=item B<notfound> I<bug> I<version>
+=item B<notfound> [I<bug>] [B<in>] [I<source-package>B</>]I<version>
 
-Remove the record that I<bug> was encountered in the given version of the
-package to which it is assigned.
+Remove a mistaken record that I<bug> is present in the given I<version> of
+the binary package to which it is currently assigned or I<source-package>
+if given.
+
+Do not use this if changes were actively made in Debian to address
+I<bug>. Use B<done> or B<fixed> instead as appropriate.
+
+Version tracking records for a bug are cleared entirely by the B<reassign>
+command.
 
 =cut
 
 sub bts_notfound {
-    my $bug     = checkbug(shift) or die "bts notfound: what bug?\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^in$', 'otherargs')
+      or die "bts notfound: what bug?\n";
     my $version = shift
       or die "bts notfound: remove record \#$bug from which version?\n";
     opts_done(@_);
+    $offlinemode or check_versiontracking($bug, $version, 'notfound');
     mailbts("notfound $bug in $version", "notfound $bug $version");
 }
 
-=item B<fixed> I<bug> I<version>
+=item B<fixed> [I<bug>] [B<in>|B<by>|B<since>] [I<source-package>B</>]I<version>
 
-Indicate that a I<bug> was fixed in a particular package version, without
-affecting the I<bug>'s open/closed status.
+Add a version tracking record to indicate a closed I<bug> was also fixed in
+I<version> of the binary package I<bug> is currently assigned to or
+I<source-package> if given.
+
+This does not affect I<bug>'s completion state. Use the B<done> command to
+indicate no further action is expected on a bug instead.
 
 =cut
 
 sub bts_fixed {
-    my $bug     = checkbug(shift) or die "bts fixed: what bug?\n";
-    my $version = shift or die "bts fixed: \#$bug fixed in which version?\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$', 'otherargs')
+      or die "bts fixed: what bug?\n";
+    my $version = shift or die "bts fixed: Bug#$bug fixed in which version?\n";
     opts_done(@_);
+
+    check_fixedbugs($bug, $version);
+
+    if (!$offlinemode && !check_versiontracking($bug, $version, 'fixed')) {
+        die
+"bts fixed: Bug#$bug not marked as Done yet. Use \"bts done $bug since $version\" to make it so.$onlinecheck_bypass_msg\n"
+          unless exists $donebugs{$bug};
+    }
     mailbts("fixed $bug in $version", "fixed $bug $version");
+    $fixedbugs{$bug} = $version;
 }
 
-=item B<notfixed> I<bug> I<version>
+sub check_fixedbugs {
+    my ($bug, $version) = @_;
+    my $prev_ver = $fixedbugs{$bug};
+    $prev_ver
+      and $prev_ver eq $version
+      and die
+"bts $shortcmd[$index]: Preceeding command marked Bug#$bug as fixed in version '$prev_ver'!\n  Fixed vs. not fixed. Please decide.\n";
+    $fixedbugs{$bug} = $version;
+}
 
-Remove the record that a I<bug> was fixed in the given version of the
-package to which it is assigned.
+=item B<notfixed> [I<bug>] [B<in>|B<by>|B<since>] [I<source-package>B</>]I<version>
 
-This is equivalent to the sequence of commands "B<found> I<bug> I<version>",
-"B<notfound> I<bug> I<version>".
+Remove an erroniosly added version tracking record for I<bug> being fixed
+in the given I<version> of the binary package to which it currently
+assigned or I<source-package> if given.
+
+This does not affect I<bug>'s completion state. Use the B<found> command to
+reopen a bug that was erroniously marked B<done> and B<fixed> in
+I<version>.
+
+If the bug is not assigned to the correct package use the B<reassign>
+command instead which also removes all version tracking records.
+
+Note: B<notfixed> is equivalent to the sequence of commands "B<found>
+I<bug> I<version>", "B<notfound> I<bug> I<version>".
 
 =cut
 
 sub bts_notfixed {
-    my $bug     = checkbug(shift) or die "bts notfixed: what bug?\n";
-    my $version = shift
-      or die "bts notfixed: remove record \#$bug from which version?\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^(in|by|since)$', 'otherargs')
+      or die "bts notfixed: what bug?\n";
+    my $version = shift or die "bts notfixed: which version?\n";
     opts_done(@_);
+
+    check_fixedbugs($bug, $version);
+    $offlinemode or check_versiontracking($bug, $version, 'notfixed');
+
     mailbts("notfixed $bug in $version", "notfixed $bug $version");
 }
 
-=item B<block> I<bug> B<by>|B<with> I<bug> [I<bug> ...]
+=item B<block> [I<bug>] [B<by>|B<with>] I<blocker-bug> [I<blocker-bug> ...]
 
-Note that a I<bug> is blocked from being fixed by a set of other bugs.
+=item B<blocked> [I<bug>] [B<by>|B<with>] I<blocker-bug> [I<blocker-bug> ...]
+
+Record that a I<bug> is blocked from being fixed by a set of other blocker-bugs.
 
 =cut
 
-sub bts_block {
-    my $bug  = checkbug(shift) or die "bts block: what bug is blocked?\n";
-    my $word = shift;
-    if (defined $word && $word ne 'by' && $word ne 'with') {
-        unshift @_, $word;
-    }
-    @_ or die "bts block: need to specify at least two bug numbers\n";
-    my @blockers;
-    foreach (@_) {
-        my $blocker = checkbug($_)
-          or die "bts block: some blocking bug number(s) not valid\n";
-        push @blockers, $blocker;
-    }
+sub bts_blocked {
+    my ($bug, undef) = bugargs(\@_, 1, '^(with|by)$')
+      or die "bts block: what bug is blocked?\n";
+    my @blockers = bugargs(\@_, 0, undef, undef, 'after with/by')
+      or die "bts block: $bug is blocking which other bug?\n";
+    @blockers >= 1
+      or die "bts block: need at least one blocker\n";
     mailbts("block $bug with @blockers", "block $bug with @blockers");
 }
 
-=item B<unblock> I<bug> B<by>|B<with> I<bug> [I<bug> ...]
+=item B<unblock> [I<bug>] [B<from>|B<with>|B<by>] I<blocker-bug> [I<blocker-bug> ...]
 
-Note that a I<bug> is no longer blocked from being fixed by a set of other bugs.
+Remove records that I<bug> is blocked from being fixed by each of the blocker bugs.
 
 =cut
 
 sub bts_unblock {
-    my $bug  = checkbug(shift) or die "bts unblock: what bug is blocked?\n";
-    my $word = shift;
-    if (defined $word && $word ne 'by' && $word ne 'with') {
-        unshift @_, $word;
-    }
-    @_ or die "bts unblock: need to specify at least two bug numbers\n";
-    my @blockers;
-    foreach (@_) {
-        my $blocker = checkbug($_)
-          or die "bts unblock: some blocking bug number(s) not valid\n";
-        push @blockers, $blocker;
-    }
+    my ($bug, undef) = bugargs(\@_, 1, '^(from|with|by)$')
+      or die "bts unblock: what bug is blocked?\n";
+    my @blockers = bugargs(\@_, 0, undef, undef, 'after from/with/by');
+    @blockers >= 1
+      or die "bts unblock: need at least one blocker\n";
     mailbts("unblock $bug with @blockers", "unblock $bug with @blockers");
 }
 
-=item B<merge> I<bug> I<bug> [I<bug> ...]
+=item B<merge> [I<bug>] [B<with>] I<bug> [I<bug> ...]
 
 Merge a set of bugs together.
 
 =cut
 
 sub bts_merge {
-    my @bugs;
-    foreach (@_) {
-        my $bug = checkbug($_)
-          or die "bts merge: some bug number(s) not valid\n";
-        push @bugs, $bug;
-    }
-    @bugs > 1
-      or die
-      "bts merge: at least two bug numbers to be merged must be specified\n";
+    @_ >= 1 or die "bts merge: need at least one argument\n";
+    my ($bug, undef) = bugargs(\@_, 1, '^with$')
+      or die "bts merge: which bug(s)?";
+    my @bugs = ($bug);
+    # Note: Disallow implicit expansion after 'with'
+    push @bugs, bugargs(\@_, 0, undef, undef, "after 'with'");
+    @bugs >= 2 or die "bts merge: need at least two bugs\n";
     mailbts("merging @bugs", "merge @bugs");
 }
 
-=item B<forcemerge> I<bug> I<bug> [I<bug> ...]
+=item B<forcemerge> [I<bug>] [B<with>] I<bug> [I<bug> ...]
 
-Forcibly merge a set of bugs together. The first I<bug> listed is the master bug,
-and its settings (those which must be equal in a normal B<merge>) are assigned to
-the bugs listed next.
+Forcibly merge a set of bugs together. The first I<bug> listed is the
+master bug, and its settings (those which must be equal in a normal
+B<merge>) are assigned to the bugs listed next.
 
 =cut
 
 sub bts_forcemerge {
-    my @bugs;
-    foreach (@_) {
-        my $bug = checkbug($_)
-          or die "bts forcemerge: some bug number(s) not valid\n";
-        push @bugs, $bug;
-    }
-    @bugs > 1
-      or die
-"bts forcemerge: at least two bug numbers to be merged must be specified\n";
+    @_ >= 1 or die "bts forcemerge: need at least one argument\n";
+    my (@bugs, undef) = bugargs(\@_, 1, '^with$');
+    # Note: Disallow implicit expansion after 'with'
+    push @bugs, bugargs(\@_, 0, undef, undef, "after 'with' (or first bug)");
+    @bugs >= 2 or die "bts forcemerge: need at least two bugs\n";
     mailbts("forcibly merging @bugs", "forcemerge @bugs");
 }
 
-=item B<unmerge> I<bug>
+=item B<unmerge> [I<bug>]
 
 Unmerge a I<bug>.
 
 =cut
 
 sub bts_unmerge {
-    my $bug = checkbug(shift) or die "bts unmerge: unmerge what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts unmerge: unmerge what bug?\n";
     opts_done(@_);
     mailbts("unmerging $bug", "unmerge $bug");
 }
 
-=item B<tag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
+=item B<tag> [I<bug>] [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
 
-=item B<tags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
+=item B<tags> [I<bug>] [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
 
-Set or unset a I<tag> on a I<bug>. The tag may either be the exact tag name
-or it may be abbreviated to any unique tag substring. (So using
-B<fixed> will set the tag B<fixed>, not B<fixed-upstream>, for example,
-but B<fix> would not be acceptable.) Multiple tags may be specified as
-well. The two commands (tag and tags) are identical. At least one tag
-must be specified, unless the B<=> flag is used, where the command
+Add or remove a I<tag>s on a I<bug>. The tag must be from the predefined
+list of valid tags below or abbreviated to a unique substring of one.
 
-  bts tags <bug> =
+=over 2
 
-will remove all tags from the specified I<bug>.
+=item Abbreviations
 
-Adding/removing the B<security> tag will add "team@security.debian.org"
-to the Cc list of the control email.
+Using B<fixed> will set the tag B<fixed>, not B<fixed-upstream>. However
+B<fix> would not be acceptable.
+
+=item Multiple tags
+
+Operating on several tags in one command is possible. The B<+> or B<->
+operators define whether subsequent tags are added or removed.
+
+=item Adding and removing
+
+The B<tag> command defaults to adding tags (B<+>) while the B<tags> command
+will currently complain if none of B<+>/B<->/B<=> are specified. In a
+future release (Forky+1) the 'tags' deafult operation will change to
+overriding the tags set (B<=>).
+
+At least one tag must be specified, unless the B<=> flag is used. The
+command below will remove all tags from the specified I<bug>.
+
+ $ bts tags <bug> =
+
+=item CCs
+
+Adding or removing the B<security> tag will add "team@security.debian.org"
+to the CC list of the control email.
+
+=item Avaliable tags
 
 The list of valid tags and their significance is available at
 L<https://www.debian.org/Bugs/Developer#tags>. The current valid tags
@@ -1595,12 +2676,30 @@ There is also a tag for each release of Debian since "potato". Note
 that this list may be out of date, see the website for the most up to
 date source.
 
+=item Examples
+
+ # Add moreinfo tag
+ $ bts tag 123456 moreinfo
+ $ bts tag 123456 +moreinfo
+ $ bts tag 123456 + moreinfo
+
+ # Add fixed, remove wontfix and unreproducible tags
+ $ bts tag 123456 +fixed -wontfix -unreproducible
+ $ bts tag 123456 +fixed -wontfix  unreproducible
+
+ # Clear tag list
+ $ bts tags 123456 =
+
+=back
+
 =cut
 
 # note that the tag list is also in the @gtag variable, look for
 # "potato" above.
 sub bts_tags {
-    my $bug = checkbug(shift) or die "bts tags: tag what bug?\n";
+    my ($bug, $sep) = bugargs(\@_, 1, '^(\+|-|=)$', 'otherargs')
+      or die "bts tags: tag what bug?\n";
+    $sep && unshift(@_, $sep);
     if (!@_) {
         die "bts tags: set what tag?\n";
     }
@@ -1623,22 +2722,11 @@ sub bts_tags {
         }
         if (!$curop) {
             $curop = '+';
-        }
-        if ($tag eq 'gift') {
-            my $gift_flag = $curop;
-            if ($gift_flag eq '=') {
-                $gift_flag = '+';
+            if ($command[$index] eq 'tags') {
+                die
+"bts tags: Defaulted + not allowed for 'tags' command anymore (since Forky). Use 'tag' command or explicit '+' instead.\n";
+                # TODO Forky+1: Default to =.
             }
-            # Backward compatibility: do both gift usertagging and newcomer
-            # tagging. Gifting should be removed after a suitable migration
-            # time.  See https://wiki.debian.org/qa.debian.org/GiftTag header
-            # for more info.
-            mailbts("tagging $bug", "tags $bug + newcomer");
-            mailbts(
-                "gifting $bug",
-"user debian-qa\@lists.debian.org\nusertag $bug $gift_flag gift"
-            );
-            next;
         }
         if (!exists $valid_tags{$tag}) {
             # Try prefixes
@@ -1660,53 +2748,56 @@ sub bts_tags {
         }
     }
 
-    my $command = '';
+    my $str = '';
     foreach my $cmd (@$commands) {
         if ($cmd->{op} ne '=' && !@{ $cmd->{tags} }) {
             die "bts tags: set what tag?\n";
         }
-        $command .= " $cmd->{op} " . join(' ', @{ $cmd->{tags} });
+        $str .= " $cmd->{op} " . join(' ', @{ $cmd->{tags} });
     }
-    if (!$command && $curop eq '=') {
-        $command = " $curop";
+    if (!$str && $curop eq '=') {
+        $str = " $curop";
     }
 
-    if ($command) {
-        mailbts("tagging $bug", $base_command . $command);
+    if ($str) {
+        mailbts("tagging $bug", $base_command . $str);
     }
 }
 
-=item B<affects> I<bug> [B<+>|B<->|B<=>] I<package> [I<package> ...]
+=item B<affects> [I<bug>] [B<+>|B<->|B<=>] I<package> [I<package> ...]
 
-Indicates that a I<bug> affects a I<package> other than that against which it is filed, causing
-the I<bug> to be listed by default in the I<package> list of the other I<package>.  This should
-generally be used where the I<bug> is severe enough to cause multiple reports from users to be
-assigned to the wrong package.  At least one I<package> must be specified, unless
-the B<=> flag is used, where the command
+Record that a I<bug> affects a I<package> other than the bug's assigned
+package.
 
-  bts affects <bug> =
+The given I<bug> will be listed in the affected I<package>'s bug list.
+This should generally be used where the I<bug> is severe enough to cause
+multiple reports from users to be assigned to the wrong package.  At least
+one I<package> must be specified, unless the B<=> flag is used. The command
+
+ $ bts affects <bug> =
 
 will remove all indications that I<bug> affects other packages.
 
 =cut
 
-sub bts_affects {
-    my $bug = checkbug(shift)
-      or die "bts affects: mark what bug as affecting another package?\n";
+# TODO: Does Debbugs support "affects + foo - bar" like for "tags"?
 
-    if (!@_) {
-        die "bts affects: mark which package as affected?\n";
-    }
+sub bts_affects {
+    my ($bug, $sep) = bugargs(\@_, 1, '^(\+|-|=)$', 'otherargs')
+      or die "bts affects: mark what bug as affecting another package?\n";
+    $sep && unshift(@_, $sep);
+    @_ or die "bts affects: mark which package as affected?\n";
+
     # Parse the rest of the command line.
-    my $command = "affects $bug";
-    my $flag    = "";
+    my $cmd  = "affects $bug";
+    my $flag = "";
     if ($_[0] =~ /^[-+=]$/) {
         $flag = $_[0];
-        $command .= " $flag";
+        $cmd .= " $flag";
         shift;
     } elsif ($_[0] =~ s/^([-+=])//) {
         $flag = $1;
-        $command .= " $flag";
+        $cmd .= " $flag";
     }
 
     if ($flag ne '=' && !@_) {
@@ -1714,10 +2805,10 @@ sub bts_affects {
     }
 
     foreach my $package (@_) {
-        $command .= " $package";
+        $cmd .= " $package";
     }
 
-    mailbts("affects $bug", $command);
+    mailbts("affects $bug", $cmd);
 }
 
 =item B<user> I<email>
@@ -1739,49 +2830,61 @@ sub bts_user {
     $last_user = $email;
 }
 
-=item B<usertag> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
+=item B<usertag> [I<bug>] [B<+>|B<->|B<=>] [I<freeform-tag> ...]
 
-=item B<usertags> I<bug> [B<+>|B<->|B<=>] I<tag> [I<tag> ...]
+=item B<usertags> [I<bug>] [B<+>|B<->|B<=>] [I<freeform-tag> ...]
 
-Set or unset a user tag on a I<bug>. The I<tag> must be the exact tag name wanted;
-there are no defaults or checking of tag names.  Multiple tags may be
-specified as well. The two commands (B<usertag> and B<usertags>) are identical.
-At least one I<tag> must be specified, unless the B<=> flag is used, where the
-command
+Mirrors B<tags> command, but with freeform tags namespaced by preceeding
+B<user> command or $EMAIL/$DEBEMAIL (in that order) from the enviornment.
 
-  bts usertags <bug> =
+Add or remove freeform "usertags" on a I<bug>. The name of I<freeform-tag>s
+must be exact, there is no pre-defined list of valid tag names unlike with
+the B<tags> command.
 
-will remove all user tags from the specified I<bug>.
+See B<tags> command for detailed usage. TODO: check usage is exactly the
+same regarding '+moreinfo' vs '+ moreinfo'.
 
 =cut
 
 sub bts_usertags {
-    my $bug = checkbug(shift) or die "bts usertags: tag what bug?\n";
+    my ($bug, $sep) = bugargs(\@_, 1, '^(\+|-|=)$', 'otherargs')
+      or die "bts usertags: tag what bug?\n";
+    $sep && unshift(@_, $sep);
     if (!@_) {
         die "bts usertags: set what user tag?\n";
     }
     # Parse the rest of the command line.
-    my $command = "usertags $bug";
-    my $flag    = "";
+    # TODO: Common up with bts_tags() logic?
+    my $cmd  = "usertags $bug";
+    my $flag = "";
     if ($_[0] =~ /^[-+=]$/) {
         $flag = $_[0];
-        $command .= " $flag";
+        $cmd .= " $flag";
         shift;
     } elsif ($_[0] =~ s/^([-+=])//) {
         $flag = $1;
-        $command .= " $flag";
+        $cmd .= " $flag";
+    }
+
+    if (!$flag) {
+        $flag = '=';
+        if ($command[$index] eq 'usertags') {
+            die
+"bts usertags: Defaulted + not allowed for 'usertags' command anymore (since Forky). Use 'usertag' command or explicit '+' instead .\n";
+            # TODO Forky+1: Default to =.
+        }
     }
 
     if ($flag ne '=' && !@_) {
         die "bts usertags: set what user tag?\n";
     }
 
-    $command .= sprintf(' %s', join(' ', @_));
+    $cmd .= sprintf(' %s', join(' ', @_));
 
-    mailbts("usertagging $bug", $command);
+    mailbts("usertagging $bug", $cmd);
 }
 
-=item B<claim> I<bug> [I<claim>]
+=item B<claim> [I<bug>] [for] [I<claim>]
 
 Record that you have claimed a I<bug> (e.g. for a bug squashing party).
 I<claim> should be a unique token allowing the bugs you have claimed
@@ -1790,20 +2893,28 @@ to be identified; an e-mail address is often used.
 If no I<claim> is specified, the environment variable B<DEBEMAIL>
 or B<EMAIL> (checked in that order) is used.
 
+See L<https://lists.debian.org/msgid-search/20050908170731.GA20584@cyan.localnet>.
+
 =cut
 
 sub bts_claim {
-    my $bug   = checkbug(shift) or die "bts claim: claim what bug?\n";
-    my $claim = checkemail(shift) || $ENV{'DEBEMAIL'} || $ENV{'EMAIL'} || "";
-    if (!length $claim) {
+    my ($bug, $sep) = bugargs(\@_, 1, '^for$')
+      or die "bts claim: claim what bug?\n";
+    $sep && $sep ne 'for' && unshift(@_, $sep);
+    my $claim = shift || $EMAIL || "";
+    checkemail($claim)
+      or die "bts claim: claim '$claim' must be a valid email address!\n";
+    if (!length($claim)) {
         die "bts claim: use what claim token?\n";
     }
+    opts_done(@_);
+
     $claim = extractemail($claim);
     bts_user("bugsquash\@qa.debian.org");
     bts_usertags("$bug", "+$claim");
 }
 
-=item B<unclaim> I<bug> [I<claim>]
+=item B<unclaim> [I<bug>] [B<for>] [I<claim>]
 
 Remove the record that you have claimed a bug.
 
@@ -1813,17 +2924,23 @@ or B<EMAIL> (checked in that order) is used.
 =cut
 
 sub bts_unclaim {
-    my $bug   = checkbug(shift) or die "bts unclaim: unclaim what bug?\n";
-    my $claim = checkemail(shift) || $ENV{'DEBEMAIL'} || $ENV{'EMAIL'} || "";
+    my ($bug, $sep) = bugargs(\@_, 1, '^for$')
+      or die "bts unclaim: unclaim what bug?\n";
+    $sep && $sep ne 'for' && unshift(@_, $sep);
+    my $claim = shift || $EMAIL || "";
+    checkemail($claim)
+      or die "bts claim: claim '$claim' must be a valid email address!\n";
     if (!length $claim) {
         die "bts unclaim: use what claim token?\n";
     }
+    opts_done(@_);
+
     $claim = extractemail($claim);
     bts_user("bugsquash\@qa.debian.org");
     bts_usertags("$bug", "-$claim");
 }
 
-=item B<severity> I<bug> I<severity>
+=item B<severity> [I<bug>] I<severity>
 
 Change the I<severity> of a I<bug>. Available severities are: B<wishlist>, B<minor>, B<normal>,
 B<important>, B<serious>, B<grave>, B<critical>. The severity may be abbreviated to any
@@ -1832,7 +2949,7 @@ unique substring.
 =cut
 
 sub bts_severity {
-    my $bug = checkbug(shift)
+    my $bug = bugargs(\@_, 1)
       or die "bts severity: change the severity of what bug?\n";
     my $severity = lc(shift // '')
       or die "bts severity: set \#$bug\'s severity to what?\n";
@@ -1845,7 +2962,7 @@ sub bts_severity {
     mailbts("severity of $bug is $matches[0]", "severity $bug $matches[0]");
 }
 
-=item B<forwarded> I<bug> I<address>
+=item B<forwarded> [I<bug>] I<address>
 
 Mark the I<bug> as forwarded to the given I<address> (usually an email address or
 a URL for an upstream bug tracker).
@@ -1853,7 +2970,7 @@ a URL for an upstream bug tracker).
 =cut
 
 sub bts_forwarded {
-    my $bug = checkbug(shift)
+    my $bug = bugargs(\@_, 1)
       or die "bts forwarded: mark what bug as forwarded?\n";
     my $email = join(' ', @_);
     if ($email =~ /$btsserver/) {
@@ -1867,14 +2984,14 @@ sub bts_forwarded {
     mailbts("bug $bug is forwarded to $email", "forwarded $bug $email");
 }
 
-=item B<notforwarded> I<bug>
+=item B<notforwarded> [I<bug>]
 
 Mark a I<bug> as not forwarded.
 
 =cut
 
 sub bts_notforwarded {
-    my $bug = checkbug(shift) or die "bts notforwarded: what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts notforwarded: what bug?\n";
     opts_done(@_);
     mailbts("bug $bug is not forwarded", "notforwarded $bug");
 }
@@ -2038,7 +3155,7 @@ sub bts_limit {
     }
 }
 
-=item B<owner> I<bug> I<owner-email>
+=item B<owner> [I<bug>] I<owner-email>
 
 Change the "owner" address of a I<bug>, with B<!> meaning
 "use the address on the current email as the new owner address".
@@ -2048,108 +3165,105 @@ The owner of a bug accepts responsibility for dealing with it.
 =cut
 
 sub bts_owner {
-    my $bug = checkbug(shift) or die "bts owner: change owner of what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts owner: change owner of what bug?\n";
     my $owner = checkemail(shift, 1)
       or die "bts owner: change owner to what?\n";
     opts_done(@_);
     mailbts("owner $bug", "owner $bug $owner");
 }
 
-=item B<noowner> I<bug>
+=item B<noowner> [I<bug>]
+
+=item B<disown> [I<bug>]
 
 Mark a bug as having no "owner".
 
 =cut
 
+sub bts_disown { goto &bts_noowner }
+
 sub bts_noowner {
-    my $bug = checkbug(shift) or die "bts noowner: what bug?\n";
+    my $bug = bugargs(\@_, 1) or die "bts noowner: what bug?\n";
     opts_done(@_);
     mailbts("bug $bug has no owner", "noowner $bug");
 }
 
-=item B<subscribe> I<bug> [I<email>]
+=item B<subscribe> [I<bug>] [B<email>] [I<email>]
 
-Subscribe the given I<email> address to the specified I<bug> report.  If no email
-address is specified, the environment variable B<DEBEMAIL> or B<EMAIL> (in that
-order) is used.  If those are not set, or B<!> is given as email address,
-your default address will be used.
+Subscribe the given I<email> address to the specified I<bug> reports.
+
+If no email address is specified, the environment variable B<DEBEMAIL> or
+B<EMAIL> (in that order) is used.  If those are not set, or B<!> is given
+as email address, your mail system will determine the address used.
 
 After executing this command, you will be sent a subscription confirmation to
 which you have to reply.  When subscribed to a bug report, you receive all
-relevant emails and notifications.  Use the unsubscribe command to unsubscribe.
+relevant emails and notifications.
+
+Use the B<unsubscribe> command to undo the subscription.
 
 =cut
 
 sub bts_subscribe {
-    my $bug = checkbug(shift) or die "bts subscribe: subscribe to what bug?\n";
+    my @bugs = bugargs(\@_, 0, '^(email)$', 'otherargs')
+      or die "bts subscribe: subscribe to what bugs?\n";
     my $email = checkemail(shift, 1);
-    $email = lc($email) if defined $email;
-    if (defined $email and $email eq '!') { $email = undef; }
-    else {
-        $email ||= $ENV{'DEBEMAIL'};
-        $email ||= $ENV{'EMAIL'};
-        $email = extractemail($email) if defined $email;
-    }
     opts_done(@_);
-    mailto(
-        'subscription request for bug #' . $bug, '',
-        $bug . '-subscribe@' . $btsserver,       $email
-    );
+
+    $scription{$_} = ['sub', $email] foreach @bugs;
 }
 
-=item B<unsubscribe> I<bug> [I<email>]
+=item B<unsubscribe> [I<bug> ...] [B<email>] [I<email>]
 
-Unsubscribe the given email address from the specified bug report.  As with
-subscribe above, if no email address is specified, the environment variables
-B<DEBEMAIL> or B<EMAIL> (in that order) is used.  If those are not set, or B<!> is
-given as email address, your default address will be used.
+Unsubscribe the given email address from the specified I<bug> reports.
 
-After executing this command, you will be sent an unsubscription confirmation
-to which you have to reply. Use the B<subscribe> command to, well, subscribe.
+As with subscribe above, if no email address is specified, the environment
+variables B<DEBEMAIL> or B<EMAIL> (in that order) is used.  If those are
+not set, or B<!> is given as email address, your mail system will determine
+the address used.
+
+You will receive an unsubscription confirmation to which you need to reply
+for the unsubscription to be effectiv.
+
+Currently there is no self-service mechanism to list all your subscriptions
+or to unsubscribe from all bugs. Contact the Debian Listmaster Team
+<https://wiki.debian.org/Teams/ListMaster> who are responsible for the bug
+subscription infrastructure.
 
 =cut
 
 sub bts_unsubscribe {
-    my $bug = checkbug(shift)
-      or die "bts unsubscribe: unsubscribe from what bug?\n";
+    my @bugs = bugargs(\@_, 0, '^(email)$', 'otherargs')
+      or die "bts unsubscribe: unsubscribe from what bugs?\n";
     my $email = checkemail(shift, 1);
     $email = lc($email) if defined $email;
-    if (defined $email and $email eq '!') { $email = undef; }
-    else {
-        $email ||= $ENV{'DEBEMAIL'};
-        $email ||= $ENV{'EMAIL'};
-        $email = extractemail($email) if defined $email;
-    }
     opts_done(@_);
-    mailto(
-        'unsubscription request for bug #' . $bug, '',
-        $bug . '-unsubscribe@' . $btsserver,       $email
-    );
+
+    $scription{$_} = ['unsub', $email] foreach @bugs;
 }
 
-=item B<reportspam> I<bug> ...
+=item B<spamreport> [I<bug>] ...
 
-The B<reportspam> command allows you to report a I<bug> report as containing spam.
-It saves one from having to go to the bug web page to do so.
+=item B<reportspam> [I<bug>] ...
+
+Record that I<bug> constains SPAM messages. A Debian contributor will
+review the bug log and remove the offending message(s).
 
 =cut
 
+sub bts_spamreport { goto &bts_reportspam; }
+
 sub bts_reportspam {
-    my @bugs;
+    my @bugs = bugargs(\@_, 0)
+      or die "bts reportspam: invalid bug number\n";
+    @bugs >= 1
+      or die "bts reportspam: need at least one bug number\n";
 
     if (!have_lwp()) {
         die "$progname: Couldn't run bts reportspam: $lwp_broken\n";
     }
-
-    foreach (@_) {
-        my $bug = checkbug($_)
-          or die "bts reportspam: some bug number(s) not valid\n";
-        push @bugs, $bug;
-    }
-    @bugs >= 1
-      or die "bts reportspam: at least one bug number must be specified\n";
-
     init_agent() unless $ua;
+
     foreach my $bug (@bugs) {
         my $url = "$btscgispamurl?bug=$bug;ok=ok";
         if ($noaction) {
@@ -2164,16 +3278,6 @@ sub bts_reportspam {
             }
         }
     }
-}
-
-=item B<spamreport> I<bug> ...
-
-B<spamreport> is a synonym for B<reportspam>.
-
-=cut
-
-sub bts_spamreport {
-    goto &bts_reportspam;
 }
 
 =item B<cache> [I<options>] [I<maint_email> | I<pkg> | B<src:>I<pkg> | B<from:>I<submitter>]
@@ -2215,7 +3319,7 @@ reports marked as resolved should be downloaded during caching.
 
 Each of these is configurable from the configuration
 file, as described below.  They may also be specified after the
-B<cache> command as well as at the start of the command line.
+B<cache> command as well as at the start of the command-line.
 
 Finally, B<-q> or B<--quiet> will suppress messages about caches being
 up-to-date, and giving the option twice will suppress all cache
@@ -2282,7 +3386,7 @@ sub bts_cache {
     else          { $tocache = ''; }
 
     if (!length $tocache) {
-        $tocache = $ENV{'DEBEMAIL'} || $ENV{'EMAIL'} || '';
+        $tocache = $EMAIL || '';
         if ($tocache =~ /^.*\s<(.*)>\s*$/) { $tocache = $1; }
     }
     if (!length $tocache) {
@@ -2488,8 +3592,9 @@ Valid options are:
                           bare minimum (default), the mbox as well, or
                           everything?
    --cache-delay=seconds  Time to sleep between each download when caching.
-   -m, --mbox             With show or bugs, open a mailreader to read the mbox
+   -m, --mail, --mbox     With show or bugs, open a mailreader to read the mbox
                           version instead
+   -w, --web              Opposite of --mail, open bugs in a web-browser.
    --mailreader=CMD       Run CMD to read an mbox; default is 'mutt -f %s'
                           (must contain %s, which is replaced by mbox name)
    --cc-addr=CC_EMAIL_ADDRESS
@@ -2501,7 +3606,7 @@ Valid options are:
    --no-use-default-cc    Do not do so
    --sendmail=cmd         Sendmail command to use (default /usr/sbin/sendmail)
    --mutt                 Use mutt for sending of mails.
-   --no-mutt              Do not do so (default)
+   --no-mutt              Do not use mutt for sending mail
    --smtp-host=host       SMTP host to use
    --smtp-username=user   } Credentials to use when connecting to an SMTP
    --smtp-password=pass   } server which requires authentication
@@ -2518,10 +3623,10 @@ Valid options are:
    --no-include-resolved  Do not cache bugs marked as resolved
    --no-ack               Suppress BTS acknowledgment mails
    --ack                  Do not do so (default)
-   -i, --interactive      Prompt for confirmation before sending e-mail
-   --force-interactive    Same as --interactive, with the exception that an
-                          editor is spawned before confirmation is requested
-   --no-interactive       Do not do so (default)
+   -i, --interactive      Prompt for confirmation before sending e-mail.
+   --force-interactive    Force interactive editing immediately. Similar to
+                          --interactive, except editor is spawned before prompt.
+   --no-interactive       Send e-mail immediately, without prompt (default).
    -q, --quiet            Only display information about newly cached pages.
                           If given twice, only display error messages.
    --no-conf, --noconf    Do not read devscripts config files;
@@ -2529,11 +3634,9 @@ Valid options are:
    -h, --help             Display this message
    -v, --version          Display version and copyright info
 
-Default settings modified by devscripts configuration files:
-$modified_conf_msg
-
 Valid commands are:
 EOF
+    my $pod = '';
     seek DATA, 0, 0;
     while (<DATA>) {
         $inlist = 1 if /^=over 4/;
@@ -2544,14 +3647,21 @@ EOF
             if ($1 eq 'help') {
                 last;
             }
-            # Strip POD markup before displaying and ensure we don't wrap
-            # longer lines
-            my $parser = Pod::BTS->new(width => 100);
-            $parser->no_whining(1);
-            $parser->output_fh(\*STDOUT);
-            $parser->parse_string_document($_);
+            $pod .= $_ . "\n";
         }
     }
+
+    # Strip POD markup before displaying and ensure we don't wrap
+    # longer lines
+    my $parser = Pod::BTS->new(width => 100);
+    $parser->no_whining(1);
+    $parser->output_fh(\*STDOUT);
+    $parser->parse_string_document($pod);
+
+    print <<"EOF";
+Settings modified from defaults by devscripts configuration files:g
+$modified_conf_msg
+EOF
 }
 
 # Strips any leading # or Bug# and trailing : from a thing if what's left is
@@ -2580,43 +3690,193 @@ sub checkemail {
     return $email;
 }
 
-# Validate a bug number. Strips out extraneous leading junk, allowing
-# for things like "#74041" and "Bug#94921"
-sub checkbug {
-    my $bug   = $_[0] or return "";
-    my $quiet = $_[1] || 0;    # used when we don't want warnings from checkbug
+# bugargs($@args, $max_bugs, $sep_re, $quiet, $disallow_implicit_msg);
+# Remove up to $max_bugs arguments looking like bug numbers from $args
+# array reference, stopping at arg matching $sep_re.
+#
+# Implicit bug ($it):
+#
+#   Expansion happens if $@args are empty, $sep_re appears as first arg,
+#   '-1' or 'it' are given. If $disallow_implicit_msg is trueish die
+#   instead.
+#
+# Notes:
+#
+#   - Strips out extraneous leading junk, allowing for things like
+#     "#74041" and "Bug#94921"
+#
+#   - Leaves unconsumed arguments in passed array, so check or reject them
+#     with opts_done(@_)!
+#
+# Examples:
+#
+#  Consume zero or more bugs -- error on invalid bug-number:
+#
+#    Usage: [bug]...
+#    my @bugs = bugargs(\@_) or die 'no bugs!';
+#
+#  Consume at most one bug -- error on invalid bug-number:
+#
+#    Usage: [bug]...
+#    my $bug = bugargs(\@_, 1) or die 'no bugs!';
+#
+#  Consume at most one bug up to a separator or non-bugish arg:
+#
+#    Usage: [bug] [to] [other@non-bugish=args]...
+#    my ($bug, $sep) = bugargs(\@_, 1, '^to$', 'otherargs') or die 'no bugs!';
+#
+#  Consume at most one up to something non-bugish:
+#
+#    Usage: [bug] [some@email]...
+#    my $bug = bugargs(\@_, 1, undef, 'otherargs') or die 'no bugs!';
+#
+#
+# Note on bugargs() transition: The following tricky cases should work:
+#   done 123456 , clone it -1
+#   done 123456 , clone -1 -1
+#   done 123456 , clone to -2
+#
+#   done 123456 , clone to -1 , reassign it -1 to pkg
+#     ==> clone 123456 -1 , reassign 123456 pkg
+#   done 123456 , clone -1 -1 , reassign -1 -1 to pkg
+#     ==> clone 123456 -1 , reassign 123456 pkg
+#   # TODO: Should clone new IDs be assigned to $main::it? Aren't rn.
+#
+#   done 123456 , reassign it pkg
+#
+# These should error:
+#   done 123456 , clone -2
 
-    if ($bug eq 'it') {
-        if (not defined $it) {
-            die
-"$progname: You specified 'it', but no previous bug number referenced!\n";
-        }
-    } else {
-        $bug =~ s/^(?:(?:bug)?\#)?(-?\d+):?$/$1/i;
-        if (!exists $clonedbugs{$bug}
-            && (!length $bug || $bug !~ /^[0-9]+$/)) {
-            warn "\"$_[0]\" does not look like a bug number\n" unless $quiet;
-            return "";
-        }
+sub bugargs {
+    my $args     = shift;    # reference to caller's args array
+    my $max_bugs = shift;    # 0/undef means consume all valid bug numbers
+    my $sep_re   = shift;
+    my $otherargs             = (shift // '') eq 'otherargs';
+    my $disallow_implicit_msg = shift;
 
-        # Valid, now set $it to this so that we can refer to it by 'it' later
-        $it = $bug;
+    my $sep  = '';
+    my @bugs = ();
+
+    if (@$args == 0 && defined $main::it) {
+        goto out;
+    } elsif (@$args == 0 && $max_bugs > 0) {
+        die
+"$progname: need at least one bug number (implitic bug not defined)\n";
     }
 
-    return $it;
+    while (@$args) {
+        my $arg = @{$args}[0];
+
+        if ($sep_re && $arg =~ $sep_re) {
+            $sep = $arg;
+            shift @{$args};    # remove from args array
+            last;
+        }
+
+        if ($max_bugs && @bugs >= $max_bugs) {
+            last;
+        }
+
+        # Be careful since '-1' is ambigous if it's already been used as a
+        # 'clone' new ID.
+        my $italias
+          = $arg eq '-1' && defined $main::it && !exists $clonedbugs{-1};
+
+        if ($arg eq 'it' || $italias) {
+            if ($disallow_implicit_msg) {
+                die
+"$progname: The implict bug '$arg' is not allowed $disallow_implicit_msg!\n";
+            }
+            if (not defined $main::it) {
+                die
+"$progname: You provided the implict bug '$arg' without context!\n";
+            }
+            $arg = $main::it;
+            say "bugargs: Using implicit ($main::it)" if $debug;
+            # only allow using $it once
+            $disallow_implicit_msg = 'again';
+            goto valid;
+        }
+
+        # Remove cruft around the raw number
+        $arg =~ s/^(?:(?:bug)?\#)?(-?\d+):?$/$1/i;
+
+        say "bugargs: valid bug? $arg" if $debug;
+
+        if ($arg !~ /^[0-9]{4,}$/ && !exists $clonedbugs{$arg}) {
+            if ($otherargs) {
+                last;
+            } else {
+                my $clones = '';
+                if (%clonedbugs && $arg =~ '^-') {
+                    $clones
+                      = "\nMaybe you meant one of the available clones:\n"
+                      . "    "
+                      . join(", ", keys %clonedbugs) . "?\n";
+                }
+                die "$progname: '$arg' is not a valid bug number!\n$clones";
+            }
+        }
+
+        # Got a valid bug number.
+        $main::it = $arg;    # allow user to refer back to 'it' later
+        say "bugargs: Assigning implicit = $arg" if $debug;
+      valid:
+        shift @{$args};      # remove from caller's args array
+        push @bugs, $arg;
+    }
+
+  out:
+    if (@bugs == 0) {
+        if (defined $main::it) {
+            push @bugs, $main::it if !$disallow_implicit_msg;
+        } else {
+            die "$progname: Implict bug used without context!\n";
+        }
+    }
+
+    say "bugargs: bugs=(@bugs), sep='$sep', args=(@$args)" if $debug;
+    if ($max_bugs == 1 && $sep_re) {
+        return $bugs[0] ? ($bugs[0], $sep) : undef;
+    } elsif ($max_bugs == 1) {
+        return $bugs[0];
+    }
+
+    return @bugs;
 }
 
 # Stores up some extra information for a mail to the bts.
 sub mailbts {
-    if ($subject eq '') {
-        $subject = $_[0];
-    } elsif (length($subject) + length($_[0]) < 100) {
-        $subject .= ", $_[0]" if length($_[0]);
-    } elsif ($subject !~ / ...$/) {
-        $subject .= " ...";
+    my $short_subj = shift;
+    my $cmd        = shift || die 'no cmd';
+
+    if ($ctlsubject eq '') {
+        $ctlsubject = $short_subj;
+    } elsif (length($ctlsubject) + length($short_subj) < 100) {
+        $ctlsubject .= ", $short_subj" if length($short_subj);
+    } elsif ($ctlsubject !~ / ...$/) {
+        $ctlsubject .= " ...";
     }
-    $body .= "$comment[$index]\n" if $comment[$index];
-    $body .= "$_[1]\n";
+    die '$index undef, called outside command loop?' if not defined $index;
+    push @ctlcmds, "$comment[$index]" if $comment[$index];
+    push @ctlcmds, "$cmd";
+}
+
+sub make_pseudoheader {
+    my $phdr = '';
+    $phdr = (join("\n", @_) . "\n") if @_;
+    foreach (@ctlcmds) {
+        # Optimize pseudoheader a bit.
+        if (keys %donebugs == 1) {
+            s/^close ([0-9]+) ([^ \/]+)$/Version: $2/ && goto out;
+            s/^fixed ([0-9]+) ([^ \/]+)$/Version: $2/ && goto out;
+        }
+        s/^/Control: /;
+      out:
+        $phdr .= $_ . "\n";
+    }
+
+    return $phdr ? ($phdr . "\n") : '';
 }
 
 # Extract an array of email addresses from a string
@@ -2633,264 +3893,365 @@ sub extract_addresses {
     return @addresses;
 }
 
-# Send one full mail message using the smtphost or sendmail.
+sub pick_sender {
+    my $from = shift;
+
+    return 'noaction' if $noaction;
+    return 'mua'      if $use_mutt and $from;    # TODO: really needs From?
+    return 'smtp'     if length $smtphost;
+    return 'sendmail';
+}
+
+# Send one full mail message.
 sub send_mail {
-    my ($from, $to, $cc, $subject, $body) = @_;
+    my ($hdrs, $rcpts, $subject, $body, $from) = @_;
 
-    my @fromaddresses = extract_addresses($from);
-    unless (@fromaddresses) {
-        die "Something went wrong: no from address" unless $noaction;
-        @fromaddresses = ($from = '<undefined>');
-    }
-    my $fromaddress = $fromaddresses[0];
-    # Message-ID algorithm from git-send-email
+    @$hdrs  or die "no headers given";
+    @$rcpts or die "no rcpts given";
+
     my $msgid
-      = sprintf("%s-%s", time(), int(rand(4200))) . "-bts-$fromaddress";
+      = sprintf("%s-%s", time(), int(rand(1000000000))) . "-bts";
     my $date = strftime "%a, %d %b %Y %T %z", localtime;
-
-    my $message = fold_from_header("From: $from") . "\n";
-    $message .= "To: $to\n"               if length $to;
-    $message .= "Cc: $cc\n"               if length $cc;
-    $message .= "X-Debbugs-No-Ack: Yes\n" if not $requestack;
-    $message
-      .= "Subject: $subject\n"
-      . "Date: $date\n"
-      . "User-Agent: devscripts bts/$version$toolname\n"
-      . "Message-ID: <$msgid>\n" . "\n";
-
-    $body = addfooter($body);
-    ($message, $body) = confirmmail($message, $body);
-
-    return if not defined $body;
-
-    $message .= "$body\n";
-    if ($noaction) {
-        print "$message\n";
-    } elsif ($use_mutt) {
-        my ($fh, $filename) = tempfile(
-            "btsXXXXXX",
-            SUFFIX => ".mail",
-            DIR    => File::Spec->tmpdir,
-            UNLINK => 1
-        );
-        open(MAILOUT, ">&", $fh)
-          or die "$progname: writing to temporary file: $!\n";
-
-        print MAILOUT $message;
-
-        my $mailcmd = $muttcmd;
-        $mailcmd =~ s/\%([%s])/$1 eq '%' ? '%' : $filename/eg;
-
-        exec($mailcmd) or die "$progname: unable to start mailclient: $!";
-    } elsif (length $smtphost) {
-        my $smtp;
-
-        my $smtps = $smtphost =~ m%^(?:(?:ssmtp|smtps)://)(.*)$%;
-        if ($smtps) {
-            my ($host, $port) = split(/:/, $1);
-            $port ||= '465';
-
-            $smtp = Net::SMTP->new(
-                $host,
-                Port  => $port,
-                Hello => $smtphelo,
-                SSL   => 1,
-              )
-              or die
-"$progname: failed to open SMTP connection with TLS to $smtphost\n($@)\n";
-        } else {
-            my ($host, $port) = split(/:/, $smtphost);
-            $port ||= '25';
-
-            $smtp = Net::SMTP->new(
-                $host,
-                Port  => $port,
-                Hello => $smtphelo,
-              )
-              or die
-              "$progname: failed to open SMTP connection to $smtphost\n($@)\n";
-        }
-        if ($smtpuser) {
-            if (have_authen_sasl) {
-                $smtppass = getpass() if not $smtppass;
-                # Enforce STARTTLS, unless we're using SMTPS; Net::SMTP will
-                # otherwise refuse auth() in the next step, and terminate the
-                # connection with FIN.
-                $smtp->starttls()
-                  or die "$progname: Could not upgrade with STARTTLS"
-                  unless $smtps;
-                $smtp->auth($smtpuser, $smtppass)
-                  or die
-                  "$progname: failed to authenticate to $smtphost\n($@)\n";
-            } else {
-                die
-"$progname: failed to authenticate to $smtphost: $authen_sasl_broken\n";
-            }
-        }
-        $smtp->mail($fromaddress)
-          or die
-          "$progname: failed to set SMTP from address $fromaddress\n($@)\n";
-        my @addresses = extract_addresses($to);
-        push @addresses, extract_addresses($cc);
-        foreach my $address (@addresses) {
-            $smtp->recipient($address)
-              or die
-              "$progname: failed to set SMTP recipient $address\n($@)\n";
-        }
-        $smtp->data($message)
-          or die "$progname: failed to send message as SMTP DATA\n($@)\n";
-        $smtp->quit
-          or die "$progname: failed to quit SMTP connection\n($@)\n";
-    } else {
-        my $pid = open(MAIL, "|-");
-        if (!defined $pid) {
-            die "$progname: Couldn't fork: $!\n";
-        }
-        $SIG{'PIPE'} = sub { die "$progname: pipe for $sendmailcmd broke\n"; };
-        if ($pid) {
-            # parent
-            print MAIL $message;
-            close MAIL or die "$progname: $sendmailcmd error: $!\n";
-        } else {
-            # child
-            if ($debug) {
-                exec("/bin/cat")
-                  or die "$progname: error running cat: $!\n";
-            } else {
-                my @mailcmd = split ' ', $sendmailcmd;
-                push @mailcmd, "-t" if $sendmailcmd =~ /$sendmail_t/;
-                exec @mailcmd
-                  or die "$progname: error running $sendmailcmd: $!\n";
-            }
-        }
-    }
-}
-
-sub generate_packages_cc {
-    my @ccs;
-    if (keys %ccpackages && $packagesserver) {
-        push @ccs, map { "$_\@$packagesserver" } sort keys %ccpackages;
-    }
-    if (keys %ccsubmitters && $btsserver) {
-        push @ccs, map { "$_\@$btsserver" } sort keys %ccsubmitters;
-    }
-    return @ccs;
-}
-
-# Sends all cached mail to the bts (duh).
-sub mailbtsall {
-    my $subject = shift;
-    my $body    = shift;
 
     my $charset = `locale charmap`;
     chomp $charset;
     $charset =~ s/^ANSI_X3\.4-19(68|86)$/US-ASCII/;
     $subject = MIME_encode_mimewords($subject, 'Charset' => $charset);
 
-    if ($interactive eq 'force' || $use_mutt) {
-        push @ccemails, generate_packages_cc();
+    $from = $from // get_from_header();
+    $from = MIME_encode_mimewords($from, 'Charset' => $charset) if $from;
+
+    # TODO: s/$message/$headers/
+    my $message = '';
+    $message .= fold_from_header("From: $from") . "\n" if $from;
+    $message .= join("\n", @{$hdrs}) . "\n";
+    $message .= "X-Debbugs-No-Ack: Yes\n" if not $requestack;
+    $message .= "Subject: $subject\n"     if length $subject;
+    $message
+      .= "Date: $date\n"
+      . "User-Agent: devscripts bts/$version$toolname\n"
+      . "Message-ID: <$msgid>\n" . "\n";
+
+    my $sender = pick_sender($from);
+    say
+"bts debug: Sending using '$sender'. (use_mutt=$use_mutt, interactive=$interactive, noaction=$noaction)"
+      if $debug;
+
+    ($message, $body) = confirmmail($message, $body);
+
+    return if not defined $body;
+
+    $message .= "$body\n";
+
+    if ($sender eq 'noaction') {
+        print "$message\n";
+    } elsif ($sender eq 'mua') {
+        send_using_mua($message);
+    } elsif ($sender eq 'smtp') {
+        send_using_smtp($from, $rcpts, $message);
+    } elsif ($sender eq 'sendmail') {
+        send_using_sendmail($message);
+    } else {
+        die 'unhandled $sender';
     }
-    if ($ccsecurity) {
-        push @ccemails, $ccsecurity;
+}
+
+sub get_from_header {
+    if (!$ENV{'DEBEMAIL'} && !$ENV{'EMAIL'}) {
+        return;
     }
-    my $ccemail = join(', ', @ccemails);
-    if ($ENV{'DEBEMAIL'} || $ENV{'EMAIL'}) {
-        # We need to fake the From: line
-        my ($email, $name);
-        if (exists $ENV{'DEBFULLNAME'}) { $name = $ENV{'DEBFULLNAME'}; }
-        if (exists $ENV{'DEBEMAIL'}) {
-            $email = $ENV{'DEBEMAIL'};
-            if ($email =~ /^(.*?)\s+<(.*)>\s*$/) {
-                $name ||= $1;
-                $email = $2;
-            }
+
+    my ($email, $name);
+    if (exists $ENV{'DEBFULLNAME'}) { $name = $ENV{'DEBFULLNAME'}; }
+    if (exists $ENV{'DEBEMAIL'}) {
+        $email = $ENV{'DEBEMAIL'};
+        if ($email =~ /^(.*?)\s+<(.*)>\s*$/) {
+            $name ||= $1;
+            $email = $2;
         }
-        if (exists $ENV{'EMAIL'}) {
-            if ($ENV{'EMAIL'} =~ /^(.*?)\s+<(.*)>\s*$/) {
-                $name  ||= $1;
-                $email ||= $2;
-            } else {
-                $email ||= $ENV{'EMAIL'};
-            }
-        }
-        if (!$name) {
-            # Perhaps not ideal, but it will have to do
-            $name = (getpwuid($<))[6];
-            $name =~ s/,.*//;
-        }
-        my $from = $name ? "$name <$email>" : $email;
-        $from = MIME_encode_mimewords($from, 'Charset' => $charset);
-
-        send_mail($from, $btsemail, $ccemail, $subject, $body);
-    } else {    # No DEBEMAIL
-        my $header = "";
-
-        $header = "To: $btsemail\n";
-        $header .= "Cc: $ccemail\n"          if length $ccemail;
-        $header .= "X-Debbugs-No-Ack: Yes\n" if not $requestack;
-        $header .= "Subject: $subject\n"
-          . "User-Agent: devscripts bts/$version$toolname\n" . "\n";
-
-        $body = addfooter($body);
-        ($header, $body) = confirmmail($header, $body);
-
-        return if not defined $body;
-
-        if ($noaction) {
-            print "$header$body\n";
-            return;
-        }
-
-        my $pid = open(MAIL, "|-");
-        if (!defined $pid) {
-            die "$progname: Couldn't fork: $!\n";
-        }
-        $SIG{'PIPE'} = sub { die "$progname: pipe for $sendmailcmd broke\n"; };
-        if ($pid) {
-            # parent
-            print MAIL $header;
-            print MAIL $body;
-            close MAIL or die "$progname: $sendmailcmd: $!\n";
+    }
+    if (exists $ENV{'EMAIL'}) {
+        if ($ENV{'EMAIL'} =~ /^(.*?)\s+<(.*)>\s*$/) {
+            $name  ||= $1;
+            $email ||= $2;
         } else {
-            # child
-            if ($debug) {
-                exec("/bin/cat")
-                  or die "$progname: error running cat: $!\n";
-            } else {
-                my @mailcmd = split ' ', $sendmailcmd;
-                push @mailcmd, "-t" if $sendmailcmd =~ /$sendmail_t/;
-                exec @mailcmd
-                  or die "$progname: error running $sendmailcmd: $!\n";
-            }
+            $email ||= $ENV{'EMAIL'};
         }
     }
+    if (!$name) {
+        # Perhaps not ideal, but it will have to do
+        $name = (getpwuid($<))[6];
+        $name =~ s/,.*//;
+    }
+
+    return $name ? "$name <$email>" : $email;
+}
+
+sub get_interactive_cc {
+    my %cc = ();
+    if ($packagesserver) {
+        $cc{"$_\@$packagesserver"} = 1 foreach keys %ccpackages;
+    }
+    if ($btsserver) {
+        $cc{"$_-submitter\@$btsserver"} = 1 foreach keys %ccsubmitters;
+    }
+    return %cc;
+}
+
+sub get_mail_cc {
+    my %cc;
+    if ($interactive eq 'force' || $use_mutt) {
+        %cc = (%cc, get_interactive_cc());
+    }
+    $cc{$_} = 1 foreach (@ccemails, @opt_ccemails);
+    if ($ccsecurity) {
+        $cc{$ccsecurity} = 1;
+    }
+    return %cc;
+}
+
+sub get_nonmua_bcc {
+    return () if $use_mutt;
+    return map { ($_ => 1) } @bccemails;
+}
+
+sub send_using_mua {
+    my $message = shift;
+
+    my ($fh, $filename) = tempfile(
+        "btsXXXXXX",
+        SUFFIX => ".eml",
+        DIR    => File::Spec->tmpdir,
+        UNLINK => 1
+    );
+    open(MAILOUT, ">&", $fh)
+      or die "$progname: writing to temporary file failed: $!\n";
+
+    print MAILOUT $message;
+
+    my $mailcmd = $muttcmd;
+    $mailcmd =~ s/\%([%s])/$1 eq '%' ? '%' : $filename/eg;
+
+    system("$mailcmd </dev/tty") >> 8 == 0
+      or die "$progname: unable to start MUA '$mailcmd': $!";
+}
+
+sub send_using_smtp {
+    my $from = shift
+      or die
+      "$progname: When sending with SMTP \$EMAIL or \$DEBEMAIL MUST be set to
+determine envelope sender (RCPT FROM).\n";
+    my $rcpts   = shift;
+    my $message = shift;
+
+    my @fromaddresses = extract_addresses($from);
+    @fromaddresses
+      or die "Something went wrong: Couldn't extract From address";
+    my $fromaddress = "$fromaddresses[0]";
+
+    my $smtp;
+
+    my $smtps = $smtphost =~ m%^(?:(?:ssmtp|smtps)://)(.*)$%;
+    if ($smtps) {
+        my ($host, $port) = split(/:/, $1);
+        $port ||= '465';
+
+        $smtp = Net::SMTP->new(
+            $host,
+            Port  => $port,
+            Hello => $smtphelo,
+            SSL   => 1,
+          )
+          or die
+"$progname: failed to open SMTP connection with TLS to $smtphost\n($@)\n";
+    } else {
+        my ($host, $port) = split(/:/, $smtphost);
+        $port ||= '25';
+
+        $smtp = Net::SMTP->new(
+            $host,
+            Port  => $port,
+            Hello => $smtphelo,
+          )
+          or die
+          "$progname: failed to open SMTP connection to $smtphost\n($@)\n";
+    }
+    if ($smtpuser) {
+        if (have_authen_sasl) {
+            $smtppass = getpass() if not $smtppass;
+            # Enforce STARTTLS, unless we're using SMTPS; Net::SMTP will
+            # otherwise refuse auth() in the next step, and terminate the
+            # connection with FIN.
+            $smtp->starttls()
+              or die "$progname: Could not upgrade with STARTTLS"
+              unless $smtps;
+            $smtp->auth($smtpuser, $smtppass)
+              or die "$progname: failed to authenticate to $smtphost\n($@)\n";
+        } else {
+            die
+"$progname: failed to authenticate to $smtphost: $authen_sasl_broken\n";
+        }
+    }
+    $smtp->mail($fromaddress)
+      or die "$progname: failed to set SMTP from address $fromaddress\n($@)\n";
+    foreach my $rcpt (map { extract_addresses($_) } @{$rcpts}) {
+        $smtp->recipient($rcpt)
+          or die "$progname: failed to set SMTP recipient $rcpt\n($@)\n";
+    }
+    $smtp->data($message)
+      or die "$progname: failed to send message as SMTP DATA\n($@)\n";
+    $smtp->quit
+      or die "$progname: failed to quit SMTP connection\n($@)\n";
+}
+
+sub send_using_sendmail {
+    my $message = shift;
+
+    my $pid = open(MAIL, "|-");
+    if (!defined $pid) {
+        die "$progname: Couldn't fork: $!\n";
+    }
+    $SIG{'PIPE'} = sub { die "$progname: pipe for $sendmailcmd broke\n"; };
+    if ($pid) {
+        # parent
+        print MAIL $message;
+        close MAIL or die "$progname: $sendmailcmd error: $!\n";
+    } else {
+        # child
+        if ($debug) {
+            say
+"bts debug: Using 'cat' instead of '$sendmailcmd' due to \$DEBUG\n";
+            system("/bin/cat") >> 8 == 0
+              or die "$progname: error running cat: $!\n";
+        } else {
+            my @mailcmd = split ' ', $sendmailcmd;
+            push @mailcmd, "-t" if $sendmailcmd =~ /$sendmail_t/;
+            system(@mailcmd) >> 8 == 0
+              or die "$progname: error running $sendmailcmd: $!\n";
+        }
+    }
+}
+
+sub send_scriptions {
+    # TODO: Archived bugs don't allow subscriptions. Somehow also do an
+    # unarchive (how without race?) or just complain.
+    foreach my $bug (keys %scription) {
+        my ($act, $email) = @{ $scription{$bug} };
+
+        if (defined $email and $email eq '!') {
+            $email = undef;
+        } else {
+            $email ||= $EMAIL;
+            $email = extractemail($email) if defined $email;
+        }
+
+        mailto(
+            "${act}scription request for bug #$bug",
+            '',       # empty body
+            $bug . "-${act}scribe@" . $btsserver,
+            $email    # From
+        );
+    }
+}
+
+sub main {
+    my @hdrs = ();
+    my %to   = ();
+    my %cc   = ();
+    my %bcc  = get_nonmua_bcc();
+    my $subject;
+    my $body;
+
+    fixup_done_bugs();
+
+    # Decide on control@, submit@ or reply mail.
+    if ($reply{greeting} || %submit) {
+        %to = %{ $reply{to} };
+        %cc = (get_mail_cc(), %{ $reply{cc} });
+
+        if (%submit) {
+            %cc = (%to, %cc);
+            %to = ($btssubmitemail => 1);
+        }
+
+        $subject = $reply{subject} // $ctlsubject;
+        # ctlsubject fallback for 'done' without 'reply'. See
+        # fixup_done_bugs.
+
+        my @phdrs = ();
+        if (%submit) {
+            $subject = $submit{subject};
+
+            (my $package = $submit{package}) =~ s/^/Package: /;
+            push(@phdrs, $package);
+
+            push(@hdrs, "X-Debbugs-CC: " . join(', ', sort keys %cc));
+            #^ Note: In hdrs because phdrs don't support continuation lines
+            # and CC lists tend to get rather long. Grep for 'my %pheader'
+            # in Debbugs.
+            %cc = ();
+        }
+
+        $body = $reply{greeting} ? "Hi,\n\n" : '';
+        $body .= $reply{done} // '';    # Template from fixup_done_bugs
+        $body .= $reply{body} // '';
+        $body = make_pseudoheader(@phdrs) . $body;
+    } elsif (@ctlcmds) {    # control@ mail
+        $to{$btsctlemail} = 1;
+        %cc               = get_mail_cc();
+        $subject          = $ctlsubject;
+        $body             = join "", map { $_ . "\n" } @ctlcmds;
+        $body .= "thanks\n";
+    }
+
+    if (%to) {
+        unshift(@hdrs, "Bcc: " . join(', ', sort keys %bcc)) if %bcc;
+        unshift(@hdrs, "Cc: " . join(', ', sort keys %cc)) if %cc;
+        unshift(@hdrs, "To: " . join(', ', sort keys %to));
+
+        $body = addfooter($body) if not $use_mutt;
+        send_mail(\@hdrs, [keys %to, keys %cc, keys %bcc], $subject, $body);
+    }
+
+    send_scriptions();
 }
 
 sub confirmmail {
     my ($header, $body) = @_;
 
-    return ($header, $body) if $noaction;
+    return ($header, $body) if $noaction or $use_mutt;
+    # $use_mutt bypassess code below because it already has an interactive
+    # confirmation.
 
     $body = edit($body) if $interactive eq 'force';
     my $setHeader = 0;
     if ($interactive ne 'no') {
         while (1) {
             print "\n", $header, "\n", $body, "\n---\n";
-            print "OK to send? [Y/n/e] ";
-            $_ = <STDIN>;
+
+            my $def = 'y';
+            if ($body =~ /^(> )?>> *bts:/m) {
+                warn
+"WARN: Mail contans template message '>> bts: ...' please replace it with your message\n";
+                $def = 'e';
+                print "Send despite warning? [yes/no/Edit] ";
+            } else {
+                print "OK to send? [Yes/no/edit] ";
+            }
+            $_ = <TTY> // die 'reading from TTY failed';
             if (/^n/i) {
+                print "Not sending as requested.\n";
                 $body = undef;
                 last;
-            } elsif (/^(y|$)/i) {
+            } elsif (/^y/i || $def eq 'y') {
                 last;
-            } elsif (/^e/i) {
+            } elsif (/^e/i || $def eq 'e') {
                 # Since the user has chosen to edit the message, we go ahead
                 # and add the $ccpackages Ccs (if they haven't already been
                 # added due to interactive).
                 if ($interactive ne 'force' && !$setHeader) {
                     $setHeader = 1;
-                    my @ccemails = generate_packages_cc();
-                    my $ccs      = join(', ', @ccemails);
+                    my $ccs = join(', ', get_interactive_cc());
                     if ($header =~ m/^Cc: (.*?)$/m) {
                         $ccs = "$1, $ccs";
                         $header =~ s/^Cc: .*?$/Cc: $ccs/m;
@@ -2906,19 +4267,16 @@ sub confirmmail {
     return ($header, $body);
 }
 
-sub addfooter() {
+sub addfooter {
     my $body = shift;
 
-    $body .= "thanks\n";
-    if ($interactive eq 'force') {
-        if (-r $ENV{'HOME'} . "/.signature") {
-            if (open SIG, "<", $ENV{'HOME'} . "/.signature") {
-                $body .= "-- \n";
-                while (<SIG>) {
-                    $body .= $_;
-                }
-                close SIG;
+    if (-r $ENV{'HOME'} . "/.signature") {
+        if (open SIG, "<", $ENV{'HOME'} . "/.signature") {
+            $body .= "-- \n";
+            while (<SIG>) {
+                $body .= $_;
             }
+            close SIG;
         }
     }
 
@@ -2931,7 +4289,7 @@ sub getpass() {
     print "\a${smtpuser}";
     print "\@$smtphost" if $smtpuser !~ /\@/;
     print "'s SMTP password: ";
-    $_ = <STDIN>;
+    $_ = <TTY> // die 'reading from TTY failed';
     chomp;
     print "\n";
     system "stty echo -cbreak </dev/tty";
@@ -2953,34 +4311,7 @@ sub extractemail() {
 # a specified address using the specified email From: header
 sub mailto {
     my ($subject, $body, $to, $from) = @_;
-
-    if (defined($from) || $noaction) {
-        send_mail($from, $to, '', $subject, $body);
-    } else {    # No $from
-        if (!find_command('mailx')) {
-            die
-"$progname: You need to either specify an email address (say using DEBEMAIL)\nor have the bsd-mailx package (or another package providing mailx) installed\nto send mail!\n";
-        }
-        my $pid = open(MAIL, "|-");
-        if (!defined $pid) {
-            die "$progname: Couldn't fork: $!\n";
-        }
-        $SIG{'PIPE'} = sub { die "$progname: pipe for mailx broke\n"; };
-        if ($pid) {
-            # parent
-            print MAIL $body;
-            close MAIL or die "$progname: mailx: $!\n";
-        } else {
-            # child
-            if ($debug) {
-                exec("/bin/cat")
-                  or die "$progname: error running cat: $!\n";
-            } else {
-                exec("mailx", "-s", $subject, $to)
-                  or die "$progname: error running mailx: $!\n";
-            }
-        }
-    }
+    send_mail(["To: $to"], [$to], $subject, $body, $from);
 }
 
 # The following routines are taken from a patched version of MIME::Words
@@ -3102,9 +4433,7 @@ sub fold_from_header {
 
 ##########  Browsing and caching subroutines
 
-# Mirrors a given thing; if the online version is no newer than our
-# cached version, then returns an empty string, otherwise returns the
-# live thing as a (non-empty) string
+# Mirrors a given thing
 sub download {
     my $thing   = shift;
     my $thgopts = shift || '';
@@ -3114,14 +4443,15 @@ sub download {
     my $bug_total    = shift;    # total things to download if caching
     my $timestamp    = 0;
     my $versionstamp = '';
-    my $url;
+    my ($url, $urltype);
 
     my $oldcwd = getcwd;
 
     # What URL are we to download?
     if ($thgopts ne '') {
         # have to be intelligent here :/
-        $url = thing_to_url($thing) . $thgopts;
+        ($url, undef) = thing_to_url($thing);
+        $url = $url . $thgopts;
     } else {
         # let the BTS be intelligent
         $url = "$btsurl$thing";
@@ -3161,9 +4491,8 @@ sub download {
         }
     }
 
-    print "Downloading $url ... "
+    print "Caching $url ... "
       if !$quiet
-      and $manual
       and $thing ne "css/bugs.css";
     IO::Handle::flush(\*STDOUT);
     my ($ret, $msg, $livepage, $contenttype)
@@ -3182,13 +4511,12 @@ sub download {
                 $versionstamp);
         }
 
-        if (!$quiet and $manual and $thing ne "css/bugs.css") {
+        if (!$quiet and $thing ne "css/bugs.css") {
             print "(cache already up-to-date) ";
             print "$bug_current/$bug_total" if $bug_total;
             print "\n";
         }
         chdir $oldcwd or die "$progname: chdir $oldcwd failed: $!\n";
-        return "";
     } elsif ($ret == MIRROR_DOWNLOADED) {
         # Note the current timestamp, but don't record it until
         # we've successfully stashed the data away
@@ -3210,9 +4538,10 @@ sub download {
         open(OUT_CACHE, ">$cachefile")
           or die "$progname: open $cachefile: $!\n";
 
-        $data = mangle_cache_file($data, $thing, $bug2filename, $timestamp,
+        $livepage
+          = mangle_cache_file($livepage, $thing, $bug2filename, $timestamp,
             $charset ? $contenttype : '');
-        print OUT_CACHE $data;
+        print OUT_CACHE $livepage;
         close OUT_CACHE
           or die "$progname: problems writing to $cachefile: $!\n";
 
@@ -3220,24 +4549,17 @@ sub download {
             $manual ? make_manual($timestamp) : make_automatic($timestamp),
             $version);
 
-        if (!$quiet and $manual and $thing ne "css/bugs.css") {
+        if (!$quiet and $thing ne "css/bugs.css") {
             print "(cached new version) ";
             print "$bug_current/$bug_total" if $bug_total;
             print "\n";
         } elsif ($quiet == 1 and $manual and $thing ne "css/bugs.css") {
-            print "Downloading $url ... (cached new version)\n";
+            print "Caching $url ... (cached new version)\n";
         } elsif ($quiet > 1) {
             # do nothing
         }
 
-        # Add a <base> tag to the live page content, so that relative urls
-        # in it work when it's passed to the web browser.
-        my $base = $url;
-        $base     =~ s%/[^/]*$%%;
-        $livepage =~ s%<head>%<head><base href="$base">%i;
-
         chdir $oldcwd or die "$progname: chdir $oldcwd failed: $!\n";
-        return $livepage;
     } else {
         die "$progname: couldn't download $url:\n$msg\n";
     }
@@ -3350,15 +4672,10 @@ m%<a(?: class=\".*?\")? href="(?:/cgi(?:-bin)?/)?((bugreport\.cgi[^\"]+)"(?: .*?
     return \%bug2filename;
 }
 
-# Download the mailbox for a given bug, return mbox ($fh, filename) on success,
-# die on failure
+# Download the mailbox for a given bug thing. Appends to $outfile on
+# success, dies on failure.
 sub download_mbox {
-    my $thing    = shift;
-    my $temp     = shift;  # do we wish to store it in cache or in a temp file?
-    my $mboxfile = mboxfile($thing);
-
-    die "$progname: trying to download mbox for illegal bug number $thing.\n"
-      unless $mboxfile;
+    my $thing = shift;
 
     if (!have_lwp()) {
         die "$progname: couldn't run bts --mbox: $lwp_broken\n";
@@ -3375,26 +4692,7 @@ sub download_mbox {
             die "$progname: failed to download mbox (length 0).\n";
         }
 
-        my ($fh, $filename);
-        if ($temp) {
-            ($fh, $filename) = tempfile(
-                "btsXXXXXX",
-                SUFFIX => ".mbox",
-                DIR    => File::Spec->tmpdir,
-                UNLINK => 1
-            );
-            # Use filehandle for security
-            open(OUT_MBOX, ">&", $fh)
-              or die "$progname: writing to temporary file: $!\n";
-        } else {
-            $filename = $mboxfile;
-            open(OUT_MBOX, ">$mboxfile")
-              or die "$progname: writing to mbox file $mboxfile: $!\n";
-        }
-        print OUT_MBOX $response->content;
-        close OUT_MBOX;
-
-        return ($fh, $filename);
+        return $response->content;
     } else {
         my $status = $response->status_line;
         die "$progname: failed to download mbox ($status).\n";
@@ -3586,29 +4884,38 @@ sub thing_to_url {
     # have to be intelligent here :/
     if ($thing =~ /^\d+$/) {
         $thingurl = $btscgibugurl . "?bug=" . $thing;
+        return ($thingurl, "bug");
     } elsif ($thing =~ /^from:/) {
         ($thingurl = $thing) =~ s/^from:/submitter=/;
         $thingurl = $btscgipkgurl . '?' . $thingurl;
+        return ($thingurl, "submitter");
     } elsif ($thing =~ /^src:/) {
         ($thingurl = $thing) =~ s/^src:/src=/;
         $thingurl = $btscgipkgurl . '?' . $thingurl;
+        return ($thingurl, "src");
     } elsif ($thing =~ /^tag:/) {
         ($thingurl = $thing) =~ s/^tag:/tag=/;
         $thingurl = $btscgipkgurl . '?' . $thingurl;
+        return ($thingurl, "tag");
     } elsif ($thing =~ /^usertag:/) {
         ($thingurl = $thing) =~ s/^usertag:/tag=/;
         $thingurl = $btscgipkgurl . '?' . $thingurl;
+        return ($thingurl, "usertag");
     } elsif ($thing =~ m%^release-critical(\.html|/(index\.html)?)?$%) {
         $thingurl = $btsurl . 'release-critical/index.html';
+        return ($thingurl, "RC");
     } elsif ($thing =~ m%^release-critical/%) {
         $thingurl = $btsurl . $thing;
+        return ($thingurl, "RC");
     } elsif ($thing =~ /\@/) {    # so presume it's a maint request
         $thingurl = $btscgipkgurl . '?maint=' . $thing;
+        return ($thingurl, "maint");
     } else {                      # it's a package, or had better be...
         $thingurl = $btscgipkgurl . '?pkg=' . $thing;
+        return ($thingurl, "package");
     }
 
-    return $thingurl;
+    die "$progname: thing_to_url() fell through";
 }
 
 # Given a thing, reads all links to bugs from the corresponding cache file
@@ -3747,28 +5054,75 @@ sub href_to_filename {
     return ($msg, $filename);
 }
 
+# Select bugs referred to by thing, download mboxes and launch mailreader.
+sub read_many_bugs {
+    my $thing     = shift;
+    my @opts      = shift || ();
+    my $thingtype = shift;
+
+    my ($temp_handle, $tempfile) = tempfile(
+        "bts-bugsXXXXXX",
+        SUFFIX => ".mbox",
+        DIR    => File::Spec->tmpdir,
+        UNLINK => 1
+    );
+
+    my @bugs = ();
+
+    if ($thingtype eq 'bug') {
+        push @bugs, $thing;
+    } else {
+        s/=/:/g for @opts;
+        if ($thingtype eq 'package') {
+            unshift(@opts, ('package:' . $thing));
+        } elsif ($thingtype eq 'maint') {
+            unshift(@opts, ('maint:' . $thing));
+        } else {
+            unshift(@opts, $thing);
+        }
+
+        # TODO: Could and should support caching with bugs_from_thing()
+
+        my $result = Devscripts::Debbugs::select(@opts);
+        if (not defined $result) {
+            die "$progname: Error while retrieving bugs list from SOAP server";
+        }
+
+        push @bugs, @{$result};
+        my $count = scalar(@bugs);
+        say "Downloading $count bugs ... ";
+    }
+
+    foreach my $bug (@bugs) {
+        warn "bts debug: downloading bug mbox $bug\n"
+          if $debug;
+
+        my $mbox = download_mbox($bug);
+        print $temp_handle $mbox;
+    }
+    close $temp_handle
+      or die "$progname: writing to mbox file $tempfile failed: $!\n";
+
+    runmailreader($tempfile);
+}
+
 # Browses a given thing, with preprocessed list of URL options such as
 # ";opt1=val1;opt2=val2" with possible caching if there are no options
 sub browse {
     prunecache();
-    my $thing   = shift;
-    my $thgopts = shift || '';
+    my $thing = shift;
+    my @opts  = shift;
 
-    if ($thing eq '') {
-        if ($thgopts ne '') {
-            die
-"$progname: you can only give options for a BTS page if you specify a bug/maint/... .\n";
-        }
-        runbrowser($btsurl);
-        return;
+    # Are there any options?
+    my $thgopts = '';
+    if (@opts) {
+        $thgopts = join(";", '', @_);    # so it'll be ";opt1=val1;opt2=val2"
+        $thgopts =~ s/:/=/g;
+        $thgopts =~ s/;tag=/;include=/;
     }
 
-    my $hascache  = -d $cachedir;
-    my $cachefile = cachefile($thing, $thgopts);
-    my $mboxfile  = mboxfile($thing);
-    if ($mboxmode and !$mboxfile) {
-        die
-"$progname: you can only request a mailbox for a single bug report.\n";
+    if ($thing eq '' && $thgopts ne '') {
+        die "$progname: browse: empty \$thing";
     }
 
     # Check that if we're requesting a tag, that it's a valid tag
@@ -3780,88 +5134,75 @@ sub browse {
         }
     }
 
-    my $livedownload = 1;
     if ($offlinemode) {
-        $livedownload = 0;
-        if (!$hascache) {
-            die
-"$progname: Sorry, you are in offline mode and have no cache.\nRun \"bts cache\" or \"bts show\" to create one.\n";
+        my $cachefile = cachefile($thing, $thgopts);
+        if (!-d $cachedir) {
+            die "\
+$progname: Sorry, you are in offline mode and have no cache.
+Run \"bts cache\" or \"bts show\" to create one.\n";
         } elsif ((!$mboxmode and !-r $cachefile)
-            or ($mboxmode and !-r $mboxfile)) {
-            die
-"$progname: Sorry, you are in offline mode and that is not cached.\nUse \"bts [--cache-mode=...] cache\" to update the cache.\n";
+            or ($mboxmode and !-r mboxfile($thing))) {
+            die "\
+$progname: Sorry, you are in offline mode and that is not cached.
+Use \"bts [--cache-mode=...] cache\" to update the cache.\n";
         }
         if ($mboxmode) {
-            runmailreader($mboxfile);
+            runmailreader(mboxfile($thing));
         } else {
             runbrowser("file://$cachefile");
         }
     }
     # else we're in online mode
-    elsif ($caching && have_lwp() && $thing ne '') {
-        if (!$hascache) {
-            if (!-d dirname($cachedir)) {
-                unless (make_path(dirname($cachedir))) {
-                    warn "$progname: couldn't mkdir "
-                      . dirname($cachedir)
-                      . ": $!\n";
-                    goto LIVE;
+    elsif (have_lwp() && $thing ne '') {
+        my ($thingurl, $thingtype) = thing_to_url($thing);
+        my $pid;
+        if (!$mboxmode) {
+            # Download cache in background since runbrowser() may or may not
+            # block (www-browser vs x-www-browser).
+            $pid = fork()
+              // die "$progname: fork()ing into background failed!";
+            if ($pid) {
+                # Foreground (parent) process
+                if ($thgopts ne '') {
+                    runbrowser($thingurl . $thgopts);
+                } else {
+                    # let the BTS be intelligent
+                    runbrowser($btsurl . $thing);
                 }
+
+                my $child;
+                if (($child = waitpid($pid, WNOHANG)) == 0) {
+                    print("\nStill downloading cache hang on ... ");
+                    IO::Handle::flush(\*STDOUT);
+                }
+                $child = waitpid($pid, 0) if not $child;
+                $child and say "bts debug: child $child exited $?"
+                  if $debug;
+                return;
             }
-            unless (make_path($cachedir)) {
-                warn "$progname: couldn't mkdir $cachedir: $!\n";
-                goto LIVE;
-            }
+            say "bts debug: child $$: Doing background download()" if $debug;
+            # Now in background child
         }
+        # May be in background child
 
-        $livedownload = 0;
-        my $live = download($thing, $thgopts, 0, $mboxmode);
+        my $tempmbox = $mboxmode && $thingtype ne 'bug';
 
-        if ($mboxmode) {
-            runmailreader($mboxfile);
+        if ($caching && (-d $cachedir || make_path($cachedir))) {
+            download($thing, $thgopts, 0, $mboxmode);
         } else {
-            if (length($live)) {
-                my ($fh, $livefile) = tempfile(
-                    "btsXXXXXX",
-                    SUFFIX => ".html",
-                    DIR    => File::Spec->tmpdir,
-                    UNLINK => 1
-                );
-
-                # Use filehandle for security
-                open(OUT_LIVE, ">&", $fh)
-                  or die "$progname: writing to temporary file: $!\n";
-                # Correct relative urls to point to the bts.
-                $live
-                  =~ s%\shref="(?:/cgi(?:-bin)?/)?(\w+\.cgi)% href="$btscgiurl$1%g;
-                print OUT_LIVE $live;
-                # Some browsers don't like unseekable filehandles,
-                # so use filename
-                runbrowser("file://$livefile");
-            } else {
-                runbrowser("file://$cachefile");
-            }
-        }
-    }
-
-  LIVE:    # we are not caching; just show it live
-    if ($livedownload) {
-        if ($mboxmode) {
-            # we appear not to be caching; OK, we'll download to a
-            # temporary file
-            warn
-"bts debug: downloading ${btscgiurl}bugreport.cgi?bug=$thing;mbox=yes\n"
+            $caching
+              && warn "$progname: couldn't create cache $cachedir: $!\n";
+            warn "$progname: Falling back to mbox tempfile download\n"
               if $debug;
-            my ($fh, $fn) = download_mbox($thing, 1);
-            runmailreader($fn);
-        } else {
-            if ($thgopts ne '') {
-                my $thingurl = thing_to_url($thing);
-                runbrowser($thingurl . $thgopts);
-            } else {
-                # let the BTS be intelligent
-                runbrowser($btsurl . $thing);
-            }
+            $tempmbox = 1;
+        }
+
+        if (defined $pid) {    # Exit if background child
+            exit(0);
+        } elsif ($tempmbox) {
+            read_many_bugs($thing, @opts, $thingtype);
+        } elsif ($mboxmode) {
+            runmailreader(mboxfile($thing));
         }
     }
 }
@@ -3960,9 +5301,11 @@ sub prunecache {
 sub runbrowser {
     my $URL = shift;
 
+    say("Browsing to $URL");
     if (system('sensible-browser', $URL) >> 8 != 0) {
         warn "Problem running sensible-browser: $!\n";
     }
+    say("bts debug: browser quit.") if $debug;
 }
 
 # Determines which mailreader to use
@@ -4115,6 +5458,8 @@ sub bts_mirror {
         my $response = $ua->request($request);
 
         if ($response->is_success) {
+            # TODO: Debbugs replaced Last-Modified with ETag.
+            # See https://salsa.debian.org/debbugs-team/debbugs/61c42ddd
             my $lm = $response->last_modified;
             if (defined $lm and $lm <= abs($timestamp)) {
                 return (MIRROR_UP_TO_DATE, $response->status_line);
@@ -4169,7 +5514,7 @@ sub init_agent {
 
 sub opts_done {
     if (@_) {
-        die "$progname: unknown options to '$command[$index]': @_\n";
+        die "$progname: unknown options to '$shortcmd[$index]': @_\n";
     }
 }
 
@@ -4185,10 +5530,10 @@ sub edit {
       or die "$progname: writing to temporary file: $!\n";
     print OUT_MAIL $message;
     close OUT_MAIL;
-    my $rc = system("sensible-editor $filename");
+    my $rv = system("sensible-editor $filename </dev/tty") >> 8;
     undef $message;
 
-    if ($rc == 0) {
+    if ($rv == 0) {
         open(OUT_MAIL, "<$filename")
           or die "$progname: reading from temporary file: $!\n";
         while (<OUT_MAIL>) {
@@ -4221,7 +5566,7 @@ your F<passwd> entry.
 =item B<BROWSER>
 
 If set, it specifies the browser to use for the B<show> and B<bugs>
-options.  See the description above.
+options. See L<sensible-brower(1)>.
 
 =back
 
@@ -4229,9 +5574,11 @@ options.  See the description above.
 
 The two configuration files F</etc/devscripts.conf> and
 F<~/.devscripts> are sourced by a shell in that order to set
-configuration variables.  Command line options can be used to override
+configuration variables.  Command-line options can be used to override
 configuration file settings.  Environment variable settings are
 ignored for this purpose.  The currently recognised variables are:
+
+=for comment TODO: Replace "Same as ..." with more explicit "Overidden by ..."
 
 =over 4
 
@@ -4253,41 +5600,103 @@ for more information.
 
 How much of the BTS should we mirror when we are asked to cache something?
 Just the minimum, or also the mbox or the whole thing?  The default is
-B<min>, and it has the same meaning as the B<--cache-mode> command line
+B<min>, and it has the same meaning as the B<--cache-mode> command-line
 parameter.  Only has an effect on the cache.  See the B<cache> command for more
 information.
 
 =item B<BTS_FORCE_REFRESH>
 
 If this is set to B<yes>, then it is the same as the B<--force-refresh>
-command line parameter being used.  Only has an effect on the B<cache>
+command-line parameter being used.  Only has an effect on the B<cache>
 command.  The default is B<no>.  See the B<cache> command for more
 information.
 
+=item B<BTS_WORKFLOW>={B<mail>,B<web>}
+
+Set the default I<Workflow Mode>. Overidden by "Workflow Mode Options"
+B<--mail> and B<--web>, see B<OPTIONS>. See also "Workflows" in
+B<DESCRIPTION>.
+
+When set to B<mail> unlocks implicit enablement of B<--mutt>.
+
 =item B<BTS_MAIL_READER>
 
-If this is set, specifies a mail reader to use instead of B<mutt>.  Same as
-the B<--mailreader> command line option.
+Interactive command-line mail client (MUA) to use for reading mailbox files
+when using the mail workflow (B<--mail>, B<BTS_WORKFLOW=mail>).
+
+Default depends on mailreaders avalable on the system. The following are
+tried in order (first match wins):
+
+=over 2
+
+=item * A (supported) MUA B<bts> is running inside of as determined by
+examining $_, the 'underscore' environment variable).
+
+=item * 'B<mutt -f %s>' -- if mutt is installed,
+
+=item * 'B<neomutt -f %s>' -- if neomutt is installed,
+
+=item * 'B<aerc -I mbox:%s>' -- if B<bts> is invoked from inside B<aerc>,
+
+=item * 'B<aerc mbox:%s>' -- if aerc is installed otherwise.
+
+=back
+
+Can be overridden by B<--mailreader> command-line option.
+
+The 'B<%s>' is replaced by the path to an MBOX file.
+
+=item B<BTS_MUTT_COMMAND>
+
+Interactive command-line mail client (MUA) to use for interactively
+composing and sending mails when B<--mutt> is active or implied.
+
+Default depends on mail clients avalable on the system. The following are
+tried in order:
+
+=over 2
+
+=item * A supported MUA B<bts> is running inside of as determined by
+examining $_, the 'underscore' environment variable).
+
+=item * 'B<mutt -H %s>' -- if mutt is installed,
+
+=item * 'B<neomutt -H %s>' -- if neomutt is installed,
+
+=back
+
+The 'B<%s>' is replaced by the path to a raw draft email message file
+including headers.
 
 =item B<BTS_SENDMAIL_COMMAND>
 
 If this is set, specifies a B<sendmail> command to use instead of
-F</usr/sbin/sendmail>.  Same as the B<--sendmail> command line option.
+F</usr/sbin/sendmail>.  Same as the B<--sendmail> command-line option.
 
 =item B<BTS_ONLY_NEW>
 
 Download only new bugs when caching. Do not check for updates in
 bugs we already have.  The default is B<no>.  Same as the B<--only-new>
-command line option.
+command-line option.
 
 =item B<BTS_SMTP_HOST>
 
 If this is set, specifies an SMTP host to use for sending mail rather
-than using the B<sendmail> command.  Same as the B<--smtp-host> command line
+than using the B<sendmail> command.  Same as the B<--smtp-host> command-line
 option.
 
 Note that this option takes priority over B<BTS_SENDMAIL_COMMAND> if both are
 set, unless the B<--sendmail> option is used.
+
+=item B<BTS_SMTP_REPORTBUG>
+
+If set to B<yes> use Debian's open submission reportbug.debian.org SMTP
+server to send bug reports and change requests. No account registration or
+authentication is needed but submissions are rate-limited to a couple per
+hour.
+
+If set to B<yes> it is equivalent to setting both
+B<BTS_SMTP_HOST>=reportbug.debian.org:587 and B<BTS_INTERACTIVE>=yes.
 
 =item B<BTS_SMTP_AUTH_USERNAME>, B<BTS_SMTP_AUTH_PASSWORD>
 
@@ -4296,12 +5705,12 @@ B<--smtp-password> options being used.
 
 =item B<BTS_SMTP_HELO>
 
-Same as the B<--smtp-helo> command line option.
+Same as the B<--smtp-helo> command-line option.
 
 =item B<BTS_INCLUDE_RESOLVED>
 
 If this is set to B<no>, then it is the same as the B<--no-include-resolved>
-command line parameter being used.  Only has an effect on the B<cache>
+command-line parameter being used.  Only has an effect on the B<cache>
 command.  The default is B<yes>.  See the B<cache> command for more
 information.
 
@@ -4313,7 +5722,7 @@ line parameter being used.  The default is B<no>.
 =item B<BTS_INTERACTIVE>
 
 If this is set to B<yes> or B<force>, then it is the same as the
-B<--interactive> or B<--force-interactive> command line parameter being used.
+B<--interactive> or B<--force-interactive> command-line parameter being used.
 The default is B<no>.
 
 =item B<BTS_DEFAULT_CC>

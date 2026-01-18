@@ -393,7 +393,11 @@ $message = getmessage()
 
 if ($release || $changelog_info) {
     require Dpkg::Changelog::Parse;
-    my $log = Dpkg::Changelog::Parse::changelog_parse(file => $changelog);
+    my $log = Dpkg::Changelog::Parse::changelog_parse(
+        filename => $changelog,
+        # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+        file => $changelog
+    );
     if ($release) {
         if ($log->{Distribution} =~ /UNRELEASED/) {
             die

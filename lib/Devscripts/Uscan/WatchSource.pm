@@ -894,9 +894,9 @@ sub search {
         return $self->status(1);
     }
     $self->status and return $self->status;
-    uscan_verbose
-      "Looking at \$base        = $self->{parse_result}->{base} with\n"
-      . "    \$filepattern        = $self->{parse_result}->{filepattern} found\n"
+    uscan_verbose "uscan parser results:\n"
+      . "    \$base               = $self->{parse_result}->{base}\n"
+      . "    \$filepattern        = $self->{parse_result}->{filepattern}\n"
       . "    \$newfile            = $newfile\n"
       . "    \$mangled_newversion = $mangled_newversion\n"
       . "    \$newversion         = $newversion\n"
@@ -1149,7 +1149,10 @@ sub download_file_and_sig {
 
     # 6.1 download tarball
     my $download_available = 0;
-    my $upstream_base      = basename($self->upstream_url);
+    my $upstream_base
+      = ($self->mode ne 'git')
+      ? basename($self->upstream_url)
+      : $self->upstream_url;
     $self->signature_available(0);
     my $sigfile;
     my $sigfile_base = $self->newfile_base;
@@ -1531,7 +1534,9 @@ sub mkorigtargz {
     my $mk_origtargz_out;
     my $path   = "$self->{config}->{destdir}/$self->{newfile_base}";
     my $target = $self->newfile_base;
-    unless ($self->symlink eq "no" or $self->symlink eq "0") {
+    my $skip_mk_origtargz
+      = ($self->symlink eq "no" or $self->symlink eq "0") ? 1 : 0;
+    unless ($skip_mk_origtargz) {
         require Devscripts::MkOrigtargz;
         if ($Devscripts::MkOrigtargz::found_comp) {
             uscan_verbose
@@ -1673,7 +1678,10 @@ sub mkorigtargz {
             }
             push @cmd, "--upstream-version",
               $self->shared->{common_mangled_newversion};
-            if (abs_path($self->{config}->{destdir}) ne abs_path("..")) {
+            if (!$skip_mk_origtargz
+                and abs_path($self->{config}->{destdir}) ne abs_path("..")) {
+                # mk_origtargz expects tarballs in ".." but they aren't there
+                # if destdir is set
                 foreach my $origtar (@{ $self->shared->{origtars} }) {
                     copy(catfile($self->{config}->{destdir}, $origtar),
                         catfile("..", $origtar));

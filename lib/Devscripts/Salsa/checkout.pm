@@ -40,7 +40,9 @@ sub checkout {
             spawn(
                 exec       => ['gbp', 'pull', '--pristine-tar'],
                 wait_child => 1,
-                nocheck    => 1,
+                no_check   => 1,
+                # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+                nocheck => 1,
             );
             if ($?) {
                 $res++;
@@ -60,7 +62,9 @@ sub checkout {
                     '--all', $self->config->git_server_url . $path . ".git"
                 ],
                 wait_child => 1,
-                nocheck    => 1,
+                no_check   => 1,
+                # XXX: Backwards compatibility, remove after dpkg 1.24.0.
+                nocheck => 1,
             );
             if ($?) {
                 $res++;

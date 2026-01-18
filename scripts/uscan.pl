@@ -87,8 +87,9 @@ tarball will instead be named I<< ../<spkg>_<oversion>.orig-<component>.tar.gz >
 
 =back
 
-=item * B<uscan> invokes B<uupdate> to create the Debianized source tree: I<<
-../<spkg>-<oversion>/* >>
+=item * If requested, B<uscan> invokes an update script.
+This may be B<uupdate> to create the Debianized source tree
+I<< ../<spkg>-<oversion>/* >> or a custom script.
 
 =back
 
@@ -685,16 +686,23 @@ variations.
 
 =head2 Custom script
 
-The optional I<script> parameter in F<debian/watch> means to execute I<script>
-with options after processing this line if specified.
+After processing other stuff B<uscan> will run I<script> if requested
+in F<debian/watch>.
+Otherwise there will be no extra action.
 
-See L<HISTORY AND UPGRADING> for how B<uscan> invokes the custom I<script>.
+A typical script is L<uupdate> for non-native packages, but a custom
+script may be used.
+For compatibility with other tools such as B<git-buildpackage>, it may
+not be wise to create custom scripts with random behavior.
+Custom scripts, if created, should behave as if L<uupdate>.
+For possible use case, see L<http://bugs.debian.org/748474> as an example.
 
-For compatibility with other tools such as B<git-buildpackage>, it may not be
-wise to create custom scripts with random behavior.  In general, B<uupdate> is
-the best choice for the non-native package and custom scripts, if created,
-should behave as if B<uupdate>.  For possible use case, see
-L<http://bugs.debian.org/748474> as an example.
+For info on how to request this script, please see debian-watch(5) for
+recommended version 5 format or debian-watch-4(5) for old version 4
+format.
+
+See L<HISTORY AND UPGRADING> for how B<uscan> invokes a custom
+I<script> (or L<uupdate>).
 
 =head2 URL diversion
 

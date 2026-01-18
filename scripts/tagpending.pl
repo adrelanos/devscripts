@@ -59,7 +59,7 @@ GetOptions(
     "silent|s"      => \$opt_silent,
     "force|f"       => sub { $opt_online = 0; },
     "confirm|c"     => \$opt_confirm,
-    "to|t=s"        => sub { $opt_to{'-v'} = $_[1] },
+    "to|t=s"        => sub { $opt_to{since} = $_[1] },
     "wnpp|w"        => \$opt_wnpp,
     "interactive|i" => \$opt_interactive,
   )

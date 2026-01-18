@@ -13,35 +13,44 @@ sub git_search {
     my ($self) = @_;
     my ($newfile, $newversion, $mangled_newversion);
 
+    $newfile = $self->parse_result->{filepattern};
+
     # Try to use local upstream branch if available
     if (-d '.git') {
         my $out;
-        eval {
-            spawn(
-                exec       => ['git', 'remote', '--verbose', 'show'],
-                wait_child => 1,
-                to_string  => \$out
-            );
-        };
-        # Check if git repo found in debian/watch exists in
-        # `git remote show` output
+        spawn(
+            exec       => ['git', 'remote', '--verbose', 'show'],
+            wait_child => 1,
+            to_string  => \$out
+        );
+        uscan_debug "'git remote --verbose show' output:\n"
+          . "========\n"
+          . $out
+          . "========\n";
+
+        # Check whether any remote repository URLs match debian/watch Source
         if ($out and $out =~ /^(\S+)\s+\Q$self->{parse_result}->{base}\E/m) {
+            my $remote = $1;
+            $self->downloader->git_upstream($remote);
+            uscan_verbose join ' ',
+              "'$self->{parse_result}->{base}' matches debian/watch;",
+              "using remote '$remote'";
+
+            # Run `git fetch` to update the repository
             my @args = ('fetch');
             push(@args, '--recurse-submodules') if $self->git->{modules};
-            $self->downloader->git_upstream($1);
-            uscan_warn
-              "Using $self->{downloader}->{git_upstream} remote origin";
-            # Found, run `git fetch` to update the repository
+            uscan_debug join(' ', 'git', @args, $remote);
             spawn(
-                exec       => ['git', @args, $self->downloader->git_upstream],
+                exec       => ['git', @args, $remote],
                 wait_child => 1
             );
+
+            $newfile = "$remote/HEAD" if $self->versionless;
         }
     }
 
     my @args   = ();
     my $curdir = cwd();
-    $newfile = $self->parse_result->{filepattern};    # HEAD or heads/<branch>
 
     # Clone git repository (HEAD or heads/<branch> only)
     if ($self->versionless and not $self->downloader->git_upstream) {
@@ -84,7 +93,10 @@ sub git_search {
             # git describe
             # use unannotated tags to be on safe side
             @args = qw/describe --tags/;
+            push(@args, $newfile);
+
             uscan_debug join(' ', @git, @args);
+
             spawn(
                 exec       => [@git, @args],
                 wait_child => 1,
@@ -93,6 +105,7 @@ sub git_search {
             $newversion =~ s/-/./g;
             chomp($newversion);
             $mangled_newversion = $newversion;
+
             if (
                 mangle(
                     $self->watchfile,            'uversionmangle:',
@@ -106,10 +119,10 @@ sub git_search {
             my $tmp = $ENV{TZ};
             $ENV{TZ} = 'UTC';
             @args = qw/log -1/;
-            push(@args, '-b', $newfile) if ($newfile ne 'HEAD');
             push(@args, "--date=format-local:$self->{gitdate}");
             push(@args, "--no-show-signature");
             push(@args, "--pretty=$self->{gitpretty}");
+            push(@args, $newfile);
 
             uscan_debug join(' ', @git, @args);
 
@@ -126,8 +139,8 @@ sub git_search {
     } else {    # not $self->versionless
         @args
           = $self->downloader->git_upstream
-          ? ('show-ref')
-          : ('ls-remote', $self->parse_result->{base});
+          ? ('show-ref', '--tags')
+          : ('ls-remote', '--tags', $self->parse_result->{base});
         # Generate filename for pristine tarball using git tags
         ($mangled_newversion, $newversion, $newfile)
           = get_refs($self, ['git', @args], qr/^\S+\s+([^\^\{\}]+)$/, 'git');

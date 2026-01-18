@@ -433,18 +433,18 @@ class TestGroup:
             test.cleanup()
 
     def add_tests(self, tests):
-        tests = [Test(self, t) for t in re.split(r"\s*,?\s+", tests)]
+        tests = [Test(self, t) for t in tests.replace(",", " ").split()]
         self.tests = frozenset(tests)
 
     def add_test_command(self, test_command):
         self.tests = frozenset([TestCommand(self, test_command)])
 
     def add_restrictions(self, restrictions):
-        restrictions = re.split(r"\s*,?\s+", restrictions)
+        restrictions = restrictions.replace(",", " ").split()
         self.restrictions = frozenset(restrictions)
 
     def add_features(self, features):
-        features = re.split(r"\s*,?\s+", features)
+        features = features.replace(",", " ").split()
         self.features = frozenset(features)
 
     def add_depends(self, depends):

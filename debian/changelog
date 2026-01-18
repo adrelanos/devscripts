@@ -1,3 +1,260 @@
+devscripts (2.26.5) unstable; urgency=medium
+
+  [ Daniel Gröber ]
+  * bts:
+    - fix online checks on cloned bugs.
+    - retitle: Allow omitting bug number.
+    - retitle: Fix mistakenly doing online checks in offline mode.
+
+ -- Holger Levsen <holger@debian.org>  Sun, 18 Jan 2026 12:49:52 +0100
+
+devscripts (2.26.4) unstable; urgency=medium
+
+  [ Agustin Martin Domingo ]
+  * scripts/{debian-watch*.pod,uscan.pl}: Fix custom scripts (or uupdate) stuff.
+    Thanks to Guillem Jover. Closes: #1121408.
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Mon, 12 Jan 2026 16:26:32 +0100
+
+devscripts (2.26.3) unstable; urgency=medium
+
+  [ Simon McVittie ]
+  * sadt: Split Tests, Features, Restrictions according to the spec.
+    Closes: #1121898.
+
+  [ Arnaud Rebillout ]
+  * uscan-templates.pod:
+    - Add missing internal links for GitLab and Pypi.
+    - Rework the GitHub example to mention Dist keyword.
+    - Re-order alphabetically.
+    - Rework npmregistry to be in line with the rest.
+    - release is plural in links.
+
+  [ Holger Levsen ]
+  * test/t/uscan/meta(data-)cpan/wanted_files: bump wanted version.
+
+ -- Holger Levsen <holger@debian.org>  Thu, 08 Jan 2026 12:14:51 +0100
+
+devscripts (2.26.2) unstable; urgency=medium
+
+  [ Daniel Gröber ]
+  * bts:
+    - fix 'unsubscribe' cmd incorrectly sending subscription request.
+      Closes: #1124693.
+    - fix cosmetic $ENV{"_"} uninitialized warning.
+
+  [ Holger Levsen ]
+  * Bump standards version to 4.7.3 and stop stating optional priority as that
+    is the default now.
+
+ -- Holger Levsen <holger@debian.org>  Wed, 07 Jan 2026 10:04:43 +0100
+
+devscripts (2.26.1) unstable; urgency=medium
+
+  [ Otto Kekäläinen ]
+  * debchange: Update man page with new multimaint-merge default 'yes'.
+    Closes: #1104615.
+
+  [ Daniel Gröber ]
+  * bts: Fix sending using SMTP due to missing RCPTs. Closes: #1124610.
+
+  [ Holger Levsen ]
+  * Update po4a.
+  * Bump version number, happy new year to every human reading this.
+
+ -- Holger Levsen <holger@debian.org>  Sun, 04 Jan 2026 22:12:02 +0100
+
+devscripts (2.25.33) unstable; urgency=medium
+
+  * bts: Fix 'tags' command being ineffective (Closes: #1124130)
+  * bts: Relax fixed/notfixed consistency check to allow fixups
+    (Closes: #1123919)
+
+ -- Daniel Gröber <dxld@darkboxed.org>  Sun, 28 Dec 2025 16:36:56 +0100
+
+devscripts (2.25.32) unstable; urgency=medium
+
+  [ Lucas Nussbaum ]
+  * salsa: add rename_branches command to rename several branches at once
+  * salsa: add update_gbp_conf command -- refresh debian/gbp.conf based on available branches
+  * salsa: add commands for file manipulation (get/create/edit/delete)
+
+  [ Daniel Gröber ]
+  * bts done: Revert to mailing control@ when no 'reply' cmd is used
+
+  [ Arnaud Rebillout ]
+  * scripts/*: Fix pylint errors
+  * test/test_mk-origtargz: Strip dpkg deprecation message from stderr
+  * test/test_mk-origtargz: Adjust for reworded error message from dpkg 1.23
+
+ -- Daniel Gröber <dxld@darkboxed.org>  Mon, 22 Dec 2025 14:41:43 +0100
+
+devscripts (2.25.31) unstable; urgency=medium
+
+  [ Daniel Gröber ]
+  * bts.1: Document 'show' command additions from 2.25.28
+  * bts: Allow -1 as alias for "it" - to referr to last used bug number
+  * bts: bugs --mbox: Allow selecting with additional filters
+  * bts: Ignore EMAIL/DEBEMAIL if invalid mail address
+  * bts: Add BTS_WORKFLOW=mail|web config var, --mail and --web options
+  * bts: tags: Remove 10yo 'gift' special handling :-O
+  * bts: browse: Fix download_mbox tempfile file-descriptor leak
+  * bts: tags: Disallow defaulted + to allow more useful behavour later
+  * bts: Make 'close' a proper alias for 'done' removing 21yo warning
+  * bts: Add 'disown' alias for 'noowner' command
+  * bts: Allow omitting bug-number argument where unambigous
+  * bts: Add 'reply' command for Control: pseudoheader based workflow
+  * bts.1: Reflect optional bug args and new keywords (to/by/from/with/since)
+  * bts: Add 'assign' alias for 'reassign' command
+  * bts clone: Check for duplicates in new IDs
+  * bts: Add online versiontracking checks for found/fixed commands
+  * bts.1: Add extensive EXAMPLE section
+  * bts.1: Revitalize DESCRIPTION with welcoming attitude
+  * bts.1: Give an actual overview in SYNOPSYS
+  * bts: Read user input directly from TTY for when STDIN is redirected
+  * bts: Defuse footguns by default, use BTS_EXPERT=yes to override
+  * bts: Document unfriendly 'reopen' command as deprecated
+  * bts: Check for conflicting fixed version records
+  * bts: Consider bug-numbers with less than four digits invalid
+  * bts: Introduce --smtp-reportbug and BTS_SMTP_REPORTBUG=yes
+  * bts: Introduce BTS_MUTT_COMMAND config (neomutt users rejoice!)
+  * bts: Error on invalid config instead of using default
+  * bts done: Disallow `sourcepakcage/version` syntax
+  * bts done: Check for duplicate command
+  * bts.1: Improve BTS_MAIL_READER docs
+  * bts: Prepare mail logic to allow for bug sumbission
+  * bts: Introduce support for bug submission
+  * bts done: Remove $interactive logic superceeded by main()
+  * bts done: Use NNNNN-done@ instead of control@
+  * bts: Introduce cmdline MUA autodetection for mutt, neomutt and aerc
+  * bts: In --mail workflow: Use enclosing MUA implicitly
+  * bts: Skip mail confirmation when --mutt is active (or implied)
+  * bts: Warn about template snippet remaining in message (--interactive)
+  * bts unarchive: Check whether bug is really archived
+  * bts.1: Document Consistency Checks in DESCRIPTION
+  * bts.1: Improve --smtp-* option docs
+  * bts: Make --sendmail and --smtp-host override implied --mutt
+  * bts: Integrate (un)subscribe commands into multi-command sequece
+  * bts: Allow multiple bugs in (un)subscribe commands
+  * bts: Make --smtp-reportbug imply --interactive to be more friendly
+  * bts: Complain when BTS_INTERACTIVE is invalid instead of defaulting
+  * d/control: Update 'bts' description and dependencies
+  * bts: Unlock implicit 'reply' using $_ MUA detection
+  * bts: Fix sending using sendmail skipping send_scriptions
+  * bts: Make confirmmail tell user why nothing is happening
+  * bts: TODO for config var docs
+  * bts: Merge 'bugs' and 'show' command sections
+  * bts: Fix 'merge' command usage
+  * bts: Make "modified from defaults" section in --help more visible
+  * bts: Condense generated --help output for readability
+  * bts retitle: Check for current subject in retitle. Closes: #537875.
+  * bts: Use timeout of 5s in --mutt and --interactive
+  * bts: Use https by default when using --bts-server
+  * bts.1: TODO to fix sensible-browser blocking with graphical browsers
+  * bts reply: Reset $! to avoid suprious "Illegal seek" error
+  * bts reply: Use `exists $m{}` to avoid uninizialized warnings
+  * bts reply: Add error message to message body for user visibility
+  * bts: Note that $bug_status{source} can contain multiple packages
+  * pts-subscribe: Use tracker control@ instead of pts@qa.debian.org
+  * bts.1: Note 'assign' clears each given bug's found versions
+  * bts.1: Minor copyedit s/fetching info/fetching online info/
+  * bts: Make punctuation in SYNOPSIS section consistent
+  * bts: Use %hash to determine implicit reply cancellation
+  * bts: Introduce 'context' command for control@ mail from MUA
+  * bts.1: Update 'reply' docs for 'context'
+  * bts: Remove deprecated 22yo BUGSOFFLINE deprecation warning
+  * bts: Fix --cc-addr, BTS_DEFAULT_CC being ineffective
+  * bts: Add BTS_NONMUA_BCC config for reliable personal archiving
+  * bts: Allow address lists in BTS_DEFAULT_CC, BTS_NONMUA_BCC
+  * bts: Fix 'notfound' bugargs invocation
+
+  [ Ximin Luo ]
+  * uscan: don't copy tarballs to .. if we're not running mk_origtargz in the first place
+  * uscan: perl tidy
+
+  [ Holger Levsen ]
+  * dget: dont return 0 if download fails. Thanks to Lucas Nussbaum.
+    Closes: #1123045
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Tue, 16 Dec 2025 15:03:42 +0100
+
+devscripts (2.25.30) unstable; urgency=medium
+
+  [ Arnaud Rebillout ]
+  * uscan:
+    - Fix "Dist" for GitHub template.
+    - Document Dist for GitHub.
+    - Add a test for GitHub "Dist" keyword.
+
+  [ Yadd ]
+  * Fix metacpan autopkgtest. Closes: #1121972.
+
+  [ Holger Levsen ]
+  * Update Portuguese translation, thanks to Américo Monteiro.
+    Closes: #1122190.
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Tue, 09 Dec 2025 19:02:06 +0100
+
+devscripts (2.25.29) unstable; urgency=medium
+
+  [ Guillem Jover ]
+  * debdiff: Pass also no_check to Dpkg::IPC spawn() and wait_child().
+
+  [ Jongmin Kim ]
+  * dd-list: Fix -nou option by bundling_override. Closes: #960891.
+
+ -- Holger Levsen <holger@debian.org>  Thu, 04 Dec 2025 10:58:56 +0100
+
+devscripts (2.25.28) unstable; urgency=medium
+
+  [ Guillem Jover ]
+  * debdiff: Add support for new --no-check option. Closes: #1016135.
+  * Pass also no_check to Dpkg::IPC spawn() and wait_child().
+
+  [ Hugh McMaster ]
+  * uscan/Git.pm:
+    - Set $newfile as a remote reference in upstream mode. Closes: #1120533.
+    - Remove 'eval' wrapper.
+    - Update 'git upstream' code path and debug output.
+    - Call 'show-ref' and 'ls-remote' with '--tags'.
+  * uscan/WatchSource.pm: Update some output messages.
+
+  [ Yadd ]
+  * uscan:
+    - accept also "Dist" into Github template like other templates.
+    - improve default Uversion-Mangle to cover trailing dot or dash and
+      uppercase. Thanks to Jonas Smedegaard. Closes: #1112452.
+  * Update French translations.
+
+  [ Daniel Gröber ]
+  * bts: browse:
+    - Push down $caching check. Closes: #1121335.
+    - Fix background download with blocking browsers.
+    - Fix background child inadvertently executing commands.
+
+ -- Holger Levsen <holger@debian.org>  Sun, 30 Nov 2025 10:59:09 +0100
+
+devscripts (2.25.27) unstable; urgency=medium
+
+  [ Daniel Gröber ]
+  * bts show: Fix handling of non-blocking browsers.
+  * bts: Default --cache-delay to zero.
+  * bts: Allow --mbox for more than single bugs.
+
+  [ Guillem Jover ]
+  * tagpending: Fix option --to handling to actually work.
+  * Pass also filename to Dpkg::Changelog::Parse::changelog_parse().
+
+  [ Holger Levsen ]
+  * Update po4a.
+
+ -- Holger Levsen <holger@debian.org>  Sat, 22 Nov 2025 19:03:04 +0100
+
 devscripts (2.25.26) unstable; urgency=medium
 
   * Team upload.

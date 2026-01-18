@@ -1,6 +1,5 @@
 Source: devscripts
 Section: devel
-Priority: optional
 Maintainer: Devscripts Maintainers <devscripts@packages.debian.org>
 Uploaders:
  Mattia Rizzolo <mattia@debian.org>,
@@ -22,6 +21,7 @@ Build-Depends:
  gpgv <!nocheck>,
  help2man,
  isort <!nocheck>,
+ libconfig-inifiles-perl <!nocheck>,
  libdistro-info-perl <!nocheck>,
  libdpkg-perl <!nocheck>,
  libfile-dirlist-perl <!nocheck>,
@@ -64,7 +64,7 @@ Build-Depends:
  xz-utils <!nocheck>,
  zip <!nocheck>,
  zstd <!nocheck>,
-Standards-Version: 4.7.2
+Standards-Version: 4.7.3
 Vcs-Browser: https://salsa.debian.org/debian/devscripts
 Vcs-Git: https://salsa.debian.org/debian/devscripts.git
 
@@ -76,6 +76,7 @@ Depends:
  file,
  gpg,
  gpg-agent,
+ libconfig-inifiles-perl,
  libdpkg-perl,
  libfile-dirlist-perl,
  libfile-homedir-perl,
@@ -123,6 +124,7 @@ Suggests:
  autopkgtest,
  bls-standalone,
  bsd-mailx | mailx,
+ default-mta | mail-transport-agent,
  build-essential,
  check-all-the-things,
  diffoscope,
