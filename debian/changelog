@@ -1,9 +1,12 @@
-devscripts (2.26.5) UNRELEASED; urgency=medium
+devscripts (2.26.5) unstable; urgency=medium
 
-  * Start 2.26.5 development. d/changelog entries will be written on
-    release using the git commit messages.
+  [ Daniel Gröber ]
+  * bts:
+    - fix online checks on cloned bugs.
+    - retitle: Allow omitting bug number.
+    - retitle: Fix mistakenly doing online checks in offline mode.
 
- -- Holger Levsen <holger@debian.org>  Mon, 12 Jan 2026 17:15:53 +0100
+ -- Holger Levsen <holger@debian.org>  Sun, 18 Jan 2026 12:49:52 +0100
 
 devscripts (2.26.4) unstable; urgency=medium
 
