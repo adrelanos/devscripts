@@ -3909,8 +3909,10 @@ sub send_mail {
     @$hdrs  or die "no headers given";
     @$rcpts or die "no rcpts given";
 
+    # TODO: rand() is not cryptographically random, consider switching to
+    # something else.
     my $msgid
-      = sprintf("%s-%s", time(), int(rand(1000000000))) . "-bts";
+      = sprintf("%s-%s", time(), int(rand(1000000000))) . '@bts.debian.org';
     my $date = strftime "%a, %d %b %Y %T %z", localtime;
 
     my $charset = `locale charmap`;
