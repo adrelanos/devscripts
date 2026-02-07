@@ -53,6 +53,7 @@ Depends:
  liblwp-protocol-psgi-perl,
  libmetacpan-client-perl,
  libwww-perl,
+ libyaml-libyaml-perl,
 Restrictions:
  needs-internet,
  allow-stderr,

@@ -55,6 +55,7 @@ use Devscripts::Versort;
 use Dpkg::Changelog::Parse qw(changelog_parse);
 use File::Basename;
 use File::Temp 'tempdir';
+use YAML::XS qw(LoadFile);
 
 our @EXPORT = ('find_watch_files');
 
@@ -156,18 +157,12 @@ sub find_watch_files {
         if (!-r $wfile and -r 'debian/upstream/metadata') {
             uscan_verbose
 'Found debian/upstream/metadata instead of debian/watch, trying to read it';
-            if (open my $fh, '<', 'debian/upstream/metadata') {
-                my @lines = map { s/[\r\n]//g; $_ } <$fh>;
-                $fh->close;
-                my $repo = {
-                    map { s/^["'](.*)["']$/$1/; $_ }
-                    map { /:/ ? split(/\s*:\s+/, $_, 2) : () } @lines
-                };
+            if (my $repo = eval { LoadFile('debian/upstream/metadata') }) {
                 if (my $sub = $templates{ lc $repo->{Archive} }) {
                     if (my $res = $sub->($repo)) {
                         my $dir   = tempdir(CLEANUP => 1);
                         my $fname = "$dir/watch";
-                        open $fh, '>', $fname or die $!;
+                        open my $fh, '>', $fname or die $!;
                         print $fh "Version: 5\n\n$res\n";
                         $fh->close;
                         $wfile = $fname;
