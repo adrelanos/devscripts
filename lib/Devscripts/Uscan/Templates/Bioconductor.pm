@@ -15,7 +15,6 @@ sub transform {
     $watchSource->{dversionmangle}  ||= 's/\+dfsg[0-9]*//g';
     $watchSource->{downloadurlmangle}
       ||= 's%.*/src/contrib/%https://bioconductor.org/packages/release/bioc/src/contrib/%';
-    $watchSource->{repack}       ||= 'yes';
     $watchSource->{repacksuffix} ||= '+dfsg';
 
     return $watchSource;
