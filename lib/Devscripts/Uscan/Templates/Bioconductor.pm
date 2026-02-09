@@ -9,13 +9,14 @@ sub transform {
 
     die 'Missing Package field' unless $package;
 
-    $watchSource->{source}          ||= "https://bioconductor.org/packages/$package";
+    $watchSource->{source} ||= "https://bioconductor.org/packages/$package";
     $watchSource->{matchingpattern} ||= '.*_@ANY_VERSION@.tar.gz';
     $watchSource->{compression}     ||= 'xz';
     $watchSource->{dversionmangle}  ||= 's/\+dfsg[0-9]*//g';
-    $watchSource->{downloadurlmangle}  ||= 's%.*/src/contrib/%https://bioconductor.org/packages/release/bioc/src/contrib/%';
-    $watchSource->{repack}          ||= 'yes';
-    $watchSource->{repacksuffix}    ||= '+dfsg';
+    $watchSource->{downloadurlmangle}
+      ||= 's%.*/src/contrib/%https://bioconductor.org/packages/release/bioc/src/contrib/%';
+    $watchSource->{repack}       ||= 'yes';
+    $watchSource->{repacksuffix} ||= '+dfsg';
 
     return $watchSource;
 }

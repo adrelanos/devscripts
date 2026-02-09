@@ -11,13 +11,14 @@ sub transform {
 
     die 'Missing Package field' unless $package;
 
-    $watchSource->{source}          ||= "https://cran.r-project.org/package=$package";
+    $watchSource->{source} ||= "https://cran.r-project.org/package=$package";
     $watchSource->{matchingpattern} ||= '.*_@ANY_VERSION@.tar.gz';
     $watchSource->{compression}     ||= 'xz';
     $watchSource->{dversionmangle}  ||= 's/\+dfsg[0-9]*//g';
-    $watchSource->{downloadurlmangle}  ||= 's%.*/src/contrib/%https://cran.r-project.org/src/contrib/%';
-    $watchSource->{repack}          ||= 'yes';
-    $watchSource->{repacksuffix}    ||= '+dfsg';
+    $watchSource->{downloadurlmangle}
+      ||= 's%.*/src/contrib/%https://cran.r-project.org/src/contrib/%';
+    $watchSource->{repack}       ||= 'yes';
+    $watchSource->{repacksuffix} ||= '+dfsg';
 
     return $watchSource;
 }
