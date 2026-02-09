@@ -7,11 +7,13 @@ sub transform {
     delete $watchSource->{template};
     my $package = delete $watchSource->{package};
 
-    die 'Missing Dist' unless $package;
+    die 'Missing Package field' unless $package;
 
     $watchSource->{source}          ||= "https://bioconductor.org/packages/$package";
+    $watchSource->{matchingpattern} ||= '.*_@ANY_VERSION@.tar.gz';
     $watchSource->{compression}     ||= 'xz';
     $watchSource->{dversionmangle}  ||= 's/\+dfsg[0-9]*//g';
+    $watchSource->{downloadurlmangle}  ||= 's%.*/src/contrib/%https://bioconductor.org/packages/release/bioc/src/contrib/%';
     $watchSource->{repack}          ||= 'yes';
     $watchSource->{repacksuffix}    ||= '+dfsg';
 
