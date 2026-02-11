@@ -56,3 +56,4 @@ Depends:
 Restrictions:
  needs-internet,
  allow-stderr,
+ skippable,
