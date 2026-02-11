@@ -315,7 +315,7 @@ either B<http> or B<ftp> by URL.
 
 =item B<git>
 
-This mode accesses the upstream git archive directly with the B<git> command
+This mode accesses the upstream git repository directly with the B<git> command
 and packs the source tree with the specified tag via I<matching-pattern> into
 I<spkg-version>B<.tar.xz>.
 
