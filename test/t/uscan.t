@@ -26,6 +26,7 @@ opendir my $dir, 't/uscan';
 foreach my $test_dir (sort readdir $dir) {
     next unless $test_dir =~ /^[\w-]+$/;
     next unless -d "t/uscan/$test_dir";
+    next if $ENV{SINGLE_USCAN_TEST} and $test_dir ne $ENV{SINGLE_USCAN_TEST};
     next if -e "t/uscan/$test_dir/internet" and !$ENV{TEST_INTERNET};
     diag "Test: $test_dir";
     chdir "t/uscan/$test_dir" or fail "Unable to chdir to t/uscan/$test_dir";
