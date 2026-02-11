@@ -319,24 +319,32 @@ This mode accesses the upstream git repository directly with the B<git> command
 and packs the source tree with the specified tag via I<matching-pattern> into
 I<spkg-version>B<.tar.xz>.
 
-If the upstream publishes the released tarball via its web interface, please
-use it instead of using this mode. This mode is the last resort method.
-
 For git mode, I<matching-pattern> specifies the full string matching pattern for
-tags instead of hrefs. If I<matching-pattern> is set to
-B<refs/tags/>I<tag-matching-pattern>, B<uscan> downloads source from the
-B<refs/tags/>I<matched-tag> of the git repository.  The upstream version is
+tags instead of hrefs.
+
+Usually I<matching-pattern> should be set to
+B<refs/tags/>I<tag-matching-pattern>.
+Then B<uscan> scans the repository for matching tags, using B<git ls-remote>,
+and
+downloads source in git form with B<git clone>, using the relevant tag.
+The upstream version is
 extracted from concatenating the matched parts in B<(> ... B<)> with B<.> .  See
 L<WATCH FILE EXAMPLES>.
 
 If I<matching-pattern> is set to B<HEAD>, B<uscan> downloads source from the
 B<HEAD> of the git repository and the pertinent I<version> is automatically
 generated with the date and hash of the B<HEAD> of the git repository.
-
 If I<matching-pattern> is set to B<heads/>I<branch>, B<uscan> downloads source
 from the named I<branch> of the git repository.
+In both these cases, the upstream repository must be B<git clone>'d
+even with B<uscan --no-download>.
+This is very heavyweight, especially for Debian's QA infrastructure.
+So B<this configuration is a last resort>:
+if the upstream publishes the released tarball via its web interface, please
+use it instead of git mode with B<HEAD> or B<heads>.
 
-The local repository is created temporarily as either a bare git repository or
+When downloading,
+the local repository is created temporarily as either a bare git repository or
 a cloned git repository if B<Git-Modules> is specified. The tarball is then
 generated from the temporary git repository and saved in the destination
 directory.
