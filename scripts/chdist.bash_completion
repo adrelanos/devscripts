@@ -12,12 +12,13 @@ _chdist ()
        compare-versions compare-bin-versions
        grep-dctrl-packages grep-dctrl-sources
        list'
-  # Sync'd with buildd.debian.org on 2016-04-02:
-  local archs="all alpha amd64 arm64 armel armhf hppa hurd-i386 i386 ia64 kfreebsd-amd64 kfreebsd-i386 m68k mips mips64el mipsel powerpc powerpcspe ppc64 ppc64el s390 s390x sh4 sparc sparc64 x32"
+  # Sync'd with https://buildd.debian.org/status/package.php?p=dpkg&suite=sid on 2026-02-12
+  local cur_archs="all amd64 arm64 armhf i386 loong64 ppc64el riscv64 s390x alpha hppa hurd-amd64 hurd-i386 m68k powerpc ppc64 sh4 sparc64 x32"
+  local old_archs="armel ia64 kfreebsd-amd64 kfreebsd-i386 mips mips64el mipsel powerpcspe ppc64el s390 sparc"
+  local archs="$cur_archs $old_archs"
   local dists=$(ls ~/.chdist 2>/dev/null)
 
   COMPREPLY=()
-
 
   case "$prev" in
      -@(-arch|a))
@@ -40,8 +41,9 @@ _chdist ()
     # return one of the possible options
     COMPREPLY=( $( compgen -W "$options" -- $cur ) )
   else
-    # return one of the possible commands
-    COMPREPLY=( $( compgen -W "$commands" -- $cur ) )
+    # return one of the possible commands,
+    # or one of the possible chdists
+    COMPREPLY=( $( compgen -W "$commands $dists" -- $cur ) )
   fi
 
   return 0
