@@ -2235,7 +2235,7 @@ Change the I<title> of the I<bug>.
 sub bts_retitle {
     my ($bug, $sep) = bugargs(\@_, 1, '^[^0-9-]')
       or die "bts retitle: retitle what bug?\n";
-    $sep && unshift(@_, $sep);
+    $sep && $sep !~ '^(it|-1)$' && unshift(@_, $sep);
     my $title = join(" ", @_);
     if (!length $title) {
         die "bts retitle: set title of $bug to what?\n";
