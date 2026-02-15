@@ -10,12 +10,12 @@ sub transform {
     die 'Missing Package field' unless $package;
 
     $watchSource->{source} ||= "https://bioconductor.org/packages/$package";
-    $watchSource->{matchingpattern} ||=
-      '.*_@ANY_VERSION@.tar.gz';    # zip and tgz files are binary packages
+    $watchSource->{matchingpattern}
+      ||= '.*_@ANY_VERSION@.tar.gz';    # zip and tgz files are binary packages
     $watchSource->{compression}    ||= 'xz';
     $watchSource->{dversionmangle} ||= 's/\+dfsg[0-9]*//g';
-    $watchSource->{downloadurlmangle} ||=
-'s%.*/src/contrib/%https://bioconductor.org/packages/release/bioc/src/contrib/%';
+    $watchSource->{downloadurlmangle}
+      ||= 's%.*/src/contrib/%https://bioconductor.org/packages/release/bioc/src/contrib/%';
     $watchSource->{repacksuffix} ||= '+dfsg';
 
     return $watchSource;
