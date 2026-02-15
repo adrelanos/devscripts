@@ -10,7 +10,7 @@ sub transform {
     die 'Missing Package field' unless $package;
 
     $watchSource->{source} ||= "https://bioconductor.org/packages/$package";
-    $watchSource->{matchingpattern} ||= '.*_@ANY_VERSION@.tar.gz';
+    $watchSource->{matchingpattern} ||= '.*_@ANY_VERSION@.tar.gz'; # zip and tgz files are binary packages
     $watchSource->{compression}     ||= 'xz';
     $watchSource->{dversionmangle}  ||= 's/\+dfsg[0-9]*//g';
     $watchSource->{downloadurlmangle}
