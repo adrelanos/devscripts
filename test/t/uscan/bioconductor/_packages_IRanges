@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  dir="ltr"
+  lang="en-US"
+  prefix="og: http://ogp.me/ns#">
+  <!-- htmllint preset="none" -->
+<head></head>
+  <body>
+
+<table class="full-width">
+  <tr>
+    <td>Source Package</td>
+    <td class="rpack">
+      <a onClick="javascript: pageTracker._trackPageview('../src/contrib/IRanges_2.44.0.tar.gz'); " href="../src/contrib/IRanges_2.44.0.tar.gz">IRanges_2.44.0.tar.gz</a>
+    </td>
+  </tr>
+
+  <tr>
+    <td>Windows Binary (x86_64)</td>
+    <td class="rpack">
+      
+      
+        <a onClick="javascript: pageTracker._trackPageview('../bin/windows/contrib/4.5/IRanges_2.44.0.zip'); " href="../bin/windows/contrib/4.5/IRanges_2.44.0.zip">
+        IRanges_2.44.0.zip</a> (64-bit only)
+      
+    </td>
+</tr>
+
+
+
+  <tr>
+    <td>macOS Binary (x86_64)</td>
+    <td class="rpack">
+      <a onClick="javascript: pageTracker._trackPageview('../bin/macosx/big-sur-x86_64/contrib/4.5/IRanges_2.44.0.tgz'); " href="../bin/macosx/big-sur-x86_64/contrib/4.5/IRanges_2.44.0.tgz">IRanges_2.44.0.tgz</a>
+    </td>
+  </tr>
+
+  <tr>
+    <td>macOS Binary (arm64)</td>
+    <td class="rpack">
+      <a onClick="javascript: pageTracker._trackPageview('../bin/macosx/big-sur-arm64/contrib/4.5/IRanges_2.44.0.tgz'); " href="../bin/macosx/big-sur-arm64/contrib/4.5/IRanges_2.44.0.tgz">IRanges_2.44.0.tgz</a>
+    </td>
+  </tr>
+
+
+
+  <tr>
+    <td id="svn-source">Source Repository</td>
+    <td>git clone https://git.bioconductor.org/packages/IRanges</td>
+  </tr>
+  <tr>
+    <td id="svn-source">Source Repository (Developer Access)</td>
+    <td>git clone git@git.bioconductor.org:packages/IRanges</td>
+  </tr>
+
+
+
+  <tr>
+    <td>Bioc Package Browser</td>
+    <td><a href="https://code.bioconductor.org/browse/IRanges/RELEASE_3_22/">https://code.bioconductor.org/browse/IRanges/</a></td>
+  </tr>
+
+
+<tr>
+  <td>Package Short Url</td>
+  <td><a title="For citation in publications, etc., please use DOI: 10.18129/B9.bioc.IRanges" href="/packages/IRanges/">https://bioconductor.org/packages/IRanges/</a></td>
+</tr>
+
+<tr>
+  <td>Package Downloads Report</td>
+  <td><a href="http://bioconductor.org/packages/stats/bioc/IRanges/">Download Stats</a></td>
+</tr>
+
+</table>
+
+  </body>
+</html>
