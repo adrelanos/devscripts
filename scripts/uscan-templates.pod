@@ -37,6 +37,10 @@ Here is the list of available templates:
 
 =over
 
+=item * L</Bioconductor>
+
+=item * L</CRAN>
+
 =item * L</GitHub>
 
 =item * L</GitLab>
@@ -48,6 +52,46 @@ Here is the list of available templates:
 =item * L</Pypi>
 
 =back
+
+=head2 Bioconductor
+
+This template fetches a Bioconductor R package's source from bioconductor.org,
+the main mirror.
+
+=head3 Specific parameters
+
+=over
+
+=item * B<Package>: name of the package.
+
+=back
+
+=head3 Example
+
+  Version: 5
+
+  Template: Bioconductor
+  Package: IRanges
+
+=head2 CRAN
+
+This template fetches a CRAN (Complete R Archive Network) package's source from
+cran.r-project.org, the main mirror.
+
+=head3 Specific parameters
+
+=over
+
+=item * B<Package>: name of the package.
+
+=back
+
+=head3 Example
+
+  Version: 5
+
+  Template: CRAN
+  Package: vegan
 
 =head2 GitHub
 
