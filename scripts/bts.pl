@@ -304,12 +304,12 @@ B<bts> B<version>|B<help>
  $ bts retitle 69042 This is a better bug description
 
 
-=head2 Many canges at once (new implicit bug syntax)
+=head2 Many changes at once (new implicit bug syntax)
 
  $ bts severity 69042 normal , merge with 43233 , retitle Another title
 
 
-=head2 Many canges at once (classic syntax)
+=head2 Many changes at once (classic syntax)
 
  $ bts severity 69042 normal , merge it 43233 , retitle it Another title
  $ bts severity 69042 normal , merge -1 43233 , retitle -1 Another title
