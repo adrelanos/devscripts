@@ -260,7 +260,8 @@ def query_apt_repo(pkgs, nativearch, repo, sources: list[Source]):
     return missing
 
 
-def query_metasnap(pkgsleft, archive, nativearch):
+# pylint: disable=too-many-locals
+def query_metasnap(pkgsleft, archive, nativearch, foreignarches):
     handled_pkgs = set(pkgsleft)
     r = requests.post(
         "http://metasnap.debian.net/cgi-bin/api",
@@ -290,6 +291,16 @@ def query_metasnap(pkgsleft, archive, nativearch):
     pkg2range = {}
     for line in r.text.splitlines():
         n, a, v, s, c, b, e = line.split()
+        # in case the package was only part of arch:all and not added to the
+        # arch specific Packages file metasnap.d.n will return arch:all.
+        # Use that instead and make sure apt downloads the arch:all Packages
+        # file in addition.
+        if a == "all":
+            foreignarches.add("all")
+            handled_pkgs.remove((n, nativearch, v))
+            handled_pkgs.add((n, a, v))
+            pkgsleft.remove((n, nativearch, v))
+            pkgsleft.add((n, a, v))
         assert (n, a, v) in handled_pkgs
         suite2pkgs[s].add((n, a, v))
         # this will only keep one range of packages with multiple
@@ -313,7 +324,10 @@ def comp_ts(ranges):
     return res
 
 
-def compute_sources(pkgs, nativearch, ignore_notfound, sources: list[Source]):
+# pylint: disable=too-many-locals
+def compute_sources(
+    pkgs, nativearch, ignore_notfound, sources: list[Source], foreignarches
+):
     pkgsleft = set(pkgs)
     for archive in [
         "debian",
@@ -327,7 +341,7 @@ def compute_sources(pkgs, nativearch, ignore_notfound, sources: list[Source]):
             break
 
         handled_pkgs, suite2pkgs, pkg2range = query_metasnap(
-            pkgsleft, archive, nativearch
+            pkgsleft, archive, nativearch, foreignarches
         )
 
         # greedy algorithm:
@@ -627,7 +641,9 @@ def main(arguments: list[str]) -> None:
     unstable = Source("debian", None, "unstable", ["main"])
     pkgs_notfound = query_apt_repo(pkgs_notfound, nativearch, unstable, sources)
 
-    compute_sources(pkgs_notfound, nativearch, args.ignore_notfound, sources)
+    compute_sources(
+        pkgs_notfound, nativearch, args.ignore_notfound, sources, foreignarches
+    )
 
     if args.sources_list_only:
         for source in sources:
