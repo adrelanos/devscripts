@@ -59,14 +59,12 @@ BEGIN {
 STDOUT->autoflush(1);
 
 my $respect_build_path = 1;
-my $use_tor            = 0;
 my $outdir             = './';
 my $builder            = 'none';
 my $cache;
 
 my %OPTIONS = (
     'help|h'              => sub { usage(0); },
-    'use-tor-proxy!'      => \$use_tor,
     'respect-build-path!' => \$respect_build_path,
     'buildresult=s'       => \$outdir,
     'builder=s'           => \$builder,
@@ -88,8 +86,6 @@ file.
 
 Options:
  --help, -h                 Show this help and exit
- --[no-]use-tor-proxy       Whether to fetch resources via tor (socks://127.0.0.1:9050)
-                            Assumes "apt-transport-tor" is installed both in host + chroot
  --[no-]respect-build-path  Whether to setup the build to use the Build-Path from the
                             provided .buildinfo file.
  --buildresult              Directory for the build artifacts (default: ./)
