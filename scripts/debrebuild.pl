@@ -51,26 +51,6 @@ BEGIN {
               . "Have you installed the libstring-shellquote-perl package?";
         }
     }
-
-    eval {
-        require LWP::Simple;
-        require LWP::UserAgent;
-        require URI::Escape;    # libwww-perl depends on liburi-perl
-        no warnings;
-        $LWP::Simple::ua
-          = LWP::UserAgent->new(agent => 'LWP::UserAgent/debrebuild');
-        $LWP::Simple::ua->env_proxy();
-    };
-    if ($@) {
-        if ($@ =~ m/Can\'t locate LWP/) {
-            die "$progname: you must have the libwww-perl package installed\n"
-              . "to use this script";
-        } else {
-            die "$progname: problem loading the LWP and URI modules:\n  $@\n"
-              . "Have you installed the libwww-perl package?";
-        }
-    }
-
 }
 
 # Make sure that each print statement flushes standard output.
@@ -191,22 +171,6 @@ if (@ARGV) {
     print STDERR "ERROR: This program requires exactly argument!\n";
     print STDERR "\n";
     usage(1);
-}
-
-my $base_mirror = "http://snapshot.debian.org/archive/debian";
-if ($use_tor) {
-    $base_mirror = "tor+http://snapshot.debian.org/archive/debian";
-    eval {
-        $LWP::Simple::ua->proxy([qw(http https)] => 'socks://127.0.0.1:9050');
-    };
-    if ($@) {
-        if ($@ =~ m/Can\'t locate LWP/) {
-            die
-"Unable to use tor: the liblwp-protocol-socks-perl package is not installed\n";
-        } else {
-            die "Unable to use tor: Couldn't load socks proxy support: $@\n";
-        }
-    }
 }
 
 # buildinfo support in libdpkg-perl (>= 1.18.11)
