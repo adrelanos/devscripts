@@ -452,6 +452,7 @@ sub parse_href {
                 map { $_ if defined($_) }
                   ref $match eq 'ARRAY' ? @$match : $href =~ m&^$_pattern$&);
         }
+        $version = $mangled_version;
 
         if (
             mangle(
@@ -461,7 +462,6 @@ sub parse_href {
         ) {
             return ();
         }
-        $version = $mangled_version;
     }
     $match = '';
     if (defined $self->shared->{download_version}) {
