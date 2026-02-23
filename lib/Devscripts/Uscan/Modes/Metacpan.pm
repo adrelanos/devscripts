@@ -27,6 +27,7 @@ sub metacpan_search {
     while (my $release = $releases->next) {
         my $mangled_version = $release->version;
         my $file            = $release->download_url;
+        $mangled_version =~ s/^v//;
         if (
             mangle(
                 $self->watchfile,            'uversionmangle:',
