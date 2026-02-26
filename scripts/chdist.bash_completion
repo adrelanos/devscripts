@@ -7,13 +7,13 @@ _chdist ()
   local cur prev words cword
   _init_completion || return
 
-  local options='--help -h --data-dir -d --arch -a'
-  local commands='create apt apt-get apt-cache apt-rdepends aptitude
-           src2bin bin2src
-       compare-packages compare-bin-packages
-       compare-versions compare-bin-versions
-       grep-dctrl-packages grep-dctrl-sources
-       list'
+  local options='-a --arch -d --data-dir -h --help --version'
+  local commands='create list
+    apt apt-get apt-cache apt-file apt-rdepends build-rdeps aptitude
+    src2bin bin2src
+    compare-packages compare-bin-packages
+    compare-versions compare-bin-versions
+    grep-dctrl-packages grep-dctrl-sources'
   # Sync'd with https://buildd.debian.org/status/package.php?p=dpkg&suite=sid on 2026-02-12
   local cur_archs="all amd64 arm64 armhf i386 loong64 ppc64el riscv64 s390x alpha hppa hurd-amd64 hurd-i386 m68k powerpc ppc64 sh4 sparc64 x32"
   local old_archs="armel ia64 kfreebsd-amd64 kfreebsd-i386 mips mips64el mipsel powerpcspe ppc64el s390 sparc"
@@ -31,7 +31,7 @@ _chdist ()
       _filedir
       return 0
       ;;
-    -h|--help)
+    -h|--help|--version)
       return 0
       ;;
     list)
