@@ -4,7 +4,9 @@
 
 _chdist ()
 {
-  local cur=$2 prev=$3
+  local cur prev words cword
+  _init_completion || return
+
   local options='--help -h --data-dir -d --arch -a'
   local commands='create apt apt-get apt-cache apt-rdepends aptitude
            src2bin bin2src
@@ -36,18 +38,19 @@ _chdist ()
       # command without args
       return 0
       ;;
-    create|apt|apt-get|apt-cache|apt-rdepends|aptitude|src2bin|bin2src|compare-packages|compare-bin-packages|compare-versions|compare-bin-versions|grep-dctrl-packages|grep-dctrl-sources)
-      COMPREPLY=( $( compgen -W "$dists" -- $cur ) )
-      return 0
-      ;;
   esac
 
   if [[ "$cur" == -* ]]; then
     # return one of the possible options
     COMPREPLY=( $( compgen -W "$options" -- $cur ) )
+  elif [[ "$dists" =~ (^|[[:space:]])$prev([[:space:]]|$) ]] && (( cword == 2 )); then
+    # syntax 'chdist DIST COMMAND': return one of the possible commands
+    COMPREPLY=( $( compgen -W "$commands" -- $cur ) )
+  elif [[ "$commands" =~ (^|[[:space:]])$prev([[:space:]]|$) ]] && (( cword == 2 )); then
+    # syntax 'chdist COMMAND DIST': return one of the possible dists
+    COMPREPLY=( $( compgen -W "$dists" -- $cur ) )
   else
-    # return one of the possible commands,
-    # or one of the possible chdists
+    # return one of the possible commands or dists
     COMPREPLY=( $( compgen -W "$commands $dists" -- $cur ) )
   fi
 
