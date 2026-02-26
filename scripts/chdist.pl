@@ -41,17 +41,17 @@ without using chroots, for instance.
 
 =over 4
 
-=item B<-h>, B<--help>
+=item B<-a>, B<--arch> I<ARCH>
 
-Provide a usage message.
+Choose architecture (default: `B<dpkg --print-architecture>`).
 
 =item B<-d>, B<--data-dir> I<DIR>
 
 Choose data directory (default: F<~/.chdist/>).
 
-=item B<-a>, B<--arch> I<ARCH>
+=item B<-h>, B<--help>
 
-Choose architecture (default: `B<dpkg --print-architecture>`).
+Provide a usage message.
 
 =item B<--version>
 
@@ -66,6 +66,10 @@ Display version information.
 =item B<create> I<DIST> [I<URL> I<RELEASE> I<SECTIONS>]
 
 Prepare a new tree named I<DIST>
+
+=item B<list>
+
+List available I<DIST>s
 
 =item B<apt> I<DIST> <B<update>|B<source>|B<show>|B<showsrc>|...>
 
@@ -135,10 +139,6 @@ Run B<grep-dctrl> on F<*_Packages> inside I<DIST>
 =item B<grep-dctrl-sources> I<DIST> [...]
 
 Run B<grep-dctrl> on F<*_Sources> inside I<DIST>
-
-=item B<list>
-
-List available I<DIST>s
 
 =back
 
