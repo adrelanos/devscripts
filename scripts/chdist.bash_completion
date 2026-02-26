@@ -21,20 +21,25 @@ _chdist ()
   COMPREPLY=()
 
   case "$prev" in
-     -@(-arch|a))
-        COMPREPLY=( $( compgen -W "$archs" -- $cur ) )
-        return 0
+    -a|--arch)
+      COMPREPLY=( $( compgen -W "$archs" -- $cur ) )
+      return 0
       ;;
-     -@(-data-dir|d))
-        _filedir
-        return 0
-     ;;
-    -@(-help|h)|list)
-        return 0
-    ;;
+    -d|--data-dir)
+      _filedir
+      return 0
+      ;;
+    -h|--help)
+      return 0
+      ;;
+    list)
+      # command without args
+      return 0
+      ;;
     create|apt|apt-get|apt-cache|apt-rdepends|aptitude|src2bin|bin2src|compare-packages|compare-bin-packages|compare-versions|compare-bin-versions|grep-dctrl-packages|grep-dctrl-sources)
-        COMPREPLY=( $( compgen -W "$dists" -- $cur ) )
-    return 0
+      COMPREPLY=( $( compgen -W "$dists" -- $cur ) )
+      return 0
+      ;;
   esac
 
   if [[ "$cur" == -* ]]; then
@@ -47,10 +52,7 @@ _chdist ()
   fi
 
   return 0
-
-}
-
-
+} &&
 complete -F _chdist chdist
 
 
