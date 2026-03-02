@@ -1319,7 +1319,7 @@ tags of the git repository to track and package the new upstream release.
   version=4
   opts="mode=git, gitmode=full, pgpmode=none" \
   http://git.ao2.it/tweeper.git \
-  refs/tags/v@ANY_VERSION@
+  refs/tags/@ANY_VERSION@
 
 Please note "B<git ls-remote>" is used to obtain references for tags.
 
@@ -1360,14 +1360,14 @@ Use B<gitmodules> to clone all submodules:
 
   version=4
   opts="mode=git, gitmode=shallow, gitmodules" \
-  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]
+  https://github.com/namespace/project [refs/tags/@ANY_VERSION@|HEAD]
 
 To clone selected submodules (and exclude others), use B<gitmodules> with
 a semicolon-separated list:
 
   version=4
   opts="mode=git, gitmode=shallow, gitmodules=m4;doc/common" \
-  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]
+  https://github.com/namespace/project [refs/tags/@ANY_VERSION@|HEAD]
 
 =head2 direct access to the Subversion repository (tags)
 

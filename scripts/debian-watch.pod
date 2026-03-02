@@ -1478,7 +1478,7 @@ tags of the git repository to track and package the new upstream release.
   Version: 5
 
   Source: http://git.ao2.it/tweeper.git
-  Matching-Pattern: refs/tags/v@ANY_VERSION@
+  Matching-Pattern: refs/tags/@ANY_VERSION@
   Git-Mode: full
   Mode: git
 
@@ -1523,7 +1523,7 @@ Use B<Git-Modules> to clone all submodules:
   Version: 5
 
   Source: https://github.com/namespace/project
-  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]
+  Matching-Pattern: [refs/tags/@ANY_VERSION@|HEAD]
   Git-Mode: shallow
   Git-Modules: all
   Mode: git
@@ -1534,7 +1534,7 @@ a semicolon-separated list:
   Version: 5
 
   Source: https://github.com/namespace/project
-  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]
+  Matching-Pattern: [refs/tags/@ANY_VERSION@|HEAD]
   Git-Mode: shallow
   Git-Modules: m4;doc/common
   Mode: git
