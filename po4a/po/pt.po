@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts 2.26.5\n"
-"POT-Creation-Date: 2026-02-16 06:31+0100\n"
+"POT-Creation-Date: 2026-03-06 13:33+0100\n"
 "PO-Revision-Date: 2026-01-28 22:46+0000\n"
 "Last-Translator: Américo Monteiro <a_monteiro@gmx.com>\n"
 "Language-Team: Portuguese <>\n"
@@ -15802,10 +15802,16 @@ msgstr ""
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:1480
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  Source: http://git.ao2.it/tweeper.git\n"
+#| "  Matching-Pattern: refs/tags/v@ANY_VERSION@\n"
+#| "  Git-Mode: full\n"
+#| "  Mode: git\n"
+#| "\n"
 msgid ""
 "  Source: http://git.ao2.it/tweeper.git\n"
-"  Matching-Pattern: refs/tags/v@ANY_VERSION@\n"
+"  Matching-Pattern: refs/tags/@ANY_VERSION@\n"
 "  Git-Mode: full\n"
 "  Mode: git\n"
 "\n"
@@ -15921,10 +15927,17 @@ msgstr "Use B<Git-Modules> para clonar todos os sub-módulos:"
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:1525
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  Source: https://github.com/namespace/project\n"
+#| "  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+#| "  Git-Mode: shallow\n"
+#| "  Git-Modules: all\n"
+#| "  Mode: git\n"
+#| "\n"
 msgid ""
 "  Source: https://github.com/namespace/project\n"
-"  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  Matching-Pattern: [refs/tags/@ANY_VERSION@|HEAD]\n"
 "  Git-Mode: shallow\n"
 "  Git-Modules: all\n"
 "  Mode: git\n"
@@ -15948,10 +15961,17 @@ msgstr ""
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:1536
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  Source: https://github.com/namespace/project\n"
+#| "  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+#| "  Git-Mode: shallow\n"
+#| "  Git-Modules: m4;doc/common\n"
+#| "  Mode: git\n"
+#| "\n"
 msgid ""
 "  Source: https://github.com/namespace/project\n"
-"  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  Matching-Pattern: [refs/tags/@ANY_VERSION@|HEAD]\n"
 "  Git-Mode: shallow\n"
 "  Git-Modules: m4;doc/common\n"
 "  Mode: git\n"
@@ -18176,12 +18196,18 @@ msgstr ""
 
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1319
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  version=4\n"
+#| "  opts=\"mode=git, gitmode=full, pgpmode=none\" \\\n"
+#| "  http://git.ao2.it/tweeper.git \\\n"
+#| "  refs/tags/v@ANY_VERSION@\n"
+#| "\n"
 msgid ""
 "  version=4\n"
 "  opts=\"mode=git, gitmode=full, pgpmode=none\" \\\n"
 "  http://git.ao2.it/tweeper.git \\\n"
-"  refs/tags/v@ANY_VERSION@\n"
+"  refs/tags/@ANY_VERSION@\n"
 "\n"
 msgstr ""
 "  version=4\n"
@@ -18229,11 +18255,16 @@ msgstr "Use B<gitmodules> para clonar todos os sub-módulos:"
 
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1361
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  version=4\n"
+#| "  opts=\"mode=git, gitmode=shallow, gitmodules\" \\\n"
+#| "  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+#| "\n"
 msgid ""
 "  version=4\n"
 "  opts=\"mode=git, gitmode=shallow, gitmodules\" \\\n"
-"  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  https://github.com/namespace/project [refs/tags/@ANY_VERSION@|HEAD]\n"
 "\n"
 msgstr ""
 "  version=4\n"
@@ -18252,11 +18283,16 @@ msgstr ""
 
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1368
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  version=4\n"
+#| "  opts=\"mode=git, gitmode=shallow, gitmodules=m4;doc/common\" \\\n"
+#| "  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+#| "\n"
 msgid ""
 "  version=4\n"
 "  opts=\"mode=git, gitmode=shallow, gitmodules=m4;doc/common\" \\\n"
-"  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  https://github.com/namespace/project [refs/tags/@ANY_VERSION@|HEAD]\n"
 "\n"
 msgstr ""
 "  version=4\n"

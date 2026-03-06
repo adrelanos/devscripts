@@ -15,8 +15,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: devscripts\n"
-"POT-Creation-Date: 2026-02-16 06:31+0100\n"
-"PO-Revision-Date: 2026-02-16 06:34+0100\n"
+"POT-Creation-Date: 2026-03-06 13:33+0100\n"
+"PO-Revision-Date: 2026-03-06 13:51+0100\n"
 "Last-Translator: Xavier Guimard <yadd@debian.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
 "Language: fr\n"
@@ -678,7 +678,7 @@ msgstr "B<bts> B<version>|B<help>"
 #. type: =head2
 #: ../scripts/bts.pl:300
 msgid "Change bugs"
-msgstr ""
+msgstr "Changer les bugs"
 
 #. type: verbatim
 #: ../scripts/bts.pl:302
@@ -777,6 +777,9 @@ msgid ""
 " $ bts show --mbox deb@e.mail  # .. or someone else's\n"
 "\n"
 msgstr ""
+"$ bts show --mbox             # in packages maintenu par vous\n"
+" $ bts show --mbox deb@e.mail  # .. ou quelqu'un d'autre\n"
+"\n"
 
 #. type: verbatim
 #: ../scripts/bts.pl:335
@@ -814,6 +817,10 @@ msgid ""
 " $ bts reply 43233#15 , done  # .. and add Control: pseudoheader to close\n"
 "\n"
 msgstr ""
+"# Référencer un message\n"
+" $ bts reply 43233#15         # répond au bug n° 43233 en référençant le message 15\n"
+" $ bts reply 43233#15 , done  # .. et ajoute un Control: pseudo en-tête pour clôturer\n"
+"\n"
 
 #. type: =head2
 #: ../scripts/bts.pl:349
@@ -829,6 +836,10 @@ msgid ""
 " $ bts severity normal , close  #.. 'reply -' is implied inside supported MUA\n"
 "\n"
 msgstr ""
+" $ bts reply -                  # répond et référence le message de bug passé en \"pipe\"\n"
+" $ bts reply - , close          #.. et clôture le bug\n"
+" $ bts severity normal , close  #.. 'reply -' est implicite dans un MUA supporté\n"
+"\n"
 
 #. type: textblock
 #: ../scripts/bts.pl:355
@@ -866,7 +877,7 @@ msgstr ""
 #. type: =head2
 #: ../scripts/bts.pl:368
 msgid "List selected bugs - for scripting:"
-msgstr ""
+msgstr "Liste les bugs sélectionnés - pour les scripts:"
 
 #. type: verbatim
 #: ../scripts/bts.pl:370
@@ -883,6 +894,8 @@ msgid ""
 "B<bts> is the command-line interface for Debian's Bug Tracking System (BTS). It is intended for use by Debian contributors and if you're reading this that "
 "means I<*you*>."
 msgstr ""
+"B<bts> est l'interface en ligne de commande du système de suivi des bugs de Debian (BTS). Il est prévu pour être utilisé par les contributeurs de Debian et "
+"donc I<*vous*> puisque vous êtes en train de lire ce message"
 
 #. type: textblock
 #: ../scripts/bts.pl:382
@@ -893,7 +906,7 @@ msgstr ""
 #. type: =head2
 #: ../scripts/bts.pl:387
 msgid "Contributing to Bugs"
-msgstr ""
+msgstr "Contribuer aux bugs"
 
 #. type: textblock
 #: ../scripts/bts.pl:389
@@ -904,7 +917,7 @@ msgstr ""
 #. type: textblock
 #: ../scripts/bts.pl:393
 msgid "A standard e-mail address (see I<$EMAIL>) and a willingness to learn and collaborate is all that's needed to participate."
-msgstr ""
+msgstr "Une adresse de mail standard (voir I<$EMAIL>) et une volonté d'apprendre et contribuer à tous ce qui en a besoi."
 
 #. type: textblock
 #: ../scripts/bts.pl:396
@@ -917,7 +930,7 @@ msgstr ""
 #. type: textblock
 #: ../scripts/bts.pl:403
 msgid "You can find more on how we work at <https://wiki.debian.org/BugTriage> and <https://wiki.debian.org/BugReport/WorkingOn>."
-msgstr ""
+msgstr "On trouve plus de documentation sur notre façon de travailler dans <https://wiki.debian.org/BugTriage> et <https://wiki.debian.org/BugReport/WorkingOn>."
 
 #. type: textblock
 #: ../scripts/bts.pl:406
@@ -930,6 +943,8 @@ msgid ""
 "To learn from other people in an in-person setting you may find a Bug Squashing Party or more general Debian Event to attend near you: <https://"
 "wiki.debian.org/BSP>, <https://wiki.debian.org/DebianEvents>."
 msgstr ""
+"Pour apprendre auprès d'autres personnes en présentiel, vous pouvez participer à une session de résolution de bogues ou à un événement Debian plus général "
+"près de chez vous: <https://wiki.debian.org/BSP>, <https://wiki.debian.org/DebianEvents>."
 
 #. type: =head2
 #: ../scripts/bts.pl:415
@@ -942,6 +957,8 @@ msgid ""
 "B<bts> supports reading bugs in a web- or e-mail-based worflow, but to make changes B<bts> will always send e-mail to a BTS I<service> e-mail address "
 "(I<service>B<@bugs.debian.org>)."
 msgstr ""
+"B<bts> prend en charge la lecture des bogues dans un flux de travail basé sur le Web ou le courrier électronique, mais pour apporter des modifications, B<bts> "
+"enverra toujours un e-mail à une adresse e-mail BTS I<service> (IN<service>B<@bugs.debian.org>)."
 
 #. type: textblock
 #: ../scripts/bts.pl:421
@@ -963,6 +980,9 @@ msgid ""
 "using B<bts reply> and B<bts context> together with your MUA's pipe command you can make full use of B<bts> without so much as leaving your MUA. WARNING: "
 "Terminal mailing can be *highly* addictive."
 msgstr ""
+"Pour rendre la lecture et la correction des bogues agréables, il est recommandé d'utiliser un client de messagerie en ligne de commande (MUA) hautement "
+"configurable tel que mutt(1), neomutt(1) ou aerc(1). En utilisant B<bts reply> et B<bts context> avec la commande pipe de votre MUA, vous pouvez exploiter "
+"pleinement B<bts> sans même quitter votre MUA. ATTENTION : L'envoi de courriels via le terminal peut créer une *forte* dépendance."
 
 #. type: =head2
 #: ../scripts/bts.pl:437
@@ -1021,7 +1041,7 @@ msgstr ""
 #. type: =for
 #: ../scripts/bts.pl:466
 msgid "comment TIL history: mail is oldest, then came sendmail, then mailx.  See https://heirloom.sourceforge.net/mailx_history.html"
-msgstr ""
+msgstr "Commentaire TIL historique : mail est le plus ancien, puis est venu sendmail, puis mailx. Voir https://heirloom.sourceforge.net/mailx_history.html"
 
 #. type: =head2
 #: ../scripts/bts.pl:471
@@ -1114,7 +1134,7 @@ msgstr ""
 #. type: =head2
 #: ../scripts/bts.pl:513
 msgid "Multiple Commands"
-msgstr ""
+msgstr "Commandes multiples"
 
 #. type: textblock
 #: ../scripts/bts.pl:515
@@ -1532,6 +1552,8 @@ msgid ""
 "B<--mutt> is implied when B<bts> is invoked from inside a command-line mail client as determined by $_ (see B<BTS_MUTT_COMMAND> for detailed logic) and e-mail "
 "workflow is active (B<--mail>, B<BTS_WORKFLOW=mail>)."
 msgstr ""
+"B<--mutt> est implicite lorsque B<bts> est appelé depuis un client mail en ligne de commande (déterminé par $_, voir B<BTS_MUTT_COMMAND>) et le système de "
+"courriel est actif (B<--mail>, B<BTS_WORKFLOW=mail>)."
 
 #. type: TP
 #: ../scripts/bts.pl:718 ../scripts/nmudiff.1:39
@@ -1593,7 +1615,7 @@ msgstr "Remarquez que B<$DEBEMAIL> ou B<$EMAIL> doivent être configurées dans 
 #. type: textblock
 #: ../scripts/bts.pl:746
 msgid "Conflicts with B<--mutt> and B<--sendmail>. Overidden by B<--smtp-reportbug>."
-msgstr ""
+msgstr "En conflit avec B<--mutt> et B<--sendmail>. Écrasé par B<--smtp-reportbug>."
 
 #. type: =item
 #: ../scripts/bts.pl:748
@@ -1604,11 +1626,12 @@ msgstr "B<--smtp-reportbug>"
 #: ../scripts/bts.pl:750
 msgid "Use the the reportbug.debian.org SMTP server to send bug reports and change requests (no account registration or authentication needed)."
 msgstr ""
+"Utilise le serveur SMTP de reportbug.debian.org pour envoyer les rapports de bug et les requêtes de changement (ni enregistrement ni authentification requis)."
 
 #. type: textblock
 #: ../scripts/bts.pl:753
 msgid "Equivalent to B<--smtp-host=reportbug.debian.org:587 --interactive>."
-msgstr ""
+msgstr "Équivalent à B<--smtp-host=reportbug.debian.org:587 --interactive>."
 
 #. type: textblock
 #: ../scripts/bts.pl:755
@@ -12524,10 +12547,16 @@ msgstr ""
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:1480
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  Source: http://git.ao2.it/tweeper.git\n"
+#| "  Matching-Pattern: refs/tags/v@ANY_VERSION@\n"
+#| "  Git-Mode: full\n"
+#| "  Mode: git\n"
+#| "\n"
 msgid ""
 "  Source: http://git.ao2.it/tweeper.git\n"
-"  Matching-Pattern: refs/tags/v@ANY_VERSION@\n"
+"  Matching-Pattern: refs/tags/@ANY_VERSION@\n"
 "  Git-Mode: full\n"
 "  Mode: git\n"
 "\n"
@@ -12622,10 +12651,17 @@ msgstr "Utiliser B<Git-Modules> pour cloner tous les sous-modules :"
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:1525
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  Source: https://github.com/namespace/project\n"
+#| "  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+#| "  Git-Mode: shallow\n"
+#| "  Git-Modules: all\n"
+#| "  Mode: git\n"
+#| "\n"
 msgid ""
 "  Source: https://github.com/namespace/project\n"
-"  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  Matching-Pattern: [refs/tags/@ANY_VERSION@|HEAD]\n"
 "  Git-Mode: shallow\n"
 "  Git-Modules: all\n"
 "  Mode: git\n"
@@ -12645,10 +12681,17 @@ msgstr "Pour cloner des sous-modules sélectionnés (et en exclure d’autres), 
 
 #. type: verbatim
 #: ../scripts/debian-watch.pod:1536
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  Source: https://github.com/namespace/project\n"
+#| "  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+#| "  Git-Mode: shallow\n"
+#| "  Git-Modules: m4;doc/common\n"
+#| "  Mode: git\n"
+#| "\n"
 msgid ""
 "  Source: https://github.com/namespace/project\n"
-"  Matching-Pattern: [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  Matching-Pattern: [refs/tags/@ANY_VERSION@|HEAD]\n"
 "  Git-Mode: shallow\n"
 "  Git-Modules: m4;doc/common\n"
 "  Mode: git\n"
@@ -14512,12 +14555,18 @@ msgstr ""
 
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1319
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  version=4\n"
+#| "  opts=\"mode=git, gitmode=full, pgpmode=none\" \\\n"
+#| "  http://git.ao2.it/tweeper.git \\\n"
+#| "  refs/tags/v@ANY_VERSION@\n"
+#| "\n"
 msgid ""
 "  version=4\n"
 "  opts=\"mode=git, gitmode=full, pgpmode=none\" \\\n"
 "  http://git.ao2.it/tweeper.git \\\n"
-"  refs/tags/v@ANY_VERSION@\n"
+"  refs/tags/@ANY_VERSION@\n"
 "\n"
 msgstr ""
 "  version=4\n"
@@ -14559,11 +14608,16 @@ msgstr "Utiliser B<gitmodules> pour cloner tous les sous-modules :"
 
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1361
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  version=4\n"
+#| "  opts=\"mode=git, gitmode=shallow, gitmodules\" \\\n"
+#| "  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+#| "\n"
 msgid ""
 "  version=4\n"
 "  opts=\"mode=git, gitmode=shallow, gitmodules\" \\\n"
-"  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  https://github.com/namespace/project [refs/tags/@ANY_VERSION@|HEAD]\n"
 "\n"
 msgstr ""
 "  version=4\n"
@@ -14579,11 +14633,16 @@ msgstr ""
 
 #. type: verbatim
 #: ../scripts/debian-watch-4.pod:1368
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "  version=4\n"
+#| "  opts=\"mode=git, gitmode=shallow, gitmodules=m4;doc/common\" \\\n"
+#| "  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+#| "\n"
 msgid ""
 "  version=4\n"
 "  opts=\"mode=git, gitmode=shallow, gitmodules=m4;doc/common\" \\\n"
-"  https://github.com/namespace/project [refs/tags/v@ANY_VERSION@|HEAD]\n"
+"  https://github.com/namespace/project [refs/tags/@ANY_VERSION@|HEAD]\n"
 "\n"
 msgstr ""
 "  version=4\n"
