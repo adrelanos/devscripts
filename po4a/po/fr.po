@@ -944,7 +944,7 @@ msgid ""
 "(I<service>B<@bugs.debian.org>)."
 msgstr ""
 "B<bts> prend en charge la lecture des bogues dans un flux de travail basé sur le Web ou le courrier électronique, mais pour apporter des modifications, B<bts> enverra toujours "
-"un e-mail à une adresse e-mail BTS I<service> (IN<service>B<@bugs.debian.org>)."
+"un e-mail à une adresse e-mail BTS I<service> (I<service>B<@bugs.debian.org>)."
 
 #. type: textblock
 #: ../scripts/bts.pl:421
