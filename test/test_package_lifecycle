@@ -34,6 +34,15 @@ else
 fi
 declare -r _dpkg_genchanges
 
+# dpkg-source changed path format in 1.23.7: back to ../prefix for all paths
+if dpkg --compare-versions "$(dpkg-query -W -f='${Version}' dpkg-dev )" ge "1.23.7~"; then
+    _dpkg_source_orig_prefix="../"
+    _dpkg_source_out_prefix="../"
+else
+    _dpkg_source_orig_prefix="./"
+    _dpkg_source_out_prefix=""
+fi
+
 if test "${1:-}" = --installed; then
     shift
 else
@@ -144,9 +153,9 @@ test_debuild() {
 	dh clean
 	 dpkg-source -b .
 	dpkg-source: info: using source format '3.0 (quilt)'
-	dpkg-source: info: building test using existing ./test_1.0.orig.tar.xz
-	dpkg-source: info: building test in test_1.0-1.debian.tar.xz
-	dpkg-source: info: building test in test_1.0-1.dsc
+	dpkg-source: info: building test using existing ${_dpkg_source_orig_prefix}test_1.0.orig.tar.xz
+	dpkg-source: info: building test in ${_dpkg_source_out_prefix}test_1.0-1.debian.tar.xz
+	dpkg-source: info: building test in ${_dpkg_source_out_prefix}test_1.0-1.dsc
 	 debian/rules binary
 	dh binary
 	dpkg-deb: building package 'test' in '../test_1.0-1_all.deb'.
@@ -287,9 +296,9 @@ test_debuild2() {
 	dh clean
 	 dpkg-source -b .
 	dpkg-source: info: using source format '3.0 (quilt)'
-	dpkg-source: info: building test using existing ./test_1.0.orig.tar.xz
-	dpkg-source: info: building test in test_1.0-2.debian.tar.xz
-	dpkg-source: info: building test in test_1.0-2.dsc
+	dpkg-source: info: building test using existing ${_dpkg_source_orig_prefix}test_1.0.orig.tar.xz
+	dpkg-source: info: building test in ${_dpkg_source_out_prefix}test_1.0-2.debian.tar.xz
+	dpkg-source: info: building test in ${_dpkg_source_out_prefix}test_1.0-2.dsc
 	 debian/rules binary
 	dh binary
 	dpkg-deb: building package 'test' in '../test_1.0-2_all.deb'.
@@ -318,9 +327,9 @@ test_debuild_forcesign() {
 	dh clean
 	 dpkg-source -b .
 	dpkg-source: info: using source format '3.0 (quilt)'
-	dpkg-source: info: building test using existing ./test_1.0.orig.tar.xz
-	dpkg-source: info: building test in test_1.0-2.debian.tar.xz
-	dpkg-source: info: building test in test_1.0-2.dsc
+	dpkg-source: info: building test using existing ${_dpkg_source_orig_prefix}test_1.0.orig.tar.xz
+	dpkg-source: info: building test in ${_dpkg_source_out_prefix}test_1.0-2.debian.tar.xz
+	dpkg-source: info: building test in ${_dpkg_source_out_prefix}test_1.0-2.dsc
 	 debian/rules binary
 	dh binary
 	dpkg-deb: building package 'test' in '../test_1.0-2_all.deb'.
