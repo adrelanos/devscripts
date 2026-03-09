@@ -295,7 +295,7 @@ def query_metasnap(pkgsleft, archive, nativearch, foreignarches):
         # arch specific Packages file metasnap.d.n will return arch:all.
         # Use that instead and make sure apt downloads the arch:all Packages
         # file in addition.
-        if a == "all":
+        if a == "all" and (n, nativearch, v) in handled_pkgs:
             foreignarches.add("all")
             handled_pkgs.remove((n, nativearch, v))
             handled_pkgs.add((n, a, v))
