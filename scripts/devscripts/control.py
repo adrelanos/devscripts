@@ -15,6 +15,7 @@
 # OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 """This module implements facilities to deal with Debian control."""
+
 import contextlib
 import os
 import sys

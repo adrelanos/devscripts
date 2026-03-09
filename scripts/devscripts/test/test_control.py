@@ -13,6 +13,7 @@
 # OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 """test_control.py - Run unit tests for the Control module"""
+
 import textwrap
 
 try:
@@ -58,8 +59,7 @@ def _prune_trailing_whitespace(text):
 class ControlTestCase(unittest.TestCase):
     @unittest.skipIf(not HAS_RTS_PARSER, "Requires a newer version of python-debian")
     def test_rts_parsing(self):
-        orig_content = _dedent(
-            """\
+        orig_content = _dedent("""\
             Source: devscripts   ¶
             Maintainer: Jane Doe <jane.doe@debian.org>¶
             # Some comment about Build-Depends:  ¶
@@ -88,13 +88,11 @@ class ControlTestCase(unittest.TestCase):
             Architecture: any¶
             ¶
             ¶
-            """
-        )
+            """)
 
         # "No change" here being just immediately dumping the content again.  This will
         # only prune empty lines (we do not preserve these in wrap-and-sort).
-        no_change_dump_content = _dedent(
-            """\
+        no_change_dump_content = _dedent("""\
             Source: devscripts   ¶
             Maintainer: Jane Doe <jane.doe@debian.org>¶
             # Some comment about Build-Depends:  ¶
@@ -117,11 +115,9 @@ class ControlTestCase(unittest.TestCase):
             # This should be the second one with -kb and the first with -b¶
             Package: a-pkg¶
             Architecture: any¶
-            """
-        )
+            """)
 
-        last_paragraph_swap_no_trailing_space = _dedent(
-            """\
+        last_paragraph_swap_no_trailing_space = _dedent("""\
             Source: devscripts¶
             Maintainer: Jane Doe <jane.doe@debian.org>¶
             # Some comment about Build-Depends:¶
@@ -144,8 +140,7 @@ class ControlTestCase(unittest.TestCase):
             # This should be the "last" package after sorting¶
             Package: z-pkg¶
             Architecture: any¶
-            """
-        )
+            """)
 
         control = Control(
             "debian/control", fd=orig_content.splitlines(True), use_rts_parser=True
@@ -215,58 +210,49 @@ class ControlTestCase(unittest.TestCase):
             formatter_stl, "Depends", COMMA_SEPARATOR_FT, tokens_without_comment
         )
         # Without comments, format this as one line
-        expected = textwrap.dedent(
-            """\
+        expected = textwrap.dedent("""\
             Depends: foo, bar,
-            """
-        )
+            """)
         self.assertEqual(actual, expected)
 
         # With comments, we degenerate into "wrap_always" mode (for simplicity)
         actual = format_field(
             formatter_stl, "Depends", COMMA_SEPARATOR_FT, tokens_with_comment
         )
-        expected = textwrap.dedent(
-            """\
+        expected = textwrap.dedent("""\
             Depends:
              foo,
             # some comment about bar
              bar,
-            """
-        )
+            """)
         self.assertEqual(actual, expected)
 
         # Starting with a comment should also work
         actual = format_field(
             formatter_stl, "Depends", COMMA_SEPARATOR_FT, tokens_starting_comment
         )
-        expected = textwrap.dedent(
-            """\
+        expected = textwrap.dedent("""\
             Depends:
             # some comment about foo
              foo,
              bar,
-            """
-        )
+            """)
         self.assertEqual(actual, expected)
 
         # Without trailing comma
         actual = format_field(
             formatter_sl, "Depends", COMMA_SEPARATOR_FT, tokens_without_comment
         )
-        expected = textwrap.dedent(
-            """\
+        expected = textwrap.dedent("""\
             Depends: foo, bar
-            """
-        )
+            """)
         self.assertEqual(actual, expected)
 
         # Triggering a wrap
         actual = format_field(
             formatter_sl, "Depends", COMMA_SEPARATOR_FT, tokens_very_long_content
         )
-        expected = textwrap.dedent(
-            """\
+        expected = textwrap.dedent("""\
             Depends:
              foo,
              bar,
@@ -275,6 +261,5 @@ class ControlTestCase(unittest.TestCase):
              with line length 20,
              and (also) show we do not mash up spaces,
              inside value tokens
-            """
-        )
+            """)
         self.assertEqual(actual, expected)
