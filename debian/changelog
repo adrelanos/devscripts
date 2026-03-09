@@ -1,9 +1,76 @@
-devscripts (2.26.6) UNRELEASED; urgency=medium
+devscripts (2.26.6) unstable; urgency=medium
 
-  * Start 2.26.6 development. d/changelog entries will be written on
-    release using the git commit messages.
+  * Team upload.
 
- -- Holger Levsen <holger@debian.org>  Sun, 18 Jan 2026 12:54:35 +0100
+  [ Arnaud Rebillout ]
+  * uscan: Formatting nitpicks in Version4.pm
+  * uscan: Prefer Dist keyword when updating d/watch to v5 (GitHub template)
+  * Update chdist completion
+
+  [ Dmitry Shachnev ]
+  * uscan: Add ~ to the version for PyPI pre-releases
+
+  [ Nicolas Schodet ]
+  * salsa: accept dots in token when using a token file
+
+  [ Jérémy Lal ]
+  * Fix stuttering in salsa fork doc
+  * Update devscripts.pot
+
+  [ Holger Levsen ]
+  * Update Portuguese translation, thanks to Américo Monteiro. Closes: #1126583
+
+  [ Yadd ]
+  * Update French translation
+  * Udpate metacpan version to fix autopkgtest
+  * autopkgtest: skip metacpan test if test version mismatch upstream version
+  * Add SINGLE_USCAN_TEST env var to be able to test only one test/t/uscan/* test
+  * Revert "uscan: Fix --download-current-version.
+    (Closes: #1122181, #1112388)": breaks test
+  * [uscan] Update Metacpan template to handle version with "v" prefix
+    (Closes: #1120062)
+  * Fix test_package_lifecycle: dpkg-source format change in dpkg-dev 1.23.7
+
+  [ Daniel Gröber ]
+  * bts: Fix Message-ID header missing "@" (Closes: #1126848)
+  * bts retitle: Fix implicit bug 'it' showing up in title (Closes: #1127806)
+
+  [ Ian Jackson ]
+  * debian-watch.pod: Speak of a git "repository" not an "archive"
+  * debian-watch.pod: Improve git mode docs, narrow discouragement
+
+  [ Charles Plessy ]
+  * Draft templates for CRAN and Bioconductor
+  * Fix matchingpattern and downloadurlmangle
+  * perltidy
+  * Do not repack if no files are excluded
+  * Trying to add tests
+  * Add tests for Bioconductor.
+  * Add mention that zip and tgz files are binary packages
+  * Perltidy
+  * perltidy II, the return
+  * Document the CRAN and Bioconductor templates.
+
+  [ Omar Zagonel El Laden ]
+  * uscan: Fix parsing of nested fields in d/u/metadata
+
+  [ Jochen Sprickerhof ]
+  * debootsnap: support arch:all on metasnap
+  * debootsnap: fix multiple arch:all
+  * Reformat with new black version
+
+  [ Carles Pina i Estany ]
+  * debrebuild: delete dead code
+  * debrebuild: delete unused variable
+
+  [ Uwe Kleine-König ]
+  * uscan: Fix --download-current-version. (Closes: #1122181, #1112388)
+
+  [ William Desportes ]
+  * uscan: fix wrong example of "refs/tags/v@ANY_VERSION@" that should be
+    "refs/tags/@ANY_VERSION@" (Closes: #1129465)
+
+ -- Jochen Sprickerhof <jspricke@debian.org>  Mon, 09 Mar 2026 13:19:15 +0100
 
 devscripts (2.26.5) unstable; urgency=medium
 
